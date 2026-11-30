@@ -16,6 +16,7 @@
   window.__polyLegacyAnchors = true;
 
   var MAP = {
+  "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12844": "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12856",
   "/reference/hid-protocol/#dimmed-icons": "/reference/hid-protocol/overlay-mapping/#dimmed-icons",
   "/reference/hid-protocol/#firmware-update-and-font-packs": "/reference/hid-protocol/message-formats/#firmware-update-and-font-packs",
   "/reference/hid-protocol/#icon-library-fills": "/reference/hid-protocol/overlay-mapping/#icon-library-fills",
