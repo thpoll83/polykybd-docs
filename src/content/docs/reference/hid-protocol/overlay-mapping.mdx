@@ -42,8 +42,10 @@ report, which reads as pair 0, so a keyboard that missed the bundle still shows 
 
 **The bundle** has the font-pack layout with its own magic, `PlyI`, so the font loader can never
 load an icon as a character. Each icon is stored cropped to its set pixels, with its position on
-the 72 × 40 keycap. The icon ids are frozen: a new icon takes the next id, and an existing id
-never changes, because only the id is sent. The host flashes the bundle like
+the 72 × 40 keycap. A rebuild normally keeps every id and gives a new icon the next free id,
+because only the id is sent. Library versions 8 (host 1.21.17) and 9 (host 1.28.56) renumbered
+the ids by how many apps use each icon, and version 9 removed the icons no app uses. After such a
+rebuild, both halves must hold the same library before the host fills from it (see below). The host flashes the bundle like
 any other, over [BEGIN / CHUNK / COMMIT](/reference/hid-protocol/#resource-flash-transport).
 
 <Aside type="note">
