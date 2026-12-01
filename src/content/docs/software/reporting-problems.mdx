@@ -85,7 +85,7 @@ Three settings control it, under **Settings → Privacy and diagnostics → Prob
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Watch the keyboard console** | on | Watch the keyboard's console. |
+| **Watch the keyboard's messages** (*Watch the keyboard console* before host 1.28.9) | on | Watch the messages the keyboard sends over USB. |
 | **Watch this app's log** | on | Watch this app's own log. |
 | **What counts as a problem** | Errors | *Errors and warnings* also counts warnings. |
 
@@ -109,7 +109,7 @@ and how long it had been running, and offers two ways to report it:
 | **Copy to Clipboard** | Copies the crash details plus the host diagnostics as plain text, to paste into a chat, an e-mail or an existing issue. |
 
 **Dismiss** only closes the alert; it does not clear the record. To read it again later,
-choose **Help & About → Read keyboard crash record**: it reads both halves, shows what
+choose **Maintenance → Read keyboard crash record** (before host 1.28.2: **Help & About**): it reads both halves, shows what
 they hold, older records included, and copies the text to the clipboard for a bug report.
 From a terminal, `polyctl crash show` does the same while the host daemon is running
 (`--slave` for the link-side half, `crash clear` to delete it). The keyboard keeps working

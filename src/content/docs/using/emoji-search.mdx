@@ -11,7 +11,7 @@ the Shift keys, and a search mode that stays set after a restart, need firmware 
 **split72** only; split42 does not have it yet.
 </Aside>
 
-The [emoji layer](/using/languages/#emoji-layer) can find an emoji by a word. Type `smil` and
+The [emoji layer](/using/languages/emoji-layer/#emoji-layer) can find an emoji by a word. Type `smil` and
 the number row shows the smiling faces; press one to type it. The keyboard searches a dictionary
 stored in its flash, so the search works without the host app running. The keyboard types the
 emoji as Unicode, so the [Unicode input mode](/using/languages/#unicode-input) must be set for
@@ -75,8 +75,8 @@ names and keywords. English is the default.
 
 ### Choosing the dictionary
 
-- **Tray menu**: *Selected Language* → *Emoji Search Language*, then a language.
-- **Settings dialog**: *Keyboard data* → *Search language*.
+- **Settings dialog**: *Keyboard* → *Emoji search* → *Search language*. Hosts older than
+  1.28.2 also have it in the tray menu: *Selected Language* → *Emoji Search Language*.
 - **Command line**: `polyctl emoji-dict list` shows the dictionaries and
   `polyctl emoji-dict set de` chooses one. `polyctl emoji-dict` shows which dictionary the
   keyboard holds.
@@ -89,7 +89,7 @@ has.
 ## Editing a dictionary
 
 Every dictionary is a text file in the firmware repository,
-[`keyboards/polykybd/emoji/dict_src/`](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd/keyboards/polykybd/emoji/dict_src),
+[`keyboards/polykybd/features/emoji/dict_src/`](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd/keyboards/polykybd/features/emoji/dict_src),
 with one line per emoji: the codepoint, the name and the keywords, separated by tabs. Keywords
 are separated by ` | `:
 
@@ -108,26 +108,24 @@ needs Python 3. Replace `de` with the id of the dictionary you edited: the file 
 
 ```bash
 git clone --depth 1 -b PolyKybd https://github.com/thpoll83/qmk_firmware.git
-cd qmk_firmware/keyboards/polykybd/emoji
+cd qmk_firmware/keyboards/polykybd/features/emoji
 # edit dict_src/de.tsv, then:
 python3 emoji_dict.py build de --user -o ~/my-de.plyd
 polyctl emoji-dict file ~/my-de.plyd
 ```
 
-In the tray, choose *Emoji Search Language* → *Own dictionary file...* instead of the
+In the Settings dialog, set *Keyboard* → *Emoji search* → *Own dictionary file* instead of the
 `polyctl` command.
 
 - After the next edit, build the file again and choose it again. Choosing the file that is
   already in use writes it to the keyboard again.
-- Choosing a language in the menu, or `polyctl emoji-dict file --clear`, returns to a
+- Clearing *Own dictionary file*, or `polyctl emoji-dict file --clear`, returns to a
   dictionary that ships with the host.
 - If the host cannot read the file, or the file is not a dictionary, it refuses the file, writes
-  nothing, and the keyboard keeps its dictionary. `polyctl emoji-dict file` prints the reason,
-  and the tray shows it in a message.
+  nothing, and the keyboard keeps its dictionary. `polyctl emoji-dict file` prints the reason.
 - If a file you chose earlier is moved, deleted or replaced by one that is not a dictionary, the
-  host stops writing it. `polyctl emoji-dict` shows the reason, and the tray menu entry reads
-  *Own dictionary (cannot be used)* with the reason in its tooltip.
+  host stops writing it. `polyctl emoji-dict` shows the reason.
 
 To change a dictionary for everyone, open a pull request with the edited file. The firmware's
-[`EMOJI_SEARCH.md`](https://github.com/thpoll83/qmk_firmware/blob/PolyKybd/keyboards/polykybd/emoji/EMOJI_SEARCH.md#editing-a-dictionary)
+[`keyboards/polykybd/docs/features/emoji-search.md`](https://github.com/thpoll83/qmk_firmware/blob/PolyKybd/keyboards/polykybd/docs/features/emoji-search.md#editing-a-dictionary)
 lists the steps.

@@ -11,29 +11,30 @@ Once PolyKybdHost is running, it runs in your system tray (Windows) or menu bar 
 
 Right-click the tray icon:
 
-![The PolyKybdHost tray menu: a status line naming the connected Split72 and its firmware, then Pause, Selected Language, Brightness, Idle Display, Keycap Script, Keycap Size, Tap-Hold Timing, AI Agents, Configure Keymap, Updates, Maintenance, Integrations, Settings, Help & About and Quit & stop background daemon](../../../assets/software/tray-menu.png)
+![The PolyKybdHost tray menu: a status line naming the connected Split72 and its firmware, then Pause, Selected Language, AI Agents, Configure Keymap, Tutorials, Updates, Maintenance, Integrations, Settings, Help & About and Quit & stop background daemon](../../../assets/software/tray-menu.png)
+
+The menu as of host 1.28.9. Hosts older than 1.28.9 also have **Brightness**, now in
+[Settings → Brightness](/software/settings/#brightness). Hosts older than 1.28.2 also
+have **Idle Display**, **Keycap Script**, **Keycap Size** and **Tap-Hold Timing…**, now
+in [Settings → Keyboard](/software/settings/#keyboard).
 
 | Entry | What it does |
 |---|---|
 | *Status line* | The connected keyboard and its firmware. Clicking it is a shortcut for **Pause** below. |
 | **Pause** | Stop communicating with the keyboard. The keys still type, but the overlays stop updating. Reads **Resume** while paused. |
 | **Language** | Pick the keyboard's layout language, grouped by region. |
-| **Brightness** | Keycap brightness presets, plus **Back to automatic** — see [Display Brightness](/using/brightness/). |
-| **Idle Display** | What the keycaps do while you're away, and — under **Idle After** — how long they wait first. See [Idle & Burn-in Protection](/using/idle/). |
-| **Keycap Script** | Change the style of the letter legends — see [Glyph Scripts](/using/glyph-scripts/). |
-| **Keycap Size** | How large a key's main legend is drawn — see [Legend Size](/using/legend-size/). |
-| **Tap-Hold Timing…** | The tapping term and the Flow Tap term of dual-function keys — see [Tap-hold timing](/using/keymap-editor/#tap-hold-timing). Disabled when the keyboard firmware is too old for it. |
 | **AI Agents** | The [agent keys](/using/ai-agents/): show them on the number row, the list of agents (click one to bring its window forward), **Set Up Hooks…** (opens [Integrations](#integrations) at **AI agents**), **Pair a Forwarder…** and **Connect Cloud Sessions…**. Needs PolyKybdHost 1.22.4. |
 | **Configure Keymap** | Remap keys without reflashing — see [Keymap Editor](/using/keymap-editor/). |
-| **Updates** | Host app, keyboard firmware, keyboard fonts, and [WinCompose](/software/wincompose/) (Windows). On Linux also **Allow access to the keyboard (udev rule)…**. |
-| **Maintenance** | Fix left/right sides, reset overlays or the keymap, flash a firmware file, enter the bootloader. See [below](#maintenance). |
+| **Tutorials…** | Step-by-step guides that ring the keys to press — see [Tutorials](/using/tutorials/). |
+| **Updates** | Host app, keyboard firmware, keyboard fonts, and [WinCompose](/setup/wincompose/) (Windows). On Linux also **Allow access to the keyboard (udev rule)…**. |
+| **Maintenance** | Fix left/right sides, reset overlays or the keymap, flash a firmware file, enter the bootloader, read the keyboard's crash record, open the config folder. See [below](#maintenance). |
 | **Integrations…** | Installs the PolyKybd parts for other programs: agent hooks, the terminal title line, editor plugins and the browser extension. See [below](#integrations). Needs PolyKybdHost 1.25.0. |
-| **Settings** | Interface language, theme, brightness, unicode mode, daemon mode and the rest. The [Settings Reference](/software/settings/) explains each one a user may want to change. |
-| **Help & About** | About, the log viewer, **Open config folder**, and — when something goes wrong — **Report a Problem…** and **Collect logs…** (see [Reporting a Problem](/software/reporting-problems/)). |
+| **Settings** | Interface language, theme, the keycap brightness and daylight brightness, daemon mode, and in the **Keyboard** section the settings stored on the keyboard: idle display, keycap script and size, tap-hold timing. The [Settings Reference](/software/settings/) explains each one a user may want to change. |
+| **Help & About** | About, the log viewer, and — when something goes wrong — **Report a Problem…** and **Collect logs…** (see [Reporting a Problem](/software/reporting-problems/)). From host 1.28.9 the About window has a **Basics** section that explains the words PolyKybd uses (legend, keyboard language, layer, overlay, font pack, firmware, forwarder), each with a picture. |
 | **Quit & stop background daemon** | Closes the tray app and stops the background daemon, which releases the keyboard. When daemon mode is off, the entry is a plain **Quit**. To close only the tray app and keep the keyboard connected, use **Maintenance → Only quit GUI**. |
 
 Two entries only appear when they apply: **Install WinCompose…** while
-[WinCompose](/software/wincompose/) is not running, and a **Firmware newer than this
+[WinCompose](/setup/wincompose/) is not running, and a **Firmware newer than this
 app** warning if the keyboard is running firmware this version of PolyKybdHost doesn't
 fully know yet (click it to choose how to handle that).
 
@@ -59,8 +60,8 @@ categories on the left, one page per category on the right. Needs PolyKybdHost 1
 | Category | What it installs |
 | --- | --- |
 | **AI agents** | The [agent hooks](/using/ai-agents/#set-up-the-hooks) for Claude Code, Codex, Copilot CLI, Gemini CLI, Qwen Code and OpenCode. |
-| **Terminals** | The line that makes bash, zsh and PowerShell show the running command in the terminal title, for the [terminal program overlays](/using/overlays/#terminal-programs). |
-| **Editors** | The [Vim, Neovim and Emacs plugins](/using/overlays/#vim-emacs-and-nano-overlays-that-follow-the-mode) and the GDB script. |
+| **Terminals** | The line that makes bash, zsh and PowerShell show the running command in the terminal title, for the [terminal program overlays](/using/overlays/mode-aware-apps/#terminal-programs). |
+| **Editors** | The [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode) and the GDB script. |
 | **Browser** | The [browser extension](/using/website-detection/#installing-the-browser-extension) folder for Chromium browsers. |
 
 On the AI agents, Terminals and Editors pages, each program has a row with the file that
@@ -73,11 +74,13 @@ here changes files on this computer only, so it works without the keyboard conne
 
 | Entry | What it does |
 | --- | --- |
-| **Fix Left/Right Side** | Tells the keyboard which half the USB cable is plugged into, when a half started as the wrong side. Both halves restart with the new setting. Same as `polyctl handedness`. Its last two entries set or remove the mark an [old Rev.2 board](/reference/old-rev2-boards/) needs, one half at a time. |
+| **Fix Left/Right Side** | Tells the keyboard which half the USB cable is plugged into, when a half started as the wrong side. Both halves restart with the new setting. Same as `polyctl handedness`. Its last two entries set or remove the mark an [old Rev.2 board](/hardware/old-rev2-boards/) needs, one half at a time. |
 | **Reset overlays** | Clears the overlay images the keyboard holds. |
 | **Reset keymap to default…** | Puts layers 0 to 8 back to the firmware's default keymap, encoders included, and **deletes every [macro](/using/macros/)**. It asks first. There is no undo. |
 | **Flash firmware file (.bin)…** | Installs a firmware `.bin` over USB. See [Firmware updates](#firmware-updates). |
 | **Activate bootloader…** | Restarts the keyboard into its USB bootloader, for flashing a `.uf2` by hand. See [Flashing the Firmware](/setup/flashing/). |
+| **Read keyboard crash record** | Reads the keyboard's last [crash record](/software/reporting-problems/#when-the-keyboard-firmware-crashes) from both halves. Was in **Help & About** before host 1.28.2. |
+| **Open config folder** | Opens the folder with `settings.yaml` and the overlay mapping. Works with the keyboard unplugged. Was in **Help & About** before host 1.28.2. |
 | **Only quit GUI** | Closes the tray app. The background daemon keeps running, so the keyboard stays connected. Shown only when a daemon owns the keyboard, which is the default, and available with the keyboard unplugged too. Needs PolyKybdHost 1.19.40; older versions have a plain **Quit** at the top level instead. |
 
 ### Developer mode
@@ -87,7 +90,7 @@ firmware, keymap dumps) are in a separate **Developer** submenu that is hidden b
 default. Turn it on in **Settings → General → Developer mode** (then restart the app), or start
 with `--dev` for one session.
 
-![The Developer submenu: Change System Input Language, Inspect Font Packs, Refresh unicode input mode, Save MRU cache now, then Overlays, Idle, Keymap, Font Pack and Firmware submenus, and Run command file](../../../assets/software/tray-developer-submenu.png)
+![The Developer submenu: Change System Input Language, Inspect Font Packs, Mock Keyboard, Refresh unicode input mode, Save MRU cache now, then Overlays, Idle, Keymap, Font Pack and Firmware submenus, and Run command file](../../../assets/software/tray-developer-submenu.png)
 
 Beyond what the screenshot shows:
 
@@ -157,7 +160,7 @@ The tray app is the front-end for the keyboard's live features — each has its 
 **Using the Keyboard**:
 
 - [Context-Aware Overlays](/using/overlays/) — the keycaps follow your active window automatically.
-- [Display Brightness](/using/brightness/) — presets in the **Brightness** submenu, adaptive daylight (**Settings → Brightness**), or the optional light sensor.
+- [Display Brightness](/using/brightness/) — a level or Automatic, and adaptive daylight, in **Settings → Brightness**, or the optional light sensor.
 - [Languages & Unicode Input](/using/languages/) — the OS unicode mode selected on the keyboard is synced here, and settable from the Settings dialog.
 - [Glyph Scripts](/using/glyph-scripts/) — change the style of the legends from the **Keycap Script** submenu.
 
@@ -177,7 +180,7 @@ keyboard's protocol does not match this app. From the command line, use
 
 ## Installing WinCompose (Windows)
 
-[WinCompose](/software/wincompose/) is what lets the keyboard type arbitrary unicode
+[WinCompose](/setup/wincompose/) is what lets the keyboard type arbitrary unicode
 on Windows — emoji, accents and the language layers all go through it. When it is not
 running, the tray menu offers **Install WinCompose…**: it downloads PolyKybd's build
 from GitHub and starts the installer (Windows asks you to confirm the elevation).
