@@ -9,6 +9,8 @@
  *     consent.js writes) and has not asked for reduced motion. The player then
  *     loads on page load, or the moment they accept on this page.
  * Either way the player starts muted and loads from youtube-nocookie.com.
+ * A link with data-pk-click-only never loads on its own: only a click starts it
+ * (the 90-minute build video on the assembly overview).
  *
  * Styling lives in src/styles/custom.css (.pk-embed).
  */
@@ -47,7 +49,7 @@
 
   function autoplayAll() {
     if (!consented() || prefersReducedMotion()) return;
-    document.querySelectorAll('a[data-pk-youtube]').forEach(load);
+    document.querySelectorAll('a[data-pk-youtube]:not([data-pk-click-only])').forEach(load);
   }
 
   function start() {
