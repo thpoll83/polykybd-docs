@@ -218,14 +218,16 @@
   cursor: zoom-in;
   transition: filter 0.12s ease;
 }
-/* Language picker keys on the Supported Languages page: the keycap at its own size,
-   pixels kept sharp, inside a table cell. */
+/* Language picker keys on the Supported Languages page: a small keycap with a grey
+   4 px bezel, inside a table cell. */
 .sl-markdown-content img.pk-lang-key:not([src$='.svg']) {
-  width: 72px;
+  box-sizing: content-box;
+  width: 60px;
+  height: auto;
   max-width: none;
   margin: 0;
-  border-radius: 2px;
-  image-rendering: pixelated;
+  border: 4px solid #4a4a4a;
+  border-radius: 4px;
 }
 /* Centre the row text on the key image. */
 .sl-markdown-content tr:has(img.pk-lang-key) > td {
@@ -233,7 +235,7 @@
 }
 @media (max-width: 50rem) {
   .sl-markdown-content img.pk-lang-key:not([src$='.svg']) {
-    width: 72px;
+    width: 60px;
   }
 }
 
