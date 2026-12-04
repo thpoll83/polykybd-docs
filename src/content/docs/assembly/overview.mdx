@@ -4,6 +4,8 @@ description: How to build a PolyKybd Split72 — kit, partial DIY, or full scrat
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import buildVideoThumb from '../../../assets/assembly/build-video-thumb.jpg';
 
 ![Both PolyKybd Split72 halves with lit keycap legends, rendered from the KiCad models](../../../assets/assembly/PolyKybdSplit72_render.jpg)
 
@@ -42,9 +44,21 @@ The full scratch build requires SMD soldering experience. The PCB has fine-pitch
 
 ## Build video
 
-A full build video is available on YouTube:
+A full build video of the Split72 (hardware rev 3.1, about 90 minutes per side) is on YouTube:
 
-[Watch the build video →](https://www.youtube.com/@polykb)
+<a
+  class="pk-embed pk-embed--thumb"
+  data-pk-youtube="K5RpbYzx7gw"
+  data-pk-click-only
+  href="https://www.youtube.com/watch?v=K5RpbYzx7gw"
+  aria-label="Play the PolyKybd Split72 build guide video (loads YouTube)"
+>
+  <Image src={buildVideoThumb} alt="" />
+  <span class="pk-embed__play" aria-hidden="true"></span>
+  <span class="pk-embed__note">Play video · loads YouTube</span>
+</a>
+
+More videos are on the [YouTube channel](https://www.youtube.com/@thpoll).
 
 ## What you will need
 

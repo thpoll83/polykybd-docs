@@ -275,6 +275,35 @@
    letterboxes the rest. Before it loads, .pk-embed is a click-to-play link
    (public/js/youtube-embed.js swaps in the iframe). Used in the landing
    page's strip (.pk-strip). */
+/* .pk-embed--thumb: the same link over a thumbnail image (the build video on the
+   assembly overview). The image fills the box under the play button; it is inside
+   the link, so photo-zoom.js leaves it alone, and the rules below undo the 55%
+   thumbnail width that every body image gets. */
+.pk-embed--thumb {
+  position: relative;
+  overflow: hidden;
+}
+.sl-markdown-content .pk-embed--thumb img:not([src$='.svg']) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+  cursor: pointer;
+}
+.pk-embed--thumb .pk-embed__play,
+.pk-embed--thumb .pk-embed__note {
+  position: relative;
+  z-index: 1;
+}
+.pk-embed--thumb .pk-embed__note {
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.4rem;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 1;
+}
 .pk-embed {
   display: flex;
   flex-direction: column;
