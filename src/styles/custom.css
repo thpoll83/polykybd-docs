@@ -218,18 +218,25 @@
   cursor: zoom-in;
   transition: filter 0.12s ease;
 }
-/* Language picker keys on the Supported Languages page: the keycap at its own size,
-   pixels kept sharp, inside a table cell. */
+/* Language picker keys on the Supported Languages page: the keycap at its own size
+   (one CSS pixel per display pixel, so every pixel has the same size) with a black
+   4 px bezel, inside a table cell. */
 .sl-markdown-content img.pk-lang-key:not([src$='.svg']) {
+  box-sizing: content-box;
   width: 72px;
+  height: auto;
   max-width: none;
   margin: 0;
-  border-radius: 2px;
+  border: 4px solid #000;
+  border-radius: 4px;
   image-rendering: pixelated;
 }
 /* Centre the row text on the key image. */
 .sl-markdown-content tr:has(img.pk-lang-key) > td {
   vertical-align: middle;
+}
+.sl-markdown-content tr:has(img.pk-lang-key) code {
+  white-space: nowrap;
 }
 @media (max-width: 50rem) {
   .sl-markdown-content img.pk-lang-key:not([src$='.svg']) {
