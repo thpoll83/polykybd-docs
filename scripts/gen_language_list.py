@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Generate the Supported Languages page and its keycap images.
+
+Writes src/content/docs/using/languages/language-list.mdx and one PNG per language in
+public/img/lang-keys/. Every value comes from the firmware sources, so re-run this after
+a language is added or changed:
+
+    python3 scripts/gen_language_list.py --qmk ../qmk_firmware --host ../PolyKybdHost
+
+Inputs:
+  * keys_com/lang_layer.c     the picker's regions and their language order
+  * lang/lang_lut.xlsx        each language's key cells (an empty cell = the en-US key)
+  * fonts/                    the flag glyphs and the label font, drawn by the host's
+                              tools/lang_layer_demo.py exactly as the firmware draws them
+Language and country names are the English names from Qt's QLocale (CLDR data).
+
+Needs the host's venv (PyQt5, Pillow, openpyxl, fontTools).
+"""
+import argparse
+import os
+import sys
+import unicodedata
+
+# Names Qt does not have, or has under another form, for codes the firmware uses.
+LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Norwegian",
+                 "nb": "Norwegian", "ay": "Aymara", "cr": "Cree", "fj": "Fijian",
+                 "ty": "Tahitian", "sm": "Samoan", "ky": "Kyrgyz", "nv": "Navajo",
+                 "mi": "Māori", "gn": "Guarani"}
+
+# unicodedata name prefix -> script name shown in the notes
+SCRIPTS = [
+    ("CYRILLIC", "Cyrillic"), ("GREEK", "Greek"), ("ARABIC", "Arabic"), ("HEBREW", "Hebrew"),
+    ("DEVANAGARI", "Devanagari"), ("BENGALI", "Bengali"), ("TELUGU", "Telugu"),
+    ("TAMIL", "Tamil"), ("KANNADA", "Kannada"), ("MALAYALAM", "Malayalam"),
+    ("GUJARATI", "Gujarati"), ("GURMUKHI", "Gurmukhi"), ("ORIYA", "Odia"),
+    ("SINHALA", "Sinhala"), ("THAI", "Thai"), ("LAO", "Lao"), ("KHMER", "Khmer"),
+    ("MYANMAR", "Myanmar"), ("TIBETAN", "Tibetan"), ("BOPOMOFO", "Bopomofo (Zhuyin)"),
+    ("GEORGIAN", "Georgian"), ("ARMENIAN", "Armenian"), ("KANGXI", "Cangjie radicals"),
+    ("CJK", "Cangjie radicals"), ("HANGUL", "Hangul"), ("HIRAGANA", "Kana"),
+    ("KATAKANA", "Kana"), ("ETHIOPIC", "Ethiopic"), ("CHEROKEE", "Cherokee"),
+    ("CANADIAN SYLLABICS", "Canadian syllabics"), ("TIFINAGH", "Tifinagh"),
+    ("THAANA", "Thaana"), ("SYRIAC", "Syriac"), ("NKO", "N'Ko"), ("OL CHIKI", "Ol Chiki"),
+    ("MONGOLIAN", "Mongolian"), ("JAVANESE", "Javanese"), ("BALINESE", "Balinese"),
+]
+
+# Qt5 still uses older country names for these.
+COUNTRY_NAME_FIX = {"BA": "Bosnia and Herzegovina", "CD": "DR Congo", "CZ": "Czechia",
+                    "MK": "North Macedonia", "PS": "Palestine", "CI": "Côte d'Ivoire"}
+
+KEY_ROWS = range(2, 56)      # KC_A .. KC_NONUS_BACKSLASH in the key_lut sheet
+LETTER_ROWS = range(2, 28)   # KC_A .. KC_Z
+
+
+def script_of(cps):
+    """Most common non-Latin script among the code points, or 'Latin'."""
+    count = {}
+    for cp in cps:
+        try:
+            name = unicodedata.name(chr(cp))
+        except ValueError:
+            continue
+        for prefix, script in SCRIPTS:
+            if name.startswith(prefix):
+                count[script] = count.get(script, 0) + 1
+                break
+    return max(count, key=count.get) if count else "Latin"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--qmk", default="../qmk_firmware")
+    ap.add_argument("--host", default="../PolyKybdHost")
+    ap.add_argument("--docs", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    args = ap.parse_args()
+
+    sys.path.insert(0, os.path.join(os.path.abspath(args.host), "tools"))
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PIL import Image
+    from PyQt5.QtCore import QLocale
+    import oled_preview as op
+    from oled_preview import Lang, load_named_glyphs
+    from gfx_font import load_all_fonts, font_dir, fw_file
+    import lang_layer_demo as ll
+
+    op.OVERSHOOT = 0
+    pk = os.path.join(os.path.abspath(args.qmk), "keyboards", "polykybd")
+    off, langs, labels, _spp, nreg = ll.parse_lang_layer(
+        fw_file(pk, "keys_com/lang_layer.c"), fw_file(pk, "keys_com/lang_layer.h"))
+    L = Lang(os.path.join(pk, "lang", "lang_lut.xlsx"),
+             load_named_glyphs(os.path.join(pk, "lang", "named_glyphs.h")))
+    g_all = load_all_fonts(font_dir(pk))
+    nano = ll.load_one_font(os.path.join(font_dir(pk), "nano_font.h"),
+                            "NotoSans_Regular_Nano_10px7b")
+    flag_glyph = ll.load_flag_glyphs(font_dir(pk), len(L.langs))
+
+    def col(i, var, rows=KEY_ROWS):
+        return tuple(L.cell(i, r, var) for r in rows)
+
+    def cps(i, vars_, rows):
+        out = []
+        for v in vars_:
+            for r in rows:
+                out += L.resolve(L.cell(i, r, v)) or []
+        return out
+
+    us = L.langs.index("en-US")
+
+    def val(i, r, v):
+        """What the key shows: an empty cell falls back to the en-US cell."""
+        c = L.cell(i, r, v)
+        return L.cell(us, r, v) if c is None else c
+
+    def layout(i):
+        return tuple(val(i, r, v) for v in (0, 1) for r in KEY_ROWS)
+
+    def altgr(i):
+        return tuple(val(i, r, v) for v in (2, 3) for r in KEY_ROWS)
+
+    # A language that shares its layout with others is described against the one that
+    # comes first in the firmware's language list (de-DE for de-AT, ar-SA for ar-AE).
+    groups = {}
+    for i in range(len(L.langs)):
+        groups.setdefault(layout(i), []).append(i)
+
+    def reference(i):
+        """Same language first (fr-CD for fr-SN), else the first in the group."""
+        group = groups[layout(i)]
+        prefix = L.langs[i].split("-")[0]
+        same = [j for j in group if L.langs[j].split("-")[0] == prefix]
+        if len(same) > 1:
+            return same[0]
+        prefixes = [L.langs[j].split("-")[0] for j in group]
+        shared = [j for j, p in zip(group, prefixes) if prefixes.count(p) > 1]
+        return shared[0] if shared else group[0]
+
+    def added_chars(i):
+        seen = []
+        for r in KEY_ROWS:
+            for v in range(4):
+                if val(i, r, v) != L.cell(us, r, v):
+                    for cp in L.resolve(val(i, r, v)) or []:
+                        ch = chr(cp)
+                        if cp > 0x7F and ch not in seen and unicodedata.category(ch)[0] in "LSNP":
+                            seen.append(ch)
+        # one letter per case pair
+        return [c for c in seen if not (c.isupper() and c.lower() in seen)]
+
+    def own_layout(i):
+        """The layout itself, or None when it is the US layout with a few keys changed."""
+        letters = [cp for r in LETTER_ROWS for v in (0, 1) for cp in (L.resolve(val(i, r, v)) or [])]
+        base_script = script_of(letters)
+        if base_script != "Latin":
+            return base_script if base_script.endswith("radicals") else f"{base_script} script"
+        other = script_of([cp for r in LETTER_ROWS for v in (2, 3)
+                           for cp in (L.resolve(val(i, r, v)) or [])])
+        if other != "Latin":
+            return f"Latin letters with {other}"
+        if val(i, 18, 0) == "a" or val(i, 2, 0) == "q":       # KC_Q shows a: AZERTY
+            return "AZERTY layout"
+        if val(i, 26, 0) == "z" or val(i, 27, 0) == "y":      # KC_Y shows z: QWERTZ
+            return "QWERTZ layout"
+        changed = sum(1 for r in KEY_ROWS
+                      if any(val(i, r, v) != L.cell(us, r, v) for v in (0, 1)))
+        return "Own layout" if changed > 12 else None
+
+    def note(i):
+        if i == us:
+            return "US layout"
+        own = own_layout(i)
+        ref = reference(i)
+        if own is not None and ref != i and ref != us:
+            if altgr(ref) == altgr(i):
+                return f"Same layout as {L.langs[ref]}"
+            return f"Same layout as {L.langs[ref]}, with its own AltGr characters"
+        if own is not None and ref != us:
+            return own
+        moved = any(val(i, r, v) != L.cell(us, r, v) for r in KEY_ROWS for v in (0, 1))
+        base = "QWERTY" if moved else "US layout"
+        chars = added_chars(i)
+        if own is not None:                      # US letters, another script on AltGr
+            return f"US layout, with {own.split(' with ')[-1]} on AltGr"
+        if not chars:
+            return base
+        if len(chars) <= 16:
+            return f"{base}, adds " + " ".join(chars)
+        return f"{base}, with its own AltGr characters"
+
+    countries = {}
+    for loc in QLocale.matchingLocales(QLocale.AnyLanguage, QLocale.AnyScript, QLocale.AnyCountry):
+        cc = loc.name().split("_")[-1]
+        if len(cc) == 2 and cc.isupper():
+            countries.setdefault(cc, QLocale.countryToString(loc.country()))
+
+    def names(code):
+        lang, country = code.split("-")
+        lname = LANG_NAME_FIX.get(lang)
+        if lname is None:
+            loc = QLocale(lang)
+            lname = QLocale.languageToString(loc.language()) if loc.language() != QLocale.C else lang
+        return lname, COUNTRY_NAME_FIX.get(country, countries.get(country, country))
+
+    def flag(country):
+        return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in country)
+
+    img_dir = os.path.join(args.docs, "public", "img", "lang-keys")
+    os.makedirs(img_dir, exist_ok=True)
+
+    out = []
+    out.append("---\ntitle: Supported Languages\n"
+               "description: Every keyboard language PolyKybd ships, with the key that selects it "
+               "in the language picker.\n---\n\n"
+               "Part of [Languages & Unicode Input](/using/languages/).\n\n"
+               f"PolyKybd ships **{off[nreg]} keyboard languages**. They are listed here by the "
+               "tab they are on in the language picker. The first column shows the key that "
+               "selects the language, as the keycap draws it.\n\n"
+               "The notes say what the keycaps show:\n\n"
+               "- **US layout**: the keys are the US layout. The language changes what the "
+               "operating system types.\n"
+               "- **US layout, with its own AltGr characters**: the letters stay on the US "
+               "layout, and the keycaps add the extra characters of the language on AltGr.\n"
+               "- **Same layout as …**: the keycaps are the same as for the named language.\n"
+               "- **QWERTZ**, **AZERTY**, **Own layout** or **… script**: the language has its "
+               "own layout.\n")
+    for r in range(nreg):
+        out.append(f"\n## {labels[r]}\n\n| Key | Flag | Code | Language | Country | Notes |\n"
+                   "| --- | :---: | --- | --- | --- | --- |\n")
+        for k in range(off[r], off[r + 1]):
+            i = langs[k]
+            code = L.langs[i]
+            img = ll.render_flag_key(g_all, nano, flag_glyph[i], code, False)
+            img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(
+                os.path.join(img_dir, f"{code}.png"), optimize=True)
+            lname, cname = names(code)
+            out.append(f'| <img src="/img/lang-keys/{code}.png" width="72" height="40" '
+                       f'alt="{code} key in the language picker" class="pk-lang-key" /> '
+                       f"| {flag(code.split('-')[1])} | `{code}` | {lname} | {cname} "
+                       f"| {note(i)} |\n")
+    path = os.path.join(args.docs, "src", "content", "docs", "using", "languages",
+                        "language-list.mdx")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("".join(out))
+    print(f"wrote {path} and {off[nreg]} images in {img_dir}")
+
+
+if __name__ == "__main__":
+    main()
