@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Self-test of the link check
+        run: node scripts/check-links.mjs --selftest
       - run: npm ci
       - run: npm run build
       - name: Check internal links and anchors
