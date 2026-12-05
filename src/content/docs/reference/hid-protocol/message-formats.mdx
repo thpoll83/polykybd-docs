@@ -20,6 +20,7 @@ little-endian. "—" means no payload.
 | `0x07` GET_LANG | — | `[3..6]` language code, 4 ASCII (`deDE`) |
 | `0x09` CHANGE_LANG | `[2..5]` language code, 4 ASCII | — (`!` if unknown) |
 | `0x16` GET_DEFAULT_LAYER | — | `[3]` default layer |
+| `0x32` HW_ID | — | **v37+.** `[3]` flags: bit 0 = `[4..11]` is valid, bit 1 = `[12..19]` is valid; `[4..11]` the unique ID of the flash chip of the half the host talks to, 8 bytes in the order the chip sends them; `[12..19]` the ID of the other half. The status is always `.`: a half that is not connected, runs firmware before v37 or has no usable ID has its flag bit clear. Firmware before v37 answers `!`. |
 | `0x1B` GET_LANG_LIST_PACKED | — | Several replies, each `[3..63]` up to 61 bytes. Joined: `count`, then `count ×` (ISO 639-1 index, ISO 3166-1 index), indices into the frozen table `iso_lang_country.py`. |
 
 ### Settings
@@ -31,7 +32,7 @@ little-endian. "—" means no payload.
 | `0x0D` SET_BRIGHTNESS | `[2]` level `0..50`; `[3]` flags: bit 0 volatile, bit 1 auto on, bit 2 auto off | — (`!` if level > 50) |
 | `0x0E` KEYPRESS | `[2..3]` keycode, **big-endian**; `[4]` `0` press, else release | — (`!` unless debug mode is on, see below) |
 | `0x0F` IDLE_STATE | `[2]` `0` wake, else start idle | — |
-| `0x14` SET_UNICODE_MODE | `[2]` `0` Linux, `1` macOS, `2` Windows, `3` WinCompose, `4` BSD; `[3]` non-zero = this session only (v17) | — |
+| `0x14` SET_UNICODE_MODE | `[2]` `0` Linux, `1` macOS, `2` Windows, `3` WinCompose, `4` BSD, `6` MacCompose (v38); `[3]` non-zero = this session only (v17) | — (`!` for `5`, for `7` and up, and for `6` before v38) |
 | `0x17` BOOTLOADER | — | — then the keyboard enters the bootloader |
 | `0x18` DISPLAY_OFF | — | — |
 | `0x19` SET_HANDEDNESS | `[2]` `0` = the USB half is left, else right; `[3]` (v24) [Rev.2 mark](/hardware/old-rev2-boards/) of the USB half: `0` keep, `1` remove, `2` set | — then both halves reboot (`!` if `[3]` > 2) |
@@ -54,6 +55,23 @@ little-endian. "—" means no payload.
 talk raw HID could use it to inject keystrokes. The firmware therefore refuses it unless
 debug mode is on. Debug mode is off at every boot and is switched on with the `DB_TOGG`
 key on the settings layer, which needs a physical key press on the keyboard.
+
+#### MacCompose
+
+`SET_UNICODE_MODE` value `6` (v38) is the macOS mode with one difference: while the keyboard
+types the hex digits of a character, it holds F20 instead of Option. The host reads the digits
+between F20 down and F20 up, removes them and types the character, so Unicode input works with
+every macOS input source. The plain macOS mode needs the Unicode Hex Input source.
+
+- The keyboard keeps MacCompose in RAM only. A set with `[3]` zero stores the plain macOS mode,
+  so a keyboard used on a Mac without the host types Option + hex digits again.
+- Any other change of the unicode mode ends MacCompose: another `SET_UNICODE_MODE` value or a
+  unicode-mode key on the keyboard.
+- A character above U+FFFF is typed as a UTF-16 surrogate pair (8 hex digits), as in the macOS
+  mode.
+- Value `5` is not a mode. The host uses that number for "unknown" and never sends it, and
+  the keyboard refuses it.
+- Firmware before v38 refuses value `6`, so the host sends it only from v38.
 
 ### Macros and crash record
 
