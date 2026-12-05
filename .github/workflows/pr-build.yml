@@ -1,0 +1,33 @@
+name: PR build
+
+# Builds the site for every pull request and checks the internal links and
+# anchors of the result. Nothing is deployed: deploy.yml does that on main.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Self-test of the link check
+        run: node scripts/check-links.mjs --selftest
+      - run: npm ci
+      - run: npm run build
+      - name: Check internal links and anchors
+        run: node scripts/check-links.mjs dist

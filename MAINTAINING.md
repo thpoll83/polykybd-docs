@@ -167,4 +167,5 @@ full size. Remember `ImageOps.exif_transpose()`, or phone photos come out rotate
   action logs `full output hidden for security` and uploads no artifact. The
   workflows, the `CLAUDE_CODE_OAUTH_TOKEN` secret and the tracking notes are all
   gone. **The review posture here is: ask CodeRabbit by hand** (`@coderabbitai
-  review`), and treat the local `npm run build` as the only gate.
+  review`). `.github/workflows/pr-build.yml` builds every pull request and
+  runs `node scripts/check-links.mjs` on `dist/`.

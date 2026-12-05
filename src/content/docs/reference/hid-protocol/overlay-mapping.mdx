@@ -161,3 +161,29 @@ That index is an **address, not storage**. It selects an entry in a lookup table
 one of **600 slots** in the image pool (360 bytes each, ≈ 211 KiB). Variants that share the same
 artwork share a slot, so adding variants costs address space rather than image memory — which is
 why v12 grew the addressable set from 810 to 1440 without needing more room for pixels.
+
+### Images per physical key
+
+The overlay index above ends at 1439. Since **v40** (firmware 1.14.0, host 1.29.0) a mapping
+pair on `SEND_OVERLAY_MAPPING_W` (`0x21`) can also name a key by its position in the switch
+matrix, whatever keycode the key sends:
+
+```
+from = 1456 + matrix_row * matrix_columns + matrix_column
+```
+
+| `from` | Meaning |
+|---|---|
+| 0–1439 | Overlay index: keycode slot and modifier variant |
+| 1440–1455 | Names nothing. The host fills the unused end of a report with the pair 1440/1440. |
+| 1456–1535 | Physical key, 80 positions. The split72 matrix has 8 columns. |
+| 1536 and up | Ignored |
+
+- The keyboard draws a physical-key image in every modifier state, but only where the key's
+  keycode has no image. An image mapped to the keycode takes priority.
+- The `to` value is a pool slot, as for a keycode. The [dim flag](#dimmed-icons) and the
+  plus-600 mark for [keys without a legend](#keys-without-a-legend) apply to these pairs too.
+- The highest value is 1535, so a report with a physical-key pair uses 11 bits per value.
+- The map-all flag of `OVERLAY_FLAGS` does not switch the physical-key images on.
+- A keyboard before v40 ignores every `from` value from 1440 up, so it shows no image for
+  these pairs. The host sends them only from v40.
