@@ -13,14 +13,14 @@ computer. With the server added to your assistant, you can ask it, for example, 
 keyboard to French, to put Delete on a key, to draw an icon on a key for one app, or to tell you
 which key types "ß".
 
-The MCP server needs PolyKybdHost **1.29.0** or later. The parts marked **1.30.0** need
-PolyKybdHost 1.30.0, which is not published yet.
+The MCP server needs PolyKybdHost **1.29.0** or later. The parts marked **1.30.0** or
+**1.30.3** need that PolyKybdHost version or later.
 
 ## Set it up
 
 ### 1. Add the server to your assistant
 
-From PolyKybdHost 1.30.0, `polyctl mcp install <client>` adds the server to an assistant:
+From PolyKybdHost 1.30.3, `polyctl mcp install <client>` adds the server to an assistant:
 
 ```bash
 polyctl mcp install claude-code
@@ -61,7 +61,7 @@ ways:
 
 The change applies at once. Turn the setting off to stop every assistant from changing the
 keyboard. While it is off, the assistant's `get_status` call reports that the setting is off
-(PolyKybdHost 1.30.0).
+(PolyKybdHost 1.30.3).
 
 <Aside type="caution">
 The setting stops an assistant that you added to a client. It does not stop other programs that
@@ -73,8 +73,8 @@ run as your user, because they can connect to the host the way `polyctl` does.
 | Area | Tools |
 |---|---|
 | Status and language | `get_status`, `list_languages`, `set_language` |
-| Settings | `set_brightness`, `set_idle_style`, `set_glyph_script`. From 1.30.0 also `get_settings`, `set_idle_timeout`, `set_legend_size`, `set_legend_placement` and `set_tap_terms` |
-| Keys and legends | `get_keymap`, `list_keys`, `show_layout`, `set_key`, `set_keys`, `swap_keys`, `ring_key`. From 1.30.0 also `get_legends` and `find_character` |
+| Settings | `set_brightness`, `set_idle_style`, `set_glyph_script`. From 1.30.3 also `get_settings`, `set_idle_timeout`, `set_legend_size`, `set_legend_placement` and `set_tap_terms` |
+| Keys and legends | `get_keymap`, `list_keys`, `show_layout`, `set_key`, `set_keys`, `swap_keys`, `ring_key`. From 1.30.3 also `get_legends` and `find_character` |
 | Combos, tap dances, macros | `list_combos`, `set_combo`, `set_tap_dance`, `clear_combo`, `list_macros`, `set_macro`, `clear_macro` |
 | Undo | `list_changes`, `undo` |
 | Lighting | `get_lighting`, `set_lighting` |
@@ -94,7 +94,7 @@ assistant names it. Settings, lighting and overlays are not in this list.
 
 ### Characters and keys
 
-From PolyKybdHost 1.30.0 the assistant can read what each key shows in a language. Ask "which
+From PolyKybdHost 1.30.3 the assistant can read what each key shows in a language. Ask "which
 key types ö in German?" and `find_character` returns the key and the modifier (none, Shift or
 AltGr). It answers up to 32 characters in one call. `get_legends` returns what each letter,
 digit and punctuation key shows in a language, with Shift and with AltGr. Both use the language
