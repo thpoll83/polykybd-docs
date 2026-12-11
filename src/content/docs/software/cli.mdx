@@ -19,6 +19,7 @@ startup files (`status`) or edits them (`install`, `remove`) and nothing else. L
 |---|---|
 | `status` | Show connection state and current keyboard status |
 | `lang list` / `lang set <code>` | List available languages, or switch the active language |
+| `lang slots` / `lang define <slot> <code> <file>` / `lang clear <slot>` | Show, fill or empty the [user language slots](/using/languages/user-languages/). `--override` on `define` replaces the built-in language with that code. Firmware 1.15.0 and host 1.30.0. |
 | `brightness <value>` | Set display brightness |
 | `brightness --auto` | Return brightness to [automatic](/using/brightness/) control. Otherwise a manual level stays set. With adaptive daylight off, it restores the keyboard's stored level. |
 | `idle <…>` | Configure or trigger idle behaviour |

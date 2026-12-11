@@ -174,6 +174,7 @@ export default defineConfig({
               items: [
                 { label: 'Languages & Unicode Input', slug: 'using/languages' },
                 { label: 'Supported Languages', slug: 'using/languages/language-list' },
+                { label: 'User Languages', slug: 'using/languages/user-languages' },
                 { label: 'The Intl Layer', slug: 'using/languages/intl-layer' },
                 { label: 'Japanese & Korean Input', slug: 'using/languages/cjk-input' },
                 { label: 'Emoji Layer', slug: 'using/languages/emoji-layer' },

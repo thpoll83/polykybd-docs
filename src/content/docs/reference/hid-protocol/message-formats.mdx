@@ -18,10 +18,36 @@ little-endian. "—" means no payload.
 |---|---|---|
 | `0x06` GET_ID | — | Status `[2]` is `*` instead of `.` on the first GET_ID after a boot. ASCII `<board> <fw version> P<protocol> HW<hw version> `, NUL; then `V`, `n`, `n × u16` font-pack bundle versions; then `G`, `u16` state generation. A block that does not fit is left out whole. |
 | `0x07` GET_LANG | — | `[3..6]` language code, 4 ASCII (`deDE`) |
-| `0x09` CHANGE_LANG | `[2..5]` language code, 4 ASCII | — (`!` if unknown) |
+| `0x09` CHANGE_LANG | `[2..5]` language code, 4 ASCII | — (`!` if unknown; before v41 an unknown code was answered `.` and the language did not change) |
 | `0x16` GET_DEFAULT_LAYER | — | `[3]` default layer |
 | `0x32` HW_ID | — | **v37+.** `[3]` flags: bit 0 = `[4..11]` is valid, bit 1 = `[12..19]` is valid; `[4..11]` the unique ID of the flash chip of the half the host talks to, 8 bytes in the order the chip sends them; `[12..19]` the ID of the other half. The status is always `.`: a half that is not connected, runs firmware before v37 or has no usable ID has its flag bit clear. Firmware before v37 answers `!`. |
+| `0x33` USER_LANG | **v41+.** `[2]` op, `[3]` slot `0`..`2`. Op `0` info: no more bytes. Op `1` begin: `[4]` flags (bit 0 override), `[5..8]` code, 4 ASCII (`kwGB`), `[9]` ISO 639-1 index, `[10]` ISO 3166-1 index; erases the slot. Op `2` data: `[4..5]` `u16` offset, `[6]` length 1..56, `[7..]` legend bytes, in order. Op `3` commit: `[4..7]` `u32` CRC-32 of all 3456 legend bytes. Op `4` clear. Op `5` read: `[4..5]` `u16` offset, `[6]` length 1..56. | `[3]` [result](#user_lang-results), `[4]` slot. Info: `[5]` slots, `[6]` keys (54), `[7]` legends per key (4), `[8]` 32-bit words per legend (4), `[9]` flags (bit 0 available, bit 1 filled, bit 2 override, bit 3 the other half has the same slot), `[10..13]` code, `[14]` ISO 639-1 index, `[15]` ISO 3166-1 index, `[16]` the overridden built-in language (`0xFF` none), `[17..20]` `u32` legend CRC-32, `[21]` the slot's language number, `[22]` largest data length (56). Read: `[5..6]` offset, `[7]` length, `[8..]` bytes. The DOOM build answers info with flags `0` and refuses the other ops. Firmware before v41 answers `!`. |
 | `0x1B` GET_LANG_LIST_PACKED | — | Several replies, each `[3..63]` up to 61 bytes. Joined: `count`, then `count ×` (ISO 639-1 index, ISO 3166-1 index), indices into the frozen table `iso_lang_country.py`. |
+
+#### USER_LANG results
+
+The status `[2]` is `.` when the result `[3]` is `0`, else `!`.
+
+| `[3]` | Meaning |
+|---|---|
+| `0` | OK |
+| `1` | No such slot |
+| `2` | No upload begun for this slot, or another upload is running |
+| `3` | A data chunk out of order or past the end, or a read of an empty slot |
+| `4` | The legends do not match the CRC-32 |
+| `5` | A legend is more than 3 code points, or has one below U+0020 |
+| `6` | Not an `xxYY` code, or the ISO indexes do not name it |
+| `7` | Override asked, but no built-in language has this code |
+| `8` | A built-in language or another slot already has this code |
+| `9` | The flash did not read back |
+| `10` | A firmware update or another flash write is running |
+
+The 3456 legend bytes are one legend after the other: key 0 normal, Shift, Caps, AltGr, then
+key 1, and so on. Keys 0..52 are keycodes `0x04` (`KC_A`) to `0x38` (`KC_SLASH`), key 53 is
+`KC_NONUS_BACKSLASH`. Each legend is 4 `u32` code points, `0` after the last one.
+
+A begin that is refused leaves the slot as it was. A commit that is refused leaves the slot
+empty. Sending the last data chunk or a commit again is answered `0` and changes nothing.
 
 ### Settings
 
