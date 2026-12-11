@@ -1,0 +1,108 @@
+---
+title: "AI Assistant Control (MCP)"
+description: "Let an AI assistant such as Claude, Codex or Gemini change the keyboard's language, keys, overlays and settings through the host's MCP server."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Part of [AI Agent Keys](/using/ai-agents/).
+
+PolyKybdHost has an **MCP server** (`polyctl mcp`). MCP (Model Context Protocol) is the way AI
+assistants such as Claude Code, Claude Desktop, Codex, Gemini CLI or Copilot call tools on your
+computer. With the server added to your assistant, you can ask it, for example, to switch the
+keyboard to French, to put Delete on a key, to draw an icon on a key for one app, or to tell you
+which key types "ß".
+
+The MCP server needs PolyKybdHost **1.29.0** or later. The parts marked **1.30.0** need
+PolyKybdHost 1.30.0, which is not published yet.
+
+## Set it up
+
+### 1. Add the server to your assistant
+
+From PolyKybdHost 1.30.0, `polyctl mcp install <client>` adds the server to an assistant:
+
+```bash
+polyctl mcp install claude-code
+```
+
+| `<client>` | Assistant | What the command changes |
+|---|---|---|
+| `claude-code` | Claude Code | runs `claude mcp add --scope user` |
+| `claude-desktop` | Claude Desktop | `claude_desktop_config.json` |
+| `codex` | Codex CLI | `~/.codex/config.toml` |
+| `copilot` (or `vscode`) | GitHub Copilot CLI and Copilot in VS Code | `~/.copilot/mcp-config.json` |
+| `gemini` | Gemini CLI | `~/.gemini/settings.json` |
+| `qwen` | Qwen Code | `~/.qwen/settings.json` |
+| `opencode` | OpenCode | runs `opencode mcp add --global` |
+| `cursor` | Cursor | `~/.cursor/mcp.json` |
+
+The command shows the change and asks before it writes. It changes only the `polykybd` entry and
+saves a copy of each file it writes as `<file>.polykybd.bak`. `--dry-run` only shows the change,
+`-y` does not ask. A file with comments in it is not changed: the command then tells you to add
+the entry by hand. Then start a new session of the assistant, or restart it; the command prints
+which one.
+
+`polyctl mcp uninstall <client>` removes the entry again.
+
+With PolyKybdHost 1.29, or for another assistant, run `polyctl mcp --setup`. It prints the
+Claude Code command and the entry to add to other assistants' list of MCP servers, with the full
+path to `polyctl`.
+
+### 2. Allow AI assistants in PolyKybdHost
+
+The host answers the MCP server only while **Allow AI assistants (MCP)** is on. It is off by
+default, and adding the server to an assistant does not turn it on. Turn it on in one of two
+ways:
+
+- In the tray menu, choose **Settings...**, then tick **Allow AI assistants (MCP)** in the
+  **AI assistants** group.
+- Run `polyctl settings set mcp_enabled true`.
+
+The change applies at once. Turn the setting off to stop every assistant from changing the
+keyboard. While it is off, the assistant's `get_status` call reports that the setting is off
+(PolyKybdHost 1.30.0).
+
+<Aside type="caution">
+The setting stops an assistant that you added to a client. It does not stop other programs that
+run as your user, because they can connect to the host the way `polyctl` does.
+</Aside>
+
+## What an assistant can do
+
+| Area | Tools |
+|---|---|
+| Status and language | `get_status`, `list_languages`, `set_language` |
+| Settings | `set_brightness`, `set_idle_style`, `set_glyph_script`. From 1.30.0 also `get_settings`, `set_idle_timeout`, `set_legend_size`, `set_legend_placement` and `set_tap_terms` |
+| Keys and legends | `get_keymap`, `list_keys`, `show_layout`, `set_key`, `set_keys`, `swap_keys`, `ring_key`. From 1.30.0 also `get_legends` and `find_character` |
+| Combos, tap dances, macros | `list_combos`, `set_combo`, `set_tap_dance`, `clear_combo`, `list_macros`, `set_macro`, `clear_macro` |
+| Undo | `list_changes`, `undo` |
+| Lighting | `get_lighting`, `set_lighting` |
+| Overlays | `list_app_overlays`, `set_overlays`, `find_icons`, `list_overlay_keys`, `list_user_overlays`, `create_overlay`, `draw_key`, `clear_key`, `delete_overlay`, `preview_overlay` |
+| Tutorials | `list_tutorials`, `get_tutorial`, `save_tutorial`, `delete_tutorial`, `start_tutorial`, `tutorial_step`, `tutorial_status` |
+| User languages (1.30.0) | `list_language_slots`, `define_language`, `clear_language_slot`, see [User Languages](/using/languages/user-languages/#from-an-ai-assistant) |
+
+An assistant cannot update the firmware, change any other host setting, turn on network features
+or turn the MCP setting on itself.
+
+### Undo
+
+The host keeps a list of the keys, combos, tap dances and macros that an assistant changed, also
+across chats. Ask the assistant to undo, and it puts back the newest change. A key that you or
+another program changed again since is skipped, and the assistant names it. Settings,
+lighting, overlays and language slots are not in this list.
+
+### Characters and keys
+
+From PolyKybdHost 1.30.0 the assistant can read what each key shows in a language. Ask "which
+key types ö in German?" and `find_character` returns the key and the modifier (none, Shift or
+AltGr). It answers up to 32 characters in one call. `get_legends` returns what each letter,
+digit and punctuation key shows in a language, with Shift and with AltGr. Both use the language
+table the host has, and a filled [user language slot](/using/languages/user-languages/) for
+that language.
+
+### Settings that change how you type
+
+`set_tap_terms` changes the tapping term, the Flow Tap term and Auto Shift. These change how a
+key press is read, so the tool returns the previous values and the assistant tells you what they
+were. `get_settings` reads all settings first, so you can ask the assistant to put them back.
