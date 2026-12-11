@@ -1,0 +1,121 @@
+---
+title: "User Languages"
+description: "Store up to three keycap languages of your own on the keyboard, from an AI assistant or from polyctl."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Part of [Languages & Unicode Input](/using/languages/).
+
+<Aside type="caution" title="Needs firmware 1.15.0 and host 1.30.0">
+User languages need firmware 1.15.0 and host 1.30.0 or newer (HID protocol v41). An older
+keyboard has no slots, and the host then reports that the firmware has no user language slots.
+</Aside>
+
+The keyboard has three **user language slots**. Each slot holds one keycap language that you
+define: the legends of the 54 letter, number and punctuation keys, and a language code. A filled
+slot works like a [built-in language](/using/languages/language-list/): selecting it redraws the
+keycaps, and the host switches the computer's layout to the one for that code.
+
+## What a slot holds
+
+- **The keys.** The same 54 keys as a built-in language: `A`–`Z`, `1`–`0`, the punctuation keys,
+  and the extra key left of `Z` on ISO boards.
+- **Four legends per key**: normal, Shift, Caps Lock and AltGr.
+- **Up to 3 characters per legend**: a letter and up to two combining marks. Control characters
+  (below U+0020) are refused.
+- **A language code** such as `kwGB`: a two-letter ISO 639-1 language, then a two-letter ISO 3166
+  country.
+
+A legend you leave out shows what a built-in language would show:
+
+| Left out | The key shows |
+|---|---|
+| Normal legend | The en-US legend. The slot's Shift and Caps legends for that key still apply. |
+| Shift legend | The normal legend, also with Shift held. When a key is given as one lower-case letter (`"KC_Q": "q"`), the host sets its upper case as the Shift legend. |
+| Caps legend | The Shift legend: Caps Lock acts as Shift. |
+| AltGr legend | No AltGr legend. |
+
+The keyboard can draw only characters that the built-in fonts or the installed
+[font packs](/firmware/font-packs/) have. When the tools below store a slot, they list the
+characters the keyboard has no glyph for.
+
+## A new language or an override
+
+Each slot has one of two kinds of code.
+
+- **A new code.** No built-in language has it. The slot is added to the end of the language
+  list, but not to a continent tab of the [language layer](/using/languages/#the-language-layer).
+  Select it by its code, or press the Globe key again while the language layer is open: each
+  press steps to the next language, filled slots included. The slot shows the flag of a built-in
+  language from the same country. When there is none, it shows an outline flag with the slot
+  number 1, 2 or 3 in it, and the code beside it. This flag needs no font pack.
+- **An override.** A built-in language has the code. While the slot is filled, it replaces that
+  language: selecting the code selects the slot, the language-layer key of the built-in selects
+  the slot, and the slot uses the built-in's flag. Clear the slot to get the built-in language
+  back.
+
+Two slots cannot have the same code.
+
+## From an AI assistant
+
+The host's MCP server (`polyctl mcp`) gives an AI assistant three tools for the slots:
+
+| Tool | What it does |
+|---|---|
+| `list_language_slots` | Shows each slot: filled or empty, its code, and whether it is an override. With `with_keys: true` it also returns the legends. |
+| `define_language` | Stores a language in slot `0`, `1` or `2`. Arguments: `slot`, `code`, `keys` and `override` (true to replace a built-in language). |
+| `clear_language_slot` | Empties a slot. |
+
+`keys` maps key names to legends. A string sets the normal legend. An object sets each legend
+by name:
+
+```json
+{
+  "KC_Q": "q",
+  "KC_2": { "normal": "2", "shift": "\"", "altgr": "@" },
+  "KC_E": { "normal": "e", "shift": "E", "altgr": "€" }
+}
+```
+
+The key names are `KC_A`–`KC_Z`, `KC_1`–`KC_0`, `KC_MINUS`, `KC_EQUAL`, `KC_LEFT_BRACKET`,
+`KC_RIGHT_BRACKET`, `KC_BACKSLASH`, `KC_NONUS_HASH`, `KC_SEMICOLON`, `KC_QUOTE`, `KC_GRAVE`,
+`KC_COMMA`, `KC_DOT`, `KC_SLASH` and `KC_NONUS_BACKSLASH`.
+
+The assistant then selects the language with `set_language` and the code. The assistant's
+`undo` tool puts back what the slot held before the last `define_language` or
+`clear_language_slot`.
+
+<Aside type="note">
+The slot numbers in the tools and in `polyctl` are `0`, `1` and `2`. The outline flag on the
+keycap shows them as 1, 2 and 3.
+</Aside>
+
+## From the command line
+
+```bash
+# Show the slots (add --json for the legends)
+polyctl lang slots
+
+# Store the legends from a JSON file in slot 0 as a new language
+polyctl lang define 0 kwGB legends.json
+
+# Replace the built-in German (Germany) language with slot 1
+polyctl lang define 1 deDE my-german.json --override
+
+# Switch to it
+polyctl lang set kwGB
+
+# Empty slot 0
+polyctl lang clear 0
+```
+
+The JSON file has the same form as `keys` above.
+
+## Both halves
+
+The keyboard stores each slot in its own 4 KB of flash, so a slot stays after a restart and a
+firmware update. The half connected to the computer copies a stored slot to the other half
+within about a minute. While a slot is being written, the keycaps show the built-in language it
+overrides, or en-US, and they return to the slot when the write is complete. A write that stops
+early (for example, the cable is pulled) leaves the slot empty.
