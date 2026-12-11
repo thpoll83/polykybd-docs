@@ -13,8 +13,8 @@ computer. With the server added to your assistant, you can ask it, for example, 
 keyboard to French, to put Delete on a key, to draw an icon on a key for one app, or to tell you
 which key types "ß".
 
-The MCP server needs PolyKybdHost **1.29.0** or later. The parts marked **1.30.3** need
-PolyKybdHost 1.30.3 or later.
+The MCP server needs PolyKybdHost **1.29.0** or later. The parts marked **1.30.0** or
+**1.30.3** need that PolyKybdHost version or later.
 
 ## Set it up
 
@@ -80,14 +80,14 @@ run as your user, because they can connect to the host the way `polyctl` does.
 | Lighting | `get_lighting`, `set_lighting` |
 | Overlays | `list_app_overlays`, `set_overlays`, `find_icons`, `list_overlay_keys`, `list_user_overlays`, `create_overlay`, `draw_key`, `clear_key`, `delete_overlay`, `preview_overlay` |
 | Tutorials | `list_tutorials`, `get_tutorial`, `save_tutorial`, `delete_tutorial`, `start_tutorial`, `tutorial_step`, `tutorial_status` |
-| User languages (1.30.3) | `list_language_slots`, `define_language`, `clear_language_slot`, see [User Languages](/using/languages/user-languages/#from-an-ai-assistant) |
+| User languages (1.30.0) | `list_language_slots`, `define_language`, `clear_language_slot`, see [User Languages](/using/languages/user-languages/#from-an-ai-assistant) |
 
 An assistant cannot update the firmware, change any other host setting, turn on network features
 or turn the MCP setting on itself.
 
 ### Undo
 
-The host keeps a list of the keys, combos, tap dances, macros and (from 1.30.3) user language
+The host keeps a list of the keys, combos, tap dances, macros and (from 1.30.0) user language
 slots that an assistant changed, also across chats. Ask the assistant to undo, and it puts back
 the newest change. A key that you or another program changed again since is skipped, and the
 assistant names it. Settings, lighting and overlays are not in this list.
