@@ -9,10 +9,9 @@ Part of [Languages & Unicode Input](/using/languages/).
 
 ## The Intl layer: accented letters on demand
 
-Switching your whole layout is the right choice when you *write* in another language. When you only
-need the occasional accented letter — a name, a loanword, a single `ñ` in an English sentence —
-there is the **Intl layer**. Hold the **Intl** key [ İñțł ] and the letters that have accented
-forms show one:
+Switch the whole layout when you write in another language. For an occasional accented letter
+(a name, a loanword, a single `ñ` in an English sentence), use the **Intl layer**. Hold the
+**Intl** key [ İñțł ] and each letter shows one of its accented forms:
 
 | Hold Intl, press… | You get |
 |---|---|
@@ -20,10 +19,10 @@ forms show one:
 | `s` | `ș` |
 | `e` | `é` |
 
-Press the letter and PolyKybd types that character — no dead keys, no compose sequence, no layout
-switch. **Every letter of the alphabet** has variations — 549 in all, covering every accented
-form Unicode has a single character for. `o` has the most at 36, then `a` and `u` at 30 and `e`
-at 25; even `q` and `x` have a couple.
+Press the letter and PolyKybd types that character, with no dead key, compose sequence or layout
+switch. Every letter of the alphabet has variations, 549 in all: every accented form that Unicode
+has a single character for. `o` has the most at 36, then `a` and `u` at 30 and `e` at 25. Even
+`q` and `x` have a few.
 
 <Aside type="note">
 Upper and lower case are chosen separately, so `Á` and `á` can be set to different accents. Hold
@@ -32,19 +31,19 @@ Shift (or turn on Caps Lock) to work on the capital.
 
 ### Choosing which accent a letter types
 
-Each letter remembers **one** variation at a time — the one on its keycap. To change it, use the
-picker on the number row.
+Each letter stores one variation at a time, the one on its keycap. To change it, use the picker
+on the number row.
 
 1. Hold **Intl**.
 2. Press the letter you want to change, so the keyboard knows which one you mean.
-3. Tap **Ctrl** [ Á»Æ ]. The Ctrl keycap turns **inverted** — dark legend on a lit key — to show
-   the picker is active, and the number row fills with that letter's variations.
-4. If the letter has more variations than fit in one row, step through them with the **page arrows** at either
-   end of the picker row. The arrow keys show the current page and the page count, for example ▶ 2/3.
+3. Tap **Ctrl** [ Á»Æ ]. The Ctrl keycap is inverted (dark legend on a lit key) while the picker
+   is active, and the number row shows that letter's variations.
+4. If the letter has more variations than fit in one row, use the page arrows at the ends of the
+   picker row. They show the current page and the page count, for example ▶ 2/3.
 5. Press the key under the accent you want.
 
-That becomes the letter's variation from then on, and it is kept after a reboot. The picker closes as
-soon as you pick, and reopens on the first page.
+That becomes the letter's variation, and it stays after a reboot. The picker closes when you pick,
+and reopens on the first page.
 
 ![Holding Intl and tapping Ctrl turns the number row into a picker of the current letter's accented variations; picking one changes that letter's keycap](/img/intl-picker.gif)
 
@@ -54,83 +53,73 @@ Close up, the picker for O on the right half's number row: ŏ, ő, œ, ø and ö
 
 ### Giving one letter several keys
 
-The picker chooses another *form* of the letter a key already has, so it can only ever give you
-one accent per key. French needs `è` `é` and `ê` at the same time — three forms of one letter, and
-only one `e` key to put them on.
-
-So a key can be **reassigned to a different letter**:
+The picker gives one accent per key. French needs `è` `é` and `ê` at the same time, three forms
+of one letter. So you can reassign a key to a different letter:
 
 1. Hold **Intl**.
-2. Tap the **remap** key [ à»ñ ], next to the picker's Ctrl. It **inverts**, and every key goes blank
+2. Tap the **remap** key [ à»ñ ], next to the picker's Ctrl. It inverts, and every key goes blank
    except the keys you can choose from.
 3. Press the key you want to change. It inverts too.
 4. Press the letter it should type.
 
-That key now has the chosen letter's variations, and its own picker works exactly as before —
-so you can give each of them a different accent. `q` and `j` are good candidates: they have one and
-two variations of their own, so they are almost unused on this layer otherwise.
+That key now has the chosen letter's variations, and its picker works as before, so each key
+can have a different accent. `q` and `j` are good candidates: they have only one and two
+variations of their own.
 
 ![Remapping q, j and semicolon to host e, then picking a different accent on each, leaving é è ê ë on four keys at once](/img/intl-remap.gif)
 
-**Punctuation keys can take a letter too** — `` ` `` `'` `,` `.` `/` `;` `[` `]` `=` on split72, and
-`;` `,` `.` `/` on split42. Which ones you get is decided by the layout: a key that isn't on the
-Intl layer is never available. An unmapped punctuation key keeps typing its own symbol, so
-nothing changes until you deliberately remap it.
+Punctuation keys can take a letter too: `` ` `` `'` `,` `.` `/` `;` `[` `]` `=` on split72, and
+`;` `,` `.` `/` on split42. The layout decides which: a key that is not on the Intl layer is
+never available. An unmapped punctuation key types its own symbol.
 
 <Aside type="note">
-The remap key **stays on** after you release it. Tap it, do not hold it. Releasing **Intl** leaves the mode at any point, so
-that always exits the mode. Tapping the remap key again also exits.
+The remap key stays on after you release it, so tap it, do not hold it. Releasing **Intl** or
+tapping the remap key again exits the mode.
 </Aside>
 
 <Aside type="tip">
-There are two ways to undo this. Re-assigning a key to **its own letter** clears just that key (for a punctuation key,
-press the highlighted key a second time). **Shift + remap** clears every assignment at once — worth
-knowing, because once the board is remapped the Intl legends no longer match the letters printed on
-your keycaps.
+To undo a remap, assign a key to its own letter. That clears only that key (for a punctuation
+key, press the highlighted key a second time). **Shift + remap** clears every assignment at once.
 </Aside>
 
 ### When a letter needs more than one row
 
-The picker row holds 12 variations at a time on split72 and 10 on split42, so the letters with the most variations
-span several pages. The two **page arrows** are at the **outer ends** of the row — back on the far
-left of the left half, forward on the far right of the right half. They **wrap** in both
-directions, and each shows the current page and the page count next to its arrow (◀ 2/3).
+The picker row holds 12 variations on split72 and 10 on split42, so letters with more
+variations have several pages. The two page arrows are at the outer ends of the row: back on the
+far left of the left half, forward on the far right of the right half. They wrap in both
+directions, and each shows the current page and the page count (◀ 2/3).
 
 | | Letters that page | Most pages |
 |---|---|---|
 | split72 (12 per row) | `a` `e` `i` `o` `u` | 3 (`o`) |
 | split42 (10 per row) | `a` `e` `i` `n` `o` `s` `t` `u` `y` | 4 (`o`) |
 
-Every other letter fits on a single row, and there the arrows stay **blank** — if you see no arrows,
-you are already looking at all of them.
+Every other letter fits on one row, and the arrows stay blank.
 
 <Aside type="note">
-What gets stored is the accent itself, not its position on the row. Your choices therefore stay the same
-when you move from a split72 to a split42 — though with 12 variations per page against 10, the same
-accent may appear on a different page and a different key there.
+The keyboard stores the accent, not its position on the row. Your choices stay the same on a
+split72 and a split42, but the same accent can be on a different page and key.
 </Aside>
 
 <Aside type="tip">
-The picker **stays on** after you release Ctrl, so you do not have to hold it down. Tap it to activate, tap it again to close
-it without changing anything — leaving the Intl layer closes it too. While it is active you can press
-a different letter to switch which one you're setting, and add or release Shift to switch between the
-capital and lower-case rows; the number row re-renders each time.
+The picker stays on after you release Ctrl. Tap Ctrl to open it, and tap it again to close it
+without a change. Leaving the Intl layer also closes it. While it is open, press a different
+letter to set that one, or press or release Shift to switch between capital and lower case. The
+number row redraws each time. While the Ctrl keycap is inverted, the number row does not type
+digits.
 </Aside>
-
-The inverted Ctrl keycap is the thing to look for: if it's lit, the number row is a picker and the
-digits won't type numbers.
 
 ### Romanian and the comma-below letters
 
-Romanian's `ș` and `ț` use a **comma** below the letter, not a cedilla — `ș` is a
-different character from `ş`, and using the wrong one is a spelling error in Romanian. Both cases of
-both letters are available as variations of `s` and `t`.
+Romanian's `ș` and `ț` use a comma below the letter, not a cedilla. `ș` is a different character
+from `ş`, and the wrong one is a spelling error in Romanian. Both cases of both letters are
+variations of `s` and `t`.
 
 ### What the full set adds
 
-The picker now contains every accented letter that Unicode encodes as a **single character**. These
-are the writing systems that gained the most from that — the middle column is what was missing
-before, not the whole of what each one uses:
+The picker has every accented letter that Unicode encodes as a single character. These writing
+systems gained the most. The second column lists the added letters, not every letter each one
+uses:
 
 | Language or system | Letters it gained |
 |---|---|
@@ -142,16 +131,15 @@ before, not the whole of what each one uses:
 | African reference alphabet | the hook letters `ɓ ɗ ƙ ƴ` and relatives |
 
 <Aside type="caution">
-A letter is only available here if Unicode gives it its own character. Guaraní's `g̃` is the one
-that most often causes confusion: it has no character of its own — it is a `g` followed by a combining tilde
-— so the picker cannot produce it, and Guaraní still needs a compose key or a layout switch for
-that one letter.
+A letter is available here only if Unicode gives it its own character. Guaraní's `g̃` has none:
+it is a `g` followed by a combining tilde. So the picker cannot type it, and Guaraní needs a
+compose key or a layout switch for that letter.
 </Aside>
 
 <Aside type="caution">
-The Intl layer types its letters as **Unicode**, the same path the emoji layer uses — so it needs
-your OS input mode set up first. If Intl letters produce nothing (or the wrong thing), that is the
-usual cause: see [Unicode input](/using/languages/#unicode-input) below.
+The Intl layer types its letters as Unicode, like the emoji layer, so set up your OS input mode
+first. If Intl letters type nothing or the wrong character, this is the usual cause: see
+[Unicode input](/using/languages/#unicode-input).
 </Aside>
 
 <Aside type="note">

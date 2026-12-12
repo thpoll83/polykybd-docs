@@ -15,11 +15,11 @@ keycaps show the kana only, and there is no ja-US.
 </Aside>
 
 Most Japanese typists use romaji input: they type `k` `a` and the IME turns it into か. So both
-Japanese layouts show the Latin legend first, and each key's kana small in the lower right, the way
-a printed JIS keycap does.
+Japanese layouts show the Latin legend first, and the kana small in the lower right, as on a
+printed JIS keycap.
 
-The two layouts differ only in punctuation, because the OS turns a key into a character with its
-own keyboard layout setting. Pick the one that matches it:
+The two layouts differ only in punctuation. The OS turns a key into a character with its own
+keyboard layout setting, so pick the layout that matches it:
 
 - **ja-JP** is for the Japanese (JIS, 106/109-key) layout: Shift+2 is `"`, `@` sits next to P, and
   `:` is on the key right of `;`. The `` ` `` key is 半角/全角 there, an IME toggle, and shows
@@ -37,9 +37,9 @@ Where the OS keeps that setting:
 
 On Windows the setting is under **Settings → Time & language → Language & region → Japanese →
 Language options → Hardware keyboard layout**, and a change needs a restart. A Japanese edition of
-Windows starts on 106/109; Japanese added to an English Windows stays on 101. macOS asks for the
-keyboard type the first time it sees a keyboard it cannot identify. The keyboard cannot read any of
-these settings, so you must select the layout yourself.
+Windows starts on 106/109. Japanese added to an English Windows stays on 101. macOS asks for the
+keyboard type the first time it sees a keyboard it cannot identify. The keyboard cannot read these
+settings, so select the layout yourself.
 
 In the language layer the two sit side by side under Asia, both with Japan's flag.
 
@@ -50,11 +50,10 @@ Older firmware has a plain Non-US Backslash key in this position (see
 [Japanese](#japanese-ja-jp-and-ja-us) above).
 </Aside>
 
-Korean and Japanese are typed through an input method (IME), and the IME has its own on/off
-mode. On the split72 keymap, the key that is Non-US Backslash on other layouts switches that mode
-for you. On the US-style English layouts, where Non-US Backslash only repeats the Backslash key,
-it becomes a second Alt key on the right-hand side. The keyboard chooses what to send from the active
-language and the OS:
+Korean and Japanese are typed through an input method (IME) with its own on/off mode. On the
+split72 keymap, the Non-US Backslash key switches that mode. On the US-style English layouts,
+where Non-US Backslash only repeats the Backslash key, it becomes a second, right-hand Alt key.
+What the key sends depends on the active language and the OS:
 
 | Language | Windows | Linux, Android | macOS |
 |---|---|---|---|
@@ -70,23 +69,21 @@ IME keys: Caps Lock is 英数 and the `` ` `` key is 半角/全角. macOS treats
 even on a JIS keyboard type, so there ja-JP keeps the 英数/かな key. On ja-US, Windows uses Microsoft
 IME's Caps Lock shortcuts, which need no IME setting and work on the 101-key layout.
 
-The keycap shows the label a Korean or Japanese keyboard prints on the key: **한/영** on
-Korean, and **英数** over **かな** on Japanese, which changes to **カナ** while you hold Shift.
-Where the key is Caps Lock it shows the Caps Lock legend. On the US-style English layouts it shows
-the Alt legend, or ⌥ on macOS. On Windows that Right Alt is also the compose key of
-[WinCompose](/setup/wincompose/). On macOS the key is Right Option, not a second Cmd, because
-Option is the macOS key that types characters (⌥E for an accent, ⌥2 for ™). These labels are built
-into the firmware, so they show even without a font pack. On every other language the key shows
-that layout's Non-US Backslash legend.
+The keycap shows the label a Korean or Japanese keyboard prints: **한/영** on Korean, and **英数**
+over **かな** on Japanese, which changes to **カナ** while you hold Shift. Where the key is Caps
+Lock it shows the Caps Lock legend. On the US-style English layouts it shows the Alt legend, or ⌥
+on macOS. On Windows that Right Alt is also the compose key of [WinCompose](/setup/wincompose/).
+On macOS the key is Right Option, the key that types characters (⌥E for an accent, ⌥2 for ™).
+These labels are built into the firmware, so they show without a font pack. On every other
+language the key shows that layout's Non-US Backslash legend.
 
 On ja-US, and on ja-JP under macOS, the keyboard cannot detect the IME's mode. If you change the
 mode another way (the mouse, Alt+` or a Caps Lock shortcut), the next press can select the mode
-you are already in. Press once more and
-the key matches the IME mode again.
+you are already in. Press once more and the key matches the IME mode again.
 
 <Aside type="note" title="A keyboard with a saved keymap keeps the old key">
-The base layouts are stored in the keyboard's memory once you have saved a keymap, and the saved copy
-takes priority over new firmware. To get the IME key there, set its position in the
+Once you have saved a keymap, the keyboard stores the base layouts, and the saved copy takes
+priority over new firmware. To get the IME key, set its position in the
 [keymap editor](/using/keymap-editor/), or write keycode `0x7FA8` with
 `polyctl keymap set <layer> <row> <col> 0x7FA8`.
 </Aside>

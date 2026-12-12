@@ -7,20 +7,19 @@ Part of [Languages & Unicode Input](/using/languages/).
 
 ## Emoji layer
 
-PolyKybd also has a dedicated **emoji layer** that turns the keycaps into a visual emoji picker —
-each key previews an emoji, grouped into categories along the top row, so you choose one by sight
-instead of memorising a codepoint. Your most recently used emoji are easy to reach. On split72
+The emoji layer turns the keycaps into an emoji picker: each key shows an emoji, and the
+categories are tabs on the top row. Your most recently used emoji are easy to reach. On split72
 you can also find an emoji by typing a word: see [Emoji Search](/using/emoji-search/).
 
 ![The emoji layer: every keycap OLED previews a different emoji, with category tabs along the top row](/img/emoji-layer.gif)
 
 ![The left half on the emoji layer's Smileys & Faces tab: the first six category tabs on the top row and a face on each key below them](../../../../assets/using/emoji-layer-closeup.jpg)
 
-Close up, a single 72×40 px keycap rendering one emoji:
+One 72×40 px keycap showing an emoji:
 
 ![A single keycap OLED rendering a grinning-face emoji at full size](../../../../assets/using/emoji-keycap.jpg)
 
-There are 12 category tabs, in this order on the keyboard:
+The 12 category tabs, in keyboard order:
 
 1. Smileys & Faces
 2. Gestures, Body & Love
@@ -35,17 +34,15 @@ There are 12 category tabs, in this order on the keyboard:
 11. Symbols & Math
 12. Latin Extended
 
-On split72 they fill the top row, with a page key at each outer end.
-On split42 they fill the two top rows of the left half, and the page keys are on the thumb row. A
-category with more emoji than keys has several pages. The page keys show the current page and the
-page count next to the arrow, for example ▶ 3/9, and they wrap in both directions. A category
-with one page shows blank page keys.
+On split72 they fill the top row, with a page key at each outer end. On split42 they fill the
+two top rows of the left half, and the page keys are on the thumb row. A category with more emoji
+than keys has several pages. The page keys show the current page and the page count, for example
+▶ 3/9, and wrap in both directions. In a category with one page the page keys are blank.
 
 ### Symbols
 
-The **Symbols & Math** tab [ ± ] has the typographic and technical symbols that a layout does not
-put on a key. The tabs as described here need firmware 1.9.16 and PolyKybdHost 1.18.0. In this
-order:
+The **Symbols & Math** tab [ ± ] has typographic and technical symbols that a layout does not
+put on a key. The tabs as described here need firmware 1.9.16 and PolyKybdHost 1.18.0. In order:
 
 | Group | Symbols |
 |---|---|
@@ -64,8 +61,8 @@ order:
 For a fraction that has no character of its own, type a superscript, the fraction slash ⁄ and a
 subscript: ³⁄₇.
 
-A superscript or subscript key shows a full-size x in front of the character (x², x₂), so you can
-tell the two apart. Pressing the key types only the character.
+A superscript or subscript key shows a full-size x in front of the character (x², x₂). The key
+types only the character.
 
 The **Marks & Icons** tab [ ✔ ] next to it has check marks, crosses, ballot boxes, bracket ornaments,
 dingbat arrows and, at the end, the keyboard arrows: ↵ ↰ ↱ ↲ ↳ ↴ (enter), ⇤ ⇥ ↹ (tab),
@@ -74,10 +71,12 @@ dingbat arrows and, at the end, the keyboard arrows: ↵ ↰ ↱ ↲ ↳ ↴ (en
 styles: thin, heavy, wide-headed, triangle-headed and outlined (⬅ ⬆ ⬇ ⬈ ⬉ ⬊ ⬋ 🡐 🡑 🡒 🡓 🡔 🡕 🡖 🡗 and more),
 paired, circled, corner and ribbon arrows. They are in the font pack.
 
-The math symbols, the arrows and the currency signs ֏ ৳ ௹ ฿ are in the [font pack](/firmware/font-packs/),
-like the emoji. Without a font pack, a key whose symbol or emoji is in the pack shows **Glyph
-missing!** instead. Pressing it still types the character. With **Settings → Keyboard → Send font packs on connect**
-on (the default), PolyKybdHost flashes missing or outdated bundles when the keyboard connects. With it
-off, use **Updates → Keyboard fonts** or `polyctl fontpack sync`. The rest is built into the firmware.
-The keyboard types each symbol as Unicode, so the [Unicode input mode](/using/languages/#unicode-input) must be
-set for your OS.
+The emoji, the math symbols, the arrows and the currency signs ֏ ৳ ௹ ฿ are in the
+[font pack](/firmware/font-packs/). The rest is built into the firmware. Without a font pack, a
+key whose character is in the pack shows **Glyph missing!**, but still types the character. With
+**Settings → Keyboard → Send font packs on connect** on (the default), PolyKybdHost flashes missing
+or outdated bundles when the keyboard connects. With it off, use **Updates → Keyboard fonts** or
+`polyctl fontpack sync`.
+
+The keyboard types each symbol as Unicode, so set the
+[Unicode input mode](/using/languages/#unicode-input) for your OS.
