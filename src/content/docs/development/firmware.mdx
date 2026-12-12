@@ -6,17 +6,17 @@ description: Layout of the PolyKybd firmware repository, signing, QMK base versi
 import { Aside, Steps } from '@astrojs/starlight/components';
 import AiSkill from '../../../components/AiSkill.astro';
 
-The PolyKybd firmware is a heavily customised QMK build that runs on the keyboard's **Raspberry Pi RP2040**. Two hardware variants share a single firmware codebase: **`split72`** (72-key, RGB matrix, Cirque trackpad, 128×64 status OLED) and **`split42`** (42-key CRKBD footprint, no RGB/trackpad, 128×32 status OLED).
+The PolyKybd firmware is a customised QMK build for the keyboard's **Raspberry Pi RP2040**. Two hardware variants share one codebase: **`split72`** (72-key, RGB matrix, Cirque trackpad, 128×64 status OLED) and **`split42`** (42-key CRKBD footprint, no RGB/trackpad, 128×32 status OLED).
 
 <Aside type="tip">
-New to the codebase? Start with [System Model & Data Flow](/development/system-model/) — it
-maps the host/master/slave topology, the flash layout, and the runtime processes (boot,
-overlays, display power, flashing, multicore) as diagrams before you dig into the source.
+If you are new to the codebase, start with [System Model & Data Flow](/development/system-model/).
+Its diagrams show the host/master/slave topology, the flash layout and the runtime processes
+(boot, overlays, display power, flashing, multicore).
 </Aside>
 
 ## Repository structure
 
-The firmware lives on the `PolyKybd` branch of the QMK fork: [github.com/thpoll83/qmk_firmware](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd), under `keyboards/polykybd/`.
+The firmware is on the `PolyKybd` branch of the QMK fork: [github.com/thpoll83/qmk_firmware](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd), under `keyboards/polykybd/`.
 
 ```
 keyboards/polykybd/
@@ -51,7 +51,7 @@ keyboards/polykybd/
 └── split42/            — variant: keymaps/, halconf.h, mcuconf.h, layout data
 ```
 
-All behaviour lives in the keyboard-level `poly_keymap.c` (compiled for both variants via `rules.mk`). Each variant's `<variant>/keymaps/default/keymap.c` is **data only** — `keymaps[]`, `encoder_map[]`, and (on RGB variants) `g_led_config`. A feature added to `poly_keymap.c` applies to both keyboards at once, so they always stay the same. The legacy `polykybd.c` / `polykybd.h` still exist, but the bulk of the logic now lives in `poly_keymap.c`.
+All behaviour is in the keyboard-level `poly_keymap.c`, which `rules.mk` compiles for both variants. Each variant's `<variant>/keymaps/default/keymap.c` is **data only**: `keymaps[]`, `encoder_map[]` and, on RGB variants, `g_led_config`. A feature added to `poly_keymap.c` applies to both keyboards. The legacy `polykybd.c` / `polykybd.h` still exist, but most of the logic is in `poly_keymap.c`.
 
 ## Build and flash
 
@@ -66,25 +66,21 @@ Released firmware is signed with Ed25519, and the keyboard checks the signature 
 ## Adding a new keymap
 
 Create and edit a keymap as described in [Edit the Keymap](/howto/edit-keymap/#route-2--qmk-firmware-source).
-Keep keymap files **data only**. Behaviour belongs in the shared `poly_keymap.c` so both variants stay in sync.
+Keep keymap files data only. Put behaviour in the shared `poly_keymap.c`.
 
 ## Display rendering
 
-The per-key OLED displays (72×40 px monochrome) are driven via a custom Adafruit GFX fork. The rendering and overlay logic lives in `keys_com/poly_keymap.c` / `lib/drivers/disp_array.c`.
-
-See [Display Graphics & Fonts](/development/display-graphics/) for the rendering pipeline and the font-generation workflow.
+The per-key OLED displays (72×40 px monochrome) use a fork of Adafruit GFX. The rendering and overlay logic is in `keys_com/poly_keymap.c` and `lib/drivers/disp_array.c`. The rendering pipeline and font generation are in [Display Graphics & Fonts](/development/display-graphics/).
 
 ## QMK documentation
 
 All standard QMK features are available. PolyKybd firmware **v0.11.6** is built on
-**QMK 0.33.13**. Note that QMK's documentation site is not versioned — there is one
-live copy — so when upstream behaviour has changed between releases, check the
-[breaking-changes history](https://docs.qmk.fm/breaking_changes_history) rather than
-assuming a page matches your build.
+**QMK 0.33.13**. QMK's documentation site is not versioned. When upstream behaviour has
+changed between releases, check the
+[breaking-changes history](https://docs.qmk.fm/breaking_changes_history).
 
-The fork tracks upstream's **stable release tags**, not `master` — merging a tag
-means the base is a version people can look up, rather than an arbitrary commit.
-To check the base of any checkout yourself, rather than trusting this page:
+The fork follows upstream's **stable release tags**, not `master`. To check the base of a
+checkout:
 
 ```bash
 # The fork's own master is kept as an untouched mirror of upstream QMK,
@@ -98,8 +94,8 @@ git describe --tags --abbrev=0 "$base"
 <Aside type="caution">
 The `[ -n "$base" ]` guard is required. On a shallow clone (the default in some
 cloud dev containers) `git merge-base` returns an **empty string** instead of
-failing — and an empty argument would leave `git describe` describing `HEAD`, so
-without the guard the command reports a wrong tag and no error. If the guard fails, run
+failing. `git describe` then describes `HEAD` and reports a wrong tag with no error.
+If the guard fails, run
 `git rev-parse --is-shallow-repository` and then `git fetch origin --unshallow`.
 </Aside>
 
@@ -112,12 +108,12 @@ Refer to the [official docs](https://docs.qmk.fm/) for:
 - [Unicode](https://docs.qmk.fm/feature_unicode)
 
 <Aside type="tip">
-When working on display-related code, use `--dev 2` with PolyKybdHost to see the raw HID traffic and verify the firmware is sending the expected display commands. See the [HID Protocol Reference](/reference/hid-protocol/) for the command format.
+For display code, start PolyKybdHost with `--dev 2` to see the raw HID traffic and check the display commands. The command format is in the [HID Protocol Reference](/reference/hid-protocol/).
 </Aside>
 
 <AiSkill name="firmware-size-diff">
-A few skills cover the recurring firmware chores: **`firmware-size-diff`**
-builds the image at `HEAD` vs your working tree and reports the flash/RAM delta and whether `.text`
-is byte-identical; **`mirror-master-with-upstream`** + **`merge-upstream-into-branch`** keep the
-fork's `master` a clean mirror of QMK upstream and bring those changes into the `PolyKybd` branch.
+**`firmware-size-diff`** builds the image at `HEAD` and from your working tree, and reports the
+flash/RAM difference and whether `.text` is byte-identical. **`mirror-master-with-upstream`** and
+**`merge-upstream-into-branch`** keep the fork's `master` an exact mirror of QMK upstream and
+merge those changes into the `PolyKybd` branch.
 </AiSkill>

@@ -5,7 +5,7 @@ description: How to contribute to the PolyKybd documentation, firmware, hardware
 
 import AiSkill from '../../../components/AiSkill.astro';
 
-PolyKybd is fully open. Contributions are welcome across all repositories.
+PolyKybd is open source. Contributions are welcome in all repositories.
 
 ## Where to contribute
 
@@ -21,7 +21,7 @@ PolyKybd is fully open. Contributions are welcome across all repositories.
 
 ## Contributing to the docs
 
-The docs are plain Markdown / MDX files. To contribute:
+The docs are Markdown and MDX files. To contribute:
 
 1. Fork [thpoll83/polykybd-docs](https://github.com/thpoll83/polykybd-docs)
 2. Create a branch for your change
@@ -29,21 +29,20 @@ The docs are plain Markdown / MDX files. To contribute:
 4. Preview locally with `npm run dev`
 5. Open a pull request
 
-Common contributions that are always welcome:
+Welcome contributions:
 
-- Tested compatible switch additions to the Compatible Switches page
+- Tested switches for the Compatible Switches page
 - Corrections to assembly steps
 - OS-specific installation notes or troubleshooting tips
 - Translations (open an issue first to coordinate)
 
-The documentation is licensed under **CC BY 4.0**. By contributing, you agree that your contribution is made under the same license.
+The documentation is licensed under **CC BY 4.0**. Your contribution is made under the same license.
 
 <AiSkill name="update-polykybd-docs">
-When you change a user-facing feature in the firmware or host, the
-**`update-polykybd-docs`** skill finds the docs pages that a change makes wrong or incomplete and
-extends them, so this site stays current with the code. At the end of a long session,
-**`session-retro`** scans it for problems found during the session that are worth recording and workflows worth codifying as
-new skills.
+When you change a user-facing feature in the firmware or host,
+**`update-polykybd-docs`** finds the docs pages that the change makes wrong or incomplete and
+updates them. At the end of a long session, **`session-retro`** scans it for problems worth
+recording and workflows worth turning into new skills.
 </AiSkill>
 
 ## Contributing to the firmware
@@ -52,8 +51,7 @@ See [Firmware Development](/development/firmware/) for setup instructions. For s
 
 ## From pull request to merge
 
-This is what happens to a firmware pull request on `thpoll83/qmk_firmware`, from opening it
-until it is merged. Solid lines run on every PR. Dashed lines run only when the condition on
+The steps of a firmware pull request on `thpoll83/qmk_firmware`, from opening to merge. Solid lines run on every PR. Dashed lines run only when the condition on
 the line is true.
 
 ```mermaid
@@ -105,24 +103,24 @@ The unit suite runs locally with `scripts/run_tests.py`.
 
 ## Releases
 
-Both the firmware and the host app ship as **GitHub Releases** — a tagged version with
-customer-facing release notes, and (for the firmware) CI-built `.bin`/`.uf2` assets. Maintainers
-draft the notes newest-version-first, keep them concise, then publish.
+The firmware and the host app ship as GitHub Releases: a tagged version with release notes
+and, for the firmware, CI-built `.bin`/`.uf2` assets. Maintainers write the notes newest
+version first, then publish.
 
 <AiSkill name="polykybd-github-release">
-**`polykybd-github-release`** drives the whole release — it drafts the
-notes, gets your review, then publishes with the right tag, title and assets.
-**`polykybd-release-notes`** just writes the changelog for a version range if that's all you need.
+**`polykybd-github-release`** runs the whole release. It drafts the notes, asks for your
+review, then publishes with the correct tag, title and assets. **`polykybd-release-notes`**
+only writes the changelog for a version range.
 </AiSkill>
 
 ## Reporting issues
 
-Open an issue on the relevant repository. For hardware/build problems, include:
+Open an issue on the matching repository. For hardware or build problems, include:
 
-- Which revision of the PCB and case you are using
+- The PCB and case revision
 - Photos if relevant
-- Which step of the build guide the problem occurs at
+- The build guide step where the problem occurs
 
 ## Support the project
 
-PolyKybd is an independent project. If you find it useful, consider supporting it financially via [Ko-fi](https://ko-fi.com/polykb).
+PolyKybd is an independent project. If you find it useful, you can support it on [Ko-fi](https://ko-fi.com/polykb).
