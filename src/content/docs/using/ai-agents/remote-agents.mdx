@@ -11,9 +11,9 @@ Part of [AI Agent Keys](/using/ai-agents/).
 ## Claude Code cloud sessions
 
 From PolyKybdHost 1.23.3, Claude Code sessions that run in the cloud (claude.ai/code, also
-when you start them from the Claude desktop app) get agent keys too. A cloud session cannot
-reach your computer, so its hooks send their reports to the PolyKybd relay, a small service on
-Cloudflare, and the host keeps a connection to it.
+when started from the Claude desktop app) get agent keys too. A cloud session cannot reach your
+computer, so its hooks report to the PolyKybd relay, a small service on Cloudflare. The host
+keeps a connection to the relay.
 
 1. In the tray menu, choose **AI Agents → Connect Cloud Sessions…** and click **Connect**
    (or run `polyctl agents cloud connect`). The dialog then shows three values, each with a
@@ -26,19 +26,18 @@ Cloudflare, and the host keeps a connection to it.
    environment does not get the hooks.
 
 The relay sees only an ID per session and encrypted data: the state, the title and the session
-address are encrypted with a key that only your host and your cloud environment have. A cloud
-session has no title the hook can read, so the key shows the first words of the session's first
+address are encrypted with a key that only your host and your cloud environment have. The hook
+cannot read a cloud session's title, so the key shows the first words of the session's first
 prompt (at most 40 characters). To send no prompt words, set `POLYKYBD_CLOUD_PROMPT_TITLE=0` in
 the cloud environment; the key then shows `user`.
 
-If a company policy does not allow the title or prompt words to leave the cloud environment,
-even encrypted, set `POLYKYBD_CLOUD_ANONYMOUS=1` in the cloud environment. The hook then sends
-only the state and the session address, and the keys show **Agent 1**, **Agent 2** and so on,
-in key order (PolyKybdHost 1.28.2; an older host shows **Claude Code**). From PolyKybdHost
-1.28.30, the **Connect Cloud Sessions** dialog has the box **Do not send titles or folder
-names**. Tick it and the dialog shows this variable with a Copy button. The box stores nothing:
-the choice is the variable in the cloud environment, and a session that already runs keeps its
-title.
+If the title or prompt words must not leave the cloud environment, even encrypted, set
+`POLYKYBD_CLOUD_ANONYMOUS=1` there. The hook then sends only the state and the session address,
+and the keys show **Agent 1**, **Agent 2** and so on, in key order (PolyKybdHost 1.28.2; an older
+host shows **Claude Code**). From PolyKybdHost 1.28.30, the **Connect Cloud Sessions** dialog has
+the box **Do not send titles or folder names**, which shows this variable with a Copy button. The
+box stores nothing; only the variable in the cloud environment counts. A session that already
+runs keeps its title.
 
 Pressing the key of a cloud session only brings an open window forward:
 
@@ -51,13 +50,13 @@ Pressing the key of a cloud session only brings an open window forward:
 
 ### Cloud sessions on more than one computer
 
-From PolyKybdHost 1.28.2, several computers can show the same cloud sessions. They share one
-channel on the relay, which sends every report to each of them (at most 4 computers).
+From PolyKybdHost 1.28.2, up to 4 computers can show the same cloud sessions. They share one
+channel on the relay, which sends every report to each of them.
 
 1. On the computer that is connected, open **AI Agents → Connect Cloud Sessions…** and click
    **Copy Join Code** (or run `polyctl agents cloud join-code`).
 2. On the other computer, open the same dialog and click **Join with a Code…**, then paste the
-   code. From the command line, run `polyctl agents cloud join`: it asks for the code without
+   code. From the command line, run `polyctl agents cloud join`, which asks for the code without
    showing it, or reads it from stdin. The host checks the code with the relay before it saves
    it.
 
@@ -97,7 +96,7 @@ session's tab. Until it is in the browser stores, the host installs it for Chrom
    50164). Click **Test connection**.
 
 After a host update, the host copies the new version into the same folder. Click **Reload** on
-the extension's card, or restart the browser, to run it.
+the extension's card, or restart the browser.
 
 <Aside type="caution">
 If the key opens the "open the page?" question although the session's tab is open, the browser
@@ -112,8 +111,8 @@ Their keys bring forward the remote-desktop viewer that shows that computer (NoM
 Desktop, VNC, Remmina, Parsec, AnyDesk, TeamViewer, RustDesk).
 
 1. On the keyboard computer, turn on **Settings → Forwarders → Accept forwarders** and
-   **Settings → AI agents → Agents from other computers**, then restart PolyKybdHost: the
-   network listener starts only with the background service. Allow inbound TCP on port 50163 in
+   **Settings → AI agents → Agents from other computers**, then restart PolyKybdHost (the
+   network listener starts only with the background service). Allow inbound TCP on port 50163 in
    that computer's firewall. See [Multi-Machine Setup](/using/multi-machine/#setup).
 2. On the keyboard computer, choose **AI Agents → Pair a Forwarder…** in the tray menu. It shows a
    code.
@@ -136,19 +135,19 @@ To also bring the agent's own window forward on the other computer, turn on
 To keep what the agents there work on off the keyboard computer, turn on
 **Settings → AI agents → Hide agent titles and folders** in the forwarder (PolyKybdHost 1.28.30,
 off by default). The agent hooks then send no title, no folder name and no window title. A
-session that has no ID of its own is known by its folder, and the keyboard computer then gets
-only a short code made from it. The keys show the agent's name, for example **Claude Code 1**,
-**Claude Code 2**. The name of the computer still goes with each report, because the keyboard
-computer finds the remote-desktop window by it. Two things follow:
+session that has no ID of its own is known by its folder, and the keyboard computer gets only a
+short code made from it. The keys show the agent's name, for example **Claude Code 1**,
+**Claude Code 2**. Each report still has the computer's name, because the keyboard computer
+finds the remote-desktop window by it. Limits:
 
 - The setting covers only what the agent hooks send. The forwarder's normal window report still
-  carries the title of the focused window, and a terminal that runs an agent can show the task or
-  the folder in its title. Use **Pause** in the forwarder's tray menu, or leave the title out of
-  the terminal, when that must stay private.
-- An agent that already reported keeps the title and folder the keyboard computer has until it is
-  removed, so the setting applies to agents that start after you change it. An agent that has no
-  session ID of its own is known by its folder, so after the change it can show twice, once with
-  the old title and once without, until the old key is removed (**Remove Agent**, or after the
-  forget time in the settings). Restart such an agent after you change the setting.
-- A key press can bring forward the agent's own window on that computer only by its process, not
-  by its folder, so with **Raise agent windows on this computer** on, a press may find no window.
+  has the title of the focused window, and a terminal that runs an agent can show the task or
+  the folder in its title. When that must stay private, use **Pause** in the forwarder's tray
+  menu, or leave the title out of the terminal.
+- The setting applies to agents that start after you change it. An agent that already reported
+  keeps its title and folder on the keyboard computer until it is removed. An agent without its
+  own session ID can show twice, once with the old title and once without, until the old key is
+  removed (**Remove Agent**, or after the forget time in the settings). Restart such an agent
+  after you change the setting.
+- With **Raise agent windows on this computer** on, a key press finds the agent's window only by
+  its process, not by its folder, so a press may find no window.

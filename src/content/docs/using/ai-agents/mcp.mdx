@@ -7,14 +7,13 @@ import { Aside } from '@astrojs/starlight/components';
 
 Part of [AI Agent Keys](/using/ai-agents/).
 
-PolyKybdHost has an **MCP server** (`polyctl mcp`). MCP (Model Context Protocol) is the way AI
-assistants such as Claude Code, Claude Desktop, Codex, Gemini CLI or Copilot call tools on your
-computer. With the server added to your assistant, you can ask it, for example, to switch the
-keyboard to French, to put Delete on a key, to draw an icon on a key for one app, or to tell you
-which key types "ß".
+PolyKybdHost has an **MCP server** (`polyctl mcp`). AI assistants such as Claude Code, Claude
+Desktop, Codex, Gemini CLI or Copilot use MCP (Model Context Protocol) to call tools on your
+computer. With the server added, you can ask the assistant to switch the keyboard to French, put
+Delete on a key, draw an icon on a key for one app, or tell you which key types "ß".
 
-The MCP server needs PolyKybdHost **1.29.0** or later. The parts marked **1.30.0** or
-**1.30.3** need that PolyKybdHost version or later.
+The MCP server needs PolyKybdHost **1.29.0** or later. Parts marked **1.30.0** or **1.30.3** need
+that version or later.
 
 ## Set it up
 
@@ -38,10 +37,9 @@ polyctl mcp install claude-code
 | `cursor` | Cursor | `~/.cursor/mcp.json` |
 
 The command shows the change and asks before it writes. It changes only the `polykybd` entry and
-saves a copy of each file it writes as `<file>.polykybd.bak`. `--dry-run` only shows the change,
-`-y` does not ask. A file with comments in it is not changed: the command then tells you to add
-the entry by hand. Then start a new session of the assistant, or restart it; the command prints
-which one.
+saves a copy of each file as `<file>.polykybd.bak`. `--dry-run` only shows the change; `-y` does
+not ask. A file that contains comments is not changed, and the command tells you to add the entry
+by hand. Then start a new session of the assistant, or restart it, as the command prints.
 
 `polyctl mcp uninstall <client>` removes the entry again.
 
@@ -52,16 +50,14 @@ path to `polyctl`.
 ### 2. Allow AI assistants in PolyKybdHost
 
 The host answers the MCP server only while **Allow AI assistants (MCP)** is on. It is off by
-default, and adding the server to an assistant does not turn it on. Turn it on in one of two
-ways:
+default, and adding the server to an assistant does not turn it on. To turn it on:
 
 - In the tray menu, choose **Settings...**, open the **Connections** page and tick
   **Allow AI assistants (MCP)** in the **AI assistants** group.
 - Run `polyctl settings set mcp_enabled true`.
 
 The change applies at once. Turn the setting off to stop every assistant from changing the
-keyboard. While it is off, the assistant's `get_status` call reports that the setting is off
-(PolyKybdHost 1.30.3).
+keyboard. While it is off, `get_status` reports that (PolyKybdHost 1.30.3).
 
 <Aside type="caution">
 The setting stops an assistant that you added to a client. It does not stop other programs that
@@ -88,21 +84,21 @@ or turn the MCP setting on itself.
 ### Undo
 
 The host keeps a list of the keys, combos, tap dances, macros and (from 1.30.0) user language
-slots that an assistant changed, also across chats. Ask the assistant to undo, and it puts back
-the newest change. A key that you or another program changed again since is skipped, and the
+slots that an assistant changed, across chats. Ask the assistant to undo, and it restores the
+newest change. A key that you or another program changed again since is skipped, and the
 assistant names it. Settings, lighting and overlays are not in this list.
 
 ### Characters and keys
 
 From PolyKybdHost 1.30.3 the assistant can read what each key shows in a language. Ask "which
 key types ö in German?" and `find_character` returns the key and the modifier (none, Shift or
-AltGr). It answers up to 32 characters in one call. `get_legends` returns what each letter,
-digit and punctuation key shows in a language, with Shift and with AltGr. Both use the language
-table the host has, and a filled [user language slot](/using/languages/user-languages/) for
-that language.
+AltGr), for up to 32 characters per call. `get_legends` returns what each letter,
+digit and punctuation key shows in a language, with Shift and with AltGr. Both use the host's
+language table, and a filled [user language slot](/using/languages/user-languages/) for that
+language.
 
 ### Settings that change how you type
 
-`set_tap_terms` changes the tapping term, the Flow Tap term and Auto Shift. These change how a
-key press is read, so the tool returns the previous values and the assistant tells you what they
-were. `get_settings` reads all settings first, so you can ask the assistant to put them back.
+`set_tap_terms` changes the tapping term, the Flow Tap term and Auto Shift. The tool returns the
+previous values, and the assistant tells you what they were. `get_settings` reads all settings
+first, so you can ask the assistant to restore them.
