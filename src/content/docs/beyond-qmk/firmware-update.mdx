@@ -48,8 +48,10 @@ mismatch. The host only requires that a device is present.
 
 ## The fast link
 
-Raw HID moves one 64-byte report per USB frame, with a round trip for each, which limits
-a transfer to about 10 KB/s. The firmware also has a USB serial port (CDC-ACM: a COM port
+Raw HID moves at most one 64-byte report per 1 ms USB frame, so its limit is 64 KB/s. The
+update waits for a reply to every 56-byte piece, so over HID the pieces move at about
+10 KB/s. Over the fast link they move at about 51 KB/s; the flash writes on both halves
+set that limit, not the link. The firmware also has a USB serial port (CDC-ACM: a COM port
 on Windows, `/dev/ttyACM*` on Linux, `/dev/cu.usbmodem*` on macOS) whose bulk endpoints
 take packets back to back. The host measures that link at every connect and shows the
 result in the tray tooltip, for example "0.6 MB/s link". A keyboard without it shows "HID

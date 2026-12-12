@@ -25,14 +25,14 @@ flowchart LR
   subgraph MASTER["Master half — USB role"]
     MC0["<b>core0</b> — QMK main loop<br/>matrix scan · USB · HID dispatch<br/>split master · OLED render"]
     MC1["<b>core1</b><br/>RLE decompression"]
-    MRAM["overlays[810][360] ≈ 285 KB<br/>+ g_all_fonts"]
+    MRAM["overlay_pool[600][360] ≈ 211 KiB<br/>+ g_all_fonts"]
     MC0 <-->|FIFO| MC1
     MC0 --> MRAM
   end
   subgraph SLAVE["Slave half — same image, slave role"]
     SC0["<b>core0</b> — QMK main loop<br/>matrix scan · OLED render<br/>split slave"]
     SC1["<b>core1</b><br/>RLE decompression"]
-    SRAM["overlays[810][360] ≈ 285 KB<br/>+ g_all_fonts"]
+    SRAM["overlay_pool[600][360] ≈ 211 KiB<br/>+ g_all_fonts"]
     SC0 <-->|FIFO| SC1
     SC0 --> SRAM
   end
@@ -72,7 +72,7 @@ newer** (the minimum at which it can list languages) and enables each feature se
 | `21` / `0x15` | SEND_OVERLAY_MAPPING | pool→display map: which slot each keycap draws. |
 | `33` / `0x21` | SEND_OVERLAY_MAPPING_W | **v12+.** The same map with a variable value width; **v21+** its width byte also carries the prepare / enable [flags](/reference/hid-protocol/overlay-mapping/#mapping-flags), and **v23+** a dim flag. |
 | `11` / `12` | OVERLAY_FLAGS on / off | Enable/disable overlay rendering. |
-| `26` / `0x1A` | SAVE_MRU | Save the keyboard's most-recently-used emoji / language picks. |
+| `26` / `0x1A` | SAVE_MRU | Write all unsaved user state to EEPROM: settings, default layer and the recent emoji and language picks. |
 
 ### Identity & language
 

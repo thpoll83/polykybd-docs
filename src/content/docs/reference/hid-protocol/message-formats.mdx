@@ -62,7 +62,7 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x17` BOOTLOADER | — | — then the keyboard enters the bootloader |
 | `0x18` DISPLAY_OFF | — | — |
 | `0x19` SET_HANDEDNESS | `[2]` `0` = the USB half is left, else right; `[3]` (v24) [Rev.2 mark](/hardware/old-rev2-boards/) of the USB half: `0` keep, `1` remove, `2` set | — then both halves reboot (`!` if `[3]` > 2) |
-| `0x1A` SAVE_MRU | — | — (writes unsaved settings to EEPROM) |
+| `0x1A` SAVE_MRU | — | — (writes all unsaved settings, the default layer and the recent emoji and language picks to EEPROM) |
 | `0x1C` IDLE_STYLE | `[2]` `0xFF` query, or `0` pulse, `1` jitter, `2` DOOM demo, `3` Eden | `[3]` style |
 | `0x1D` SET_OS | `[2]` `0xFF` query, `0xFE` auto, or OS: `0` unknown, `1` Windows, `2` macOS, `3` Linux, `4` Android, `6` GNOME, `7` KDE; `[3]` bit 0 = pin (manual) | `[3]` active OS, `[4]` `1` if auto |
 | `0x1E` GLYPH_SCRIPT | `[2]` `0xFF` query (or, with a placement op, keep the script), or script `0..0xFE` (any value accepted); since v26 `[3]` placement op: `0` keep, `1` centre, `2` top-left, `3` and up refused | `[3]` script; since v26 `[4]` placement (`0` centre, `1` top-left) |

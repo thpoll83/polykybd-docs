@@ -71,7 +71,7 @@ handler, behind the same gate.
   - If a keycap job does not finish within 100 ms, the rest of the session renders on
     `core0`. Later sessions use `core1` again only after it has finished every job it
     was given, so a stalled `core1` cannot fill the FIFO and block `core0`.
-  - On 1.3.1 and earlier, Eden renders entirely on `core0`.
+  - Before 1.5.0, Eden renders entirely on `core0`.
 - **DOOM.** `doom_enter()` resets `core1` through the power-state machine and gives it
   to the engine, with a 4 KB stack taken from the overlay pool. The game renders on
   `core1` alone. `core0` blits finished frames and passes keys through a ring buffer.
