@@ -5,22 +5,20 @@ description: The Split72's 72 per-key RGB LEDs — how to control them, and how 
 
 import { Aside } from '@astrojs/starlight/components';
 
-The **Split72** has a per-key RGB LED under every keycap — 72 in total, 36 per half. Because the
-keycaps are transparent and the OLED sits inside them, one key shows both a **legend** and a
-**colour** at the same time.
+The **Split72** has an RGB LED under every keycap: 72 in total, 36 per half. The keycaps are
+transparent with the OLED inside, so one key shows a **legend** and a **colour** at the same time.
 
 ![Rendered close-up of clear keycaps lit in a teal-to-purple gradient, each showing its own OLED legend](../../../assets/landing/rgb-keycaps-closeup.jpg)
 
 <Aside>
-This is a Split72 feature. The **Split42** has no LEDs fitted, so none of the controls below do
-anything on it — see [Keyboard Variants](/firmware/variants/).
+The **Split42** has no LEDs fitted, so the controls below do nothing on it. See
+[Keyboard Variants](/firmware/variants/).
 </Aside>
 
 ## Controlling the lighting
 
-The lighting controls are together on the **settings layer** of the default keymap, in the
-right-hand block. You don't need to memorise them: when that layer is active every keycap shows
-what it does, so each key shows its own function.
+The lighting controls are in the right-hand block of the **settings layer** of the default
+keymap. When that layer is active, each keycap shows its function.
 
 | Control | What it does |
 |---|---|
@@ -35,8 +33,8 @@ what it does, so each key shows its own function.
 There are **41 effects** compiled in, including reactive ones that light the key you just pressed
 and splash effects that ripple outward from it.
 
-Your choices are stored on the keyboard and survive a reboot, and the on/off state is shared with
-the other half so both sides stay in sync.
+Your choices are stored on the keyboard and stay after a reboot. The on/off state is shared
+with the other half.
 
 ## From the host
 
@@ -56,8 +54,8 @@ The dialog reads the current values when it opens and sends the changed ones whe
 **OK**. With older firmware the rows stay greyed out.
 
 <Aside type="caution">
-The keyboard keeps changes made from the host only until it restarts. Then it uses the settings
-stored with the keys above again.
+The keyboard keeps changes made from the host only until it restarts. After a restart it uses
+the settings stored with the keys above.
 </Aside>
 
 The command line does the same: `polyctl rgb` shows the state, `polyctl rgb on`, `off` and
@@ -71,8 +69,8 @@ RGB brightness is separate from the **keycap display** brightness, which is cove
 
 ## Colour as a status signal
 
-The keyboard also uses the lighting to tell you something the keycaps cannot, because during an
-update they cannot show it: **whether it is safe to keep typing.**
+During an update the keycaps cannot show status, so the lighting shows **whether you can keep
+typing**.
 
 | What you see | What is happening | Can you type? |
 |---|---|---|
@@ -80,10 +78,10 @@ update they cannot show it: **whether it is safe to keep typing.**
 | Breathing **orange** | An unsigned firmware image waits for you to [accept or reject it](/beyond-qmk/signing/) | **No** — only **A** and **R** work |
 | Solid **orange** | A staged firmware image is being applied | **No** — a reboot is imminent |
 
-When the update finishes, your normal lighting comes back exactly as it was — including staying
-**off** if you had it off. The keyboard turns the matrix on only for the duration of the signal.
+When the update finishes, your normal lighting comes back as it was, also **off** if you had it
+off. The keyboard turns the matrix on only for the signal.
 
 <Aside type="tip">
-Both halves show the signal, so you can tell at a glance whether an update reached the second half
-— which is the half that has no USB connection of its own.
+Both halves show the signal, so you can see whether an update reached the half without a USB
+connection.
 </Aside>

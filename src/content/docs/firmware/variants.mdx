@@ -5,8 +5,8 @@ description: The two PolyKybd hardware variants — split72 and split42 — and 
 
 import { Aside } from '@astrojs/starlight/components';
 
-PolyKybd ships in two hardware variants. They run **one firmware codebase**, so a feature added to
-the keyboard applies to both at once.
+PolyKybd has two hardware variants. They share **one firmware codebase**, so a new feature
+applies to both.
 
 ## split72 vs split42
 
@@ -20,13 +20,13 @@ the keyboard applies to both at once.
 | Per-keycap OLEDs | 72×40 px monochrome | 72×40 px monochrome |
 | Build target | `polykybd/split72` | `polykybd/split42` |
 
-A split72 half — 36 keys, the 128×64 status OLED (here naming the active layout, Colemak DH), and a
-rotary encoder fitted in the expansion slot:
+A split72 half with 36 keys, the 128×64 status OLED (showing the active layout, Colemak DH) and a
+rotary encoder in the expansion slot:
 
 ![An assembled split72 left half, each keycap OLED showing its Colemak-DH legend, with the status display reading "2 LEFT / Colemak DH"](../../../assets/firmware/split72-left-half.jpg)
 
-The split42 board, which carries 21 keys per half and no RGB or pointing device (KiCad render of
-the `PolyCorne Split42` rev1.0 left side):
+The split42 board has 21 keys per half and no RGB or pointing device. This is the left side of
+`PolyCorne Split42` rev1.0:
 
 ![KiCad 3D render of the split42 left PCB, silkscreened "PolyCorne Split42, rev1.0"](../../../assets/firmware/split42-pcb-render.jpg)
 
@@ -36,12 +36,12 @@ the `PolyCorne Split42` rev1.0 left side):
 
 ## One shared keymap
 
-All behaviour is in the keyboard-level **`poly_keymap.c`** (compiled for both variants via
-`rules.mk`'s `SRC`): rendering, HID/overlay handling, language selection, idle/suspend, split-sync
+All behaviour is in the keyboard-level **`poly_keymap.c`** (compiled for both variants through
+`SRC` in `rules.mk`): rendering, HID/overlay handling, language selection, idle/suspend, split-sync
 code, the firmware-update state machine, and the QMK `*_user` / `*_kb` callbacks.
 
-Each variant's default keymap file is **data only** — it holds the `keymaps[]` array, the
-`encoder_map[]`, and (on RGB variants) the LED config:
+Each variant's default keymap file is **data only**. It holds the `keymaps[]` array, the
+`encoder_map[]` and, on RGB variants, the LED config:
 
 ```
 keyboards/polykybd/
@@ -52,12 +52,12 @@ keyboards/polykybd/
     └── keymaps/default/keymap.c       ← split42 data only
 ```
 
-Variant differences resolve at **compile time**: `polykybd.h` includes the active variant header
+Variant differences are resolved at **compile time**: `polykybd.h` includes the active variant header
 (selected by QMK's `-DKEYBOARD_polykybd_<variant>`), and `RGB_MATRIX_ENABLE` /
 `POINTING_DEVICE_ENABLE` guard the RGB and trackpad code paths.
 
 <Aside type="tip">
-When customising, edit the per-variant `keymap.c` for *data*, and `poly_keymap.c` for
+Edit the per-variant `keymap.c` to change *data*, and `poly_keymap.c` to change
 *behaviour*.
 </Aside>
 

@@ -6,13 +6,13 @@ description: For application developers. How to publish shortcuts and an app ico
 import { Aside } from '@astrojs/starlight/components';
 
 This page is for people who **write** desktop applications. PolyKybdHost reads the shortcuts
-of any focused app from the operating system's accessibility interface and draws an icon on
-each shortcut's key. It also puts the app's own icon on Escape. The user-side description is
+of the focused app from the operating system's accessibility interface, draws an icon on each
+shortcut's key, and puts the app's own icon on Escape. The user side is described in
 [Apps With No Overlay](/using/generic-overlays/).
 
-Nothing here needs PolyKybd-specific code. An app that publishes its shortcuts correctly for
-screen readers is already readable. The sections below list what the host reads on each
-platform, and the mistakes that make a shortcut invisible.
+No PolyKybd-specific code is needed: an app that publishes its shortcuts correctly for screen
+readers is already readable. This page lists what the host reads on each platform, and the
+mistakes that hide a shortcut.
 
 ## What the host reads
 
@@ -22,15 +22,14 @@ platform, and the mistakes that make a shortcut invisible.
 | **Linux** | AT-SPI2 | The app's accessibility tree, up to 4,000 objects | `Action.GetKeyBinding()` on menu items |
 | **macOS** | Accessibility API | The menu bar only (`AXMenuBar`), up to 3,000 items | `AXMenuItemCmdChar`, `AXMenuItemCmdVirtualKey`, `AXMenuItemCmdModifiers` |
 
-For each shortcut the host takes two things: the **key combination** and the **label** of the
-item (the menu text, or the UI Automation `Name`). The key combination decides which key gets
-the icon. The label decides which icon.
+For each shortcut the host takes the **key combination**, which selects the key, and the
+**label** of the item (the menu text, or the UI Automation `Name`), which selects the icon.
 
 ## Rules that apply on every platform
 
-1. **Put every shortcut in a menu.** A menu item is the one place all three platforms read.
-   On Linux and macOS a shortcut that exists only as a key handler, a toolbar button or a
-   popover button is not read. A GTK4 popover *menu* is a menu: see [Linux](#linux).
+1. **Put every shortcut in a menu.** All three platforms read menu items. On Linux and macOS
+   a shortcut that exists only as a key handler, a toolbar button or a popover button is not
+   read. A GTK4 popover *menu* is a menu: see [Linux](#linux).
 2. **Label the item with the action, in a standard word.** The label is matched against a
    list of known actions: *Save*, *Save As*, *Open*, *New*, *Close*, *Copy*, *Cut*, *Paste*,
    *Undo*, *Redo*, *Find*, *Replace*, *Print*, *Bold*, *Italic*, *Zoom In* and many more.
@@ -40,23 +39,22 @@ the icon. The label decides which icon.
    one key cannot show it, so it is skipped.
 5. **The menu must exist when the window is focused.** The host reads an app once, and
    (host 1.17.0 and later) again when its window title changes. If your app adds Save, Undo
-   and Copy only after a document opens, also change the window title at that moment (for
-   example to the document name). An older host reads the app once only, so publish the
-   shortcuts before the window is first focused.
+   and Copy only after a document opens, also change the window title then (for example to the
+   document name). An older host reads the app once only, so publish the shortcuts before the
+   window is first focused.
 
 <Aside type="note">
 **Labels in 20 languages are matched** (host 1.19.40 or later): English and the 19 other
-languages PolyKybdHost's own menus are translated into, for example German *Speichern*,
-French *Enregistrer* or Japanese *保存*. Use the term the platform itself uses in that
-language. A label the host does not know, in any language, gets no icon: a wrong icon is
-worse than none, so the host does not guess. An older host matches English labels only.
+languages of PolyKybdHost's own menus, for example German *Speichern*, French *Enregistrer* or
+Japanese *保存*. Use the term the platform uses in that language. A label the host does not
+know gets no icon; the host does not guess. An older host matches English labels only.
 </Aside>
 
 These shortcuts are always dropped:
 
 - **Alt + one letter that appears in the item's label.** That is a menu mnemonic (Alt+F for
   *File*), which works only while the menu is open. A real Alt+letter shortcut whose letter
-  is in its own label is dropped as well.
+  is in its own label is also dropped.
 - **Alt+Space and Alt+F4.** The operating system owns them.
 - **A mnemonic without a modifier**, such as the underlined letter inside an open menu.
 
@@ -75,7 +73,7 @@ modifier.
 Write the combination the way Windows shows it: `Ctrl+Shift+S`, `Alt+F5`, `Ctrl+Plus`.
 Localized modifier names (`Strg+S`) are understood too.
 
-Windows is the only platform where a toolbar button counts, but only when it sets
+Windows is the only platform where a toolbar button counts, and only when it sets
 `AcceleratorKey`.
 
 ## Linux
@@ -112,8 +110,8 @@ gives nothing.
 | **Electron** | Give the application `Menu` items an `accelerator`. Electron builds a native menu bar on macOS. |
 
 The user must allow PolyKybdHost under **System Settings → Privacy & Security →
-Accessibility** and then restart PolyKybdHost. Until they do, every app reads as having no
-shortcuts. Nothing in your app can change that.
+Accessibility** and then restart PolyKybdHost. Until then, every app reads as having no
+shortcuts, whatever your app does.
 
 ## The icon on Escape
 
@@ -126,9 +124,9 @@ app's own icon first:
 | **Linux** | The `Icon=` of your `.desktop` entry. The entry is found by `StartupWMClass` equal to the window's application name, then by the file name, then by the `Exec=` program. Ship a PNG in the icon theme as well as an SVG: an SVG is reduced to its outline, a PNG keeps the drawing. |
 | **macOS** | `CFBundleIconFile` in `Info.plist`, or any `.icns` file in `Contents/Resources`. An app whose icon exists only in an asset catalog has no `.icns` and gets no icon from this step. |
 
-When your app ships no usable icon, the host tries [Simple Icons](https://simpleicons.org/)
-and then Material Design Icons by app name. The icon is reduced to 1-bit at 72×40 pixels, so
-a simple shape with large areas reads best.
+Without a usable app icon, the host tries [Simple Icons](https://simpleicons.org/) and then
+Material Design Icons by app name. The icon is reduced to 1-bit at 72×40 pixels, so a simple
+shape with large areas is the most readable.
 
 ## Check the result
 
@@ -143,9 +141,9 @@ Shortcut icons for 'myapp': 24 shortcut(s) harvested -> 20 drawn, 4 because no i
 
 - `harvested` is how many shortcuts the host could read.
 - When it reads none, the host writes `No shortcut icons for 'myapp' (<reason>)` instead.
-  The reason says which step failed, for example *the app exposes no accelerators*, or
-  that the macOS permission is missing. Check that the shortcuts are on menu items, and on
-  macOS that the permission is granted.
+  The reason names the step that failed, for example *the app exposes no accelerators*, or
+  the missing macOS permission. Check that the shortcuts are on menu items, and on macOS that
+  the permission is granted.
 - `drawn` lists each key and the icon it got.
 - `no icon` lists shortcuts that were read but got no icon, with the reason.
   *no icon concept matched the label* means the action list does not know the label yet.
@@ -163,6 +161,6 @@ python tools/shortcut_probe.py --app myapp --json myapp.json
 If a label in your app names a common action and still gets no icon, open an issue on
 [PolyKybdHost](https://github.com/thpoll83/PolyKybdHost/issues) with the `no icon` line.
 New labels are added to the action list in `res/shortcut_hints.yaml`. For an app that
-should look exactly right, a hand-made overlay takes priority over all of this:
+that must look exactly right, a hand-made overlay takes priority over all of this:
 [Create App Overlays](/howto/app-overlays/).
 </Aside>

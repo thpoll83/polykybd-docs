@@ -5,27 +5,26 @@ description: Set keycap brightness by hand, follow the daylight automatically, o
 
 import { Aside } from '@astrojs/starlight/components';
 
-The per-key OLEDs can be dimmed and brightened three different ways. Whichever you use, a
-**manual** change takes priority until automatic mode is back on: you turn it on again, or
-the keyboard reconnects to PolyKybdHost.
+You can set the brightness of the per-key OLEDs by hand, from the daylight, or from an optional
+light sensor.
 
 ## Manual
 
-- **On the keyboard** — the brightness preset keys step the keycap OLEDs up and down.
-- **In PolyKybdHost** — **Settings… → Brightness → Keycap brightness**: pick a level and
+- **On the keyboard**: the brightness preset keys step the keycap OLEDs up and down.
+- **In PolyKybdHost**: **Settings… → Brightness → Keycap brightness**: pick a level and
   click **OK** (host 1.28.9; older hosts: the tray's **Brightness** submenu).
-- **Command line** — `polyctl brightness <0–50>` (50 is full brightness).
+- **Command line**: `polyctl brightness <0–50>` (50 is full brightness).
 
-A manual set switches automatic mode off, so the keyboard keeps exactly the level you picked.
+A manual change switches automatic mode off, so the keyboard keeps the level you picked.
 
 ### Going back to automatic
 
 A manual level stays until you turn automatic mode back on, or until the keyboard
-reconnects to PolyKybdHost (after a reboot, a replug or a host restart): on every connect
-the host sets its brightness mode again. To turn automatic mode back on yourself, choose
-**Automatic** in **Settings… → Brightness → Keycap brightness** and click **OK** (or run
-`polyctl brightness --auto`). Hosts older than 1.28.9 have **Brightness → Back to
-automatic** in the tray menu instead.
+reconnects to PolyKybdHost (after a reboot, a replug or a host restart). On every connect
+the host sets its brightness mode again. To turn automatic mode on yourself, choose
+**Automatic** in **Settings… → Brightness → Keycap brightness** and click **OK**, or run
+`polyctl brightness --auto`. Hosts older than 1.28.9 have **Brightness → Back to
+automatic** in the tray menu.
 
 ![Settings, Brightness section: Keycap brightness with the pictures Automatic, Off, 1%, 50% and 100%, then the Follow daylight, Online location lookup and Online sunlight data switches](../../../assets/software/settings-brightness.png)
 
@@ -35,10 +34,9 @@ automatic source to return to: it puts the keyboard back on its own stored level
 
 ## Adaptive (daylight)
 
-PolyKybdHost can adjust to daylight: with location access enabled it computes the solar
-irradiance for your position and time of day and slowly raises the brightness during the day and
-lowers it in the evening. It is on by default; turn it off with **Settings → Brightness → Follow daylight**. It refreshes roughly every ten
-minutes.
+PolyKybdHost computes the solar irradiance for your location and time of day, and slowly raises
+the brightness during the day and lowers it in the evening. It refreshes about every ten minutes.
+It is on by default; turn it off with **Settings → Brightness → Follow daylight**.
 
 It uses two online lookups, each with its own switch under **Settings → Brightness**:
 
@@ -54,23 +52,22 @@ the [Settings Reference](/software/settings/#brightness).
 
 ![The Pimoroni LTR-559 light and proximity sensor breakout, roughly a fingertip across](../../../assets/using/ltr559-breakout.jpg)
 
-The **Split72** has an expansion port for an optional ambient-light + proximity sensor
+The **Split72** has an expansion port for an optional ambient-light and proximity sensor
 (Pimoroni LTR-559). If one is fitted, the keyboard sets its **own** brightness from the
-measured light level — much faster than the host's daylight estimate (roughly twice a second)
-— and overrides the host's daylight value while automatic mode is on.
+measured light, about twice a second. While automatic mode is on, this overrides the host's
+daylight value.
 
-The same sensor reads **proximity**: reach toward the keyboard and the displays wake before you
-even press a key.
+The sensor also reads **proximity**: when your hand comes near the keyboard, the displays wake
+before you press a key.
 
 <Aside type="note">
-The sensor is entirely optional. It works on whichever half it is soldered
-to, and a keyboard without one simply uses the manual/daylight paths above. It is a Split72-only
-feature (the Split42 has no expansion port).
+The sensor works on whichever half it is soldered to. A keyboard without one uses the manual
+and daylight modes above. The Split42 has no expansion port.
 </Aside>
 
 <Aside type="tip">
-Fitting the sensor is the **very first** assembly step — it does not fit through the plate hole,
-so it can't be added later without taking the keyboard almost completely apart. See the soldering instructions in the
+Fitting the sensor is the **first** assembly step. It does not fit through the plate hole, so
+adding it later means taking the keyboard almost completely apart. See the soldering instructions in the
 [Step-by-Step Build Guide](/assembly/step-by-step/) and the [Parts List](/assembly/parts-list/#ambient-light--proximity-sensor-highly-recommended).
 </Aside>
 

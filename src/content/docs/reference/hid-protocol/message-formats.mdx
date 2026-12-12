@@ -62,7 +62,7 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x17` BOOTLOADER | — | — then the keyboard enters the bootloader |
 | `0x18` DISPLAY_OFF | — | — |
 | `0x19` SET_HANDEDNESS | `[2]` `0` = the USB half is left, else right; `[3]` (v24) [Rev.2 mark](/hardware/old-rev2-boards/) of the USB half: `0` keep, `1` remove, `2` set | — then both halves reboot (`!` if `[3]` > 2) |
-| `0x1A` SAVE_MRU | — | — (writes unsaved settings to EEPROM) |
+| `0x1A` SAVE_MRU | — | — (writes all unsaved settings, the default layer and the recent emoji and language picks to EEPROM) |
 | `0x1C` IDLE_STYLE | `[2]` `0xFF` query, or `0` pulse, `1` jitter, `2` DOOM demo, `3` Eden | `[3]` style |
 | `0x1D` SET_OS | `[2]` `0xFF` query, `0xFE` auto, or OS: `0` unknown, `1` Windows, `2` macOS, `3` Linux, `4` Android, `6` GNOME, `7` KDE; `[3]` bit 0 = pin (manual) | `[3]` active OS, `[4]` `1` if auto |
 | `0x1E` GLYPH_SCRIPT | `[2]` `0xFF` query (or, with a placement op, keep the script), or script `0..0xFE` (any value accepted); since v26 `[3]` placement op: `0` keep, `1` centre, `2` top-left, `3` and up refused | `[3]` script; since v26 `[4]` placement (`0` centre, `1` top-left) |
@@ -77,24 +77,23 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x2F` KEY_ATTENTION | `[2]` `0` start, `1` cancel; start: `[3]` row, `[4]` col (matrix position), `[5]` ripple count (`0` until cancelled), `[6]` period in 100 ms, `23..100` | — (`!` for a key without a display or a value out of range) |
 | `0x31` HOST_TUTORIAL | `[2]` op: `0` INFO; `1` TEXT: `[3]` length of line 1, then line 1, then the length of line 2 and line 2 (ASCII `0x20..0x7E`, both lengths `0` clear the text, at most 59 bytes together); `2` SPOTLIGHT: `[3]` bit 0 on, `[4..13]` key mask, bit = row × columns + col; `3` REVEAL: `[3]` row, `[4]` col; `4` ARM: `[3]` count `0..4`, then `{kind, a, b}` per condition: `1` key (`a` row, `b` col), `2` layer on (`a` layer, `b` `0`), `3` keycode pressed (`a` low byte, `b` high byte); `5` POLL; `6` END | op 0: `[3]` op bitmask, `[4]` most conditions, `[5]` watchdog s, `[6]` text bytes. op 5: `[3]` bit 0 text shown, bit 1 spotlight on, bit 2 armed; `[4]` armed count; `[5]` matched bits (one per condition, kept until the next ARM); `[6]` highest active layer. Other ops: no data (`!` for a value out of range) |
 
-`KEYPRESS` makes the keyboard type into whatever app has focus, so any program that can
-talk raw HID could use it to inject keystrokes. The firmware therefore refuses it unless
-debug mode is on. Debug mode is off at every boot and is switched on with the `DB_TOGG`
-key on the settings layer, which needs a physical key press on the keyboard.
+`KEYPRESS` types into the focused app, so any program with raw HID access could inject
+keystrokes with it. The firmware refuses it unless debug mode is on. Debug mode is off at
+every boot. The `DB_TOGG` key on the settings layer switches it on, which needs a physical
+key press.
 
 #### MacCompose
 
-`SET_UNICODE_MODE` value `6` (v38) is the macOS mode with one difference: while the keyboard
-types the hex digits of a character, it holds F20 instead of Option. The host reads the digits
-between F20 down and F20 up, removes them and types the character, so Unicode input works with
-every macOS input source. The plain macOS mode needs the Unicode Hex Input source.
+`SET_UNICODE_MODE` value `6` (v38) is the macOS mode, but the keyboard holds F20 instead of
+Option while it types the hex digits of a character. The host reads the digits between F20
+down and F20 up, removes them and types the character. This works with every macOS input
+source. The plain macOS mode needs the Unicode Hex Input source.
 
 - The keyboard keeps MacCompose in RAM only. A set with `[3]` zero stores the plain macOS mode,
   so a keyboard used on a Mac without the host types Option + hex digits again.
 - Any other change of the unicode mode ends MacCompose: another `SET_UNICODE_MODE` value or a
   unicode-mode key on the keyboard.
-- A character above U+FFFF is typed as a UTF-16 surrogate pair (8 hex digits), as in the macOS
-  mode.
+- A character above U+FFFF is typed as a UTF-16 surrogate pair (8 hex digits), as in macOS mode.
 - Value `5` is not a mode. The host uses that number for "unknown" and never sends it, and
   the keyboard refuses it.
 - Firmware before v38 refuses value `6`, so the host sends it only from v38.
@@ -175,10 +174,9 @@ These follow QMK's dynamic-keymap protocol: there is no `P`, `[0]` is the comman
 multi-byte values are **big-endian**. The reply is the request echoed back, with read
 data filled in. Commands not listed get no reply.
 
-Since **v39** (firmware 1.13.40) the keyboard also answers the four ids below. The ids and
-their layout are taken from the VIA protocol. A value id or channel the keyboard does not
-know is answered with `[0]` set to `0xFF`. Firmware before
-v39 sends no reply to these four ids.
+Since v39 (firmware 1.13.40) the keyboard also answers the four ids below, with ids and
+layout from the VIA protocol. An unknown value id or channel is answered with `[0]` set to
+`0xFF`. Firmware before v39 does not reply to these ids.
 
 | `[0]` | Command | Request | Reply |
 |---|---|---|---|
@@ -191,8 +189,7 @@ v39 sends no reply to these four ids.
 RGB matrix value ids: `1` brightness (0–255), `2` effect (`0` = off; any other number
 switches the lights on with that effect; a number past the built effects is set to the
 last one, which a following read returns), `3` speed (0–255), `4` colour (`[3]` hue,
-`[4]` saturation). The keyboard keeps these changes until it restarts; it stores none of
-them.
+`[4]` saturation). The changes last until the keyboard restarts and are not stored.
 
 The original QMK keymap commands:
 

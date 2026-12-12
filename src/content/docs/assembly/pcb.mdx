@@ -5,19 +5,18 @@ description: How to order the PolyKybd PCBs — gerber files, BOM, and JLCPCB in
 
 import { Aside } from '@astrojs/starlight/components';
 
-The PolyKybd uses two 4-layer PCBs (left and right), each 1.6mm thick. The PCBs contain a large number of fine-pitch SMD components including the RP2040 microcontroller and 72 FPC sockets, so ordering pre-assembled PCBs is strongly recommended.
+The PolyKybd uses two 4-layer PCBs (left and right), each 1.6mm thick. They have many fine-pitch SMD components, including the RP2040 microcontroller and 36 FPC sockets per board, so order them pre-assembled.
 
 ![Render of the rev3.3 right PCB as the manufacturer delivers it, socket side up: the rows of FPC sockets and hot-swap sockets, the RP2040 and both USB-C connectors](../../../assets/assembly/pcb-render-rev3.3.jpg)
 
-A render of the current rev3.3 right PCB as it comes back from assembly. You choose the solder
-mask colour when you order.
+The current rev3.3 right PCB after assembly. You choose the solder mask colour when you order.
 
-Real boards as they arrive from the manufacturer (rev3.2, left half). One side carries the RP2040, the
-two USB-C connectors and the 72 FPC sockets:
+A rev3.2 left half as it arrives from the manufacturer. One side has the RP2040, the
+two USB-C connectors and the 36 FPC sockets:
 
 ![Bare left PCB, showing the RP2040, USB-C connectors and the rows of FPC sockets](../../../assets/assembly/pcb-bare-sockets.jpg)
 
-The other side carries the switch footprints and the RGB LEDs:
+The other side has the switch footprints and the RGB LEDs:
 
 ![The same board reversed, showing switch footprints and RGB LEDs](../../../assets/assembly/pcb-bare-switches.jpg)
 
@@ -32,14 +31,14 @@ The latest gerber files, BOM, and pick & place files are in the [PolyKybd hardwa
 
 ## Aluminum plates
 
-The key plates are also ordered as PCBs — specify 1.2mm aluminum when ordering:
+Order the key plates as PCBs too, in 1.2mm aluminum:
 
 | File | Description |
 |---|---|
 | `poly_kybd/Gerber/Plate/gerber-left-side-v3-17.11.2023.zip` | Left aluminum plate |
 | `poly_kybd/Gerber/Plate/gerber-right-side-v3-17.11.2023.zip` | Right aluminum plate |
 
-The two plates are mirrored — one per half. Each switch cutout is square; the larger opening takes
+The two plates are mirrored, one per half. Each switch cutout is square. The larger opening takes
 the expansion slot part:
 
 ![Aluminum plate for one half, with the square switch cutouts and the larger expansion-slot opening](../../../assets/assembly/plate-a.jpg)
@@ -48,20 +47,20 @@ the expansion slot part:
 
 ## Ordering from JLCPCB
 
-JLCPCB is one convenient option that supports both PCB assembly and aluminum PCB orders.
+JLCPCB is one option that does both PCB assembly and aluminum PCBs.
 
 1. Upload the gerber ZIP for the PCB
 2. Select 4-layer, 1.6mm thickness
 3. Enable PCB Assembly and upload the BOM and CPL (pick & place) files from the Gerber folder
-4. If the manufacturer offers a parts orientation verification step, use it — part orientation in KiCad may differ from the manufacturer's default
+4. If the manufacturer offers a part orientation check, use it. Part orientation in KiCad may differ from the manufacturer's default
 
 <Aside type="caution">
-If you modify the PCB in KiCad and re-export gerbers, double-check that the hot-swap sockets are on the **back** side. The KiCad footprint places them on the front by default, which is incorrect for manufacturing.
+If you modify the PCB in KiCad and re-export gerbers, double-check that the hot-swap sockets are on the **back** side. The key switch footprints, which include the sockets, are on the front layer (`F.Cu`) of the board file, so every pick-and-place (CPL) export lists all 36 sockets as `top`. Change them to `bottom` before you order.
 </Aside>
 
 ## KiCad source files
 
-The full KiCad 9 projects are in the repo if you want to make your own modifications:
+The full KiCad 9 projects are in the repo:
 
 - `poly_kybd/poly_kybd_split72_right.kicad_pro` — Right PCB
 - `poly_kybd/poly_kybd_split72_left.kicad_pro` — Left PCB

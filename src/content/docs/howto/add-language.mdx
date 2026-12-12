@@ -6,17 +6,15 @@ description: Step-by-step guide to adding a new xx-YY keyboard-language layout t
 import { Aside, Steps } from '@astrojs/starlight/components';
 import AiSkill from '../../../components/AiSkill.astro';
 
-This HowTo describes how to add a new **keyboard-language layout** — a new `xx-YY` entry
-in the on-screen language picker (see [Languages & Unicode Input](/using/languages/) for
-the user-facing side).
+This HowTo adds a new **keyboard-language layout**, a new `xx-YY` entry in the on-screen
+language picker. The user side is described in [Languages & Unicode Input](/using/languages/).
 
-The key idea: **PolyKybd only relabels the keycaps; the host OS generates the characters.**
-So a layout is really three things — a per-key codepoint map drawn on the OLEDs, a font that
-can render those codepoints, and a host hint that switches the OS input source. The firmware
-never composes characters and needs no input-method engine.
+**PolyKybd only relabels the keycaps; the host OS generates the characters.** A layout is a
+per-key codepoint map drawn on the OLEDs, a font that can render those codepoints, and a host
+hint that switches the OS input source. The firmware never composes characters.
 
-You edit a spreadsheet, run a few code generators and check the result in a preview tool. The
-full decision table and every implemented locale are in the firmware repo at
+You edit a spreadsheet, run code generators and check the result in a preview tool. The full
+decision table and every implemented locale are in the firmware repo at
 `keyboards/polykybd/docs/lang/future-languages.md`.
 
 All paths below are relative to `keyboards/polykybd/` in the
@@ -35,7 +33,7 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
 
 <Steps>
 
-1. **Classify the layout.** This decides how much work it is:
+1. **Classify the layout.** The kind decides the amount of work:
 
    | Kind | When | Work |
    |---|---|---|
@@ -44,39 +42,38 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
    | **Clone + override** | A base layout plus a few extra AltGr letters (Welsh, Irish) | Clone, then override those few keys |
    | **New mapping** | A different keymap or new script (Sami, Pashto) | Transcribe from xkb; maybe a new font |
 
-   General rule: **identical keymap → fold; different keymap → its own column.**
+   **Identical keymap → fold; different keymap → its own column.**
 
-2. **Get the layout data from an authoritative source.** xkb is the reference
-   (`/usr/share/X11/xkb/symbols/<file>`). Its level-3 (AltGr) legends match Linux **and**
-   Windows exactly; macOS Option differs, and the firmware carries one legend set, so treat
-   AltGr as Linux/Windows-canonical. The HID protocol carries a **fixed 2+2-char code**, so an
+2. **Get the layout data from xkb**, the reference (`/usr/share/X11/xkb/symbols/<file>`). Its
+   level-3 (AltGr) legends match Linux **and** Windows exactly. macOS Option differs, but the
+   firmware has one legend set, so use the Linux/Windows AltGr legends. The HID protocol has a
+   **fixed 2+2-char code**, so an
    ISO-639-2/3 language needs a 2-char **pseudo-code** stored verbatim (Hawaiian `hw`,
    Sorani `ku-IQ`).
 
-3. **Add the per-key column.** The language layouts are stored in a spreadsheet,
-   `lang/lang_lut.xlsx` — open it in LibreOffice Calc (or Excel) to see how the existing
-   languages are laid out, one colour-coded column group per language, one row per key. You add
-   your language as a new column of per-key codepoints, either by hand for a small clone/override
-   or by extending one of the `lang/_gen_*_cols.py` helper scripts (model it on the existing ones)
-   that emit the column and patch the sheet for you.
+3. **Add the per-key column.** The layouts are in the spreadsheet `lang/lang_lut.xlsx`, with
+   one colour-coded column group per language and one row per key. Open it in LibreOffice Calc
+   (or Excel). Add your language as a new column of per-key codepoints: by hand for a small
+   clone/override, or by extending one of the `lang/_gen_*_cols.py` helper scripts, which emit
+   the column and patch the sheet.
 
    ![lang_lut.xlsx open in LibreOffice Calc — colour-coded column groups, one per language, with a row per physical key](../../../assets/howto/lang-lut-spreadsheet.png)
 
    <Aside type="caution">
-   Don't just *Save As* over `lang_lut.xlsx` from openpyxl — it drops the cached formula values
-   the code generator reads and corrupts **every** existing language without any warning. Edit it in a
-   spreadsheet program, or make only targeted changes with the helper scripts, and always regenerate
-   from a clean committed base.
+   Do not *Save As* over `lang_lut.xlsx` from openpyxl. It drops the cached formula values that
+   the code generator reads, and corrupts **every** existing language without a warning. Edit it
+   in a spreadsheet program, or make only targeted changes with the helper scripts, and always
+   regenerate from a clean committed base.
    </Aside>
 
-4. **Handle fonts, if needed.** Latin-1, Latin Extended-A/B are already present, so most
-   European languages need **zero** new font work. A new script (Cherokee, Ethiopic) needs a
-   Noto source font added to the font pipeline and a new category — see
+4. **Handle fonts, if needed.** Latin-1 and Latin Extended-A/B are already present, so most
+   European languages need **no** font work. A new script (Cherokee, Ethiopic) needs a Noto
+   source font in the font pipeline and a new category. See
    [Display Graphics & Fonts](/development/display-graphics/) and the
    [Font Packs](/firmware/font-packs/) page.
 
 5. **Regenerate the code-generated files.** The spreadsheet feeds several files through `cog`.
-   Run them all (or the language is only partly set up and "not selectable"):
+   Regenerate all of them; otherwise the language is only partly set up and "not selectable":
 
    ```sh
    cd keyboards/polykybd
@@ -90,15 +87,15 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
    bash fonts/gen-lang-fonts.sh    # appends the new flag to flag_fonts.h
    ```
 
-7. **Update the host.** In PolyKybdHost, the country→region map
+7. **Update the host.** The PolyKybdHost country→region map
    (`polyhost/services/lang_regions.py`) already covers every standard ISO country, so most
-   languages need no edit. Add a fold entry only for a country with no native xkb layout. A new
-   **pseudo-code** (non-ISO-639-1 language) must be appended to the frozen index table
-   `iso_lang_country.py` — which is **byte-identical across three repos** (firmware, host, test
-   rig), so copy it to all three and verify with `cmp`.
+   languages need no edit. Add a fold entry only for a country with no native xkb layout. Append
+   a new **pseudo-code** (non-ISO-639-1 language) to the frozen index table
+   `iso_lang_country.py`. It is **byte-identical in three repos** (firmware, host, test rig), so
+   copy it to all three and verify with `cmp`.
 
-8. **Verify the keycaps without hardware.** Use the preview tool — it reproduces the firmware
-   draw exactly, including the baseline shift, and flags clipped glyphs and overlaps:
+8. **Verify the keycaps without hardware.** The preview tool draws exactly like the firmware,
+   including the baseline shift, and flags clipped glyphs and overlaps:
 
    ```sh
    cd PolyKybdHost/tools
@@ -108,25 +105,24 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
    ```
 
 9. **Build and commit.** Compile both variants (`split72` and `split42` share one keymap, so a
-   language is added to both at once) and commit the firmware, host, and test-rig changes on their
-   respective branches. Document the addition in `docs/lang/future-languages.md`.
+   language is added to both at once). Commit the firmware, host and test-rig changes on their
+   branches, and document the addition in `docs/lang/future-languages.md`.
 
 </Steps>
 
 ## Common problems
 
-- A key with a `NULL` base legend falls back to en-US **entirely** for that key — its Shift/AltGr
-  preview is never shown. Any key carrying a preview must also set a base.
+- A key with a `NULL` base legend falls back to en-US **entirely**, and its Shift/AltGr preview
+  is never shown. Any key with a preview must also set a base.
 - AltGr descenders (ŷ ą ę, µ, ¶) can clip the bottom of the 40 px panel. Prefer a per-glyph
-  nudge over lowering a whole category. Always measure with `oled_preview --overshoot`.
-- Re-cog **all** the generated files, and keep the frozen `iso_lang_country.py` identical in all
-  three repos.
+  offset over lowering a whole category. Always measure with `oled_preview --overshoot`.
+- Regenerate **all** generated files (step 5), and keep the frozen `iso_lang_country.py`
+  identical in all three repos (step 7).
 
 See [Contributing](/development/contributing/) for how to open the pull requests.
 
 <AiSkill name="add-polykybd-language">
-The **`add-polykybd-language`** skill runs all of these steps for you
-— classify the layout, build the key column from xkb, handle fonts and glyphs, re-cog every
-generated file, update the host folds and frozen index table, then verify the keycaps with the
-preview tool.
+The **`add-polykybd-language`** skill runs all of these steps: it classifies the layout, builds
+the key column from xkb, handles fonts and glyphs, regenerates every generated file, updates the
+host folds and the frozen index table, and verifies the keycaps with the preview tool.
 </AiSkill>

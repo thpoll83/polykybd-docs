@@ -27,34 +27,30 @@ options, and [Step by Step](/assembly/step-by-step/#cirque-trackpad) explains ho
 | **Right click** | Tap in the **top-right** corner, around 1–2 o'clock | Right button |
 | **Scroll** | Start in the **top-left** wedge around 10–11 o'clock, then circle | Wheel, as long as you keep circling |
 
-Scrolling is a **rotary dial**: once started, turning clockwise scrolls down and anticlockwise
-scrolls up, for as many turns as you like. You can also start a dial anywhere on the **outer
-ring** near the pad's edge — the top-left wedge exists because the ring is narrow on the axes and
-a wedge is easier to hit.
+Scrolling is a **rotary dial**: once started, clockwise scrolls down and anticlockwise scrolls
+up, for as many turns as you like. You can also start a dial anywhere on the **outer ring** near
+the pad's edge. The ring is narrow, so the top-left wedge is easier to hit.
 
 ## The pad on the status OLED
 
-While your thumb is on the pad, the right half's **128×64 status OLED** switches to a pad view: a
-circle with your finger's position in it, a dotted ring marking where a dial can start, and
-markers on the two corner zones. It goes back to the normal status display a moment after you
-lift your thumb.
+While your thumb is on the pad, the right half's **128×64 status OLED** shows a pad view. It goes
+back to the normal status display a moment after you lift your thumb.
 
 ![The split72 status OLED showing the trackpad view: a solid circle for the pad rim, a dotted ring inside it marking where a dial can start, a dashed marker outside the rim at the top left for the dial-start wedge, a solid marker at the top right for the right-click corner, a round dot below and left of centre for the finger, and the raw pad coordinates 250 and 640 in the bottom corners](../../../assets/using/trackpad-oled-pad-view.png)
 
-Reading it: the **solid outer circle** is the pad and the **dotted ring** is how far out a dial has
-to start. The **solid marker** at the top right is the right-click corner; the **broken marker** at
-the top left is the dial-start wedge, broken to match the dotted ring. So a broken mark means dial
-and a solid one means right click. The dot is your finger, and it grows for the moment a tap
-registers. The two numbers in the bottom corners are the raw pad coordinates, useful when a
-gesture does not work as expected.
+- The **solid outer circle** is the pad. The **dotted ring** shows how far out a dial has to start.
+- The **solid marker** at the top right is the right-click corner. The **broken marker** at the
+  top left is the dial-start wedge.
+- The dot is your finger. It grows for a moment when a tap registers.
+- The two numbers in the bottom corners are the raw pad coordinates. They help when a gesture
+  does not work as expected.
 
-That view is the fastest way to learn the zones — put your thumb down, watch where the dot is,
-and you no longer need to remember where the right-click corner and dial ring are.
+Use this view to learn where the zones are.
 
 ## Tracking behaviour
 
 The firmware filters out jitter and stray jumps. Slow tracking stays steady, and a fast movement
 still crosses the screen.
 
-A tap has to be a real press. Resting contact and hover are ignored, so the pad will not click
-because your thumb happens to be lying on it.
+A tap has to be a real press. Resting contact and hover are ignored, so a thumb resting on the
+pad does not click.

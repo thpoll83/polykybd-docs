@@ -1,12 +1,12 @@
 ---
 title: Edit the Keymap
-description: The two routes to changing what the PolyKybd keys do — the host layout editor or firmware source.
+description: The two routes to changing what the PolyKybd keys do, the host layout editor or firmware source.
 ---
 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-This HowTo changes **what the keys do**. There are two routes — pick by how permanent the change is
-and how much it changes:
+This HowTo changes **what the keys do**. Choose a route by how permanent and how large the
+change is:
 
 | Route | Best for | Recompile? | Survives a reflash? |
 |---|---|---|---|
@@ -23,11 +23,10 @@ parse the firmware's custom keycodes. Use one of the two routes below.
 
 ## Route 1 — PolyKybdHost Layout Editor (runtime)
 
-The fastest route. Right-click the PolyKybdHost tray icon → **Configure Keymap**, click a key, pick a
-keycode, and it's written to the keyboard over HID immediately — no recompile. It writes a single
-key at a time (`ID_DYNAMIC_KEYMAP_SET_KEYCODE`) and the change persists across power cycles.
-
-Full walkthrough and limitations: [Keymap Editor](/using/keymap-editor/).
+Right-click the PolyKybdHost tray icon → **Configure Keymap**, click a key and pick a keycode.
+It is written to the keyboard over HID at once, one key at a time
+(`ID_DYNAMIC_KEYMAP_SET_KEYCODE`), and kept across power cycles. Full walkthrough and
+limitations: [Keymap Editor](/using/keymap-editor/).
 
 <Aside type="note">
 \* The Layout Editor writes to the keyboard's **EEPROM**, which is separate from the firmware
@@ -37,12 +36,13 @@ firmware update changes the EEPROM layout or you clear the EEPROM.
 
 ## Route 2 — QMK firmware source
 
-Editing the firmware does **much more than remap keys**: new layers, encoder behaviour and any
-custom QMK logic. Macros, combos and tap dances (16 of each) need no firmware change: set them in
-the [Keymap Editor](/using/keymap-editor/#combos-and-tap-dance). It also makes your change the compiled default, so it is on a
-fresh board and is what you share or submit to the main project.
+The firmware source can do **more than remap keys**: new layers, encoder behaviour and any
+custom QMK logic. Macros, combos and tap dances (16 of each) need no firmware change; set them in
+the [Keymap Editor](/using/keymap-editor/#combos-and-tap-dance). A source change also becomes
+the compiled default, so it is on a fresh board and is what you share or submit to the main
+project.
 
-The keymap *data* — the `keymaps[]` array, `g_led_config`, and `encoder_map[]` — is stored per variant:
+The keymap *data* (the `keymaps[]` array, `g_led_config` and `encoder_map[]`) is stored per variant:
 
 ```
 keyboards/polykybd/split72/keymaps/default/keymap.c
@@ -74,10 +74,9 @@ The shared keymap *logic* (rendering, HID handling, the QMK callbacks) is in
        Editor. QMK's keycode reference is at [docs.qmk.fm/keycodes](https://docs.qmk.fm/keycodes).
      </TabItem>
      <TabItem label="Macro / custom">
-       Macros, combos and tap dances need no firmware change: set them in the Keymap Editor's
-       Macros, Combos and Tap Dance tabs. Combos and tap dances come only from those tabs (16 of
-       each); the firmware ignores `key_combos[]` and `tap_dance_actions[]` in `keymap.c`. For
-       more than 16 macros, or other custom behaviour, implement it via the QMK callbacks and
+       Set macros, combos and tap dances in the Keymap Editor's Macros, Combos and Tap Dance
+       tabs. Combos and tap dances come only from those tabs; the firmware ignores `key_combos[]` and `tap_dance_actions[]` in `keymap.c`. For
+       more than 16 macros, or other custom behaviour, implement it with the QMK callbacks and
        reference it from `keymaps[]`. See [Firmware Development](/development/firmware/).
      </TabItem>
    </Tabs>
@@ -90,7 +89,7 @@ The shared keymap *logic* (rendering, HID handling, the QMK callbacks) is in
 
 </Steps>
 
-A keymap change appears on the per-key displays automatically — the firmware re-derives every legend
-from the active layer.
+A keymap change appears on the per-key displays automatically, because the firmware draws every
+legend from the active layer.
 
 See [Contributing](/development/contributing/) if you want to submit a keymap change to the main project.

@@ -5,21 +5,16 @@ description: The anonymous once-a-day report PolyKybdHost sends, exactly what it
 
 import { Aside } from '@astrojs/starlight/components';
 
-PolyKybdHost sends a **small anonymous report once a day**. It exists so we can see
-which host and firmware versions people are actually running, and whether updates and
-firmware flashes are working — things that are otherwise invisible to us unless
-someone contacts us to report a problem.
+PolyKybdHost sends a **small anonymous report once a day**. It shows us which host and
+firmware versions people run, and whether updates and firmware flashes work.
 
-It is **on by default** and you can turn it off in one click.
-
-There is no popup asking you to decide. We announce it in the release notes instead,
-so you read it when you download rather than being interrupted afterwards — and
-PolyKybdHost writes a line into its log on every start saying whether reporting is on.
+It is **on by default**, and you can [turn it off](#turning-it-off) in one click. There
+is no popup: it is announced in the release notes, and PolyKybdHost writes a line into
+its log on every start that says whether reporting is on.
 
 ## See exactly what would be sent
 
-You can check this yourself. This command prints the real report from your own
-machine, without sending anything:
+This command prints the real report from your machine, without sending anything:
 
 ```bash
 polyctl telemetry preview
@@ -44,40 +39,38 @@ connection, then **discards your IP address**.
 
 PolyKybdHost can see all of the following while it runs. **None of it is collected:**
 
-- **Window titles and application names.** The app reads these constantly to pick the
-  right keycap overlays. They never leave your machine.
-- **Anything you type.** No keystrokes, ever.
-- **Your location.** The adaptive-brightness feature may look up an approximate
-  location for sunrise/sunset; that is never included, and neither is anything from
-  your device's location services. The only geographic information in the report is
-  the **two-letter country code** the server derives from your connection (see
-  above) — the same information any website you visit can detect.
+- **Window titles and application names.** The app reads these to pick the keycap
+  overlays. They never leave your machine.
+- **Anything you type.** No keystrokes.
+- **Your location.** Neither the approximate location that adaptive brightness may look
+  up nor anything from your device's location services is included. The only geographic
+  information is the two-letter country code the server derives from your connection,
+  which any website you visit can also detect.
 - Your user name, computer name, or MAC address.
 - The keyboard's hardware IDs themselves. Only their hashes are sent.
 - File paths, overlay images, or your keymap.
 
 <Aside type="note">
-  This is enforced in the code, not just by policy: the report is built from a fixed
-  list of fields, and the test suite fails if that list ever changes by accident.
+  The code enforces this: the report is built from a fixed list of fields, and the test
+  suite fails if that list changes by accident.
 </Aside>
 
 <Aside type="note" title="The Linux session and desktop are mapped to fixed values before they are sent">
   Those two values come from `XDG_SESSION_TYPE` and `XDG_CURRENT_DESKTOP`, which are
-  **free text on your machine** — a custom session can set them to anything, and some
-  distributions prefix their own name. PolyKybdHost maps them against a fixed list
-  *before* building the report, and anything it does not recognise is sent as `other`,
-  so the raw text never leaves your computer. `polyctl telemetry preview` shows you
-  exactly which value your system is mapped to.
+  free text on your machine. PolyKybdHost maps them to a fixed list before it builds the
+  report, and sends anything it does not recognise as `other`, so the raw text never
+  leaves your computer. `polyctl telemetry preview` shows the value your system is
+  mapped to.
 </Aside>
 
 ## The random ID
 
 The ID is a random number created on your machine the first time PolyKybdHost runs.
-It is **not** derived from your hardware, network card, or anything else about you —
-it is used only to prevent one computer being counted five times in a day.
+It is **not** derived from your hardware, network card or anything else about you. It
+only prevents one computer from being counted more than once a day.
 
 You can see it with `polyctl telemetry status`. To appear as a new installation, delete
-the `telemetry_install_id` line from `settings.yaml` — a fresh one is generated on the
+the `telemetry_install_id` line from `settings.yaml`; a new one is generated on the
 next start. The file is here:
 
 | OS | Path |
@@ -112,8 +105,7 @@ polyctl hwid
 
 <Aside type="caution" title="A small number of users limits anonymity">
   While only a small number of PolyKybd keyboards exist, "anonymous" means the report
-  carries nothing that identifies you — not that it is hidden among thousands of other reports.
-  We state this clearly.
+  contains nothing that identifies you, not that it is hidden among thousands of other reports.
 </Aside>
 
 ## Turning it off
@@ -123,19 +115,18 @@ Either of these is enough:
 - **Settings dialog:** *Settings → Privacy and diagnostics → Send usage report*, switch it off.
 - **Command line:** `polyctl telemetry disable`
 
-There is nothing else to clean up: switching it off stops the next report, and no
-report is ever queued or stored elsewhere.
+Nothing else needs cleaning up: no report is queued or stored elsewhere.
 
 ## Other things worth knowing
 
-- **A failed send is discarded.** If you are offline or our server is down,
-  nothing is retried aggressively and nothing is ever shown to you as an error. It
-  cannot slow the app down or interfere with your keyboard.
+- **A failed send is discarded.** If you are offline or our server is down, nothing is
+  retried aggressively and no error is shown. It cannot slow the app down or affect
+  your keyboard.
 - **One report per install, not per window.** In the usual
   [daemon setup](/software/architecture/) the background daemon sends the report, so
   restarting the tray app does not produce extra reports.
-- **You can send it to a different server.** *Settings → Privacy and diagnostics → Report address* (`telemetry_endpoint`)
-  is the address the report goes to, for running your own collector. An empty address sends
+- **You can send it to a different server.** Set *Settings → Privacy and diagnostics →
+  Report address* (`telemetry_endpoint`) to your own collector. An empty address sends
   nothing.
 
 ## Related commands
