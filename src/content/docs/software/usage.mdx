@@ -5,7 +5,7 @@ description: How to use the PolyKybdHost tray application — the menu, settings
 
 import { Aside } from '@astrojs/starlight/components';
 
-Once PolyKybdHost is running, it runs in your system tray (Windows) or menu bar (macOS). A small PolyKybd icon indicates it is active and connected. The tray app is a client of the background daemon that owns the keyboard — see [Daemon & Client Model](/software/architecture/).
+PolyKybdHost runs in your system tray (Windows) or menu bar (macOS). A small PolyKybd icon shows that it is active and connected. The tray app is a client of the background daemon that owns the keyboard. See [Daemon & Client Model](/software/architecture/).
 
 ## System tray menu
 
@@ -24,25 +24,24 @@ in [Settings → Keyboard](/software/settings/#keyboard).
 | **Pause** | Stop communicating with the keyboard. The keys still type, but the overlays stop updating. Reads **Resume** while paused. |
 | **Language** | Pick the keyboard's layout language, grouped by region. |
 | **AI Agents** | The [agent keys](/using/ai-agents/): show them on the number row, the list of agents (click one to bring its window forward), **Set Up Hooks…** (opens [Integrations](#integrations) at **AI agents**), **Pair a Forwarder…** and **Connect Cloud Sessions…**. Needs PolyKybdHost 1.22.4. |
-| **Configure Keymap** | Remap keys without reflashing — see [Keymap Editor](/using/keymap-editor/). |
-| **Tutorials…** | Step-by-step guides that ring the keys to press — see [Tutorials](/using/tutorials/). |
+| **Configure Keymap** | Remap keys without reflashing. See [Keymap Editor](/using/keymap-editor/). |
+| **Tutorials…** | Step-by-step guides that ring the keys to press. See [Tutorials](/using/tutorials/). |
 | **Updates** | Host app, keyboard firmware, keyboard fonts, and [WinCompose](/setup/wincompose/) (Windows). On Linux also **Allow access to the keyboard (udev rule)…**. |
 | **Maintenance** | Fix left/right sides, reset overlays or the keymap, flash a firmware file, enter the bootloader, read the keyboard's crash record, open the config folder. See [below](#maintenance). |
 | **Integrations…** | Installs the PolyKybd parts for other programs: agent hooks, the terminal title line, editor plugins and the browser extension. See [below](#integrations). Needs PolyKybdHost 1.25.0. |
 | **Settings** | Interface language, theme, the keycap brightness and daylight brightness, daemon mode, and in the **Keyboard** section the settings stored on the keyboard: idle display, keycap script and size, tap-hold timing. The [Settings Reference](/software/settings/) explains each one a user may want to change. |
-| **Help & About** | About, the log viewer, and — when something goes wrong — **Report a Problem…** and **Collect logs…** (see [Reporting a Problem](/software/reporting-problems/)). From host 1.28.9 the About window has a **Basics** section that explains the words PolyKybd uses (legend, keyboard language, layer, overlay, font pack, firmware, forwarder), each with a picture. |
+| **Help & About** | About, the log viewer, **Report a Problem…** and **Collect logs…** (see [Reporting a Problem](/software/reporting-problems/)). From host 1.28.9 the About window has a **Basics** section that explains the words PolyKybd uses (legend, keyboard language, layer, overlay, font pack, firmware, forwarder), each with a picture. |
 | **Quit & stop background daemon** | Closes the tray app and stops the background daemon, which releases the keyboard. When daemon mode is off, the entry is a plain **Quit**. To close only the tray app and keep the keyboard connected, use **Maintenance → Only quit GUI**. |
 
 Two entries only appear when they apply: **Install WinCompose…** while
 [WinCompose](/setup/wincompose/) is not running, and a **Firmware newer than this
-app** warning if the keyboard is running firmware this version of PolyKybdHost doesn't
-fully know yet (click it to choose how to handle that).
+app** warning when the keyboard's firmware is newer than this PolyKybdHost knows (click
+it to choose how to handle that).
 
 <Aside type="note">
   This is the menu on the machine the keyboard is plugged into. PolyKybdHost running as
   a [forwarder](/using/multi-machine/#the-forwarders-tray-menu) on another computer has
-  its own, shorter menu of the same shape — and a different tray icon, so the two are
-  distinguishable when both run on one desktop.
+  a shorter menu of the same shape and a different tray icon.
 </Aside>
 
 <Aside type="tip">
@@ -54,8 +53,8 @@ bundles named in its tooltip. See [Font Packs](/firmware/font-packs/).
 ### Integrations
 
 **Integrations…** opens one window for everything PolyKybdHost installs into other
-programs, so that the keyboard can follow them. It has the layout of the Settings window: the
-categories on the left, one page per category on the right. Needs PolyKybdHost 1.25.0.
+programs so that the keyboard can follow them. Like the Settings window, it has the
+categories on the left and one page per category on the right. Needs PolyKybdHost 1.25.0.
 
 | Category | What it installs |
 | --- | --- |
@@ -85,10 +84,10 @@ here changes files on this computer only, so it works without the keyboard conne
 
 ### Developer mode
 
-Diagnostic and advanced tools (overlay resets, font-pack inspection, staged
-firmware, keymap dumps) are in a separate **Developer** submenu that is hidden by
-default. Turn it on in **Settings → General → Developer mode** (then restart the app), or start
-with `--dev` for one session.
+Diagnostic and advanced tools are in a **Developer** submenu that is hidden by default.
+Turn it on in **Settings → General → Developer mode** (then restart the app), or start
+with `--dev` for one session. Switching it on only adds this submenu; nothing else in the
+menu moves.
 
 ![The Developer submenu: Change System Input Language, Inspect Font Packs, Mock Keyboard, Refresh unicode input mode, Save MRU cache now, then Overlays, Idle, Keymap, Font Pack and Firmware submenus, and Run command file](../../../assets/software/tray-developer-submenu.png)
 
@@ -104,11 +103,8 @@ Beyond what the screenshot shows:
   status, sync, re-flash or wipe the bundles, and stage a firmware file without applying it
   (then apply it later).
 
-Switching it on **only adds** the Developer submenu. Nothing else in the menu moves.
-
 <Aside type="note">
-The screenshots are rendered from the app. Your desktop draws its own menu style.
-The screenshot shows the menu without a background daemon. When a daemon owns the keyboard,
+Your desktop draws its own menu style. The screenshot shows the menu without a background daemon. When a daemon owns the keyboard,
 which is the default, the last entry is "Quit & stop background daemon" instead of "Quit".
 </Aside>
 
@@ -132,7 +128,7 @@ Brazilian translation. Chinese follows the script your system uses, so Taiwan an
 Kong get Traditional Chinese.
 
 To pick a language yourself, open **Settings → General → Language**. Each language is listed
-in its own name, so you can find yours even after picking one you cannot read.
+in its own name.
 **Automatic** goes back to following the system and shows which language that resolves
 to. A change asks to restart the tray app. The keyboard stays connected, or reconnects
 within a few seconds when the app runs without the daemon.
@@ -156,22 +152,21 @@ Some text stays English on purpose:
 
 ## What the app controls
 
-The tray app is the front-end for the keyboard's live features — each has its own page under
+The tray app controls the keyboard's live features. Each has its own page under
 **Using the Keyboard**:
 
-- [Context-Aware Overlays](/using/overlays/) — the keycaps follow your active window automatically.
-- [Display Brightness](/using/brightness/) — a level or Automatic, and adaptive daylight, in **Settings → Brightness**, or the optional light sensor.
-- [Languages & Unicode Input](/using/languages/) — the OS unicode mode selected on the keyboard is synced here, and settable from the Settings dialog.
-- [Glyph Scripts](/using/glyph-scripts/) — change the style of the legends from the **Keycap Script** submenu.
+- [Context-Aware Overlays](/using/overlays/): the keycaps follow your active window.
+- [Display Brightness](/using/brightness/): a level or Automatic, and adaptive daylight, in **Settings → Brightness**, or the optional light sensor.
+- [Languages & Unicode Input](/using/languages/): the OS unicode mode is synced to the keyboard, and you can set it in the Settings dialog.
+- [Glyph Scripts](/using/glyph-scripts/): change the style of the legends from the **Keycap Script** submenu.
 
-The app also sends an anonymous once-a-day usage report, which you are told about on first
-run and can switch off under **Settings → Privacy and diagnostics** — see
-[Usage Data & Privacy](/software/telemetry/) for exactly what it contains.
+The app also sends an anonymous once-a-day usage report, which you can switch off under
+**Settings → Privacy and diagnostics**. See [Usage Data & Privacy](/software/telemetry/)
+for what it contains.
 
 ## Firmware updates
 
-You can flash new firmware from the tray. **Updates → Check for keyboard firmware
-update…** fetches the latest release, and **Maintenance → Flash firmware file
+**Updates → Check for keyboard firmware update…** fetches the latest release, and **Maintenance → Flash firmware file
 (.bin)…** takes a `.bin` you already have. From PolyKybdHost 1.17.18 the check also
 works when the keyboard does not report its version. Flashing works even when the
 keyboard's protocol does not match this app. From the command line, use
@@ -180,14 +175,13 @@ keyboard's protocol does not match this app. From the command line, use
 
 ## Installing WinCompose (Windows)
 
-[WinCompose](/setup/wincompose/) is what lets the keyboard type arbitrary unicode
-on Windows — emoji, accents and the language layers all go through it. When it is not
-running, the tray menu offers **Install WinCompose…**: it downloads PolyKybd's build
+[WinCompose](/setup/wincompose/) lets the keyboard type any Unicode character on
+Windows: emoji, accents and the language layers all use it. While it is not running,
+the tray menu on Windows shows **Install WinCompose…**. It downloads PolyKybd's build
 from GitHub and starts the installer (Windows asks you to confirm the elevation).
 
-The entry appears only on Windows, and only while WinCompose is not running — it
-disappears by itself once WinCompose is running, and the keyboard switches to compose mode
-immediately, without reconnecting the keyboard. `polyctl unicode-mode` does the same from the command line.
+Once WinCompose runs, the entry disappears and the keyboard switches to compose mode at
+once, without a reconnect. `polyctl unicode-mode` does the same from the command line.
 
 ## Debug logging
 
@@ -207,12 +201,11 @@ two settings decide them separately:
   your computer. Applies after a restart.
 - **Settings → General → Developer mode**: the developer tools, without the extra logging.
 
-The Log Viewer (tray menu → **Help & About → Log file…**) shows the same output in a GUI window. When running with the daemon, its activity appears under the **Daemon Log** tab.
+The Log Viewer (**Help & About → Log file…**) shows the same output in a window. With the daemon, its activity is under the **Daemon Log** tab.
 
-To send those logs to someone — or to file a bug with them attached — use **Help & About
-→ Report a Problem…** or **Collect logs…** instead of searching for the files. Both are
-described in [Reporting a Problem](/software/reporting-problems/), along with the
-`polyctl logs` equivalents that work even when the app will not start.
+To send the logs to someone or attach them to a bug report, use **Help & About →
+Report a Problem…** or **Collect logs…**. See [Reporting a Problem](/software/reporting-problems/),
+which also describes `polyctl logs` for when the app will not start.
 
 <Aside>
 If the keyboard is not detected, check that the udev rule is installed on Linux (see [Installation](/setup/installation/)), or that the device is not claimed by another HID consumer.

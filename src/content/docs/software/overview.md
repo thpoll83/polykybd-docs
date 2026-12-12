@@ -5,16 +5,16 @@ description: Overview of the PolyKybdHost application that drives the per-key di
 
 **PolyKybdHost** is the Python application that runs on your computer and controls the PolyKybd's per-key displays.
 
-Without PolyKybdHost, the keyboard works as a standard QMK keyboard — all keys function normally, but the displays show only the static labels from the firmware. With PolyKybdHost running, the displays update dynamically based on context.
+Without PolyKybdHost, the keyboard works as a standard QMK keyboard, and the displays show only the static labels from the firmware. With PolyKybdHost running, the displays change with the active app.
 
 ## What it does
 
-- Tracks the active window on your computer and switches key overlays automatically when you change apps
+- Tracks the active window and switches key overlays when you change apps
 - Pushes keymap and display updates to the keyboard over USB HID
 - Manages language/unicode mode and display brightness
 - Provides a keymap editor for remapping keys without recompiling firmware
 - Flashes new firmware to the keyboard over HID
-- Supports multi-machine setups — one keyboard, multiple computers
+- Supports multi-machine setups: one keyboard, several computers
 
 ## Daemon and client model
 
@@ -22,9 +22,9 @@ A background daemon owns the keyboard connection. The tray app and the [`polyctl
 
 ## Operating modes
 
-**Normal mode (default):** PolyKybdHost runs on the machine the keyboard is physically plugged into. It owns the HID device, tracks the active window, and pushes overlay, icon, and keymap updates directly to the keyboard.
+**Normal mode (default):** PolyKybdHost runs on the computer the keyboard is plugged into. It owns the HID device, tracks the active window, and sends overlay, icon and keymap updates to the keyboard.
 
-**Forwarder mode:** PolyKybdHost runs on a second computer with no keyboard attached and sends that computer's active window over TCP to the instance the keyboard is plugged into. One keyboard then serves several computers. See [Multi-Machine](/using/multi-machine/).
+**Forwarder mode:** PolyKybdHost runs on a second computer with no keyboard attached and sends that computer's active window over TCP to the instance on the keyboard's computer. See [Multi-Machine](/using/multi-machine/).
 
 ## System requirements
 
@@ -38,4 +38,4 @@ A background daemon owns the keyboard connection. The tray app and the [`polyctl
 ## Repositories
 
 - Host software: [github.com/thpoll83/PolyKybdHost](https://github.com/thpoll83/PolyKybdHost)
-- Firmware: [github.com/thpoll83/qmk_firmware](https://github.com/thpoll83/qmk_firmware) — `PolyKybd` branch
+- Firmware: [github.com/thpoll83/qmk_firmware](https://github.com/thpoll83/qmk_firmware), `PolyKybd` branch
