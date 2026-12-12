@@ -11,8 +11,8 @@ The firmware is a **heavily customised QMK fork** on the `PolyKybd` branch:
 
 [github.com/thpoll83/qmk_firmware — branch: PolyKybd](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd)
 
-**Upstream base: QMK 0.33.13** (as of PolyKybd firmware v0.11.6). The fork follows
-QMK's stable release tags, so the QMK documentation for 0.33.x applies to your
+**Upstream base: QMK 0.34.8** (PolyKybd firmware v1.13.13 and later). The fork follows
+QMK's stable release tags, so the QMK documentation for 0.34.x applies to your
 keyboard, together with the PolyKybd additions described here.
 
 The keyboard-specific files are in:
