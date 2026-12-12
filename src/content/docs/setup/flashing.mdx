@@ -76,8 +76,9 @@ To build and sign your own firmware, or to require signatures, see
 
 ## Fallback: UF2 bootloader drive
 
-Use this if the keyboard cannot be reached over HID, for example after a bad image. It flashes the
-**`.uf2`** build, not the `.bin`.
+Use this for a new board that has never been flashed, or when the keyboard cannot be reached
+over HID, for example after a bad image. Flash each half on its own. It flashes the **`.uf2`**
+build, not the `.bin`.
 
 ### Entering bootloader mode
 

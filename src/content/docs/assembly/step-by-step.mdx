@@ -156,7 +156,9 @@ This guide covers a complete PolyKybd Split72 build from parts. Have all require
 
 13. **Flash the firmware**
 
-    See [Flashing the Firmware](/setup/flashing/) for the full procedure.
+    A new board has no firmware, so PolyKybdHost cannot reach it yet. Flash each half on its
+    own with the `.uf2` file: see [UF2 bootloader drive](/setup/flashing/#fallback-uf2-bootloader-drive).
+    Later updates go through PolyKybdHost, which updates both halves at once.
 
 14. **Connect both halves**
 

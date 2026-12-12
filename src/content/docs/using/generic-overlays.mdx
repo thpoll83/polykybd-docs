@@ -128,13 +128,13 @@ All six are in **Settings…** in the tray menu, section **Keycap icons**, and a
 | **Apps with their own overlay → Add the Escape mark** | Whether an app that already has artwork also gets its mark on Escape, when the artwork leaves Escape blank. |
 | **Apps with their own overlay → Fill blank keys from the app's menus** (*Add icons from the app's menus* in 1.28.9, *Add shortcut icons* before) | Whether such an app is also read for its shortcuts, with icons on the keys its artwork leaves blank. Off: such an app shows its artwork and its Escape mark only. |
 | **Read shortcuts from app menus** (*Shortcut icons*) | Whether the focused app's menus are read for its shortcuts at all. Off: no shortcut icons, and an app without artwork gets no Escape mark either, since that mark only accompanies shortcut icons. An app with artwork still gets its mark when **Add the Escape mark** is on. |
-| **Download icons from the internet** (*Download missing icons*) | Whether app logos and shortcut icons may be downloaded from Simple Icons and Iconify (which serves Material Design Icons). Off: icons already downloaded keep working; new ones are skipped. |
+| **Download icons from the internet** (*Download missing icons*) | Whether app logos may be downloaded from Simple Icons and Iconify (which serves Material Design Icons). Off: logos already downloaded keep working; new ones are skipped. This setting does not stop the shortcut icon fonts; see [Privacy](#privacy). |
 | **Linux → Turn on accessibility** | Linux only. Whether PolyKybdHost may turn on the desktop's accessibility switch so Qt and KDE apps publish their shortcuts. Off: only apps that publish anyway (GTK) are read. |
 
 <Aside type="tip">
 On a managed or offline machine, the two settings that matter most are **Read shortcuts from
-app menus** (the only one that reads another program) and **Download icons from the
-internet** (the only one that uses the network).
+app menus** (the only one that reads another program, and the one that downloads the
+shortcut icon fonts) and **Download icons from the internet** (app logos).
 </Aside>
 
 ## Privacy
@@ -142,8 +142,9 @@ internet** (the only one that uses the network).
 Everything happens on your own computer. The host reads the focused app's shortcut labels
 locally and never sends them anywhere. The only network requests download icons: app
 logos from Simple Icons and Material Design Icons (served by Iconify), and the shortcut icon
-fonts (Material Symbols from Google Fonts, Fluent from GitHub). Each is cached after the first
-download. Nothing about which apps you use leaves the machine.
+fonts (Material Symbols from Google Fonts, Fluent from GitHub). The fonts are downloaded while
+**Read shortcuts from app menus** is on, whatever **Download icons from the internet** says. Each
+download is cached. Nothing about which apps you use leaves the machine.
 
 <Aside type="note">
 For an app to look exactly right, use a hand-made overlay: a template image plus a one-line
