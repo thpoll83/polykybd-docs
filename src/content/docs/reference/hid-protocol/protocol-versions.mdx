@@ -9,17 +9,17 @@ This page is part of the [HID Protocol Reference](/reference/hid-protocol/).
 
 ## Protocol versions
 
-The firmware advertises a `PROTOCOL_VERSION` (in the GET_ID string) that the host reads to decide
-which commands to use. **The versions do not have to match.** The host connects to any keyboard
-from v2 onwards and then enables each feature separately:
+The firmware reports a `PROTOCOL_VERSION` in the GET_ID string. The host reads it to decide
+which commands to use. The versions do not have to match. The host connects to any keyboard
+from v2 on and enables each feature separately:
 
-- **Same version** — everything works.
-- **Keyboard older than the host** — it still connects, and only the features that keyboard is too
-  old for are greyed out, with a *"some features need a firmware update"* hint.
-- **Keyboard newer than the host** — the host asks what you want to do, defaulting to a safe
-  connect that uses only the stable command set until you update the host app.
-- **Older than v2** — refused, with *"Firmware too old… please update the keyboard firmware"*.
-  The host cannot even list the keyboard's languages below that.
+- **Same version:** everything works.
+- **Keyboard older than the host:** it connects. Only the features it is too old for are
+  greyed out, with a *"some features need a firmware update"* hint.
+- **Keyboard newer than the host:** the host asks what to do. The default is a safe connect
+  that uses only the stable command set until you update the host app.
+- **Older than v2:** refused, with *"Firmware too old… please update the keyboard firmware"*.
+  Below v2 the host cannot list the keyboard's languages.
 
 Selected milestones:
 
@@ -65,12 +65,11 @@ Selected milestones:
 - **v41** (firmware 1.15.0, host 1.30.0) — [**USER_LANG**](/reference/hid-protocol/message-formats/#identity-and-language) (`0x33`): three [user language slots](/using/languages/user-languages/) that the host fills at run time. Each slot has 4 legends for each of the 54 language keys and an `xxYY` code. A slot with a new code is added to the end of the GET_LANG_LIST_PACKED list; a slot with a built-in language's code replaces that language while it is filled. **CHANGE_LANG** (`0x09`) now answers `!` for a code that names no language. An older keyboard NACKs `0x33`, so the host uses the slots only from v41.
 
 <Aside type="note">
-Not every version number above is a separate feature listed here — the list highlights the
-milestones that changed the command set. Host and firmware are still released together at the
-same `PROTOCOL_VERSION`, so keeping both current is the simplest way to have everything available —
-but a version mismatch disables only the newer features, and the keyboard still connects.
+The list shows the milestones that changed the command set. Host and firmware are released
+together at the same `PROTOCOL_VERSION`. Keep both current to have every feature. A version
+mismatch disables only the newer features, and the keyboard still connects.
 </Aside>
 
 <Aside type="tip">
-Run PolyKybdHost with `--dev 2` to log the raw HID traffic — the easiest way to see these commands and their ACK/NACK responses as they are sent.
+Run PolyKybdHost with `--dev 2` to log the raw HID traffic, with each command and its ACK/NACK reply.
 </Aside>

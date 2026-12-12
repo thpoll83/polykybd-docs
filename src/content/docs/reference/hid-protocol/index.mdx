@@ -6,19 +6,18 @@ description: "The raw HID report protocol used by PolyKybdHost to communicate wi
 
 import { Aside } from '@astrojs/starlight/components';
 
-PolyKybdHost communicates with the firmware over a custom **raw HID** report protocol. The same protocol is used by the [HIL test rig](/development/test-rig/) to test the firmware in CI.
+PolyKybdHost talks to the firmware over a custom raw HID report protocol. The [HIL test rig](/development/test-rig/) uses the same protocol to test the firmware in CI.
 
 <Aside type="tip">
-For an overview of these commands, grouped by purpose (overlays, identity & language,
-configuration, resource flashing) and how they fit the wider system, see the
-[System Model & Data Flow](/development/system-model/#the-hid-command-set) page.
+For an overview of these commands by purpose and how they fit the wider system, see
+[System Model & Data Flow](/development/system-model/#the-hid-command-set).
 </Aside>
 
 ## Report format
 
 Every message is one 64-byte report on the keyboard's raw HID interface (usage page
 `0xFF61`, usage `0x62`). The host's HID library puts a report-ID byte `0x00` in front of
-each write; the offsets on this page are the 64 bytes the firmware sees, after that byte.
+each write. The offsets on this page count the 64 bytes the firmware sees after that byte.
 
 | Offset | Request | Reply |
 |---|---|---|
@@ -28,7 +27,7 @@ each write; the offsets on this page are the 64 bytes the firmware sees, after t
 | `[3..63]` | Payload | Reply body |
 
 - Unused bytes are `0` in both directions.
-- PolyKybd's own multi-byte fields are **little-endian**. The QMK keymap commands
+- PolyKybd's own multi-byte fields are little-endian. The QMK keymap commands
   ([below](/reference/hid-protocol/message-formats/#qmk-keymap-commands)) keep QMK's big-endian order.
 - A report whose `[0]` is not `0x50` goes to the QMK keymap handler instead. (`0x09` in
   `[0]` is also accepted as `P`, for historical reasons.)
@@ -38,15 +37,14 @@ each write; the offsets on this page are the 64 bytes the firmware sees, after t
 
 The main dispatcher is in the firmware's `hid_com.c` (`raw_hid_receive()`); firmware
 update (`0x40`–`0x45`) is in `hid_fw_up.c` and the font-pack transport (`0x50`–`0x53`) in
-`hid_fontpack.c`. Exact byte layouts for every command are under
-[Message formats](/reference/hid-protocol/message-formats/#message-formats). The `PROTOCOL_VERSION`, reported inside the
-**GET_ID** identity string, tells the host which commands this keyboard understands, so each
-feature can be enabled or greyed out individually.
+`hid_fontpack.c`. Byte layouts for every command are in
+[Message formats](/reference/hid-protocol/message-formats/#message-formats). The `PROTOCOL_VERSION` in the
+GET_ID identity string tells the host which commands the keyboard understands, so the host
+enables or greys out each feature separately.
 
 ## Command areas
 
-The commands are grouped below by purpose. IDs are shown in hex, with the decimal form where the
-source commonly uses it.
+IDs are in hex, with the decimal form where the source uses it.
 
 ### Identity & language
 
@@ -107,8 +105,7 @@ source commonly uses it.
 
 ### Layer names — the reply format
 
-`GET_LAYER_NAMES` answers with a payload that describes its own length, so a reader
-knows when it has the whole thing without waiting for a timeout:
+The `GET_LAYER_NAMES` payload starts with its own length, so a reader knows when it has all of it without a timeout:
 
 | Offset | Bytes | Meaning |
 | --- | --- | --- |
@@ -116,21 +113,15 @@ knows when it has the whole thing without waiting for a timeout:
 | `1` | 1 | **count** — how many layers are named |
 | `2…` | rest | `count` NUL-terminated ASCII names, at most 8 characters each |
 
-With today's nine remappable layers that is 59 bytes, which fits a single 64-byte
-report (three of which are the `P`, command and status header). A longer set simply
-spans more reports; the reader concatenates each report's payload and stops once it
-holds `total` bytes.
-
-Two details follow from carrying the total rather than padding each name to a fixed
-width. The zero fill at the end of the final report is never examined, because the
-total already says where the names stop — so it can't be mistaken for a separator.
-And a layer with **no** name is expressible: it is simply an empty entry, which stays
-distinguishable from that fill.
+With the current nine remappable layers this is 59 bytes, which fits one 64-byte report
+after the 3-byte `P`, command and status header. A longer set spans more reports: the
+reader joins each report's payload and stops once it holds `total` bytes. The reader never
+examines the zero fill after `total`, so a layer with no name is an empty entry and cannot
+be confused with the fill.
 
 ### Resource-flash transport
 
-Two command sets share one BEGIN / CHUNK / COMMIT flow and one staging code path in the
-firmware:
+Two command sets share one BEGIN / CHUNK / COMMIT flow and one staging code path in the firmware.
 
 | Command | ID | Notes |
 |---|---|---|
@@ -145,15 +136,13 @@ firmware:
 | **FONTPACK_COMMIT** | `0x52` | Check CRC on both halves and reload the fonts. No reboot. |
 | **FONTPACK_STATUS** | `0x53` | Whether a pack is present, its ABI, content version and font count. |
 
-The whole update flow is described in [Firmware Update over HID](/beyond-qmk/firmware-update/).
+The update flow is described in [Firmware Update over HID](/beyond-qmk/firmware-update/).
 
-A firmware update may additionally carry an **Ed25519 image signature** (command `0x45`, sent
-before COMMIT) that the keyboard verifies against a key built into its firmware. It is **additive**
-— older hosts do not send it, so the `PROTOCOL_VERSION` did not change — and it is now
-**enforced**. See [Firmware Signing](/beyond-qmk/signing/) and
-[Firmware Update over HID](/beyond-qmk/firmware-update/).
+A firmware update can also send an Ed25519 image signature (command `0x45`, before COMMIT).
+The keyboard verifies it against a key built into its firmware, and enforces it. The
+signature was added without a `PROTOCOL_VERSION` change. See [Firmware Signing](/beyond-qmk/signing/).
 
-Enforcement gives the firmware COMMIT four status bytes rather than two:
+The firmware COMMIT has four status bytes:
 
 | Byte | Meaning |
 |---|---|
@@ -162,18 +151,15 @@ Enforcement gives the firmware COMMIT four status bytes rather than two:
 | `S` | Refused — not validly signed (rejected at the prompt, timed out, or the signature failed to verify). |
 | `!` | Staged-CRC mismatch. |
 
-`?` and `S` are why the refusal reason is no longer guessed from a NACK alone. A COMMIT carrying
-`'x'` in `[2]` **cancels** a pending prompt — safe to expose over HID because it can only ever
-deny, whereas accepting stays a keypress on the board.
+A COMMIT with `'x'` in `[2]` cancels a pending prompt. HID can only deny: accepting needs a keypress on the keyboard.
 
 <Aside type="caution">
-A host that predates `?` has no case for it, falls into its generic failure branch and leaves the
-progress dialog stuck while the keyboard keeps showing the prompt for the full 60 s. Update
-PolyKybdHost before flashing an unsigned image.
+A host older than `?` treats it as a generic failure. Its progress dialog stops while the
+keyboard shows the prompt for the full 60 s. Update PolyKybdHost before you flash an unsigned image.
 </Aside>
 
 <Aside type="note">
-The bulk overlay commands (`0x0A`, `0x10`/`0x11`, `0x12`/`0x13`, `0x29`, and mapping on v3) are **not** ACK'd per chunk — the host follows a burst with a `GET_ID` liveness check rather than waiting for replies. `0x2A` is the exception: the host needs its answer to know which icons it still has to upload.
+The bulk overlay commands (`0x0A`, `0x10`/`0x11`, `0x12`/`0x13`, `0x29`, and mapping on v3) are not ACK'd per chunk. After a burst, the host sends a `GET_ID` liveness check instead of waiting for replies. `0x2A` is the exception: the host needs its answer to know which icons it still has to upload.
 </Aside>
 
 ## Other pages
