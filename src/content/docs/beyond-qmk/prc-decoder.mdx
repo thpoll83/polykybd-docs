@@ -1,6 +1,6 @@
 ---
 title: PRC Image Decoder
-description: The polymod_prc community module — the decoder behind PolyKybd's PRC keycap images, its C API, the exact bitstream, the frozen table v1, and how to train a table and encode images for your own keyboard.
+description: The polymod_prc community module that decodes PolyKybd's PRC keycap images. Its C API, the exact bitstream, the frozen table v1, and how to train a table and encode images for your own keyboard.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -11,17 +11,16 @@ already-decoded neighbours and range-codes it against a fixed 1 KB probability t
 PolyKybd's 72×40 keycap icons it needs about 26–30 bytes per icon, so most icons fit one
 64-byte HID report. The best older encoding needs about 87 bytes.
 
-The module holds three things:
+The module contains:
 
 - the decoder, `polymod_prc.c` / `polymod_prc.h`;
 - PolyKybd's table v1, `prc_table_v1.h`;
 - `tools/prc_tool.py`, which trains a table from your own images and encodes images.
 
-This page covers the module: its API, the exact bitstream, the tables, and the tool.
-Why the coder works and how much each pixel costs are shown on worked examples in
-[HID Protocol → PRC](/reference/hid-protocol/image-encodings/#prc-predictive-range-coding). That page also
-has the 6-byte record header that HID command `0x29` puts in front of each image. The
-header is PolyKybd's wire format, so it is not part of the module. It lives in
+Worked examples of how the coder works and what each pixel costs are in
+[HID Protocol → PRC](/reference/hid-protocol/image-encodings/#prc-predictive-range-coding).
+That page also has the 6-byte record header that HID command `0x29` puts in front of each
+image. The header is PolyKybd's wire format, not part of the module. It is in
 `keyboards/polykybd/base/prc_record.c`.
 
 ## The C API
@@ -43,20 +42,20 @@ bool prc_decode_roi_in(uint8_t *frame, uint8_t frame_w, uint8_t frame_h,
 
 - **Frame layout.** Row-major, most significant bit first, rows packed back to back with
   no padding. Pixel (x, y) is bit `y * frame_w + x`. The frame holds
-  `(frame_w * frame_h + 7) / 8` bytes; for 72×40 that is 360, `PRC_FRAME_BYTES`.
+  `(frame_w * frame_h + 7) / 8` bytes. For 72×40 that is 360, `PRC_FRAME_BYTES`.
 - **The ROI.** The payload codes only the rectangle at (`top`, `left`) of size
   `height` × `width`. The decoder clears the whole frame first, so every pixel outside
-  the rectangle ends up 0.
+  the rectangle is 0.
 - **Refusals.** Both functions return `false` and leave the frame untouched when the
   rectangle is empty or does not fit inside the frame. Otherwise they return `true`.
-- **Short payloads.** Reading past `len` yields 0 bytes. The encoder drops trailing zero
-  bytes because of this, so a payload is often shorter than the decoder reads.
+- **Short payloads.** Reading past `len` returns 0 bytes. So the encoder drops trailing
+  zero bytes, and a payload is often shorter than the decoder reads.
 - **No allocation, no globals.** Apart from the frame, the decoder uses a few words of
-  stack. It includes no QMK headers, which is why it runs in the googletest suite.
+  stack. It includes no QMK headers, so it runs in the googletest suite.
 
 `prc_decode_roi()` passes the frame size as constants, and the compiler folds them into the
 loop. In the split72 build it is 372 bytes of code. `prc_decode_roi_in()` is a second copy
-that reads the size at run time; the linker drops it when nothing calls it, as on PolyKybd.
+that reads the size at run time. The linker drops it when nothing calls it, as on PolyKybd.
 Table v1 is 1,024 bytes of flash. Listing the module also adds QMK's weak stubs for each
 module hook, about 450 bytes.
 
@@ -73,7 +72,7 @@ PolyKybdHost's `polyhost/util/prc_codec.py`.
 
 **Context.** For each pixel, read these 10 neighbours, in this order, as offsets
 (dy, dx) from the pixel. Each one shifts into the context from the right, so neighbour 1
-ends up as bit 9, the most significant:
+becomes bit 9, the most significant.
 
 | Neighbour | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -118,8 +117,8 @@ starts with `code = 0xFFFFE512`, the first four bytes.
 | (0, 3) | 96 | 39 | `02ED54FB` | `02ED3A0E` | `007227CC` | 1 |
 
 After pixel (0, 0), range is `0x040000FB`, still above `0x01000000`, so no byte is read.
-The first pixel is the expensive one: the table predicted 0 with p0 = 252/256, and the
-pixel is 1. It shrinks the range by a factor of 64, which is 6 bits.
+The first pixel costs the most. The table predicted 0 with p0 = 252/256, but the pixel is
+1, so the range shrinks by a factor of 64, which is 6 bits.
 
 ## Tables
 
@@ -127,21 +126,20 @@ A table is 1,024 bytes, one per context. Each byte is P(pixel is 0) × 256, roun
 clamped to 1–255, so neither value is ever impossible.
 
 **Table v1** was trained once on 937 keycap icons from PolyKybd's overlay templates. Its
-bytes are part of HID protocol v19: the host's `res/prc_table_v1.bin` and the firmware's
-`prc_table_v1.h` must be identical. The byte sum is 135,654; the module's tests check it.
-v1 is frozen. The templates have grown to 1,007 icons since, and a table trained on them
-would differ, but a new table would mean a new protocol version.
+bytes are part of HID protocol v19, so the host's `res/prc_table_v1.bin` and the
+firmware's `prc_table_v1.h` must be identical. The byte sum is 135,654, and the module's
+tests check it. v1 is frozen, because a new table would need a new protocol version.
 
 <Aside type="caution">
 The encoder and the decoder must use the same table. A decoder given a different table
-draws wrong pixels and reports no error. Treat a table that has shipped as frozen, and give a
+draws wrong pixels and reports no error. Treat a released table as frozen, and give a
 retrained one a new id.
 </Aside>
 
 ### Training a table for your images
 
-Table v1 suits small line icons. Images of a different kind compress better with a table
-trained on them, for example text, thin line art, or dithered pictures.
+Table v1 suits small line icons. Other kinds of images, for example text, thin line art
+or dithered pictures, compress better with a table trained on them.
 
 ```sh
 pip install pillow
@@ -151,8 +149,8 @@ python3 tools/prc_tool.py train icons/*.png --cell 32x16 \
     --table-id 2 --header prc_table_v2.h --bin prc_table_v2.bin
 ```
 
-- **Input.** Any image Pillow reads. A pixel at grey level 128 or above counts as lit;
-  `--threshold` changes the level and `--invert` lights the dark pixels instead.
+- **Input.** Any image Pillow reads. A pixel at grey level 128 or above counts as lit.
+  `--threshold` changes the level, and `--invert` lights the dark pixels instead.
 - **Formula.** For each context, count the 0 pixels `n0` and the 1 pixels `n1` across all
   images, each cropped to its ROI first. Then
   `p0 = round(256 × (n0 + 0.5) / (n0 + n1 + 1))`, clamped to 1–255. A context never seen
@@ -160,8 +158,8 @@ python3 tools/prc_tool.py train icons/*.png --cell 32x16 \
 - **Determinism.** Empty images and duplicates are skipped, and the result does not
   depend on the order of the images. The tool prints the table's SHA-256.
 - **Frozen tables.** The tool refuses to overwrite an existing `.h` or `.bin` that holds
-  a different table, unless you pass `--force`. Use `--force` only for a table that never
-  shipped.
+  a different table, unless you pass `--force`. Use `--force` only for a table that was
+  never released.
 
 The generated header defines `prc_table_v2[1024]`, ready to pass as `table`.
 
@@ -175,9 +173,9 @@ For each cell with lit pixels, `encode` prints the ROI's `top`, `left`, `height`
 `width` and the payload in hex. It decodes every payload again and stops if the round trip
 fails. `--table` accepts a generated `.h` or a raw `.bin`.
 
-The tool needs only the Python standard library, plus Pillow to read image files. Its
-`encode()`, `decode()`, `train()` and `crop_to_roi()` functions can be imported, for a
-host program that sends images to your keyboard.
+The tool needs only the Python standard library, plus Pillow to read image files. A host
+program that sends images to your keyboard can import its `encode()`, `decode()`,
+`train()` and `crop_to_roi()` functions.
 
 ## Using it in your keyboard
 
@@ -201,11 +199,11 @@ host program that sends images to your keyboard.
    }
    ```
 
-3. Send `top`, `left`, `height`, `width` and the payload length alongside the payload.
-   How you frame them is up to your protocol. PolyKybd packs them into a 6-byte header,
+3. Send `top`, `left`, `height`, `width` and the payload length with the payload.
+   Your protocol decides how to frame them. PolyKybd packs them into a 6-byte header,
    [described on the HID protocol page](/reference/hid-protocol/image-encodings/#prc-predictive-range-coding).
 
-The module lives in the PolyKybd fork of QMK. Copy `modules/polykybd/polymod_prc/` into
+The module is in the PolyKybd fork of QMK. Copy `modules/polykybd/polymod_prc/` into
 your tree under the same path.
 
 ## Tests
@@ -216,5 +214,5 @@ your tree under the same path.
 | Tool | `python3 -m unittest keyboards/polykybd/dev/tools/tests/prc_tool_test.py` | 8 tests: the encoder reproduces the host's golden payloads, the trainer follows the formula, a generated header loads back |
 | On the keyboard | HIL suite | The master stays responsive while it decodes cmd 41 records, and it refuses a malformed record |
 
-The golden vectors were generated by PolyKybdHost's encoder. So a passing decoder test
-also shows the firmware decodes what the host sends.
+The golden vectors come from PolyKybdHost's encoder, so a passing decoder test also shows
+that the firmware decodes what the host sends.
