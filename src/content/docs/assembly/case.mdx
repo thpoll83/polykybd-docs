@@ -17,7 +17,7 @@ The PolyKybd case and spacer can be 3D printed (resin SLA recommended) or CNC ma
 | Spacer for the LED diffuser frame (×2) | `parts/export/case/spacer_diffuser_frame.stl` |
 
 <Aside type="tip">
-Always use the **latest** revision from the repo. `r7` is current at the time of writing.
+Always use the **latest** revision from the repo. `r7` was current when this page was written.
 </Aside>
 
 All files are in the [PolyKybd hardware repo](https://github.com/thpoll83/PolyKybd).
@@ -26,34 +26,33 @@ All files are in the [PolyKybd hardware repo](https://github.com/thpoll83/PolyKy
 
 ![Render of the r7 right case, the mirror image of the left one](../../../assets/assembly/case-right-render.jpg)
 
-The spacer keeps the right distance between the plate and the PCB and is printed twice (once per half):
+The spacer sets the distance between the plate and the PCB. Print it twice, once per half:
 
 ![Render of spacer_diffuser_frame.stl: the outline frame with three cross bars, notched for the LED diffuser frame](../../../assets/assembly/spacer-render.jpg)
 
 <Aside>
 If you fit the [LED diffuser frame](/assembly/printed-extras/), print
-`spacer_diffuser_frame.stl` instead — the plain spacer leaves nowhere for the frame's web to sit.
-It is notched on **both** faces, so the same part works on either half, and
+`spacer_diffuser_frame.stl` instead. The plain spacer has no room for the frame's web.
+It is notched on **both** faces, so the same part works on either half.
 `spacer_diffuser_frame_4x.stl` puts four on one plate.
 </Aside>
 
 ## Printing recommendations
 
-Resin (SLA) printing gives the best results — the fine details of the case walls and display cutouts come out cleanly.
-
-FDM printing is possible but the surface finish and dimensional accuracy are lower.
+Resin (SLA) printing gives the best results: the fine details of the case walls and display cutouts come out cleanly.
+FDM printing works, but with lower surface finish and dimensional accuracy.
 
 <Aside type="tip">
-If your resin print has slight warping (common with large flat parts), use a **hair dryer** to gently warm the case, then press it flat under a heavy object for a few minutes. It reliably corrects minor deformations.
+If your resin print warps slightly (common with large flat parts), warm the case with a **hair dryer**, then press it flat under a heavy object for a few minutes. This corrects minor deformations.
 </Aside>
 
 ## CNC machining
 
-If you have the case CNC machined instead of printed, add threaded inserts to the four corner screw holes — the M3 screws need something to bite into since CNC aluminium won't self-tap.
+For a CNC-machined case, add threaded inserts to the four corner screw holes. The M3 screws cannot cut their own thread in CNC aluminium.
 
 ### Metal case
 
-There is a dedicated **metal case** design for machining. It ships as B-Rep STEP files, which a
+A separate **metal case** design is for machining. It comes as B-Rep STEP files, which a
 machine shop can quote and program from:
 
 | Part | File |
@@ -63,14 +62,13 @@ machine shop can quote and program from:
 | Mesh preview | `parts/export/case/case_polykybd_split72_metal.stl`, `.3mf`, and `..._metal-bottom.stl` |
 
 <Aside type="caution">
-The first machined set has just arrived and is being **fit-tested against a real build** —
-plate, PCB, spacer and screws — so treat these files as not-yet-confirmed and expect the
-dimensions to change if the test finds a problem. The printed `r7` case above is the validated
-one.
+The first machined set is being **fit-tested against a real build** (plate, PCB, spacer and
+screws). These files are not confirmed yet, and the dimensions may change if the test finds a
+problem. The printed `r7` case above is the validated one.
 </Aside>
 
-The source is `parts/case/case_polykybd_split72_metal.scad`, with the STEP re-authoring pipeline
-in `parts/case/step/`. The threaded-insert note above still applies.
+The source is `parts/case/case_polykybd_split72_metal.scad`. The STEP re-authoring pipeline is
+in `parts/case/step/`. The metal case also needs the threaded inserts.
 
 ## Screws and nuts
 
@@ -85,4 +83,4 @@ The nuts are required from revision **r4 onward**, including r7.
 
 ## Felt case (alternative)
 
-A simpler felt case design is also available for a softer, quieter desk feel. See `felt_case.jpg` in the repo for reference.
+A simpler felt case design gives a softer, quieter feel. See `felt_case.jpg` in the repo.
