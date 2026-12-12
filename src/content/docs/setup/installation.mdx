@@ -7,7 +7,7 @@ import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Install with one command
 
-This needs neither Python nor git. Open a terminal and paste the line for your system.
+This needs no Python and no git. Open a terminal and paste the line for your system.
 
 <Tabs>
   <TabItem label="Windows">
@@ -40,21 +40,22 @@ The installer:
 Nothing is added to your `PATH`, and no other Python on the computer is used or changed.
 
 <Aside type="caution">
-On **macOS** the app needs the `hidapi` library to talk to the keyboard, and the installer gets it
-from [Homebrew](https://brew.sh). Without Homebrew it only prints a note: install Homebrew, run
-`brew install hidapi`, and restart PolyKybdHost.
+On **macOS** the app needs `hidapi` from [Homebrew](https://brew.sh) to talk to the keyboard.
+Without Homebrew the installer only prints a note: install Homebrew, run `brew install hidapi`,
+and restart PolyKybdHost.
 </Aside>
 
-**Options.** Set these before the command. In PowerShell: `$env:POLYKYBD_DIR = "D:\Tools\PolyKybd"`
-on its own line first. In bash: `POLYKYBD_DIR=~/apps/polykybd` in front of `bash`.
+**Options.** Set these before the command: in PowerShell on its own line first
+(`$env:POLYKYBD_DIR = "D:\Tools\PolyKybd"`), in bash in front of `bash`
+(`POLYKYBD_DIR=~/apps/polykybd`).
 
 | Variable | Effect |
 |---|---|
 | `POLYKYBD_DIR` | Install into this folder, without asking. |
 | `POLYKYBD_NO_LAUNCH=1` | Do not start the app at the end. |
 
-**Updating.** The app updates itself from **Updates → Check for host update…** in its tray menu.
-Running the install command again also updates the folder to the latest release.
+**Updating.** Use **Updates → Check for host update…** in the tray menu, or run the install
+command again.
 
 **Removing.** First remove the start-at-login entry: quit PolyKybdHost, start it once with
 `--portable` from the install folder (`.venv\Scripts\python.exe -m polyhost --portable` on
@@ -64,14 +65,14 @@ delete the install folder. On Linux, the udev rule (`/etc/udev/rules.d/99-hid.ru
 
 ## Developer install
 
-For working on the code: a git clone of the `main` branch, with your own Python 3.10 or later.
-A one-line version of these steps is in the
+To work on the code, use a git clone of the `main` branch and your own Python 3.10 or later. A
+one-line version of these steps is in the
 [PolyKybdHost README](https://github.com/thpoll83/PolyKybdHost#developer-install-git--python-one-line).
 
 <Tabs>
   <TabItem label="Windows">
     <Steps>
-    1. **Install Python:** Download and install Python 3.10+ from [python.org](https://python.org). Check "Add Python to PATH" during installation.
+    1. **Install Python** 3.10+ from [python.org](https://python.org). Tick "Add Python to PATH" during installation.
     2. **Clone the repo:**
        ```sh
        git clone https://github.com/thpoll83/PolyKybdHost.git
@@ -128,9 +129,9 @@ A one-line version of these steps is in the
        git clone https://github.com/thpoll83/PolyKybdHost.git
        cd PolyKybdHost
        ```
-    3. **Install the udev rule.** It lets the app open the keyboard without root: the
-       HID interface, and the serial port that is the fast link for firmware and
-       font-pack updates. It also stops ModemManager from probing that port.
+    3. **Install the udev rule.** It lets the app open the HID interface and the
+       serial port (the fast link for firmware and font-pack updates) without root, and
+       stops ModemManager from probing that port.
        ```sh
        sudo install -m 0644 polyhost/device/99-hid.rules /etc/udev/rules.d/99-hid.rules
        sudo udevadm control --reload-rules && sudo udevadm trigger
@@ -154,14 +155,16 @@ A one-line version of these steps is in the
 </Tabs>
 
 <Aside type="caution">
-Always run PolyKybdHost from the virtual environment (`source .venv/bin/activate` first). The system Python is missing required packages like PyQt5 and numpy.
+Always run PolyKybdHost from the virtual environment (`source .venv/bin/activate` first). The system Python does not have required packages such as PyQt5 and numpy.
 </Aside>
 
 ## Startup options
 
-These commands use the Python in the install folder's `.venv`: run them as
+Run these with the Python in the install folder's `.venv`:
 `.venv\Scripts\python.exe -m polyhost` (Windows) or `.venv/bin/python -m polyhost` (macOS and Linux)
-from that folder, or activate the virtual environment first. A plain `python -m polyhost` launch starts the **tray GUI** and brings up the background **daemon** that owns the keyboard (spawning it if one isn't already running). The other flags select different startup modes:
+from that folder, or activate the virtual environment first. Without flags, `python -m polyhost`
+starts the **tray GUI** and the background **daemon** that owns the keyboard (if no daemon is
+running yet). The flags select other startup modes:
 
 ```sh
 python -m polyhost                  # GUI + daemon (default)
@@ -175,9 +178,9 @@ python -m polyhost --portable       # skip autostart registration
 ```
 
 <Aside>
-The daemon/client split is explained in [Daemon & Client Model](/software/architecture/). Use `--no-daemon` while developing so your code edits run in the same process as the GUI. The `polyctl` command-line tool drives a running daemon — see [Command Line](/software/cli/).
+The daemon/client split is explained in [Daemon & Client Model](/software/architecture/). Use `--no-daemon` while developing, so your code runs in the same process as the GUI. The `polyctl` command-line tool controls a running daemon; see [Command Line](/software/cli/).
 </Aside>
 
 ## Autostart
 
-PolyKybdHost can register itself to launch at login. Run it once normally — on first launch it will offer to add itself to your OS startup entries (a non-elevated scheduled task on Windows, a `.desktop` entry on Linux, a `launchd` plist on macOS). Use `--portable` to skip this and remove any existing entry.
+PolyKybdHost can start at login. On first launch it offers to add itself to your OS startup entries (a non-elevated scheduled task on Windows, a `.desktop` entry on Linux, a `launchd` plist on macOS). Use `--portable` to skip this and remove any existing entry.

@@ -5,34 +5,30 @@ description: Flash PolyKybd firmware over HID from PolyKybdHost, or via the UF2 
 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-There are two ways to flash PolyKybd firmware. The **recommended** way is over HID directly from
-PolyKybdHost — no buttons, no bootloader drive. The **UF2 bootloader drive** method is kept as a
-recovery fallback.
-
-To update from a phone instead of a computer, see
-[Flash from an Android Phone](/setup/flashing-android/). It uses the same HID path.
+Flash PolyKybd firmware over HID from PolyKybdHost (recommended), or with the **UF2 bootloader
+drive** for recovery. To update from a phone, see
+[Flash from an Android Phone](/setup/flashing-android/); it uses the same HID path.
 
 ## Recommended: flash over HID from PolyKybdHost
 
-PolyKybdHost sends the firmware image to the keyboard over its normal USB connection. No BOOT
-button is needed, and it works **even when the keyboard's protocol version does not match the
-host**, so a keyboard on incompatible firmware can still be updated.
+PolyKybdHost sends the firmware image over the keyboard's normal USB connection. No BOOT button
+is needed, and it works **even when the keyboard's protocol version does not match the host**.
 
-The image goes over the keyboard's fast link (a USB serial port next to the HID interface)
-when the firmware and the host both have it (firmware 1.9.6 and host 1.17.31 or newer),
-which transfers a full image in about 11 s, and over HID otherwise, about 50 s. The tray tooltip names the link in use. Details:
+With firmware 1.9.6 and host 1.17.31 or newer, the image goes over the keyboard's fast link (a
+USB serial port next to the HID interface) in about 11 s; otherwise over HID in about 50 s. The
+tray tooltip names the link in use. Details:
 [Firmware Update over USB](/beyond-qmk/firmware-update/#the-fast-link).
 
-HID flashing uses a raw **`.bin`** image (not the `.uf2`).
+HID flashing uses a raw **`.bin`** image, not the `.uf2`.
 
 <Tabs>
   <TabItem label="From the tray app">
     <Steps>
     1. Open **PolyKybdHost** (system-tray icon).
-    2. Use the **firmware update** action — either the **release-update** flow (which fetches a
-       published keyboard-firmware release) or **Flash firmware .bin…** to pick a local `.bin`.
-    3. Confirm and let it transfer. Progress is shown as it streams the image to the keyboard.
-    4. Apply the update when prompted — the keyboard reboots into the new firmware.
+    2. Use the **firmware update** action: the **release-update** flow fetches a published
+       keyboard-firmware release, and **Flash firmware .bin…** picks a local `.bin`.
+    3. Confirm. The progress is shown during the transfer.
+    4. Apply the update when prompted. The keyboard reboots into the new firmware.
     </Steps>
   </TabItem>
   <TabItem label="From the command line">
@@ -42,10 +38,10 @@ HID flashing uses a raw **`.bin`** image (not the `.uf2`).
     polyctl fw flash path/to/firmware.bin --apply
     ```
 
-    `fw flash` streams progress to the terminal. Without `--apply` it stages the image; with
-    `--apply` it stages and then applies (reboots into) the new firmware.
+    `fw flash` shows progress in the terminal. Without `--apply` it only stages the image; with
+    `--apply` it also applies it and reboots into the new firmware.
 
-    You can also check the running version first:
+    To check the running version:
 
     ```sh
     polyctl fw version
@@ -54,42 +50,40 @@ HID flashing uses a raw **`.bin`** image (not the `.uf2`).
 </Tabs>
 
 <Aside type="note">
-While the image transfers, the keycap legends do not change. Holding **Shift**, toggling **Caps Lock**
-or holding a layer key does not repaint them. The keys themselves still work, so you can keep
-typing. The legends update when the
-transfer ends, and applying the image reboots the keyboard into the new firmware.
+During the transfer the keycap legends do not change, even when you hold **Shift**, toggle
+**Caps Lock** or hold a layer key. The keys still work, so you can keep typing. The legends
+update when the transfer ends.
 </Aside>
 
 <Aside type="caution">
-Official firmware releases are **signed**, and the keyboard verifies the signature against a key
-built into its firmware before applying an update.
+Official firmware releases are **signed**. The keyboard verifies the signature against a key
+built into its firmware before it applies an update.
 
-The **release-update flow in the tray app handles this for you** — it downloads the release's
-`.bin.sig` alongside the `.bin`, and stops with an explanation rather than flashing if the signature
-can't be fetched. If you download a release **by hand** instead, take the `.bin.sig` too and **put it
-in the same folder as the `.bin`**: the host looks for it right there, and without it the keyboard
-treats the image as unsigned.
+The **tray app's release-update flow** downloads the release's `.bin.sig` with the `.bin`. If it
+cannot fetch the signature, it stops with an explanation and does not flash. If you download a
+release **by hand**, also take the `.bin.sig` and **put it in the same folder as the `.bin`**. The
+host looks for it there; without it the keyboard treats the image as unsigned.
 
-An unsigned image is not rejected, but it is also not applied without asking: the keyboard blanks its
-keycaps except a big **A / ACCEPT** on the left half and **R / REJECT** on the right, states the
-question on the status OLED, and waits up to a minute for you to press one. That is expected for a
-firmware you built yourself. If the host instead reports that the signature *does not match*, the
-`.bin` and `.sig` are from different builds or one of them is damaged — re-download both.
+An unsigned image is not rejected, but the keyboard asks first. It blanks its keycaps except a big
+**A / ACCEPT** on the left half and **R / REJECT** on the right, shows the question on the status
+OLED, and waits up to a minute for you to press one. This is expected for a firmware you built
+yourself. If the host reports that the signature *does not match*, the `.bin` and `.sig` are from
+different builds or one of them is damaged; download both again.
 
-If you build and sign your own firmware — or want to require signatures — see
+To build and sign your own firmware, or to require signatures, see
 [Firmware Signing](/beyond-qmk/signing/).
 </Aside>
 
 ## Fallback: UF2 bootloader drive
 
-Use this if the keyboard can't be reached over HID (e.g. a bad image left it unresponsive). It flashes
-the **`.uf2`** build, not the `.bin`.
+Use this if the keyboard cannot be reached over HID, for example after a bad image. It flashes the
+**`.uf2`** build, not the `.bin`.
 
 ### Entering bootloader mode
 
 <Steps>
 1. Hold down the **BOOT button** on the PCB.
-2. While holding it, connect the **USB-C cable** to the half you're flashing.
+2. While holding it, connect the **USB-C cable** to the half you are flashing.
 3. Release the button.
 4. The keyboard mounts as a USB drive called `RPI-RP2`.
 </Steps>
@@ -97,23 +91,23 @@ the **`.uf2`** build, not the `.bin`.
 ### Copying the firmware
 
 Download the latest **`.uf2`** from the [firmware repo releases](https://github.com/thpoll83/qmk_firmware/releases)
-(or build your own — see below) and copy it onto the `RPI-RP2` drive. The drive unmounts automatically
-when flashing completes.
+(or build your own, see below) and copy it to the `RPI-RP2` drive. The drive unmounts
+automatically when flashing is complete.
 
 <Aside>
-You only need to connect one half at a time. Repeat the process for the second half if needed.
+Connect one half at a time. Repeat for the second half if needed.
 </Aside>
 
 ## Building from source
 
-To build your own firmware image, see [Firmware Development](/development/firmware/) for
-the full toolchain setup and build commands. In short:
+The full toolchain setup and build commands are in
+[Firmware Development](/development/firmware/). In short:
 
 ```sh
 qmk compile -kb polykybd/split72 -km default   # or /split42
 ```
 
-The build produces a `.uf2` (for the bootloader drive). For HID flashing, convert the ELF to a raw
+The build produces a `.uf2` for the bootloader drive. For HID flashing, convert the ELF to a raw
 `.bin`:
 
 ```sh
@@ -131,6 +125,6 @@ After the update applies and the keyboard reboots:
 </Steps>
 
 <Aside type="caution">
-If displays stay blank after multiple attempts, check the FPC cable connections — see the
+If the displays stay blank after several attempts, check the FPC cable connections. See the
 [Step-by-Step Build Guide](/assembly/step-by-step/).
 </Aside>
