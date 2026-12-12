@@ -34,7 +34,7 @@ After making changes in KiCad:
 4. Zip the folder contents and upload to your PCB manufacturer
 
 <Aside type="caution">
-After exporting, check the hot-swap socket orientation in the 3D viewer before ordering. The KiCad key switch footprint may place the socket on the front copper layer. For manufacturing it must be on the back side.
+After exporting, check the hot-swap socket orientation in the 3D viewer before ordering. The key switch footprints, which include the sockets, are on the front copper layer (`F.Cu`) of the board file, so every pick-and-place (CPL) export lists all 36 sockets as `top`. For manufacturing they must be on the back side: change them to `bottom`.
 </Aside>
 
 ## Exporting BOM and pick-and-place

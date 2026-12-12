@@ -74,8 +74,8 @@ The per-key OLED displays (72×40 px monochrome) use a fork of Adafruit GFX. The
 
 ## QMK documentation
 
-All standard QMK features are available. PolyKybd firmware **v0.11.6** is built on
-**QMK 0.33.13**. QMK's documentation site is not versioned. When upstream behaviour has
+All standard QMK features are available. PolyKybd firmware **v1.13.13** and later is
+built on **QMK 0.34.8**. QMK's documentation site is not versioned. When upstream behaviour has
 changed between releases, check the
 [breaking-changes history](https://docs.qmk.fm/breaking_changes_history).
 
@@ -84,7 +84,7 @@ checkout:
 
 ```bash
 # The fork's own master is kept as an untouched mirror of upstream QMK,
-# so no extra remote is needed — the clone above already has it as origin.
+# so no extra remote is needed: a clone of github.com/thpoll83/qmk_firmware has it as origin.
 git fetch origin master --tags
 base="$(git merge-base HEAD origin/master)"
 [ -n "$base" ] || { echo "no merge base — unshallow the clone first" >&2; exit 1; }

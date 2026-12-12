@@ -5,14 +5,14 @@ description: How to order the PolyKybd PCBs — gerber files, BOM, and JLCPCB in
 
 import { Aside } from '@astrojs/starlight/components';
 
-The PolyKybd uses two 4-layer PCBs (left and right), each 1.6mm thick. They have many fine-pitch SMD components, including the RP2040 microcontroller and 72 FPC sockets, so order them pre-assembled.
+The PolyKybd uses two 4-layer PCBs (left and right), each 1.6mm thick. They have many fine-pitch SMD components, including the RP2040 microcontroller and 36 FPC sockets per board, so order them pre-assembled.
 
 ![Render of the rev3.3 right PCB as the manufacturer delivers it, socket side up: the rows of FPC sockets and hot-swap sockets, the RP2040 and both USB-C connectors](../../../assets/assembly/pcb-render-rev3.3.jpg)
 
 The current rev3.3 right PCB after assembly. You choose the solder mask colour when you order.
 
 A rev3.2 left half as it arrives from the manufacturer. One side has the RP2040, the
-two USB-C connectors and the 72 FPC sockets:
+two USB-C connectors and the 36 FPC sockets:
 
 ![Bare left PCB, showing the RP2040, USB-C connectors and the rows of FPC sockets](../../../assets/assembly/pcb-bare-sockets.jpg)
 
@@ -55,7 +55,7 @@ JLCPCB is one option that does both PCB assembly and aluminum PCBs.
 4. If the manufacturer offers a part orientation check, use it. Part orientation in KiCad may differ from the manufacturer's default
 
 <Aside type="caution">
-If you modify the PCB in KiCad and re-export gerbers, double-check that the hot-swap sockets are on the **back** side. The KiCad footprint places them on the front by default, which is incorrect for manufacturing.
+If you modify the PCB in KiCad and re-export gerbers, double-check that the hot-swap sockets are on the **back** side. The key switch footprints, which include the sockets, are on the front layer (`F.Cu`) of the board file, so every pick-and-place (CPL) export lists all 36 sockets as `top`. Change them to `bottom` before you order.
 </Aside>
 
 ## KiCad source files
