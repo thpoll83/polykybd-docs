@@ -93,7 +93,7 @@ newer** (the minimum at which it can list languages) and enables each feature se
 | `15` | IDLE_STATE | Start / stop the idle anti-burn-in animation. |
 | `20` | SET_UNICODE_MODE | Linux / Mac / Windows / WinCompose / BSD input mode. |
 | `24` | DISPLAY_OFF | Blank the keycaps. |
-| `28` / `0x1C` | IDLE_STYLE | Idle anti-burn-in style: pulse / jitter / screensaver. |
+| `28` / `0x1C` | IDLE_STYLE | Idle anti-burn-in style: pulse / jitter / IDDQD / Eden. |
 | `29` / `0x1D` | SET_OS | Active host OS → modifier legends. |
 | `30` / `0x1E` | GLYPH_SCRIPT | Override legends with a fantasy/retro script (open-ended index). |
 | `23` / `25` | BOOTLOADER / HANDEDNESS | Enter bootloader; set which half is which. |
@@ -277,12 +277,12 @@ sequenceDiagram
   read. Linux (AT-SPI) and macOS (the menu bar) read inside PolyKybdHost; their reads
   are capped at 4000 and 3000 elements.
 
-This describes the PolyKybdHost release that includes the helper process.
+The helper process is in PolyKybdHost 1.17.21 and later. Older releases run the read inside PolyKybdHost.
 
 ### Display power states
 
 To prevent OLED burn-in, the keycaps fade, then run the configured
-[idle style](/using/idle/) (pulse, moving legends, or a full screensaver), and turn off
+[idle style](/using/idle/) (pulse, moving legends, or one of two full-screen screensavers), and turn off
 after a longer timeout. A key press, or proximity if the light sensor is fitted, wakes them.
 
 ```mermaid
@@ -293,6 +293,7 @@ stateDiagram-v2
   state Idle {
     [*] --> Pulse: style = pulse
     [*] --> Jitter: style = jitter
+    [*] --> IDDQD: style = iddqd
     [*] --> Eden: style = eden
   }
   Idle --> Off: turn-off timeout
