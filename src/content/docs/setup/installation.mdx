@@ -183,4 +183,4 @@ The daemon/client split is explained in [Daemon & Client Model](/software/archit
 
 ## Autostart
 
-PolyKybdHost can start at login. On first launch it offers to add itself to your OS startup entries (a non-elevated scheduled task on Windows, a `.desktop` entry on Linux, a `launchd` plist on macOS). Use `--portable` to skip this and remove any existing entry.
+PolyKybdHost can start at login. Each start adds it, without asking, to your OS startup entries (a non-elevated scheduled task on Windows, a `.desktop` entry on Linux, a `launchd` plist on macOS). Use `--portable` to skip this and remove any existing entry.
