@@ -12,8 +12,8 @@ the Shift keys, and a search mode that stays set after a restart, need firmware 
 </Aside>
 
 The [emoji layer](/using/languages/emoji-layer/#emoji-layer) can find an emoji by a word. Type `smil` and
-the number row shows the smiling faces; press one to type it. The keyboard searches a dictionary
-stored in its flash, so the search works without the host app running. The keyboard types the
+the number row shows the smiling faces; press one to type it. The dictionary is stored in the
+keyboard's flash, so the search works without the host app running. The keyboard types the
 emoji as Unicode, so the [Unicode input mode](/using/languages/#unicode-input) must be set for
 your OS.
 
@@ -38,15 +38,13 @@ your OS.
 | Right Shift | **Backspace** |
 | Bottom row | Your recently used emoji |
 
-The status display shows the query and the number of results. Switching between the two
-modes keeps the query. Leaving the emoji layer clears it. The layer opens in the mode you used
-last, also after a restart. The keyboard saves the mode when the computer goes to sleep or
-shuts down, and when the keyboard restarts. If you unplug the keyboard first, it opens in the
-mode it had before.
+The status display shows the query and the number of results. Switching modes keeps the query;
+leaving the emoji layer clears it. The layer opens in the mode you used last, also after a
+restart. The keyboard saves the mode when the computer goes to sleep or shuts down, and when the
+keyboard restarts. If you unplug the keyboard before that, it opens in the mode it had before.
 
 A letter whose key has a search function (a result, a page key, a recent emoji) moves to the
-nearest free key on the same half of the keyboard. For example, Russian **х** and **ю** on Qwerty
-move to a free key.
+nearest free key on the same half of the keyboard, for example Russian **х** and **ю** on Qwerty.
 
 ### How words match
 
@@ -69,7 +67,7 @@ names and keywords. English is the default.
   letters on a standard keyboard of that language.
 - **Japanese**: type the reading in romaji (`sumairu`). The English keywords work too.
 - **Korean**: type the jamo keys as on a standard Korean keyboard.
-- **Chinese**: there is a dictionary for each input method: Pinyin (Simplified Chinese, and Hong
+- **Chinese**: one dictionary per input method, Pinyin (Simplified Chinese, and Hong
   Kong), Zhuyin (Traditional Chinese, Taiwan) and Cangjie (Hong Kong). Type the key sequence of
   that method.
 
@@ -97,7 +95,7 @@ are separated by ` | `:
 1F600	grinning face	cheerful | cheery | face | grin | grinning | happy
 ```
 
-Any text editor can change it. A spreadsheet program can open it as tab-separated text; save it
+Edit it in any text editor. A spreadsheet program can open it as tab-separated text; save it
 back as tab-separated UTF-8 text without quotes.
 
 To use your edited dictionary, build it with the `--user` option and choose the file in the

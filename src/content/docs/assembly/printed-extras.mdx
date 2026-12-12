@@ -5,33 +5,31 @@ description: Two optional printed parts for the PolyKybd Split72 — tenting leg
 
 import { Aside } from '@astrojs/starlight/components';
 
-Two parts that are not needed for a working keyboard, but that most builders choose to add. Both
-are in the [PolyKybd hardware repo](https://github.com/thpoll83/PolyKybd) under `parts/`.
+These two parts are optional, but most builders add them. Both are in the
+[PolyKybd hardware repo](https://github.com/thpoll83/PolyKybd) under `parts/`.
 
 ## Tenting legs
 
-The legs attach under each half and tilt it towards you. Worth printing if you chose the
-**stepped** [keycap stem profile](/assembly/keycap-stems/), which is designed around the keyboard
-sitting at 5 degrees or more.
+The legs attach under each half and tilt it towards you. Print them if you chose the
+**stepped** [keycap stem profile](/assembly/keycap-stems/), which is designed for an incline of
+5 degrees or more.
 
 | Part | File |
 |---|---|
 | Legs, 8 per plate | `parts/export/legs/legs_r2_8p.stl` |
 
-One plate is the whole set: **eight legs in four mirrored pairs**, 119 × 39 × 3.8 mm, so a single
-print does both halves.
+One plate is the whole set for both halves: **eight legs in four mirrored pairs**, 119 × 39 × 3.8 mm.
 
-The source is `parts/legs/legs.scad`; re-export it with `parts/build_parts.sh legs`.
+The source is `parts/legs/legs.scad`. Re-export it with `parts/build_parts.sh legs`.
 
 ## LED diffuser frame
 
-Each key has an LED behind it, shining through a half-round hole in the plate. Left bare, the
-light looks like a bright point rather than an even glow. The **diffuser** is a small light pipe
-that clips into that hole and spreads it.
+Each key's LED shines through a half-round hole in the plate. Without a diffuser, the light is a
+bright point, not an even glow. The **diffuser** is a small light pipe that clips into that hole
+and spreads the light.
 
-The current generation is a **one-piece frame**: all 36 diffusers per half, held at their exact
-plate positions and rotations by a web that runs underneath the plate, through the solid material
-between the switch openings. So you fit one part per half instead of placing 36 loose pieces.
+The diffuser is a **one-piece frame** per half. A web under the plate, through the solid material
+between the switch openings, holds all 36 diffusers at their plate positions and rotations.
 
 | Part | File |
 |---|---|
@@ -40,29 +38,28 @@ between the switch openings. So you fit one part per half instead of placing 36 
 | Four copies stacked on a sprue | `..._left_4x.stl` / `..._right_4x.stl` |
 
 <Aside type="caution">
-Fitting the frame means using a **different spacer**: `parts/export/case/spacer_diffuser_frame.stl`
-instead of the plain `spacer.stl`, because the plain one has nowhere for the frame's web to go.
-It is notched on **both** faces, so the one part serves either half — see
-[Case & Spacer](/assembly/case/).
+The frame needs a **different spacer**: `parts/export/case/spacer_diffuser_frame.stl`
+instead of the plain `spacer.stl`, which has no room for the frame's web. It is notched on
+**both** faces, so one part fits either half. See [Case & Spacer](/assembly/case/).
 </Aside>
 
-Print it in resin (SLA). It is a thin, delicate part, and the web is deliberately close to the
-minimum wall a print service will accept.
+Print it in resin (SLA). It is a thin, delicate part, and the web is close to the minimum wall a
+print service accepts.
 
-The `_4x` files stack four copies on top of each other, joined by a sprue so that a print service
-counts one part. The slicer still needs supports between the copies. Cut the pins off before fitting.
+The `_4x` files stack four copies, joined by a sprue so that a print service counts one part.
+The slicer still needs supports between the copies. Cut the pins off before fitting.
 
 ### Fitting the frame
 
-Fit the frame into the plate before anything else is done with the plate, and before the plate goes
-onto the spacer. The slide needs the space under the plate.
+Fit the frame into the plate first, before the plate goes onto the spacer. The slide needs the
+space under the plate.
 
 1. Hold the frame under the plate so that each diffuser goes up through its own switch opening.
-2. Slide the frame about 5.5mm, so that each diffuser moves out of the switch opening and into the
-   half-round LED hole next to it, until every diffuser sits in its half-round.
+2. Slide the frame about 5.5mm, until every diffuser sits in the half-round LED hole next to its
+   switch opening.
 
-The caps on the top and bottom hold the plate between them, and the switches stop the frame from
-sliding back once they are in, so no glue is needed.
+No glue is needed. The caps on the top and bottom hold the plate between them, and the switches
+stop the frame from sliding back.
 
 ![Render of the diffuser frame in the left plate. Left, the top side: a cap sits in each half-round LED hole. Right, the underside: the web that connects all 36 diffusers](../../../assets/assembly/diffuser-frame-in-plate.jpg)
 
@@ -71,7 +68,7 @@ sliding back once they are in, so no glue is needed.
 The frame is generated from the plate PCB
 (`poly_kybd/poly_kybd_split72_plate_<side>.kicad_pcb`) by `parts/diffuser/gen_diffuser_frame.py`.
 
-So if you change the plate, regenerate it rather than edit the model by hand:
+If you change the plate, regenerate the frame. Do not edit the model by hand:
 
 ```bash
 parts/diffuser/build_frame.sh          # regenerate from the PCB, export, verify
@@ -83,5 +80,5 @@ thickness, left/right symmetry, the fit in the plate and clearance against the s
 
 ### The older diffuser
 
-Earlier builds used 76 loose light pipes (`parts/export/diffuser/diff_v2.stl`), clipped in one at
-a time. They still print, but the frame is much easier to fit.
+Earlier builds used loose light pipes, one per key, clipped in one at a time. One print of
+`parts/export/diffuser/diff_v2.stl` gives 76 (four rings of 19): the 72 for both halves and four spares. They still print, but the frame is much easier to fit.

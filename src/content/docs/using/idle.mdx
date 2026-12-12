@@ -7,80 +7,69 @@ import { Aside } from '@astrojs/starlight/components';
 import SupportedSince from '../../../components/SupportedSince.astro';
 
 OLED pixels that show the same legend for hours can burn in. To prevent that, PolyKybd moves
-through a few states while you are not typing and wakes immediately when you press a key. On a
-split72 the default is **Eden**, a screensaver that streams comets across all keycaps. The
-split42 pulses its legends instead.
+through a few states while you are not typing and wakes immediately when you press a key.
 
 ![Render of the left half from above in a dark room, in a 15-second loop: the lit keycap legends and the RGB backlight running from red to blue fade out together, the Eden screensaver streams dim comets across the keycaps with each legend drawn in every other pixel row, and a key press brings the legends and the backlight back at once](/img/idle-loop.gif)
 
-The loop above is shortened: on the keyboard the fade starts after the idle timeout and Eden runs
-until you press a key or the displays switch off.
-
 ## The idle sequence
 
-1. **Awake** — normal, full-brightness legends.
-2. **Fade** — after the idle timeout (**2 minutes** unless you change it) the keycaps dim
+1. **Awake**: normal, full-brightness legends.
+2. **Fade**: after the idle timeout (**2 minutes** unless you change it) the keycaps dim
    over about 10 seconds.
-3. **Idle** — the [idle style](#idle-styles) starts. On a split72 that is the Eden
+3. **Idle**: the [idle style](#idle-styles) starts. On a split72 that is the Eden
    screensaver by default, at a low, steady brightness. On a split42 it is Pulse.
-4. **Off** — after **20 minutes** without a key press the keycaps switch off entirely.
+4. **Off**: after **20 minutes** without a key press the keycaps switch off entirely.
 
-Any key press wakes them — and if the optional [light sensor](/using/brightness/#on-board-light-sensor-optional)
-is fitted, so does reaching toward the board.
+Any key press wakes them. If the optional [light sensor](/using/brightness/#on-board-light-sensor-optional)
+is fitted, reaching toward the board also wakes them.
 
-The key you press to wake the board also types, as usual. To have it only wake the keycaps once
-they have switched off, turn on the **Wake** key under [`More…`](/using/keymaps/#more) on the
+The key you press to wake the board also types. To have it only wake the keycaps once they have
+switched off, turn on the **Wake** key under [`More…`](/using/keymaps/#more) on the
 settings layer. Its switch shows on the keycap, and it is off by default.
 
 ## How long before it idles
 
 <SupportedSince protocol={18} note="idle timeout" />
 
-How long the keyboard waits before it starts fading is a setting on the board — one of six
-fixed choices: **15 sec · 30 sec · 45 sec · 1 min · 2 min · 5 min**.
-
-**2 minutes is the default.**
+The time before the fade starts is a setting on the keyboard, with six fixed choices:
+**15 sec · 30 sec · 45 sec · 1 min · 2 min · 5 min**. The default is **2 minutes**.
 
 Set it in any of three places:
 
-- **On the keyboard** — a key on the settings layer, under **More…** (see
+- **On the keyboard**: a key on the settings layer, under **More…** (see
   [the settings layer](/using/keymaps/#more)), next to the idle-style key. It shows a small
-  clock face over the current value, so `2min` on the keycap *is* the setting.
-- **Settings dialog** — tray menu → **Settings… → Keyboard → Idle After** (host 1.28.2; older
+  clock face over the current value.
+- **Settings dialog**: tray menu → **Settings… → Keyboard → Idle After** (host 1.28.2; older
   hosts: tray menu → **Idle Display** → **Idle After**).
-- **Command line** — `polyctl idle-timeout 30sec` (or `15sec`, `45sec`, `1min`, `2min`,
+- **Command line**: `polyctl idle-timeout 30sec` (or `15sec`, `45sec`, `1min`, `2min`,
   `5min`; with no argument it prints the current one).
 
-Like the style, your choice is saved on the keyboard and is kept after a reboot and a reconnect.
+The choice is saved on the keyboard and kept after a reboot and a reconnect.
 
 <Aside type="note" title="Switching off is a separate, fixed timer">
-Picking a shorter timeout makes the **fade** and the **idle animation** start earlier. It does not
-move step 4 — the displays still switch off after **20 minutes** without a key press, whichever
-timeout you choose. So `15 s` starts the animation sooner, but does not switch the displays off
-sooner.
+A shorter timeout makes the **fade** and the **idle animation** start earlier. It does not
+change step 4: the displays still switch off after **20 minutes** without a key press.
 </Aside>
 
 ## Idle styles
 
 | Style | What it does |
 |---|---|
-| **Eden** | A full-screen screensaver: a procedural "comet field" streams across all keycaps, with the key legend drifting over it as a dim overlay. Decorative, and the legend is harder to read at a glance, but the moving pixels give the strongest burn-in protection. The default on the split72. |
-| **Pulse** | Each key slowly fades its brightness up and down, out of phase with its neighbours. The lit pixels don't move — simple, and the legend stays easy to read at a glance. The default on the split42. |
-| **Jitter** | Keeps the fading, but each key also moves its legend to a new random position whenever its own pulse dims it to black. The lit pixels move per key, so no pixel stays lit in one place. |
+| **Eden** | A full-screen screensaver: a procedural "comet field" streams across all keycaps, with the key legend drifting over it as a dim overlay. The legend is harder to read, but the moving pixels give the strongest burn-in protection. The default on the split72. |
+| **Pulse** | Each key slowly fades its brightness up and down, out of phase with its neighbours. The lit pixels don't move, and the legend stays easy to read. The default on the split42. |
+| **Jitter** | Keeps the fading, but each key also moves its legend to a new random position whenever its own pulse dims it to black. No pixel stays lit in one place. |
 | **IDDQD** | An arcade-style demo screensaver that plays across the keycaps at your normal brightness until the displays switch off. A keyboard that cannot play it falls back to Pulse. |
 
-Holding the **AI key** (or **Hyper**) for a second during Pulse, Jitter or Eden starts [Mines](/using/mines/), a mine
-sweeper on the keycaps, instead of waking the keyboard.
+Holding the **AI key** (or **Hyper**) for a second during Pulse, Jitter or Eden starts [Mines](/using/mines/), a minesweeper on the keycaps, instead of waking the keyboard.
 
 <Aside type="caution" title="Eden is split72 only">
-The Eden screensaver is drawn by code that only the **split72** firmware contains. On the split42 you can
-still select it, but nothing draws it — the legends stay dimmed and do not move until the
-displays switch off, so there is no burn-in protection. **On a
-split42, use Pulse or Jitter.**
+Only the **split72** firmware can draw Eden. On the split42 you can still select it, but the
+legends then stay dimmed and do not move until the displays switch off, so there is no burn-in
+protection. **On a split42, use Pulse or Jitter.**
 </Aside>
 
 <Aside type="note">
-You can also replay the Eden animation once — as a boot-style intro rather than a loop — from the
+You can also replay the Eden animation once, as a boot-style intro, from the
 host (`polyctl replay-anim`) or the `EDEN` keycode, whatever idle style is set. Since firmware 1.0.0 the `EDEN` key also
 plays the [tutorial](/using/first-run/) after the intro; the host's replay plays the intro alone.
 </Aside>
@@ -89,20 +78,19 @@ plays the [tutorial](/using/first-run/) after the intro; the host's replay plays
 
 <SupportedSince protocol={4} note="selectable idle style" />
 
-- **On the keyboard** — a key on the settings layer, under **More…** (see
-  [the settings layer](/using/keymaps/#more)). It names the active style rather than
-  its own function — `IDLE:` on the first line, the current style on the second — so the
-  keycap shows the current setting without being pressed. Each tap moves to the next
-  style, in the order Pulse, Jitter, Eden. It skips IDDQD.
-- **Settings dialog** — tray menu → **Settings… → Keyboard → Idle animation**, then
+- **On the keyboard**: a key on the settings layer, under **More…** (see
+  [the settings layer](/using/keymaps/#more)). It shows `IDLE:` on the first line and the
+  current style on the second. Each tap moves to the next style, in the order Pulse, Jitter,
+  Eden. It skips IDDQD.
+- **Settings dialog**: tray menu → **Settings… → Keyboard → Idle animation**, then
   *Pulse*, *Jitter*, *IDDQD* or *Eden* (host 1.28.2; older hosts: tray menu → **Idle Display**).
   The change reaches the keyboard when you click **OK**.
-- **Command line** — `polyctl idle-style eden` (or `pulse`, `jitter`, `iddqd`).
+- **Command line**: `polyctl idle-style eden` (or `pulse`, `jitter`, `iddqd`).
 
-Your choice is saved on the keyboard and persists across reboots.
+The choice is saved on the keyboard and kept after a reboot.
 
 <Aside type="note" title="Split72 owners updating from an older firmware">
 Eden became the split72 default in **v0.17.0**. A split72 that was on Pulse before that update
-starts in **Eden** once. Set it back from any of the three places above and it stays set from then on.
+starts in **Eden** once. Set it back from any of the three places above and it stays set.
 </Aside>
 

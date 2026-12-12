@@ -9,22 +9,22 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 <SupportedSince protocol={10} note="open-ended glyph-script index" />
 
-A **glyph script** restyles the keycap letter and digit legends in an alternative script —
-Tengwar, runes, Braille and others (see [Glyph Scripts](/using/glyph-scripts/) for the
-user-facing side). This HowTo adds a new one.
+A **glyph script** draws the keycap letter and digit legends in an alternative script, such as
+Tengwar, runes or Braille. The user side is described in [Glyph Scripts](/using/glyph-scripts/).
+This HowTo adds a new one.
 
-Since firmware **protocol v10** the glyph-script index is **open-ended**. The firmware accepts any
-script byte and draws the normal legend for one it does not know. So **adding a script does not
-change the protocol version**: you add an enum value, a codepoint block, a font and a host label. A keyboard
-without the new font shows Latin.
+Since firmware **protocol v10** the glyph-script index is **open-ended**: the firmware accepts any
+script byte and draws the normal legend for one it does not know. So **a new script does not
+change the protocol version**. You add an enum value, a codepoint block, a font and a host label.
+A keyboard without the new font shows Latin.
 
 <Aside type="note">
-This is a **cosmetic legend override** only. Overlays, the language layer and OS hints are drawn
-by separate code and are not changed — a glyph script never changes what a key types.
+A glyph script changes only the **legend**. Overlays, the language layer and OS hints are drawn
+by separate code and are not changed, and a glyph script never changes what a key types.
 </Aside>
 
-All firmware paths are relative to `keyboards/polykybd/` in the
-[qmk_firmware fork](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd); the glyphs ship in
+Firmware paths are relative to `keyboards/polykybd/` in the
+[qmk_firmware fork](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd). The glyphs ship in
 the **`fantasy`** font-pack bundle (see [Font Packs & Resources](/firmware/font-packs/)).
 
 ## How it works
@@ -39,14 +39,14 @@ indexed by the `poly_glyph_script` enum) maps a script to its block base; letter
 
 <Steps>
 
-1. **Pick a font with a suitable license.** The glyph *shapes* must be embeddable and redistributable
-   (OFL, Apache, CC0, permissive). Keep user-facing script names generic where a script is a
-   trademark, even though the fonts themselves are fine to embed. Check the font file as well
-   as the repository. With no license, the font is all rights reserved. The project also asks
-   for an OS/2 `fsType` of `0` (installable). The other values restrict embedding to documents:
-   `2` forbids it, `4` allows preview and print only, and `8` allows editable documents. A font
-   converted to bitmaps and flashed onto a keyboard is none of those. Add the source to the font
-   downloader (`fonts/dl-fonts.sh`), pinned to a commit or release tag.
+1. **Pick a font with a suitable license.** The glyph *shapes* must be embeddable and
+   redistributable (OFL, Apache, CC0, permissive). Check the license of the font file as well as
+   the repository; a font with no license is all rights reserved. Where a script name is a
+   trademark, keep the user-facing name generic. The project also requires an OS/2 `fsType` of
+   `0` (installable). The other values restrict embedding to documents (`2` forbids it, `4`
+   allows preview and print only, `8` allows editable documents), and a font converted to
+   bitmaps and flashed onto a keyboard is not a document. Add the source to the font downloader
+   (`fonts/dl-fonts.sh`), pinned to a commit or release tag.
 
 2. **Add the enum value.** Append to `enum poly_glyph_script` in `state.h` — it is **append-only**
    and byte-identical to the host's `GlyphScript` enum. Add a matching row to
@@ -55,25 +55,25 @@ indexed by the `poly_glyph_script` enum) maps a script to its block base; letter
    `keycode_helper.c`. A static assert fails the build if that label is missing.
 
 3. **Generate the font into its block.** Add a `fonts.yaml` entry that emits the font at the new
-   PUA block using fontconvert's sequence remap, so `a..z` (and digits, if the script has them)
-   are placed at `base+0..`. Put the entry at the **end** of the `fonts:` list, not next to the other
-   glyph scripts: a font's position in that list is its index in the font table, so an entry in
-   the middle shifts every later font and means other bundles must also be rebuilt and shipped again. Regenerate the
-   headers, then rebuild the `fantasy` bundle and increase its `content_version` so the host
-   re-flashes it on connect.
+   PUA block with fontconvert's sequence remap, so `a..z` (and digits, if the script has them)
+   are placed at `base+0..`. Put the entry at the **end** of the `fonts:` list, not next to the
+   other glyph scripts. A font's position in that list is its index in the font table, so an
+   entry in the middle shifts every later font, and other bundles must then be rebuilt and
+   shipped again. Regenerate the headers, then rebuild the `fantasy` bundle and increase its
+   `content_version` so the host re-flashes it on connect.
 
 4. **Update the host.** In [PolyKybdHost](https://github.com/thpoll83/PolyKybdHost): add the same
    value to the `GlyphScript` enum (`command_ids.py`) and a label to `GLYPH_SCRIPT_LABELS`
-   (`gui/keyboard_settings.py`). **Settings → Keyboard → Keycap Script** shows the scripts in the
-   order of that label list, so add the label where it belongs: the C64 keycap script comes directly after the C64 screen
-   font. A test fails if a script has no label. The `polyctl glyph-script <name>` choices come
-   from the enum — see the [Command Line](/software/cli/) page.
+   (`gui/keyboard_settings.py`). **Settings → Keyboard → Keycap Script** lists the scripts in the
+   order of that label list, so put the label where it belongs (for example, the C64 keycap
+   script directly after the C64 screen font). A test fails if a script has no label. The
+   `polyctl glyph-script <name>` choices come from the enum; see [Command Line](/software/cli/).
 
 5. **Ship the rebuilt bundle.** Copy the regenerated `fantasy.plyf` into
    `polyhost/res/fontpack/` and update `bundles.json` with the new size, hash and version so the
    host ships the new glyphs and re-flashes them on the next connect. If the category headers are
-   already committed you do not need `fontconvert`, because the bundle is built from them
-   and the result is always the same.
+   already committed, you do not need `fontconvert`: the bundle is built from them, and the
+   result is reproducible.
 
 6. **Build and test.** Compile the firmware and select the new script from the tray menu or
    `polyctl`. With the `fantasy` bundle flashed the legends switch; without it, they stay Latin.
@@ -89,8 +89,8 @@ See [Contributing](/development/contributing/) for how to open the pull requests
 [HID Protocol Reference](/reference/hid-protocol/) for the `GLYPH_SCRIPT` command.
 
 <AiSkill name="reship-fontpack-bundle">
-The **`reship-fontpack-bundle`** skill handles step 5 — it regenerates
-the changed `fantasy` bundle straight from the committed headers (no `fontconvert` build needed),
-rebuilds `bundles.json` (size, sha256, smallest needed version increase) and updates the
-firmware manifest, so the host and firmware bytes always stay identical.
+The **`reship-fontpack-bundle`** skill does step 5. It regenerates the changed `fantasy` bundle
+from the committed headers (no `fontconvert` build needed), rebuilds `bundles.json` (size,
+sha256, smallest needed version increase) and updates the firmware manifest, so the host and
+firmware bytes stay identical.
 </AiSkill>

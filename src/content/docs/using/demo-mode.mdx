@@ -13,7 +13,7 @@ Demo mode makes the keyboard demonstrate its own features. It plays a loop of ab
 
 ## Start and stop
 
-The demo needs no computer: it also runs with the keyboard on a USB charger or a power bank.
+The demo needs no computer. It also runs on a USB charger or a power bank.
 
 1. Open the [settings layer](/using/keymaps/#the-utility-and-settings-layers) and tap
    [`More…`](/using/keymaps/#more).
@@ -24,27 +24,27 @@ To stop, **hold Esc for two seconds**. The keyboard goes back to your base layou
 language. A short tap on Esc, or any other key, does nothing, so visitors can press keys without
 ending the demo.
 
-The status displays say how to stop it: every 12 seconds they show **Demo mode / Hold Esc to
+Every 12 seconds the status displays show **Demo mode / Hold Esc to
 exit** for 4 seconds. The rest of the time they show the usual layer, language and typing speed.
 
 <Aside type="caution">
 While the demo runs, **no key you press reaches the computer**. To anyone who does not know
-about the Esc hold, the keyboard seems to not work.
+about the Esc hold, the keyboard seems broken.
 </Aside>
 
 ## Key demo: type into a text editor
 
 <SupportedSince firmware="1.7.3" note="key demo" />
 
-**`Key Demo`** is next to `Demo Mode` and plays the same loop. The difference: everything
-the demo types also reaches the computer, one key press at a time. Each line of a poem ends
-with an Enter, and each poem or word ends with one more. Open a text editor, start the key demo, and the editor fills with the
-demo's text for as long as the loop runs. Use it as a typing test for a long session, or
-to check that every key press arrives.
+**`Key Demo`** plays the same loop, but everything the demo types also reaches the computer,
+one key press at a time. Each line of a poem ends with an Enter, and each poem or word ends
+with one more. Open a text editor and start the key demo, and the editor fills with the demo's
+text for as long as the loop runs. Use it as a long typing test, or to check that every key
+press arrives.
 
 The key demo **never sends a modifier**. No Shift, Ctrl, Alt or Windows/Command key, no
-Tab and no layer key ever reaches the computer, so the run cannot switch to another
-window, close a tab or start a shortcut. The keycaps still show Shift for capitals, but the
+Tab and no layer key reaches the computer, so the run cannot switch windows, close a tab or
+start a shortcut. The keycaps still show Shift for capitals, but the
 computer receives the unshifted key:
 
 | The demo types | The editor receives |
@@ -57,9 +57,9 @@ those positions produce that layout's characters: on a German layout `y` and `z`
 and the punctuation differs. During the language and glyph-script part the keycaps show
 other alphabets, but the computer still receives the same Latin key positions.
 
-Start, stop and the status-display hint work as for the normal demo. On split72 the key is
-the last one on the row that `More…` reveals; on split42 it is beside `Demo Mode` on the
-top row. Keys you press are still ignored, and holding Esc for two seconds ends the run.
+On split72 the key is the last one on the row that `More…` shows; on split42 it is beside
+`Demo Mode` on the top row. Stopping, ignored key presses and the status-display hint work as
+for the normal demo.
 
 <Aside type="caution">
 Click into the editor **before** you open the settings layer. The key demo types into
@@ -81,17 +81,16 @@ Seven blocks of activity, each followed by a pause of about a minute:
 | Settings | One more poem, the Num layer, the settings layer and the language menu once more. |
 
 The pause between blocks is your own [idle style](/using/idle/): the keycaps fade over
-10 seconds, then the style you picked runs for about a minute. The demo then wakes the
-keyboard and the next block starts.
+10 seconds, then your style runs for about a minute before the next block starts.
 
-The typing follows **your base layout**. On Colemak or Neo the demo presses the keys that carry
+The typing follows **your base layout**. On Colemak or Neo the demo presses the keys that have
 each letter on that layout.
 
 ## What it does not change
 
 These apply to both the demo and the key demo.
 
-- **Your language.** The language tour is a preview on the keycaps only. The host app keeps
+- **Your language.** The language tour changes only the keycaps. The host app keeps
   seeing your real language, and nothing is saved.
 - **Your settings.** Brightness, idle style, glyph script and layout stay as they were.
 - **Across a restart.** Demo mode is not saved. Unplug the keyboard and it starts normally.
@@ -100,6 +99,5 @@ A language or glyph script needs its font on the keyboard. Without the [font pac
 those steps show your own language instead of blank keys.
 
 <Aside type="note">
-If the computer goes to sleep, the demo pauses with the displays and continues where it was when
-the computer wakes. A firmware or font update stops the demo.
+If the computer goes to sleep, the demo pauses and continues when the computer wakes. A firmware or font update stops the demo.
 </Aside>

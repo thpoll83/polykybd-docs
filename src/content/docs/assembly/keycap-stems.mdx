@@ -5,35 +5,35 @@ description: The three keycap stem profiles for the PolyKybd Split72, which STL 
 
 import { Aside } from '@astrojs/starlight/components';
 
-Every PolyKybd key needs a **3D-printed stem** that carries its display and clicks into a
+Every PolyKybd key needs a **3D-printed stem** that holds its display and clicks into a
 transparent relegendable keycap cover. A full Split72 build takes **72 stems** — 58× 1U and
 14× 1.25U.
 
 <Aside type="tip">
-Resin (SLA) printing is strongly recommended. The stem's MX cross and the pocket the display
-sits in are small features that FDM struggles to hold to tolerance.
+Use resin (SLA) printing. FDM has trouble holding the stem's MX cross and display pocket to
+tolerance.
 </Aside>
 
 ## Choosing a profile
 
-The stems come in three profiles. They are interchangeable — the keyboard, plate and PCB are
-identical either way — so this is purely about how the keys feel under your fingers.
+The stems come in three profiles. The keyboard, plate and PCB are the same for all three, so the
+choice only changes how the keys feel.
 
 ### Flat
 
 ![Flat profile](../../../assets/assembly/profile_flat.jpg)
 
-Every row identical: the `R3` plates, 58× 1U and 14× 1.25U. The simplest to print and the
-simplest to source, since there is only one plate design per width.
+Every row is the same: the `R3` plates, 58× 1U and 14× 1.25U. This is the simplest to print,
+with only one plate design per width.
 
 ### Stepped
 
 ![Stepped profile](../../../assets/assembly/profile_stepped.jpg)
 
-Rows are tilted rather than curved. Works best if the keyboard itself is inclined by 5 degrees
-or more — see [tenting legs](/assembly/printed-extras/). There are two variations:
+Rows are tilted, not curved. This works best if the keyboard is inclined by 5 degrees
+or more (see [tenting legs](/assembly/printed-extras/)). There are two variations:
 
-**Sculpted** (pictured above) — `S1` on the front row, `S5` on the back row, `S` on the three
+**Sculpted** (pictured above): `S1` on the front row, `S5` on the back row, `S` on the three
 rows between:
 
 | Plate | 1.25U | 1U |
@@ -42,18 +42,18 @@ rows between:
 | `S` (middle three rows) | 8 | 36 |
 | `S5` (back row) | 2 | 12 |
 
-**Uniform** — the `S` plates everywhere, 58× 1U and 14× 1.25U:
+**Uniform**: the `S` plates everywhere, 58× 1U and 14× 1.25U:
 
 ![Uniform stepped profile](../../../assets/assembly/profile_stepped_uniform.jpg)
 
-A flatter feel, and like the flat profile it is a single plate design per width.
+It feels flatter and, like the flat profile, uses one plate design per width.
 
 ### Curved
 
 ![Curved profile](../../../assets/assembly/profile_curved.jpg)
 
-A different stem per row, `R1` at the front through `R5` at the back, so the rows follow a
-curve the way a sculpted keycap set does:
+A different stem per row, `R1` at the front to `R5` at the back, so the rows follow a
+curve like a sculpted keycap set:
 
 | Plate | 1.25U | 1U |
 |---|---|---|
@@ -74,28 +74,28 @@ keycap_stem_revAlpha_<width>_<profile>_10p.stl
 ```
 
 where *width* is `1U` or `1U25` and *profile* is one of `R1`–`R5`, `S1`, `S`, `S5`. Each plate
-holds **ten pieces**, so divide a count from the tables above by ten and round up to know how
-many copies of that plate to print — e.g. curved needs one `..._1U25_R1_10p.stl` plate (4 of its
+holds **ten pieces**. Divide a count from the tables above by ten and round up to get the number
+of copies of that plate. For example, curved needs one `..._1U25_R1_10p.stl` plate (4 of its
 10 pieces) and one `..._1U_R1_10p.stl` plate.
 
 <Aside>
-Always take the **latest** revision. `revAlpha` is current at the time of writing; the revision
-is engraved into every piece, so you can tell printed stems apart later.
+Always take the **latest** revision. `revAlpha` was current when this page was written. The
+revision is engraved into every piece, so you can tell printed stems apart later.
 </Aside>
 
 ## Making your own profile
 
-The stems are generated from OpenSCAD, not hand-modelled. The shape is defined in one shared library,
-[`parts/keycap_stem/keycap_stem.scad`](https://github.com/thpoll83/PolyKybd/blob/master/parts/keycap_stem/keycap_stem.scad),
-and each plate is a small file in `parts/keycap_stem/variants/` that sets the two parameters that
-define a profile — the tilt `angle` and the `extra_len` that lifts the row:
+The stems are generated with OpenSCAD. The shape is defined in one shared library,
+[`parts/keycap_stem/keycap_stem.scad`](https://github.com/thpoll83/PolyKybd/blob/master/parts/keycap_stem/keycap_stem.scad).
+Each plate is a small file in `parts/keycap_stem/variants/` that sets the two profile parameters:
+the tilt `angle` and the `extra_len` that lifts the row:
 
 ```openscad
 include <../keycap_stem.scad>
 ten_connected_pieces_1U(angle = 10, extra_len = 4, txt = str("5    ", revision));
 ```
 
-So a new profile is a new file in that directory. Then:
+To add a profile, add a file to that directory. Then run:
 
 ```bash
 parts/keycap_stem/build_stems.sh          # export every variant

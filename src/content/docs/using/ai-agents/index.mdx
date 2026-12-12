@@ -11,11 +11,10 @@ import SupportedSince from '../../../../components/SupportedSince.astro';
 
 Agent keys need firmware **1.13.0** and PolyKybdHost **1.22.4** or later.
 
-Each AI coding agent session you run (Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode,
-Qwen Code and others) gets one key of the number row, **1** to **0**. The key's light shows what
-the agent does. Hold the **AI key** and every number key shows a card for its agent: the agent's
-mark, its state and the session's title. Press a number key to bring that agent's window to the
-front.
+Each AI coding agent session (Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Qwen Code
+and others) gets one number-row key, **1** to **0**. The key's light shows the agent's state.
+Hold the **AI key** and each number key shows a card for its agent. Press a number key to bring
+that agent's window to the front.
 
 ![Eight keycaps in AI mode. Keys 1 to 5 show agent cards for Claude Code, Codex, Gemini, a Claude Code cloud session and Qwen. Each card has the lower part of the agent's mark at the top left, the session title in up to three lines, and a small state icon at the bottom right. The cloud session's mark has a cloud outline drawn over it. A coloured bar under each card shows its light: working amber, waiting red, done green, idle dim green, stale grey. Key minus shows a microphone for dictation, key plus a waiting icon with an arrow and the count 2, and the AI key its own legend of curves, stars and the letters AI](../../../../assets/using/ai-agent-cards.png)
 
@@ -24,12 +23,11 @@ front.
 From PolyKybdHost 1.28.2, a card shows:
 
 - the agent's mark at the top left, cut by the top edge of the display;
-- the session's title in up to three lines. A longer title is split into pages, and the card
-  shows the next page every 3 seconds;
+- the session's title in up to three lines. A longer title is split into pages that change
+  every 3 seconds;
 - a state icon at the bottom right: an arrow for **working**, **!** for **waiting**, a check
   mark for **done**, a moon for **idle** and **?** for **stale**;
-- for a [Claude Code cloud session](/using/ai-agents/remote-agents/#claude-code-cloud-sessions), a cloud outline over the mark,
-  so you can tell it from a session on your computer.
+- for a [Claude Code cloud session](/using/ai-agents/remote-agents/#claude-code-cloud-sessions), a cloud outline over the mark.
 
 <Aside type="note" title="split42">
 The keyboard finds the agent keys by their keycodes (**1** to **0**, **Esc**, **-** and **=**) on
@@ -55,8 +53,8 @@ While an agent waits, a ripple runs over the keycaps from its number key every 4
 (split72). When several agents wait, they take turns.
 
 From firmware 1.13.6, when an agent finishes its turn (working to done), the same ripple runs
-from its number key three times, 4 seconds apart (split72), so you see when to check the result.
-The ripple of a waiting agent runs first. Press the key to stop it.
+from its number key three times, 4 seconds apart (split72). The ripple of a waiting agent runs
+first. Press the key to stop it.
 
 From firmware 1.13.9 and PolyKybdHost 1.27.6, an agent on another page gets the ripple too: it
 runs from the **AI key**, every 4 seconds while the agent waits and three times when it
@@ -65,10 +63,10 @@ finishes. Hold the AI key and press **Esc** to get to that page. Paging rings no
 ## The AI key
 
 From firmware 1.13.2, the split72 layouts QWERTY, Stag, Colemak DH and Workman have the AI key
-where Hyper was. On QWERTY it is the key left of **Y**. A keyboard that stored its keymap gets
-this change once, at the first start after the update: only keys that still hold Hyper there
-become the AI key, and keys you remapped and your macros stay. PolyKybdHost 1.22.8 names the
-change in the firmware update dialog.
+where Hyper was. On QWERTY it is the key left of **Y**. A keyboard with a stored keymap gets this
+change once, at the first start after the update. Only keys that still hold Hyper there become
+the AI key; your remapped keys and macros stay. PolyKybdHost 1.22.8 names the change in the
+firmware update dialog.
 
 Neo and the split42 have no AI key by default. In the [keymap editor](/using/keymap-editor/),
 the AI key is the first tile on the **User / Macro** tab, labelled **AI**. From the command
@@ -79,7 +77,7 @@ line, `polyctl keymap set <layer> <row> <col> 0x7E2A` puts it on a key.
 | Tap the AI key | It sends a Hyper tap (Ctrl+Shift+Alt+Win). On Windows this opens Copilot. A tap does not show the cards. |
 | Hold the AI key | **AI mode**: the number row shows one card per agent. |
 | Hold it and press a number key | The agent of that key comes to the front, and AI mode ends. |
-| Long press and release | AI mode stays on until you press a key, or for 10 seconds. You can then reach the keys with the same hand. |
+| Long press and release | AI mode stays on until you press a key, or for 10 seconds. |
 
 In AI mode, more keys have a job:
 
@@ -93,10 +91,9 @@ In AI mode, more keys have a job:
 ### Hold a number key
 
 Outside AI mode, the number key of a **waiting** agent works as a hold key. Hold it longer than
-the tapping term and the agent's window comes forward, as AI key + number does. Tap it and it
-types its digit, as always. From firmware 1.13.6, the key of a **finished** agent works the same
-way while its ripple runs and for 4 seconds after the last one (split72). The keys of other
-agents are not held back at all.
+the tapping term to bring the agent's window forward, as AI key + number does. A tap types the
+digit. From firmware 1.13.6, the key of a **finished** agent works the same way while its ripple
+runs and for 4 seconds after the last one (split72). The keys of other agents are not delayed.
 
 ## Turn it on
 
@@ -111,9 +108,9 @@ Click an agent in the list to bring its window forward, as its key does.
 
 ## Set up the hooks
 
-An agent tells the host its state through a **hook**: on each event (prompt sent, tool started,
-permission asked, turn finished) the agent runs one `polyctl` command. The host writes these hooks
-for you:
+An agent reports its state to the host through a **hook**: on each event (prompt sent, tool
+started, permission asked, turn finished) the agent runs one `polyctl` command. The host writes
+the hooks for you:
 
 - Tray menu: **AI Agents → Set Up Hooks…**, or **Integrations… → AI agents**. Tick the agents and
   click **Install**. Each row shows the agent's settings file and whether the hooks are set up.
@@ -126,16 +123,16 @@ and saves a copy of each file as `<file>.polykybd.bak`. `--dry-run` only shows t
 `polyctl agents hooks uninstall <agent>` removes the hooks again.
 
 The hook sends the session id, the event, the state, the working folder and the agent's process
-id. For Claude Code it also sends the session's title, which is the text of the terminal tab and
-can describe your work. It never sends your prompt, the transcript or tool arguments.
+id. For Claude Code it also sends the session's title (the terminal tab text, which can describe
+your work). It never sends your prompt, the transcript or tool arguments.
 
 The Codex installer writes Codex's `notify` setting, which reports only that a turn finished, so a
 Codex key shows **done** but never **working** or **waiting**. If your Codex version has hooks for
 more events, write them by hand with the setup guide below.
 
 Agents without hooks (Gemini, Codex, Qwen, OpenCode, Copilot, Kimi, Grok, Vibe) are also found
-from their terminal window's title, with less detail. Once an agent has reported through a hook,
-the window title of that agent is no longer used. Turn this off in
+from their terminal window's title, with less detail. Once an agent reports through a hook, its
+window title is no longer used. Turn this off in
 **Settings → AI agents → Find by window title**. This does not work on macOS.
 
 ### Check the hooks
@@ -151,11 +148,11 @@ shows:
 host does not answer or a hook file is broken.
 
 Each hook run writes one line to `agent_hooks.log` in the PolyKybdHost config folder: the agent,
-the event, the state, the start of the session id, where the report went and how it ended. The
-log has no prompt text, title or file content. A report that does not finish in 4 seconds shows
+the event, the state, the start of the session id, where the report went and how it ended. It
+has no prompt text, title or file content. A report that does not finish in 4 seconds shows
 as `timeout in connect` (the host cannot be reached, for example from a container) or
-`timeout in report` (the host accepted the connection and did not answer). The log is part of
-**Collect logs…** and `polyctl logs bundle`, and the log viewer shows it.
+`timeout in report` (the host accepted the connection and did not answer). The log is included
+in **Collect logs…** and `polyctl logs bundle`, and the log viewer shows it.
 
 For other agents, or to write the hooks by hand, see the setup guide in the host repository:
 [`docs/agent-keys-agent-setup.md`](https://github.com/thpoll83/PolyKybdHost/blob/main/docs/agent-keys-agent-setup.md).
@@ -164,8 +161,7 @@ You can give that file to the agent and ask it to set itself up.
 ## When an agent leaves its key
 
 - An agent on this computer whose process ends is removed at once. An agent on another computer
-  is not checked this way: if it ends without a session-end event, its key follows only the time
-  rules below. A **waiting** or **done** key is never removed by time. Pressing a **done** key
+  that ends without a session-end event follows only the time rules below. A **waiting** or **done** key is never removed by time. Pressing a **done** key
   makes it **idle**.
 - When you end a session (`/exit`, `/clear`, logout), its key is freed.
 - When an editor or the Claude desktop app restarts the agent's process, the key stays as idle
@@ -175,7 +171,7 @@ You can give that file to the agent and ask it to set itself up.
   Remove idle agents after**; 0 turns this off).
 
 The keyboard clears all agent keys when the computer sleeps, and when the host sends nothing for
-30 seconds, for example after the host app was closed. The host sends them again when it runs.
+30 seconds (for example after the host app closed). The host sends them again when it runs.
 From PolyKybdHost 1.22.8, the agents that reported through a hook stay across a restart of the
 app, with their key, state and title. An agent on this computer whose process ended meanwhile
 is not restored.

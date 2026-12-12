@@ -1,15 +1,14 @@
 ---
 title: Community Modules
-description: The seven QMK community modules PolyKybd maintains under modules/polykybd/ — core1 launcher, CRC32, RLE, PRC image decoder, Monocypher, OS action chords and the LTR-559 driver — what each does, and how to reuse one in another keyboard.
+description: The seven QMK community modules in modules/polykybd/ (core1 launcher, CRC32, RLE, PRC image decoder, Monocypher, OS action shortcuts, LTR-559 driver), what each does, and how to use one in another keyboard.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-QMK community modules are self-contained code packages that a keyboard turns on by
-listing them in its `keyboard.json`. PolyKybd keeps every part of its firmware that has no
-PolyKybd types and no display or protocol coupling in modules under
-`modules/polykybd/`. That keeps those parts separate from the keyboard code and usable on
-another QMK keyboard.
+QMK community modules are self-contained code packages that a keyboard enables in its
+`keyboard.json`. Every part of the PolyKybd firmware that uses no PolyKybd types and does
+not depend on the displays or the protocol is a module under `modules/polykybd/`, so
+another QMK keyboard can use it.
 
 ## The modules
 
@@ -20,20 +19,20 @@ another QMK keyboard.
 | `polymod_rle` | Decoder for the [bit-run RLE](/reference/hid-protocol/image-encodings/#rle-overlay-encoding) overlay format; can resume mid-byte across reports | Compressed overlay uploads | none |
 | `polymod_prc` | Decoder for [PRC](/reference/hid-protocol/image-encodings/#prc-predictive-range-coding)-coded 1-bit images: each pixel is predicted from its 10 decoded neighbours and range-coded against a fixed table. Ships PolyKybd's table v1 and a [tool to train your own](/beyond-qmk/prc-decoder/#training-a-table-for-your-images) | PRC overlay uploads (HID `0x29`) | `make test:polymod_prc` (golden vectors from the host's encoder) |
 | `polymod_monocypher` | [Monocypher](https://monocypher.org) 4.0.2, unmodified: Ed25519 signature check and SHA-512 | [Firmware signing](/beyond-qmk/signing/) | `make test:polymod_monocypher` (RFC 8032 test vectors) |
-| `polymod_os_actions` | One keycode per action ("Copy", "Lock", "Search"), sent as the right chord for the host OS: Windows, macOS, Linux, Android, or a Ctrl-based fallback | The OS-aware action keys | `make test:polymod_os_actions` |
-| `polymod_ltr559` | Driver for the LTR-559 ambient-light and proximity sensor on I2C address `0x23`; probes itself, gives up after a few tries when no sensor is fitted, keeps a rolling lux average | [Ambient-light brightness](/using/brightness/) | `make test:polymod_ltr559` (19 tests against a mock sensor and bus) |
+| `polymod_os_actions` | One keycode per action ("Copy", "Lock", "Search"), sent as the correct key combination for the host OS: Windows, macOS, Linux, Android, or a Ctrl-based fallback | The OS-aware action keys | `make test:polymod_os_actions` |
+| `polymod_ltr559` | Driver for the LTR-559 ambient-light and proximity sensor on I2C address `0x23`; probes for the sensor, stops after a few tries when none is fitted, keeps a rolling lux average | [Ambient-light brightness](/using/brightness/) | `make test:polymod_ltr559` (19 tests against a mock sensor and bus) |
 
 All seven are licensed GPL-2.0-or-later, except Monocypher, which keeps its upstream
 BSD-2-Clause OR CC0-1.0 licence.
 
-The PolyKybd policy built on top of a module stays in the keyboard code. For example,
-`ltr559_policy.c` turns the lux reading into a display contrast and wakes the displays on
-proximity; the module only reads the sensor.
+PolyKybd-specific behaviour stays in the keyboard code. For example, `ltr559_policy.c`
+turns the lux reading into a display contrast and wakes the displays on proximity. The
+module only reads the sensor.
 
 ## Using one in your own keyboard
 
 <Aside type="note">
-The modules live in the PolyKybd fork of QMK, not in upstream QMK. Copy the module
+The modules are in the PolyKybd fork of QMK, not in upstream QMK. Copy the module
 directory into your own tree under the same `modules/polykybd/` path.
 </Aside>
 
@@ -46,32 +45,31 @@ directory into your own tree under the same `modules/polykybd/` path.
    ]
    ```
 
-   Listing a module enables it. The build compiles `<name>/<name>.c`, and
-   defines `COMMUNITY_MODULE_<NAME>_ENABLE` (for example
-   `COMMUNITY_MODULE_POLYMOD_LTR559_ENABLE`). Gate your own code on that define rather
-   than inventing a second switch.
+   Listing a module enables it. The build compiles `<name>/<name>.c` and defines
+   `COMMUNITY_MODULE_<NAME>_ENABLE` (for example `COMMUNITY_MODULE_POLYMOD_LTR559_ENABLE`).
+   Use that define in your own code instead of adding a second switch.
 
 2. **Include its header** (`polymod_crc32.h`, `polymod_rle.h`, …) where you call it.
 
-3. **Let modules with their own hooks run on their own.** `polymod_ltr559` probes the sensor in its
+3. **Do not call a module's own hooks.** `polymod_ltr559` probes the sensor in its
    `keyboard_post_init` hook and reads it in its `housekeeping_task` hook. QMK runs module
-   hooks **before** the `_kb` and `_user` hooks, so by the time your
-   `keyboard_post_init_user()` runs, the probe is done, and each housekeeping pass already
-   has a fresh reading. Do not call the module's init or task functions yourself as well.
+   hooks before the `_kb` and `_user` hooks, so the probe is done when your
+   `keyboard_post_init_user()` runs, and each housekeeping pass has a new reading. Do not
+   also call the module's init or task functions yourself.
 
 `polymod_core1` only works on the RP2040. `polymod_ltr559` needs QMK's I2C driver. The
 other five are plain C.
 
 ### Training a PRC table for your images
 
-`polymod_prc` ships `tools/prc_tool.py`, which trains a probability table from your own
+`polymod_prc` includes `tools/prc_tool.py`, which trains a probability table from your own
 images and encodes images for the decoder. The API, the exact bitstream and the tool are
 on [PRC Image Decoder](/beyond-qmk/prc-decoder/).
 
 ## Writing a new module
 
-A part of the firmware is worth moving into a module when it uses no PolyKybd types and
-does not touch the displays, the HID protocol or the overlay stack. `poly_keymap.c`,
+Move a part of the firmware into a module only when it uses no PolyKybd types and does
+not touch the displays, the HID protocol or the overlay stack. `poly_keymap.c`,
 `hid_com.c` and the display code stay in `keyboards/polykybd/`.
 
 - The fork is on community module API 1.1.2. The hooks available are listed in
@@ -85,4 +83,4 @@ does not touch the displays, the HID protocol or the overlay stack. `poly_keymap
 - Add a unit-test suite where the module has logic worth testing. Put
   `TEST_LIST += <name>` in the module's `tests/testlist.mk` and include that file from
   `builddefs/testlist.mk`. `make test:<name>` with an unregistered name exits 0 and prints
-  nothing, so read the `[  PASSED  ] N tests.` line rather than the exit code.
+  nothing, so check for the `[  PASSED  ] N tests.` line, not the exit code.

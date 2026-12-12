@@ -1,19 +1,19 @@
 ---
 title: The Second Core (core1)
-description: How the PolyKybd firmware uses the RP2040's second core, which stock QMK leaves idle — what runs there, who owns it when, and how to add your own job.
+description: How the PolyKybd firmware uses the RP2040's second core, which standard QMK leaves idle. What runs there, when, and how to add your own job.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Stock QMK runs on one core and leaves the RP2040's second core idle in the bootrom.
-PolyKybd starts it at boot and uses it for work that is pure computation: decompressing
-overlay images, rendering the Eden screensaver, and running DOOM.
+Standard QMK runs on one core and leaves the RP2040's second core idle in the bootrom.
+PolyKybd starts it at boot and uses it for pure computation: decompressing overlay images,
+rendering the Eden screensaver, and running DOOM.
 
-The RP2040 has two cores. QMK runs on `core0`: USB, the matrix scan, the console, SPI to
-the keycap displays and I2C to the status OLED. `core1` runs a small service loop with no
-RTOS thread, no console and no interrupts. `core0` hands it jobs over the inter-core FIFO
-and `core1` computes into RAM. The CPU-heavy part of an overlay upload runs there, so a
-burst of compressed keycap images does not stall the matrix scan.
+QMK runs on `core0`: USB, the matrix scan, the console, SPI to the keycap displays and I2C
+to the status OLED. `core1` runs a small service loop with no RTOS thread, no console and
+no interrupts. `core0` sends it jobs over the inter-core FIFO, and `core1` computes into
+RAM. Because the CPU-heavy part of an overlay upload runs there, a burst of compressed
+keycap images does not stall the matrix scan.
 
 ```mermaid
 flowchart LR
@@ -29,17 +29,16 @@ flowchart LR
   `polymod_core1` community module (`modules/polykybd/polymod_core1/`). The splash
   moves from step 4 to step 5 when it returns.
 - `core1` runs on its own static stack of `CORE1_STACK_SIZE` bytes: 384 B before
-  firmware 1.5.0, and 512 B from 1.5.0, the release that moves Eden onto `core1`.
+  firmware 1.5.0, and 512 B from 1.5.0.
 - The first instruction `core1` executes is `cpsid i`, and `core1_entry()`
-  (`keyboards/polykybd/lib/display/multicore_exec.c`) masks interrupts again. They stay masked for
-  the life of `core1`. ChibiOS's handler for the core1 FIFO interrupt ends by raising
-  an NMI, and that NMI runs the RTOS context switch on a core that has no thread
-  state, which hung `core1`. `core1` polls the FIFO, so it never needs an interrupt to
-  wake.
+  (`keyboards/polykybd/lib/display/multicore_exec.c`) masks interrupts again. They stay
+  masked while `core1` runs. ChibiOS's handler for the core1 FIFO interrupt ends by
+  raising an NMI, and that NMI runs the RTOS context switch on a core that has no thread
+  state, which hangs `core1`. `core1` polls the FIFO, so it needs no interrupt.
 - `core1_entry()` sets `g_core1_entered`. The boot breadcrumbs record it, so a crash
   record from a boot hang shows whether `core1` had started.
-- The consequence: anything that needs an interrupt stays on `core0`. That is SPI to
-  the keycaps, USB, I2C and the console. `core1` only computes into RAM.
+- So anything that needs an interrupt stays on `core0`: SPI to the keycaps, USB, I2C
+  and the console. `core1` only computes into RAM.
 
 ## The commands
 
@@ -59,10 +58,10 @@ handler, behind the same gate.
 ## Who owns core1, and when
 
 - **The overlay service**, from boot. This is the normal state.
-- **The Eden idle screensaver** (firmware 1.5.0+). A keycap costs about 4.3 ms on
-  `core0`, and 93 % of that is computing the pixels. `core1` now computes them, two
-  keycaps at a time, while `core0` collects each finished keycap, cuts the legend out
-  and pushes it over SPI.
+- **The Eden idle screensaver** (firmware 1.5.0+). A keycap takes about 4.3 ms on
+  `core0`, and 93 % of that is computing the pixels. `core1` computes them, two keycaps
+  at a time, while `core0` collects each finished keycap, cuts out the legend and sends
+  it over SPI.
   - On the rig, `core0` spends 40 ms per Eden frame instead of 115 ms, and Eden runs
     at 32 frames per 5 s instead of 25.
   - The status OLED's idle screen draws every 75 ms instead of 150 ms while Eden runs
@@ -70,43 +69,37 @@ handler, behind the same gate.
   - An overlay upload, a firmware write and a font-pack write all end the idle session
     first, so they never share `core1` with Eden.
   - If a keycap job does not finish within 100 ms, the rest of the session renders on
-    `core0`. Later sessions use `core1` again only once it has finished every job it
-    was handed, so a stalled `core1` can never fill the FIFO and block `core0`.
-- **DOOM.** `doom_enter()` resets `core1` through the power-state machine and hands it
+    `core0`. Later sessions use `core1` again only after it has finished every job it
+    was given, so a stalled `core1` cannot fill the FIFO and block `core0`.
+  - Before 1.5.0, Eden renders entirely on `core0`.
+- **DOOM.** `doom_enter()` resets `core1` through the power-state machine and gives it
   to the engine, with a 4 KB stack taken from the overlay pool. The game renders on
-  `core1` alone; `core0` blits finished frames and passes keys through a ring buffer.
+  `core1` alone. `core0` blits finished frames and passes keys through a ring buffer.
   Eden never uses `core1` while DOOM runs. On exit, `core1` is reset and the overlay
-  service relaunched with a bounded handshake (100 ms, up to three tries). If that
+  service is relaunched with a bounded handshake (100 ms, up to three tries). If that
   fails, overlay decompression stays off until the next reboot, but the keyboard keeps
   working.
-
-<Aside type="note">
-Eden on `core1` shipped in firmware 1.5.0. On 1.3.1 and earlier, the Eden screensaver renders entirely on `core0`, `core1` runs only the overlay service,
-and its stack is 384 B.
-</Aside>
 
 ## Stack budget and diagnostics
 
 - The overlay and region jobs peak at about 164 B of `core1` stack. The Eden keycap job
   is the deepest path: 300 B measured with `-fstack-usage`, plus about 96 B if a fault
-  is taken at that depth. That is why the stack grew to 512 B with it.
+  is taken at that depth. For this reason the stack is 512 B from 1.5.0.
 - `OPT_DEFS += -DCORE1_STACK_HWM` in `rules.mk` fills the stack with a marker at launch
-  and logs the deepest point reached. Pass it that way, not as
-  `-e EXTRAFLAGS=-DCORE1_STACK_HWM`: a command-line `EXTRAFLAGS` replaces the flags
+  and logs the deepest point reached. Do not pass it as
+  `-e EXTRAFLAGS=-DCORE1_STACK_HWM`. A command-line `EXTRAFLAGS` replaces the flags
   `rules.mk` adds, which drops the `-Wcast-align` guard and breaks DOOM builds.
-- After adding a `core1` command, measure the stack again and raise
-  `CORE1_STACK_SIZE` if the peak climbs.
 
 ## Running your own job on core1
 
-The pattern every existing job follows is in `keyboards/polykybd/lib/display/multicore_exec.c`. A job
-is a FIFO command word, optionally followed by one argument word, and a `case` in the
-`switch` inside `core1_entry()`.
+Every existing job is in `keyboards/polykybd/lib/display/multicore_exec.c`. A job is a
+FIFO command word, optionally followed by one argument word, and a `case` in the `switch`
+inside `core1_entry()`.
 
 ### What core1 may do
 
-`core1` has no RTOS thread, no console and interrupts masked. That rules out most of
-QMK. A job may:
+Because `core1` has no RTOS thread, no console and no interrupts, most of QMK cannot run
+there. A job may:
 
 - read from flash and RAM, and write into RAM buffers that `core0` is not touching at the
   same time;
@@ -121,9 +114,9 @@ A job must not:
 - write to flash.
 
 `core1`'s code runs from XIP flash. While `core0` erases or writes flash, it holds
-`core1` in reset (`fw_staging_core1_lockout_begin()`), so a job in flight at that moment
-is lost. Font-pack and firmware writes, and overlay uploads, end the idle session first
-for this reason.
+`core1` in reset (`fw_staging_core1_lockout_begin()`), and a running job is lost. For
+this reason font-pack writes, firmware writes and overlay uploads end the idle session
+first.
 
 ### Adding a command
 
@@ -131,22 +124,21 @@ for this reason.
 1. **Add a command word** to `fifo_command_t`, continuing the `0xcafe00NN` series.
 
 2. **Publish the inputs before pushing the command.** Write them into `volatile` statics,
-   call `dmb()`, and then call `multicore_fifo_push_blocking()`. The FIFO only carries
+   call `dmb()`, and then call `multicore_fifo_push_blocking()`. The FIFO only takes
    32-bit words, so anything bigger goes through shared memory. For one small argument,
    push it as a second word, as `core1_eden_key()` does.
 
 3. **Handle it in `core1_entry()`.** Read the argument with `multicore_fifo_pop_blocking()`
-   if you sent one. Do the work and write the result. Then call `dmb()`, and only after
-   it publish completion by bumping a counter or writing a sequence number. On `core0`,
-   read the completion value first, call `dmb()`, then read the result. A barrier only
-   orders accesses on opposite sides of it, so a `dmb()` after the publish lets the
-   compiler or the bus move a result store past the completion store.
+   if you sent one. Write the result, call `dmb()`, and only then publish completion by
+   increasing a counter or writing a sequence number. On `core0`, read the completion
+   value first, call `dmb()`, then read the result. A barrier only orders accesses on
+   opposite sides of it, so a `dmb()` after the publish lets the compiler or the bus move
+   a result store past the completion store.
 
-4. **Never block `core0` on the result.** `core0` is the core that scans the key matrix,
-   so a long wait there drops keystrokes. Use one of the two existing patterns:
-   - **Backpressure.** Poll a "busy" predicate and defer new work until `core1` catches
-     up. The overlay path does this through `raw_hid_pre_receive_kb()`, which leaves the
-     next HID packet in the USB queue for one main-loop pass.
+4. **Never block `core0` on the result.** `core0` scans the key matrix, so a long wait
+   there drops keystrokes. Use one of the two existing patterns:
+   - **Backpressure.** Poll a "busy" predicate and defer new work until `core1` is
+     done. The overlay path does this through `raw_hid_pre_receive_kb()`.
    - **Deadline with a fallback.** Give up after a fixed time and do the work on `core0`.
      Eden falls back after 100 ms and does not use `core1` again until it has drained
      every job it was given.
@@ -202,7 +194,7 @@ bool core1_my_job_done(uint32_t seq) {
 ```
 
 <Aside type="caution">
-Do not unmask interrupts on `core1` to make a job easier to write. Masking them is what
-stopped `core1` from hanging inside the RTOS context switch. The root cause is described
-above, but the fix was found empirically, so do not remove it.
+Do not unmask interrupts on `core1` to make a job easier to write. Masked interrupts
+prevent the hang in the RTOS context switch described above. The fix was found by
+testing, so do not remove it.
 </Aside>

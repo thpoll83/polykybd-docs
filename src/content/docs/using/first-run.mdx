@@ -12,10 +12,9 @@ export const edenPoster = await getImage({ src: edenPosterSrc, format: 'webp', q
 
 <SupportedSince firmware="1.0.0" note="first-run tutorial" />
 
-The first time a PolyKybd starts, it plays the **Eden intro**: comets stream across the keys and
-gather into POLY KYBD and SPLIT 72, then the letters dissolve and stars twinkle on the dark
-board. Then the keyboard starts the tutorial. It lights the key to press, makes that
-key pulse, and circles it with a ring. The two status displays tell you what to do.
+The first time a PolyKybd starts, it plays the **Eden intro** and then starts the tutorial. The
+tutorial lights the key to press, makes it pulse and circles it with a ring. The two status
+displays tell you what to do.
 
 ## The intro
 
@@ -24,12 +23,12 @@ key pulse, and circles it with a ring. The two status displays tell you what to 
   <source src="/video/eden-intro.mp4" type="video/mp4" />
 </video>
 
-The tutorial starts about 17 seconds after the intro begins. The video is a render, not a
-recording.
+The tutorial starts about 17 seconds after the intro begins.
 
 ## What it shows you
 
-The tutorial has ten steps. The top-right key counts them, `1/10` to `10/10`.
+The tutorial has the eight parts below. The top-right key shows how far along you are, from
+`1/10` to `10/10`. It counts in ten even steps, not one per part.
 
 | Step | What you do |
 |---|---|
@@ -43,18 +42,16 @@ The tutorial has ten steps. The top-right key counts them, `1/10` to `10/10`.
 | Accents | Hold **Intl** to see each letter's accent. Then hold Intl, tap **Ctrl**, press the letter the tutorial lights and pick the accent it lights. Finally, hold Intl again and press that letter. |
 
 <Aside type="note" title="Nothing reaches your computer">
-The language step only changes what the **keys** show. Your computer keeps its own keyboard
-layout the whole time, and the tutorial never types anything into an open app.
+The language step changes only what the **keys** show. Your computer keeps its keyboard layout,
+and the tutorial never types into an open app.
 </Aside>
 
-The language step shows only the languages your keyboard can draw. Most of them come from the
-[font pack](/firmware/font-packs/), so on a keyboard whose font pack hasn't been installed yet,
-the tutorial skips that step.
+The language step shows only the languages your keyboard can draw. Most come from the
+[font pack](/firmware/font-packs/), so without an installed font pack the tutorial skips that step.
 
 <Aside type="note" title="One setting is kept">
-The accent you pick in the last step stays selected for that letter afterwards. To change it, do
-what the tutorial showed you: hold **Intl**, tap **Ctrl**, press the letter, then press the
-accent you want. See
+The accent you pick in the last step stays selected for that letter. To change it, hold
+**Intl**, tap **Ctrl**, press the letter, then press the accent you want. See
 [Choosing which accent a letter types](/using/languages/intl-layer/#choosing-which-accent-a-letter-types).
 </Aside>
 
@@ -65,9 +62,9 @@ the tutorial runs. A skipped tutorial counts as seen, so it does not start again
 
 ## Seeing it again
 
-The tutorial plays once per keyboard. The keyboard remembers that it has played, even across
-firmware updates. To see it again, open the settings layer, tap **More…** and press the **Eden**
-key. The intro plays immediately, followed by the tutorial. See
+The tutorial plays once per keyboard, and the keyboard remembers this across firmware updates.
+To see it again, open the settings layer, tap **More…** and press the **Eden** key. The intro
+plays, followed by the tutorial. See
 [Keymaps & Layers](/using/keymaps/#more).
 
 <Aside type="caution" title="Updating from an earlier firmware">
@@ -76,12 +73,10 @@ so they show it **once** after the update. Hold Esc to skip it.
 </Aside>
 
 <Aside type="note">
-The tutorial runs on the **split72**. The split42 has no Eden intro, so it doesn't show the
-tutorial either.
+The tutorial runs on the **split72** only. The split42 has no Eden intro and no tutorial.
 </Aside>
 
 ## More tutorials in the host app
 
 The host app has step-by-step [tutorials](/using/tutorials/) for features on other layers,
-such as the MIDI layer, accented letters and emoji search. They ring the keys to press and
-show each step on the status displays.
+such as the MIDI layer, accented letters and emoji search.

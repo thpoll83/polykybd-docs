@@ -8,20 +8,18 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 ## What are layers?
 
-Layers work like the Shift key but for your entire layout. You can define multiple complete keymaps
-and switch between them with a dedicated key. PolyKybd's per-key displays make layers instantly
-visible — every key shows its current function on the active layer.
+Layers work like the Shift key, but for the whole layout. You define several complete keymaps
+and switch between them with a key. Every key display shows the key's function on the active layer.
 
-PolyKybd uses QMK's **dynamic keymap** with **9 host-remappable layers**, so remaps can be written
-to the keyboard at runtime without recompiling. Remapping is done with the keymap editor built into
-[PolyKybdHost](/software/overview/) — see [Keymap Editor](/using/keymap-editor/).
+PolyKybd uses QMK's **dynamic keymap** with **9 host-remappable layers**, so you can write remaps
+to the keyboard at runtime without recompiling. Use the keymap editor in
+[PolyKybdHost](/software/overview/): see [Keymap Editor](/using/keymap-editor/).
 
 ## Reading a layer key
 
 <SupportedSince firmware="0.28.0" note="layer-key notation" />
 
-A layer key now says what pressing it will do. Every one draws the layer icon, and a mark
-beside it tells you how long the layer stays:
+Every layer key draws the layer icon, and a mark beside it shows how long the layer stays:
 
 ![Three layer keycaps side by side: Fn with the layer icon alone, Util with the layer icon and a lightning bolt, and Nm with the layer icon and an exclamation mark](../../../assets/using/layer-key-notation.png)
 
@@ -32,23 +30,22 @@ beside it tells you how long the layer stays:
 | `!` | a **switch** — it stays on until you switch back | `Base`, and the `Nm` / `Util` keys bound to switch |
 
 <Aside type="note">
-Both marks are built into the firmware rather than supplied by a font pack, so they are drawn on
-a keyboard that has never been connected to the host app.
+Both marks are built into the firmware, not a font pack, so they are drawn even on a keyboard
+that has never been connected to the host app.
 </Aside>
 
 ## The utility and settings layers
 
-Two layers hold the keyboard's own controls, and one rule decides which layer a control is on:
-**how often you use it.**
+Two layers hold the keyboard's own controls.
 
-**Utility** holds what you use while working — media and volume, the display brightness presets,
+**Utility** holds what you use while working: media and volume, the display brightness presets,
 [legend size](/using/legend-size/), mute, scroll lock, and the key that opens the
-[MIDI layer](/using/midi/). Nothing here changes how the keyboard is set up; it all changes
-what it is doing right now.
+[MIDI layer](/using/midi/). None of these change how the keyboard is set up.
 
-**Settings** is set-once or destructive — setting the [OS](#the-operating-system) by hand, picking a base
-layout, [RGB](/using/rgb-lighting/), and the keys that reboot the board. The part you use most is
-visible as soon as you open the layer: the OS keys and the five layout keys.
+**Settings** holds controls you set once or that reset something: setting the
+[OS](#the-operating-system) by hand, picking a base layout, [RGB](/using/rgb-lighting/), and the
+keys that reboot the board. The OS keys and the five layout keys are visible as soon as you open
+the layer.
 
 ### The operating system
 
@@ -66,30 +63,27 @@ key** (Win, Cmd or Super):
 - The same OS picks the [shortcut hints](/using/shortcut-hints/) and what the
   [IME key](/using/languages/cjk-input/#the-ime-key-korean-japanese-and-us-english) sends.
 
-PolyKybdHost reports the OS automatically. On the split72 you can set one by hand instead: the settings
+PolyKybdHost reports the OS automatically. On the split72 you can set it by hand: the settings
 layer's second row has **Auto**, **Windows**, **macOS**, **Linux** and **Android**, and the
-active key shows a lit switch. An OS set by hand stays until you press **Auto**, whatever the host
-reports.
+active key shows a lit switch. An OS set by hand stays, whatever the host reports, until you
+press **Auto**.
 
 ### More…
 
-The rest of the settings layer is **blank and does nothing until you tap `More…`** — the
+The rest of the settings layer is **blank and does nothing until you tap `More…`**. It holds the
 [idle style](/using/idle/) and [how long before it starts](/using/idle/#how-long-before-it-idles),
 the [glyph script](/using/glyph-scripts/), the modifier and command legend modes, debug logging,
 whether the [key that wakes the board also types](/using/idle/#the-idle-sequence),
 the Eden replay (the intro, then the [tutorial](/using/first-run/)), [demo mode and the key demo](/using/demo-mode/), and Restart and Boot. Tap it once and those keys
 appear: on split72 as one row, on split42 each at its own place in the layer. Leave the layer
-and they are hidden again.
-
-This keeps `Restart` and `Boot` from being pressed by accident.
+and they are hidden again, so you cannot press `Restart` or `Boot` by accident.
 
 ### Board info on the status display
 
 <SupportedSince firmware="0.17.1" note="status-display board info" />
 
-While `More…` is showing, the **status display changes from the usual layout/brightness panel to
-board information**: the numbers you would otherwise have to ask the host for, or find in a
-log.
+While `More…` is showing, the **status display shows board information** instead of the usual
+layout/brightness panel.
 
 ![The status displays of both halves showing the board-info screen: firmware version, protocol and hardware version, USB or link role with uptime, and split-link health](../../../assets/using/status-oled-telemetry.png)
 
@@ -109,35 +103,32 @@ and link health are shown on the split72 only.
 
 #### Reading the link line
 
-The two halves communicate over the cable, and the `Lnk` line is the only place that
-communication is visible: the percentage is the share of messages that had to be retried or went
-unanswered, and the number beside it is how many have been sent.
+The `Lnk` line shows the communication between the two halves over the cable. The percentage
+is the share of messages that were retried or went unanswered, and the number beside it is how
+many have been sent.
 
-It counts from power-on, and a handful of errors while the two halves connect at startup is
-normal — so on a healthy board the percentage **falls** the longer you leave it running, as those
-first few become a smaller share of all messages. What matters is the trend: a percentage that rises, or
-stays high on a board that has run for hours, indicates a problem with the cable or its connectors.
+It counts from power-on. A few errors while the halves connect at startup are normal, so on a
+healthy board the percentage **falls** the longer it runs. A percentage that rises, or stays
+high after hours, indicates a problem with the cable or its connectors.
 
-Two readings are not percentages at all:
+Two readings are not percentages:
 
 - **`Lnk n/a`** on the half that is *not* plugged into the computer. Only the USB half starts
-  these exchanges, so the other one has nothing to report — and showing it as `0.0%` would look
-  like a perfect link rather than no measurement.
-- **`Lnk idle`** before anything has been sent yet.
+  these exchanges, so the other half has nothing to measure.
+- **`Lnk idle`** before anything has been sent.
 
 <Aside type="tip">
-This is the fastest way to check the firmware version with no computer attached — and
-the numbers to quote when [reporting a problem](/software/reporting-problems/) if the host cannot
-detect the keyboard at all.
+This is the fastest way to check the firmware version with no computer attached. Quote these
+numbers when [reporting a problem](/software/reporting-problems/) if the host cannot detect the
+keyboard.
 </Aside>
 
 ### Keys that show their current setting
 
-Several of these keycaps show **what they are set to** rather than what they do, so the layer can
-be read at a glance instead of pressed to find out: the idle-style and glyph-script keys show a
-label over the current value (`IDLE:` / `Eden`), the layout picks show their name over a lit or
+Several of these keycaps show **what they are set to**: the idle-style and glyph-script keys show
+a label over the current value (`IDLE:` / `Eden`), the layout picks show their name over a lit or
 unlit switch, and the modifier/command legend keys read `Mods` / `Icon` or `Cmds` / `Text`
-depending on which rendering is active.
+for the active rendering.
 
 The idle **timeout** key is next to the idle-style one. It shows a small clock face over the
 current value, such as `2min`, and each tap steps to the next preset.
@@ -146,32 +137,27 @@ current value, such as `2min`, and each tap steps to the next preset.
 
 <SupportedSince firmware="0.15.14" note="one function layer, aligned F-row" />
 
-Hold **Fn** and the number row becomes **F1–F12**. There is one function layer shared by
-every base layout, and the F-keys are aligned with **whichever layout you are
-using**: F5 is on the key that types `5`, wherever that key is.
+Hold **Fn** and the number row becomes **F1–F12**. All base layouts share one function layer,
+and the F-keys are aligned with **the active layout**: F5 is on the key that types `5`, wherever
+that key is.
 
-That matters because the layouts differ in where the number row splits between the
-halves. Most have `1`–`5` on the left and `6`–`0` on the right; one has `1`–`6` on the
-left. The keyboard reads the active layout's own number row and places the F-keys to match,
-rather than guessing.
+The layouts split the number row differently between the halves. Most have `1`–`5` on the left
+and `6`–`0` on the right; one has `1`–`6` on the left. The keyboard reads the active layout's
+number row and places the F-keys to match.
 
 <Aside type="note" title="If your F-keys used to be one key off">
-On **Colemak** and **Workman** the F-keys from F6 up previously sat one position to the
-left of their matching number — F6 over the `-` or `` ` `` key, F7 over `6`, and so on.
-That is fixed. Qwerty, Neo and the `1`–`6` layout are unchanged.
+On **Colemak** and **Workman**, older firmware put the F-keys from F6 up one position to the
+left of their number (F6 over the `-` or `` ` `` key, F7 over `6`, and so on). Qwerty, Neo and
+the `1`–`6` layout are unchanged.
 </Aside>
 
 ### Editing the function layer switches the alignment off
 
-The function layer is remappable like any other, so you can change it in the
-[keymap editor](/using/keymap-editor/). But the editor shows what is *stored*, and the
-alignment happens on the keyboard as it draws — so the two would differ if both were
-active at once.
-
-They can't be. **The moment you change any key on the Fn number row, the alignment stops
-for that whole row** and the keyboard uses exactly what you stored. Editor and keyboard
-show the same keys again, which is what you want while you are editing. Reset the keymap and the
-alignment is active again.
+You can change the function layer in the [keymap editor](/using/keymap-editor/). The editor
+shows what is *stored*, while the keyboard does the alignment when it draws. **When you change
+any key on the Fn number row, the alignment stops for that whole row**, and the keyboard uses
+what you stored, so editor and keyboard show the same keys. Reset the keymap to turn the
+alignment on again.
 
 ## Home row mods on Workman
 
@@ -187,23 +173,20 @@ the letter, hold it for the modifier.
 | **Ctrl** | `h` | `e` |
 | **Shift** | `t` | `n` |
 
-The order is the Miryoku GACS arrangement — outside in, mirrored across the two halves —
-so the two strongest fingers press Ctrl and Shift.
+The order is the Miryoku GACS arrangement: outside in, mirrored across the two halves, so the
+two strongest fingers press Ctrl and Shift.
 
-**The keycaps show this.** A key that has a held modifier draws a small badge in its
-corner, so you can see which finger holds what instead of memorising the table above.
+A key with a hold modifier draws a small badge in its corner.
 
 <Aside type="note" title="Only Workman — the base layout is the on/off switch">
-  These exist **only** on the Workman layer. Qwerty, Colemak, Neo and Stag are unchanged,
-  and they type exactly as before: there is no setting to find and nothing to turn off, you
-  just pick a different base layout on the [settings layer](#the-utility-and-settings-layers).
+  These exist **only** on the Workman layer. Qwerty, Colemak, Neo and Stag are unchanged.
+  There is no separate setting: to turn them off, pick a different base layout on the
+  [settings layer](#the-utility-and-settings-layers).
 </Aside>
 
 <Aside type="caution" title="Right ring is Alt, not AltGr">
-  The literal Miryoku arrangement puts **AltGr** on the right ring finger. PolyKybd uses
-  plain Alt there instead, because AltGr on this keyboard is a deliberate separate
-  function with its own keycap legends — a home row modifier that
-  produced accented characters without warning would confuse the user.
+  The Miryoku arrangement puts **AltGr** on the right ring finger. PolyKybd uses plain Alt
+  there, because AltGr on this keyboard is a separate function with its own keycap legends.
 </Aside>
 
 The keyboard uses a 200 ms tapping term by default, with QMK's **chordal hold** and **Flow Tap**, so
@@ -231,10 +214,10 @@ there works on PolyKybd.
 
 ## Layer indicator on the status display
 
-The status OLED shows the current active layer, along with other status information like the unicode
-input mode and host OS selection.
+The status OLED shows the active layer, and other status such as the Unicode input mode and the
+host OS.
 
 <Aside type="tip">
-Adding a new keymap without modifying the default is the safest way to experiment. Use
+To experiment safely, add a new keymap instead of changing the default. Use
 `qmk new-keymap -kb polykybd/split72 -km my_keymap` (or `/split42`) to get started.
 </Aside>

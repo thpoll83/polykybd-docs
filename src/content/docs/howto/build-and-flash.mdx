@@ -6,13 +6,12 @@ description: Set up the QMK toolchain, compile the PolyKybd firmware, and flash 
 import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 import AiSkill from '../../../components/AiSkill.astro';
 
-This HowTo builds the PolyKybd firmware from source and flashes your own image. If you just want
-to install an official release, see [Flash the Firmware](/setup/flashing/) instead — you don't need
-a toolchain for that.
+This HowTo builds the PolyKybd firmware from source and flashes your own image. To install an
+official release, see [Flash the Firmware](/setup/flashing/); that needs no toolchain.
 
 The firmware is a customised QMK build on the [qmk_firmware fork](https://github.com/thpoll83/qmk_firmware)
 (branch `PolyKybd`); the PolyKybd sources are in `keyboards/polykybd/`. Two variants share one
-codebase — **`split72`** and **`split42`** (see [Keyboard Variants](/firmware/variants/)).
+codebase: **`split72`** and **`split42`** (see [Keyboard Variants](/firmware/variants/)).
 
 ## Steps
 
@@ -24,7 +23,8 @@ codebase — **`split72`** and **`split42`** (see [Keyboard Variants](/firmware/
    sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
    ```
 
-2. **Clone the fork, install the QMK CLI** (a venv avoids conflicts with system pip packages) and point it at the clone:
+2. **Clone the fork, install the QMK CLI** (use a venv to avoid conflicts with system pip
+   packages) and point it at the clone:
 
    ```sh
    git clone https://github.com/thpoll83/qmk_firmware.git
@@ -37,7 +37,7 @@ codebase — **`split72`** and **`split42`** (see [Keyboard Variants](/firmware/
 
    <Aside type="note">
    The PyPI `qmk` package is only the bootstrapper. The full CLI for this fork is in
-   `lib/python` inside the repo — that's why `QMK_HOME` matters.
+   `lib/python` inside the repo, so `QMK_HOME` must point to the clone.
    </Aside>
 
 3. **Fetch the submodules.** A fresh clone has empty submodules; the minimum for a build is
@@ -58,9 +58,8 @@ codebase — **`split72`** and **`split42`** (see [Keyboard Variants](/firmware/
    The `.uf2` is written to the repo root and `.build/`.
 
    <Aside type="tip">
-   The firmware runs in a **2 MB flash partition**. A build that exceeds it fails to *link*
-   rather than overflowing without an error. This is intentional. A default build currently uses under
-   1 MB.
+   The firmware runs in a **2 MB flash partition**. A build that exceeds it fails to *link*; it
+   does not overflow without an error. A default build currently uses under 1 MB.
    </Aside>
 
 5. **Produce the `.bin` for HID flashing.** PolyKybdHost's firmware updater takes the raw RP2040
@@ -74,8 +73,8 @@ codebase — **`split72`** and **`split42`** (see [Keyboard Variants](/firmware/
 
    <Tabs>
      <TabItem label="Over HID (recommended)">
-       Flash the `.bin` through PolyKybdHost without touching the bootloader — the keyboard keeps
-       running, both halves update, and it works even when the host and firmware protocol versions differ:
+       Flash the `.bin` through PolyKybdHost without the bootloader. The keyboard keeps running,
+       both halves update, and it works even when the host and firmware protocol versions differ:
 
        ```sh
        polyctl fw flash split72.bin --apply
@@ -85,27 +84,26 @@ codebase — **`split72`** and **`split42`** (see [Keyboard Variants](/firmware/
        [Command Line](/software/cli/) reference.
      </TabItem>
      <TabItem label="Bootloader / UF2">
-       For recovery, copy the `.uf2` to the RP2040 mass-storage drive after entering the
-       bootloader (BOOTSEL). This is the manual fallback — see [Flash the Firmware](/setup/flashing/).
+       For recovery, enter the bootloader (BOOTSEL) and copy the `.uf2` to the RP2040
+       mass-storage drive. See [Flash the Firmware](/setup/flashing/).
      </TabItem>
    </Tabs>
 
 </Steps>
 
 <Aside type="caution">
-The `.bin` is the file for HID flashing; the `.uf2` is only for manual bootloader-drive
-recovery. Don't pass the `.uf2` to `polyctl fw flash`.
+Do not pass the `.uf2` to `polyctl fw flash`. HID flashing takes the `.bin`; the `.uf2` is
+only for recovery through the bootloader drive.
 </Aside>
 
 ## Next steps
 
-- [Firmware Development](/development/firmware/) — repository layout, signing and QMK base version.
-- [Test Rig & CI](/development/test-rig/) — how builds are verified on real hardware.
-- [Contributing](/development/contributing/) — opening a pull request.
+- [Firmware Development](/development/firmware/): repository layout, signing and QMK base version.
+- [Test Rig & CI](/development/test-rig/): how builds are verified on real hardware.
+- [Contributing](/development/contributing/): opening a pull request.
 
 <AiSkill name="firmware-size-diff">
-After a firmware change the **`firmware-size-diff`** skill builds the
-image twice — at `HEAD` and with your working-tree changes — and reports the flash/RAM deltas and
-whether the compiled `.text` is byte-for-byte identical, so you can tell a refactor from a real
-size change quickly.
+After a firmware change, the **`firmware-size-diff`** skill builds the image twice (at `HEAD`
+and with your working-tree changes). It reports the flash/RAM deltas and whether the compiled
+`.text` is byte-for-byte identical, so you can tell a refactor from a real size change.
 </AiSkill>

@@ -5,7 +5,7 @@ description: How the PolyKybd hardware, firmware, host software and tooling fit 
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
-PolyKybd is a small stack of open-source projects, each responsible for one layer of the system.
+PolyKybd is a set of open-source projects. Each one handles one layer of the system.
 
 ## Overview
 
@@ -19,7 +19,7 @@ flowchart TB
     slave["<b>QMK firmware</b> — same image, slave role<br/>Slave half<br/>• mirrors state + overlays to its keys"]
 ```
 
-The two keyboard halves run the **same firmware image**; which half is master is decided at runtime (the half with USB power; on an [old Rev.2 board](/hardware/old-rev2-boards/), the half the computer recognises over USB). They stay in sync over a CRC32-validated full-duplex serial link.
+Both halves run the **same firmware image**. The firmware picks the master at runtime: the half with USB power, or on an [old Rev.2 board](/hardware/old-rev2-boards/), the half the computer recognises over USB. The halves stay in sync over a CRC32-validated full-duplex serial link.
 
 <Aside type="tip">
 For more depth, [System Model & Data Flow](/development/system-model/) covers the HID commands,
@@ -43,10 +43,10 @@ the flash map and the main runtime processes.
   </Card>
 </CardGrid>
 
-Those four are the stack itself. Four more repositories support it without being a layer of it:
+Four more repositories support the stack:
 
-- [thpoll83/polykybd-ctnd](https://github.com/thpoll83/polykybd-ctnd) — a Raspberry Pi **hardware-in-the-loop** rig that flashes and tests firmware on real hardware as part of CI. Development infrastructure rather than something you need to use the keyboard; see [Test Rig & CI](/development/test-rig/).
-- [thpoll83/wincompose](https://github.com/thpoll83/wincompose) — a maintained fork of Sam Hocevar's **WinCompose**, maintained because compose-key [unicode input on Windows](/setup/wincompose/) is a hard dependency for PolyKybd.
+- [thpoll83/polykybd-ctnd](https://github.com/thpoll83/polykybd-ctnd) — a Raspberry Pi **hardware-in-the-loop** rig that flashes and tests firmware on real hardware as part of CI. You do not need it to use the keyboard. See [Test Rig & CI](/development/test-rig/).
+- [thpoll83/wincompose](https://github.com/thpoll83/wincompose) — a maintained fork of Sam Hocevar's **WinCompose**. PolyKybd needs it for compose-key [unicode input on Windows](/setup/wincompose/).
 - [thpoll83/gnome-wayland-winreader](https://github.com/thpoll83/gnome-wayland-winreader) — a **read-only** GNOME Shell extension that reports the focused window over D-Bus. On GNOME/Wayland, Mutter does not expose the active window over X11/EWMH, so the usual window-tracking libraries cannot see native Wayland windows.
 - [thpoll83/polykybd-docs](https://github.com/thpoll83/polykybd-docs) — this documentation site.
 
@@ -61,8 +61,8 @@ Those four are the stack itself. Four more repositories support it without being
 
 ## What works without the host
 
-The keyboard is a complete QMK keyboard on its own: every key types, layers work, and the displays show the static labels built into the firmware. **PolyKybdHost is what makes the displays dynamic** — context overlays, live language switching, adaptive brightness and the keymap editor. You can also flash firmware straight from the host over HID, with no bootloader button.
+The keyboard is a complete QMK keyboard on its own. Every key types, layers work, and the displays show the static labels built into the firmware. **PolyKybdHost makes the displays dynamic**: context overlays, live language switching, adaptive brightness and the keymap editor. The host can also flash firmware over HID, with no bootloader button.
 
 <Aside type="tip">
-If you are new to PolyKybd, read [Firmware Overview](/firmware/overview/) for the keyboard side and [What is PolyKybdHost?](/software/overview/) for the computer side. The [Glossary](/reference/glossary/) defines the project-specific terms used throughout.
+Read [Firmware Overview](/firmware/overview/) for the keyboard side and [What is PolyKybdHost?](/software/overview/) for the computer side. The [Glossary](/reference/glossary/) defines the project-specific terms.
 </Aside>

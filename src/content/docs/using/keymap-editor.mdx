@@ -7,7 +7,7 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 import { Aside } from '@astrojs/starlight/components';
 
-The Layout Editor in PolyKybdHost lets you remap any key on any layer directly, without recompiling or reflashing firmware. Changes take effect immediately and are stored in the keyboard's flash memory.
+The Keymap Editor in PolyKybdHost remaps any key on any layer without recompiling or reflashing firmware. Changes take effect at once and are stored on the keyboard.
 
 ![The PolyKybdHost Layout Editor: both halves of the split72 drawn on their case plates, each with its 0.96 inch status panel lit, layer tabs named Qwerty, Stag!, ColemkDH, Neo, Workman, Fn, Numpad and Utility across the top, and a keycode picker below](../../../assets/using/layout-editor.png)
 
@@ -17,12 +17,10 @@ Right-click the PolyKybdHost tray icon → **Configure Keymap**.
 
 ## The board you are editing
 
-The editor draws the keyboard, not just a grid of keys: each half sits on its own
-case plate in the same shape and stagger as the hardware, so a key is where your
-finger expects it. The two 0.96" status panels are drawn too, and they
-follow the tabs: pick **Fn** and both panels read layer 5, `Fn`. On the keyboard that
-line names the active base layout; in the editor it names the layer you are editing,
-which is the more useful of the two while you are remapping.
+The editor draws each half on its own case plate, with the same shape and stagger as the
+hardware. The two 0.96" status panels are drawn too, and they follow the tabs: pick **Fn** and
+both panels read layer 5, `Fn`. On the keyboard that line names the active base layout; in the
+editor it names the layer you are editing.
 
 <SupportedSince label="Host 0.19.1+"
                 title="Minimum PolyKybdHost version this feature needs"
@@ -34,73 +32,66 @@ The case plate exists for split72 only. On another board the keys have no plate 
 
 ## Using the editor
 
-1. Select a layer using the layer tabs at the top of the editor window. All key labels update to reflect the selected layer.
+1. Select a layer with the tabs at the top of the editor window. All key labels change to that layer.
 
-   The tab labels come from the keyboard: `Qwerty`, `ColemkDH`, `Fn`, `Numpad` and so on. Older firmware does not report them, so the editor shows shorter built-in names instead.
+   The tab labels come from the keyboard: `Qwerty`, `ColemkDH`, `Fn`, `Numpad` and so on. Older firmware does not report them, so the editor shows shorter built-in names.
    <SupportedSince protocol={14} note="layer names reported by the keyboard" />
-2. Click a key to select it. The key is highlighted.
-3. Choose a new keycode from the keycode browser panel.
-4. The change is written immediately to the keyboard over HID. The key label updates on both the editor and the physical key display.
+2. Click a key to select it.
+3. Choose a new keycode in the keycode browser.
+
+The change is written to the keyboard over HID at once. The key label changes in the editor and on the physical key display.
 
 ## Seeing the keycaps instead of keycodes
 
-Three buttons in the top-right corner of the editor decide what a key shows —
-**Symbol**, **Preview** and **Real**:
+Three buttons in the top-right corner of the editor set what a key shows:
 
-- **Symbol** is the default: every key shows its **keycode** — `Q`, `NUBS`, `GRV`.
-  Precise, but it does not look like your keyboard.
-- **Preview** draws each key the way the keyboard itself draws it: the same fonts, the
-  same layout, the same legends — letters in the language you have selected, the
-  modifier and arrow symbols, the PolyKybd setting keys, and your macros with their
-  labels.
-- **Real** puts that same picture through a simulation of the OLED: the cool white the
-  panels actually emit, on true black, with the slight glow around lit pixels.
+- **Symbol** (default): every key shows its **keycode**, such as `Q`, `NUBS`, `GRV`.
+- **Preview**: each key as the keyboard draws it, with the same fonts, layout and legends:
+  letters in the selected language, the modifier and arrow symbols, the PolyKybd setting
+  keys, and your macros with their labels.
+- **Real**: the preview through a simulation of the OLED: the cool white of the panels on
+  true black, with the slight glow around lit pixels.
 
 ![The same six keys drawn three times: as keycodes, as keycap previews, and through the OLED simulation](../../../assets/using/layout-editor-modes.png)
 
-Preview makes a layer far easier to read at a glance, and it shows you what a remap
-will actually look like on the key **before** you apply it. Real shows one more detail:
-how legible a legend will be on the hardware. The difference only shows
-up close, as above; across the whole board the two look much the same.
+Preview shows what a remap will look like on the key **before** you apply it. Real also shows
+how legible a legend will be on the hardware.
 
 <SupportedSince label="Host 0.19.1+"
                 title="Minimum PolyKybdHost version this feature needs"
                 note="Symbol / Preview / Real; previews alone since 0.14.13" />
 
 <Aside type="note">
-Not every key has a preview. A few keys are drawn by the firmware at the moment you
-press them rather than from a fixed legend, so the editor cannot know them in advance —
-those keep their keycode text, mixed in among the previewed keys. Two more are not previewed
-on purpose: a transparent key (it shows whatever the layer below it has), and the
-two inner keys that have no display behind them.
+Not every key has a preview. The firmware draws a few keys only when you press them, so
+those keep their keycode text. A transparent key (it shows what the layer below has) and the
+two inner keys with no display are not previewed either.
 </Aside>
 
-If a button is greyed out, hover it — the tooltip says what could not be loaded. It
-also names where the legends were read from, which helps if a preview ever
-differs from the physical key.
+If a button is greyed out, hover over it: the tooltip says what could not be loaded and
+where the legends were read from. This helps if a preview differs from the physical key.
 
 ## Dual-function keys (tap one thing, hold another)
 
-The keycode browser has a **behaviour** section for keys that do two different things depending on how long you press them — a *mod-tap* (`MT`) taps a normal key but acts as a modifier when held, and a *layer-tap* (`LT`) taps a key but switches layer when held. Pick the behaviour from the dropdown, tick the modifiers (or choose the layer), pick which key it taps, and choose whether the modifier is the left or the right one.
+The keycode browser has a **behaviour** section for keys that do different things on a tap and a hold. A *mod-tap* (`MT`) types a normal key on a tap and acts as a modifier when held. A *layer-tap* (`LT`) types a key on a tap and switches layer when held. Pick the behaviour from the dropdown, tick the modifiers (or choose the layer), pick the tap key, and choose the left or the right modifier.
 
-A common use is turning a home-row key into a modifier, so you do not need to move your hand to press it: `MT` + Shift + `A` gives you `a` on a tap and Shift on a hold.
+For example, `MT` + Shift + `A` makes a home-row key type `a` on a tap and act as Shift on a hold.
 
 ### What the keycap shows
 
-The key still shows its **tap letter** as the normal legend — that's what you get when you press it, so it stays the main thing on the display. The modifier is only what *holding* does, so it appears as a small mark in the **bottom-right corner**, using the same symbols the dedicated modifier keycaps use:
+The key shows its **tap letter** as the main legend. The hold modifier appears as a small mark in the **bottom-right corner**, with the same symbols as the modifier keycaps:
 
 ![Four keycaps, each with its letter as the main legend and a small modifier mark in the bottom-right corner: control, shift, alt and the Windows logo](../../../assets/using/mod-tap-badge.png)
 
-The GUI mark follows whichever operating system the keyboard has detected, exactly as the real GUI keycap does:
+The GUI mark follows the operating system the keyboard detected, as the GUI keycap does:
 
 ![The same key shown four times, with the corner mark changing between the Windows logo, the macOS command symbol, the Linux penguin, and a neutral diamond when the OS is unknown](../../../assets/using/mod-tap-badge-os.png)
 
-If you assign more than one modifier, the marks fill a small grid that grows up and to the left from that corner, so a single modifier always sits in the corner and the letter always has room:
+With more than one modifier, the marks fill a small grid that grows up and to the left from that corner:
 
 ![The same key with one, two, three and four modifiers: the marks fill the bottom-right, then the bottom row, then a second row above it](../../../assets/using/mod-tap-badge-stacking.png)
 
 <Aside type="note">
-The marks are drawn at half size, so a four-modifier key (`HYPR`) is crowded. One or two modifiers are easiest to read — which is also how mod-taps are normally used.
+The marks are drawn at half size, so a four-modifier key (`HYPR`) is crowded. One or two modifiers are easiest to read.
 </Aside>
 
 ## Tap-hold timing
@@ -109,8 +100,8 @@ The marks are drawn at half size, so a four-modifier key (`HYPR`) is crowded. On
 
 Two times decide what a dual-function key does. Change them in **Settings… → Keyboard →
 Tap-Hold Timing** (host 1.28.2; older hosts: the tray menu's **Tap-Hold Timing…**), or with
-[`polyctl tap-terms`](/software/cli/). The keyboard stores
-both, so they stay set after a restart and work without the host running.
+[`polyctl tap-terms`](/software/cli/). The keyboard stores both, so they stay set after a
+restart and work without the host running.
 
 | Setting | Range | Default | What it does |
 |---|---|---|---|
@@ -194,8 +185,7 @@ Write a key as it is on the keymap: `KC_J`, `KC_ESC`, `S(KC_9)`, `MO(1)`.
 
 A combo sends one key when you press 2 to 4 keys together. Fill in **Key 1** to
 **Key 4** (Key 3 and Key 4 are optional) and **Sends**. For example, `KC_J` + `KC_K`
-sends `KC_ESC`. A combo works on the keys it lists, wherever they are on the keymap, so
-it needs no key of its own. Press the keys within the time the tab shows. A combo cannot
+sends `KC_ESC`. A combo works on the keys it lists, wherever they are on the keymap, and needs no key of its own. Press the keys within the time the tab shows. A combo cannot
 list the same key twice.
 
 ### Tap dance
@@ -227,15 +217,14 @@ dance. The same settings are available from the command line: `polyctl combo` an
 
 ## How it works
 
-PolyKybdHost uses the QMK `ID_DYNAMIC_KEYMAP_SET_KEYCODE` protocol to write individual key assignments directly to the keyboard. It does not write a full layer — only the changed key is updated, making it instant.
+PolyKybdHost uses the QMK `ID_DYNAMIC_KEYMAP_SET_KEYCODE` protocol to write single key assignments to the keyboard. Only the changed key is written, not a full layer.
 
-The dynamic keymap stored in the keyboard persists across power cycles **and across a normal firmware reflash** — it is stored in the keyboard's EEPROM, a separate flash region from the firmware image. It only reverts to the compiled defaults if a firmware update changes the on-keyboard EEPROM layout, or you explicitly clear the EEPROM. To make a remap the *shipped* default, edit the firmware source — see [Edit the Keymap](/howto/edit-keymap/).
+The keymap is stored in the keyboard's EEPROM, a flash region separate from the firmware image. It stays after a power cycle **and after a normal firmware reflash**. It reverts to the compiled defaults only if a firmware update changes the EEPROM layout, or you clear the EEPROM. To make a remap the *shipped* default, edit the firmware source: see [Edit the Keymap](/howto/edit-keymap/).
 
 ## Limitations
 
-- The editor cannot add new layers beyond those defined in the firmware
-- Macros, combos and tap dances need no firmware changes: write them in the editor's
-  **Macros**, **Combos** and **Tap Dance** tabs (see [Macros](/using/macros/) and
-  [Combos and tap dance](#combos-and-tap-dance)). Each tab has 16 slots
-- The behaviour picker covers the common composed keycodes — layer switching, mod-tap, layer-tap, one-shot modifiers, modified keys. Anything outside that set can still be entered as a raw keycode
+- The editor cannot add layers beyond those defined in the firmware.
+- Macros, combos and tap dances are limited to 16 slots each. They need no firmware change: see
+  [Macros](/using/macros/) and [Combos and tap dance](#combos-and-tap-dance).
+- The behaviour picker covers layer switching, mod-tap, layer-tap, one-shot modifiers and modified keys. Enter any other composed keycode as a raw keycode.
 

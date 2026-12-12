@@ -5,7 +5,7 @@ description: Sourcing and extending the FPC cables for the 72 per-key OLED displ
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Each of the 72 keys has a 0.42" OLED display connected to the PCB via a short FPC (flex printed circuit) cable. The displays ship with cables that are too short to reach the PCB sockets, so you need to extend them — or use displays from the kit which already have the correct cable length.
+Each of the 72 keys has a 0.42" OLED display, connected to the PCB with a short FPC (flex printed circuit) cable. The cables on purchased displays are too short to reach the PCB sockets. Extend them, or use kit displays, which already have the correct cable length.
 
 ![0.42" OLED displays with FPC cables](../../../assets/assembly/displays.png)
 
@@ -15,7 +15,7 @@ Extended modules, ready to fit:
 
 ## The easy way: kit displays
 
-Displays from the official kit have the matching cable length and pin count. Skip the FPC extension section below if you are using kit parts.
+Displays from the official kit have the matching cable length and pin count. With kit displays, skip the FPC extension section below.
 
 ## Sourcing displays yourself
 
@@ -26,7 +26,7 @@ The displays are 0.42" OLED, 14-pin FPC. Known working part numbers:
 - `ZJY042-7240TSWPG10` (requires a 40mm extension cable instead of 30mm)
 
 <Aside>
-Alibaba listings for these parts often become outdated. If a link is unavailable, search for "0.42 inch 72x40 OLED FPC" and check the pin count and pitch before ordering.
+Alibaba listings for these parts often go out of date. If a listing is gone, search for "0.42 inch 72x40 OLED FPC" and check the pin count and pitch before ordering.
 </Aside>
 
 You also need a 14-pin or 16-pin FPC extension cable with contacts on the same side (not reversed), approximately:
@@ -36,21 +36,19 @@ You also need a 14-pin or 16-pin FPC extension cable with contacts on the same s
 
 ## Extending the FPC cable
 
-Extending means soldering each short FPC strip to a longer extension cable with low-temperature solder and a heat gun. **Kit displays skip this step.**
+Extending means soldering each short FPC strip to a longer extension cable with low-temperature solder and a heat gun.
 
 <Aside type="caution">
-Not every display survives the extension process. If you do it yourself, order **at least 10% more** displays than you need.
+Not every display survives the extension. Order **at least 10% more** displays than you need.
 </Aside>
 
-The full illustrated step-by-step (solder temperatures, alignment, heat-gun settings and photos) is in the hardware repository — follow it there if you need it:
+The illustrated procedure (solder temperatures, alignment, heat-gun settings and photos) is in the hardware repository:
 
 [FPC extension procedure on GitHub →](https://github.com/thpoll83/PolyKybd#displays)
 
 ## Status displays (optional)
 
-Two 0.96" displays can be added as status displays — one on each half. Compatible part: `FPW096W001Z0` or pin-compatible alternative.
-
-The FPC cable should be approximately 40mm long.
+You can add two 0.96" status displays, one on each half. Compatible part: `FPW096W001Z0` or a pin-compatible alternative. The FPC cable should be approximately 40mm long.
 
 Pin reference for compatible status displays:
 
@@ -63,5 +61,5 @@ Pin reference for compatible status displays:
 | 7 | N/C | 18–25 | D0–D7 |
 | 8 | VSS | 26 | IREF |
 | 9 | VDD | 27 | VCOMH |
-| 10–12 | BS0–BS2 | 28–30 | — |
-| 13 | CS# | — | — |
+| 10–12 | BS0–BS2 | 28 | VCC |
+| 13 | CS# | 29 | VLSS |

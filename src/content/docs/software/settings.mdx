@@ -9,19 +9,19 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 <SupportedSince label="Host 1.21.7+" title="The PolyKybdHost version this page describes" />
 
 Open **Settings…** in the tray menu. The list on the left has the sections of this page;
-choose one to jump to it. From host 1.28.2 each section has a colour: the band behind its
-title, a light tint behind its settings, and the stripe of its entry in the list. Each setting shows its description under its name. The search
-field above the list shows only the settings with a word that starts with what you type,
-in the name or the description: `port` finds **Receiver port**, but not *transport*.
+choose one to jump to it. From host 1.28.2 each section has its own colour. Each setting
+shows its description under its name. The search field above the list shows only the
+settings with a word in the name or description that starts with what you type: `port`
+finds **Receiver port**, but not *transport*.
 
 From host 1.28.9 the sections are in this order: General, Brightness, Keyboard,
 Connections, Keycap icons, AI agents, Games, Privacy and diagnostics, Developer. Settings
 that most people never change are hidden until you turn on the **Advanced** switch in the
-section's title band. The tables below mark them *(Advanced)*. A search finds them with the
-switch off too. The switch stays as you set it until the tray app restarts.
+section's title band; the tables mark them *(Advanced)*. A search also finds them with the
+switch off. The switch keeps its state until the tray app restarts.
 
-A number or a list in the dialog changes with the mouse wheel only after you click it.
-Otherwise the wheel scrolls the page.
+The mouse wheel changes a number or a list only after you click it. Otherwise it scrolls
+the page.
 
 From the command line, read or change a setting by its key:
 
@@ -30,8 +30,7 @@ polyctl settings get problem_scan_level
 polyctl settings set ui_theme dark
 ```
 
-In the tables, the **Dialog** column gives the subheading and the name, when the section
-has a subheading.
+In the tables, the **Dialog** column gives the subheading (if any) and the name.
 
 ## General
 
@@ -45,10 +44,9 @@ has a subheading.
 ## Brightness
 
 From host 1.28.9 the section starts with **Keycap brightness**: pictures for
-**Automatic**, **Off**, **1%**, **50%** and **100%**. It is not a setting with a key: the
-choice is sent to the keyboard when you click **OK** (like `polyctl brightness`), and
-the keyboard does not report its level, so no picture is selected when the dialog
-opens. See [Display Brightness](/using/brightness/).
+**Automatic**, **Off**, **1%**, **50%** and **100%**. It has no settings key: the choice
+is sent to the keyboard when you click **OK** (like `polyctl brightness`). The keyboard
+does not report its level, so no picture is selected when the dialog opens. See [Display Brightness](/using/brightness/).
 
 | Dialog | Key | Default | What it changes |
 | --- | --- | --- | --- |
@@ -59,16 +57,15 @@ opens. See [Display Brightness](/using/brightness/).
 | **Daylight curve → Sunlight scale** *(Advanced)* | `irradiance_prescaler` | `0.75` | Multiplies the sunlight value before the two values above apply. |
 | **Daylight curve → Curve gamma** *(Advanced)* | `brightness_gamma` | `1.0` | Shapes the daylight curve between dimmest and brightest. Above 1 the middle of the day gets dimmer; below 1 it gets brighter. The end points do not move. |
 
-A change to any of these is applied immediately, without waiting for the next ten-minute
-refresh.
+A change to any of these applies at once, not at the next ten-minute refresh.
 
 ## Keyboard
 
 Called *Keyboard data* before host 1.28.2. From host 1.28.2 the section starts with the
-settings that the keyboard itself stores. They have no key in `settings.yaml`: the dialog
-reads them from the keyboard when it opens and sends a changed value when you click **OK**.
-A row stays greyed out until the keyboard answers, and stays greyed out when the keyboard's
-firmware does not have that setting. Before 1.28.2 they were in the tray menu.
+settings that the keyboard stores (before that, they were in the tray menu). They have no
+key in `settings.yaml`: the dialog reads them from the keyboard when it opens and sends a
+changed value when you click **OK**. A row stays greyed out until the keyboard answers, or
+when the keyboard's firmware does not have that setting.
 
 ![Settings, Keyboard section: Idle display with the idle animation as four keycap pictures (Pulse, Jitter, IDDQD, Eden) and Idle After, then Keycaps with the keycap scripts as keycap pictures](../../../assets/software/settings-keyboard.png)
 
@@ -103,12 +100,12 @@ The settings of the host:
 | **Browser extension → Receiver token** *(Advanced)* | `browser_report_token` | empty | A shared secret. When set, the extension must send the same token. From 1.23.3, **Generate** fills in a new one and copies it. |
 | **Forwarders → Accept forwarders** | `window_report_network_enabled` | off | Accepts window reports from a forwarder on another computer. Applies after a restart. See [Multi-Machine Setup](/using/multi-machine/). |
 | **Forwarders → Find the keyboard computer from the connection** | `forwarder_detect_host` | off | On a forwarder's computer: finds the keyboard computer from the NoMachine or Remote Desktop connection, for a forwarder that is paired (1.28.31). See [Multi-Machine Setup](/using/multi-machine/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop-polykybdhost-12831). |
-| **Forwarders → Start as a forwarder** | `start_as_forwarder` | off | A plain launch starts as a forwarder instead of the tray app for a keyboard. Set by the tray's **Switch to Forwarder…** and **Switch to Keyboard Mode…**. A start option such as `--host` or `--headless` wins, and `--no-forwarder` ignores it for one run. Applies after a restart (1.28.56). See [Multi-Machine Setup](/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12856). |
+| **Forwarders → Start as a forwarder** | `start_as_forwarder` | off | A plain launch starts as a forwarder instead of the tray app for a keyboard. Set by the tray's **Switch to Forwarder…** and **Switch to Keyboard Mode…**. A start option such as `--host` or `--headless` takes priority, and `--no-forwarder` ignores it for one run. Applies after a restart (1.28.56). See [Multi-Machine Setup](/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12856). |
 
 **USB transport → ID requests before reconnect**, **Messages before a pause** and
 **Pause length (s)** (`hid_reconnect_retries`, `max_hid_message_before_delay`,
-`delay_time_after_max_hid_messages`) tune the USB connection. Leave them at their defaults
-unless you are asked to change them while reporting a problem. All three are *Advanced*.
+`delay_time_after_max_hid_messages`, all *Advanced*) tune the USB connection. Leave them at
+their defaults unless you are asked to change them while reporting a problem.
 
 ## Keycap icons
 
@@ -163,23 +160,23 @@ send it.
 
 ## Developer
 
-This section is shown when **Developer mode** is on. Its settings tune the app for testing
-and are off by default.
+This section is shown when **Developer mode** is on. Its settings are for testing and are
+off by default.
 
 <Aside type="caution">
 A developer setting takes effect whether developer mode is on or not. When one is not at its
-default, the dialog shows it in this section with developer mode off too, under a note that
-it stays in effect, so you can turn it off.
+default, the dialog shows it here even with developer mode off, with a note that it is still
+in effect, so you can turn it off.
 </Aside>
 
-When you start the app with `--dev`, that flag decides developer mode and the log detail for
+When you start the app with `--dev`, the flag sets developer mode and the log detail for
 that run, and the **Developer mode** and **Log detail** rows say *Set by --dev for this run*.
-The settings apply again when the app starts without the flag.
+Without the flag, the settings apply again.
 
 <Aside type="note">
 A change made in the dialog and one made with `polyctl settings set` do not overwrite each
 other.
 
-The file keeps only the settings you changed. Every other setting follows the default of
-the PolyKybdHost version you run, so an update that improves a default reaches you too.
+The file keeps only the settings you changed. Every other setting uses the default of
+the PolyKybdHost version you run, so a changed default in an update applies to you too.
 </Aside>

@@ -5,7 +5,7 @@ description: Use one PolyKybd keyboard across multiple computers with PolyKybdHo
 
 import { Aside } from '@astrojs/starlight/components';
 
-PolyKybdHost supports a forwarder mode that lets a single PolyKybd serve multiple computers. The keyboard is physically connected to one machine, but the key displays reflect the active window on whichever machine you are currently working on.
+In forwarder mode, one PolyKybd serves several computers. The keyboard is connected to one machine, and the key displays follow the active window on the machine you work on.
 
 ## How it works
 
@@ -17,18 +17,18 @@ flowchart LR
     remote -- "window reports<br/>(TCP 50163)" --> keyboard -- USB --> kbd
 ```
 
-- **Keyboard machine**: running PolyKybdHost in normal mode, physically connected to the keyboard
-- **Remote machine(s)**: running PolyKybdHost in forwarder mode (`--host <IP>`), no keyboard attached
+- **Keyboard machine**: runs PolyKybdHost in normal mode and is connected to the keyboard.
+- **Remote machine(s)**: run PolyKybdHost in forwarder mode (`--host <IP>`), with no keyboard attached.
 
-When focus changes on a remote machine, it sends the window title and app info to the keyboard machine, which then updates the key displays.
+When focus changes on a remote machine, it sends the window title and app info to the keyboard machine, which updates the key displays.
 
 ## Before you start
 
-Two things are easy to miss, and each one on its own makes the setup fail with no visible error.
+Each of these two points, if missed, makes the setup fail with no visible error.
 
-**The network transport is off by default.** PolyKybdHost does not listen for window reports until you turn the listener on — step 1 below. Without it the forwarder just logs a connection error every few seconds.
+**The network transport is off by default.** PolyKybdHost does not listen for window reports until you turn the listener on (step 1 below). Without it, the forwarder logs a connection error every few seconds.
 
-**You need a `remote` entry in your overlay mapping.** The keyboard machine only uses a forwarded window while its *own* focused window is an app marked `remote` in `overlay-mapping.poly.yaml` — normally the remote-desktop client you are viewing the other machine through. The shipped mapping already covers NoMachine:
+**You need a `remote` entry in your overlay mapping.** The keyboard machine uses a forwarded window only while its *own* focused window is an app marked `remote` in `overlay-mapping.poly.yaml`. Normally this is the remote-desktop client that shows the other machine. The shipped mapping already covers NoMachine:
 
 ```yaml
 nxplayer:
@@ -36,8 +36,7 @@ nxplayer:
   title: ' - NoMachine$'
 ```
 
-The title pattern matches a session window, which NoMachine titles `<host> - NoMachine`. The
-connection chooser, titled `NoMachine` alone, is not a remote session and does not match.
+The pattern matches a session window, titled `<host> - NoMachine`. The connection chooser, titled `NoMachine` alone, does not match.
 
 From PolyKybdHost 1.28.29 it also covers the Windows Remote Desktop Connection client:
 
@@ -47,12 +46,9 @@ mstsc:
   title: ' - Remote Desktop Connection$'
 ```
 
-A session window is titled `<computer> - <address> - Remote Desktop Connection`. The connection
-dialog, titled `Remote Desktop Connection` alone, does not match. The title is in the display
-language of Windows, so on a localized Windows, change the end of the pattern to that language's
-title.
+A session window is titled `<computer> - <address> - Remote Desktop Connection`. The connection dialog, titled `Remote Desktop Connection` alone, does not match. The title is in the display language of Windows, so on a localized Windows, change the end of the pattern to that language's title.
 
-Add an entry the same way for whichever client you use. While that window has focus, the keycaps follow the app focused *inside* the remote session; when you switch back to a local window, they follow that local window again.
+Add an entry the same way for your client. While that window has focus, the keycaps follow the app focused *inside* the remote session. When you switch back to a local window, they follow that window again.
 
 ## Setup
 
@@ -62,12 +58,12 @@ Add an entry the same way for whichever client you use. While that window has fo
 polyctl settings set window_report_network_enabled true
 ```
 
-Then **restart PolyKybdHost** — the setting is read once at startup, so it does not take effect until the daemon restarts.
+Then **restart PolyKybdHost**. The setting is read only at startup.
 
 Allow inbound TCP on **port 50163** in the keyboard machine's firewall.
 
 <Aside type="caution">
-  The listener is only started by the background daemon, not by a GUI running with `--no-daemon`. Daemon mode is the default; if you have turned it off, check with `polyctl settings get daemon_mode` and switch it back on for this feature.
+  Only the background daemon starts the listener, not a GUI running with `--no-daemon`. Daemon mode is the default. If you turned it off, check with `polyctl settings get daemon_mode` and turn it back on.
 </Aside>
 
 After the restart the log should contain:
@@ -80,17 +76,17 @@ Window-report network listener on 0.0.0.0:50163 (auth-gated, 'window.report' onl
 Instead of steps 2 and 3 you can pair the forwarder: choose **AI Agents → Pair a Forwarder…** in
 the keyboard machine's tray menu, then **Pair with the Keyboard Computer…** in the forwarder's tray
 menu, enter the code and restart the forwarder. A paired forwarder uses the authenticated
-connection without `--report-rpc` and `--report-authkey-file`, so it needs only
+connection without `--report-rpc` and `--report-authkey-file`, and needs only
 `--host <IP>` or `--host-file`. Anyone with the pairing code can send window and agent reports to
-the keyboard machine, so pass the code on only over a channel you trust. See
+the keyboard machine, so share the code only over a channel you trust. See
 [Agents on another computer](/using/ai-agents/remote-agents/#agents-on-another-computer).
 </Aside>
 
 ### 2. Copy the authentication key to the remote machine
 
-The connection is authenticated with a shared key, so the remote machine needs a copy of the keyboard machine's key file. It is created the first time the listener starts, so do this **after** step 1.
+The connection is authenticated with a shared key, so each remote machine needs a copy of the keyboard machine's key file. The file is created the first time the listener starts, so do this **after** step 1.
 
-The file is called **`polykybd-winreport.authkey`** and is in PolyKybdHost's config folder — reachable from the tray menu under **Maintenance → Open config folder** (before host 1.28.2: **Help & About**), or directly:
+The file is **`polykybd-winreport.authkey`** in PolyKybdHost's config folder. Open the folder from the tray menu with **Maintenance → Open config folder** (before host 1.28.2: **Help & About**), or go directly to:
 
 | Platform | Location |
 |---|---|
@@ -98,10 +94,10 @@ The file is called **`polykybd-winreport.authkey`** and is in PolyKybdHost's con
 | macOS | `~/Library/Application Support/PolyHost/polykybd-winreport.authkey` |
 | Linux | `~/.config/PolyHost/polykybd-winreport.authkey` |
 
-Copy it to each remote machine. You can store it in any folder there — you pass its path on the command line in the next step.
+Copy it to any folder on each remote machine. You pass its path on the command line in the next step.
 
 <Aside type="note">
-  This key is deliberately separate from PolyKybdHost's local control key. It only allows window reports: the listener that accepts it cannot reach brightness, language, keymaps, firmware flashing or the bootloader. Sharing it with your other machines does not give them control of the keyboard.
+  This key is separate from PolyKybdHost's local control key. It allows only window reports: the listener that accepts it cannot reach brightness, language, keymaps, firmware flashing or the bootloader. Sharing it does not give your other machines control of the keyboard.
 </Aside>
 
 ### 3. Run the forwarder (remote machine)
@@ -110,7 +106,7 @@ Copy it to each remote machine. You can store it in any folder there — you pas
 python -m polyhost --host 192.168.1.100 --report-rpc --report-authkey-file /path/to/polykybd-winreport.authkey
 ```
 
-Or use a file containing the IP, if the address changes:
+If the address changes, use a file that contains the IP:
 
 ```bash
 python -m polyhost --host-file /path/to/host.txt --report-rpc --report-authkey-file /path/to/polykybd-winreport.authkey
@@ -121,8 +117,8 @@ If you moved the listener to another port, add `--report-port <n>` to match.
 ### Let the forwarder find the keyboard machine's address (NoMachine and Remote Desktop, PolyKybdHost 1.28.31)
 
 When you reach the remote machine through NoMachine or Remote Desktop (RDP), the connection comes
-from the keyboard machine, so the forwarder can read the keyboard machine's address from it. You
-do not type the address, and it changes by itself when you connect from another computer.
+from the keyboard machine. The forwarder can read the keyboard machine's address from it, so you
+do not type the address, and it updates when you connect from another computer.
 
 On the **remote** machine, open the forwarder's **Settings → Connections → Forwarders** and turn on
 **Find the keyboard computer from the connection**. Or start the forwarder with `--detect-host`
@@ -132,35 +128,35 @@ instead of `--host` or `--host-file`:
 python -m polyhost --detect-host
 ```
 
-The forwarder looks for a connection to port 4000 (NoMachine) or 3389 (RDP) on this machine. It
-uses the address of the computer at the other end, and the tray status reads **no host (waiting
-for a Remote Desktop or NoMachine connection)** while nobody is connected. It works on Linux and
-Windows remote machines. It reads the system's connection table directly, so it starts no extra
-program and does not depend on the language of Windows.
+The forwarder looks for a connection to port 4000 (NoMachine) or 3389 (RDP) on this machine and
+uses the address at the other end. While nobody is connected, the tray status reads **no host
+(waiting for a Remote Desktop or NoMachine connection)**. It works on Linux and Windows remote
+machines. It reads the system's connection table directly, so it starts no extra program and does
+not depend on the language of Windows.
 
-It looks only while you use the remote computer (PolyKybdHost 1.28.32 and later; 1.28.31 looked every 5 seconds, always, and used the `ss` command on Linux and PowerShell on Windows):
+From PolyKybdHost 1.28.32 it looks only while you use the remote computer:
 
 - Each window change starts a look, at most one every 5 seconds.
 - While an address is found, it looks again every 60 seconds, to notice a closed connection or
-  another client (for example you switch from NoMachine to Remote Desktop).
+  another client (for example when you switch from NoMachine to Remote Desktop).
 - After 10 minutes without a window change it stops looking. The next window change starts it
-  again, so an idle computer, for example over a weekend, runs no look at all.
+  again, so an idle computer runs no look at all.
 - If a report to the found address fails while you use the computer, it looks again at once.
 
-The first report after a long idle time can still go to the old address. It reaches the new one
-after that look finishes.
+The first report after a long idle time can still go to the old address. Later reports go to the
+new one.
 
-It is used only over the authenticated connection: **pair the forwarder** with the keyboard
+It works only over the authenticated connection: **pair the forwarder** with the keyboard
 machine (see the tip above), or start it with `--report-rpc` and the key file. A computer that can
-reach port 3389 or 4000 gets a connection before it has logged in, so the forwarder does not send
-window titles to an address it found until the connection is authenticated. Without pairing the
+reach port 3389 or 4000 gets a connection before it has logged in, so the forwarder sends no
+window titles to a found address until the connection is authenticated. Without pairing, the
 status reads **no host (finding the keyboard computer needs a paired forwarder)**.
 
 <Aside type="note">
   An address in `--host-file` or `--host` takes priority: the connection is used only when neither
   names one, so a forwarder you already start with `--host-file` needs only the checkbox. Only
   IPv4 addresses are used, because the forwarder's connection is IPv4. With clients on both ports,
-  NoMachine wins. If the connection table cannot be read, the forwarder keeps the last address.
+  NoMachine takes priority. If the connection table cannot be read, the forwarder keeps the last address.
 </Aside>
 
 #### Older way: a timer and a file (PolyKybdHost 1.28.29, Linux)
@@ -173,32 +169,31 @@ address to `~/.config/PolyHost/host_ip` every 30 seconds, and the forwarder star
 
 ### Switch an installed PolyKybdHost to a forwarder (PolyKybdHost 1.28.56)
 
-You do not have to start the forwarder from a terminal. On the remote machine, open the tray
-menu of the normal PolyKybdHost app and choose **Maintenance → Switch to Forwarder…**. After you
-confirm, PolyKybdHost turns on the setting **Start as a forwarder**, stops a background keyboard
-service if one runs on this machine, and restarts as a forwarder. It uses the same detection as
-`--detect-host`, so you need no option and no change to the autostart entry.
+You do not need a terminal. On the remote machine, open the tray menu of the normal PolyKybdHost
+app and choose **Maintenance → Switch to Forwarder…**. After you confirm, PolyKybdHost turns on
+the setting **Start as a forwarder**, stops a background keyboard service if one runs on this
+machine, and restarts as a forwarder. It uses the same detection as `--detect-host`, so you need
+no option and no change to the autostart entry.
 
 After the restart the forwarder offers to **pair with the keyboard computer**. Choose **Yes** and
-enter the code from **AI Agents → Pair a Forwarder…** on the keyboard machine. A forwarder that is
-not paired cannot use the address it finds, so its status line reads **no host (finding the
-keyboard computer needs a paired forwarder)** until you pair it.
+enter the code from **AI Agents → Pair a Forwarder…** on the keyboard machine. Until you pair it,
+the status line reads **no host (finding the keyboard computer needs a paired forwarder)**.
 
-To go back, choose **Switch to Keyboard Mode…** in the forwarder's tray menu. The entry is there
-only for a forwarder that started from the setting. A forwarder you started with `--host`,
-`--host-file` or `--detect-host` goes back to keyboard mode when you take that option out of its
-startup command, but only while **Start as a forwarder** is off. If the setting is on, the next plain
-launch is a forwarder again. Turn the setting off in the settings dialog to stop that.
+To go back, choose **Switch to Keyboard Mode…** in the forwarder's tray menu. This entry exists
+only for a forwarder started from the setting. A forwarder started with `--host`, `--host-file` or
+`--detect-host` goes back to keyboard mode when you remove that option from its startup command,
+but only while **Start as a forwarder** is off. If the setting is on, the next plain launch is a
+forwarder again; turn the setting off in the settings dialog.
 
-A start option always wins over the setting: `--host`, `--host-file`, `--detect-host`,
+A start option always takes priority over the setting: `--host`, `--host-file`, `--detect-host`,
 `--headless` and `--connect` keep their meaning. `--no-forwarder` starts the normal app once,
 without changing the setting.
 
 ## The forwarder's tray menu
 
-The forwarder puts its own icon in the remote machine's tray. Its menu follows the same
-shape as [the keyboard machine's](/software/usage/#system-tray-menu), without the entries
-that needs a keyboard attached:
+The forwarder puts its own icon in the remote machine's tray. Its menu has the same
+layout as [the keyboard machine's](/software/usage/#system-tray-menu), without the entries
+that need a keyboard attached:
 
 ![The PolyKybdHost forwarder tray menu: a status line reading "Forwarding to 192.168.1.100", then Pause, Updates, Pair with the Keyboard Computer, Integrations, Settings, Help & About and Quit](../../../assets/using/tray-menu-forwarder.png)
 
@@ -217,58 +212,54 @@ that needs a keyboard attached:
 <Aside type="tip">
   **The icon shows which app is which.** Both marks are a grid of keycaps whose unlit
   keys spell a letter: **P** on the machine with the keyboard, **F** on a forwarder. If
-  you forward to your own desktop you will see both in the same tray, so it is worth
-  knowing which is which. The forwarder's mark also goes **grey when its reports are not
-  arriving**, and back to colour when they are.
+  you forward to your own desktop, both are in the same tray. The forwarder's mark turns
+  **grey when its reports are not arriving**, and back to colour when they are.
 </Aside>
 
 ### Pausing
 
-**Pause** stops this machine from sending its window titles — useful when you are doing
-something on the remote machine that you would rather the other computer knew nothing
-about. Nothing is sent while it is paused, and the status line says so. Resuming sends
-the current window immediately, so the keycaps update without waiting for you to
-switch application.
+**Pause** stops this machine from sending its window titles, for example while you do
+something on the remote machine that the other computer should not see. Nothing is sent
+while paused, and the status line says so. Resuming sends the current window at once, so
+the keycaps update without a switch of application.
 
 <Aside type="note">
-  Pause is per-machine and is not remembered across restarts. It also only affects
-  *this* forwarder — the keyboard keeps following whatever the keyboard machine, and
+  Pause is per machine and is not kept across restarts. It affects only
+  *this* forwarder: the keyboard keeps following what the keyboard machine, and
   any other forwarder, reports.
 </Aside>
 
 ## Checking that it works
 
-The forwarder's status line shows this without opening anything: it reads
-**Forwarding to &lt;address&gt;** when reports are arriving and **Cannot reach
-&lt;address&gt;** when they are not, and the tray mark greys out to match.
+The forwarder's status line reads **Forwarding to &lt;address&gt;** when reports are
+arriving and **Cannot reach &lt;address&gt;** when they are not, and the tray mark turns
+grey to match.
 
 For more detail, focus a window on the remote machine and watch the two logs.
-
-The forwarder reports which window it saw:
+The forwarder logs the window it saw:
 
 ```
 Active App: 'Document1 - Word' winword 12345678
 ```
 
-The keyboard machine's log — the **Daemon Log** tab in the log viewer — shows the matching change once the remote-desktop client is focused:
+The keyboard machine's log (the **Daemon Log** tab in the log viewer) shows the matching change once the remote-desktop client is focused:
 
 ```
 Remote App Changed: "winword", Title: "Document1 - Word"  Handle: 12345678
 ```
 
-If the forwarder logs windows but the keyboard machine never logs them, the reports are not arriving — see below.
+If the forwarder logs windows but the keyboard machine never does, the reports are not arriving. See below.
 
 ## Website-aware overlays for a forwarded browser
 
-A forwarded browser can match on its **website**, not just its window title. Install the
-[browser extension](/using/website-detection/) on the **remote** machine — it reports to
-`127.0.0.1` there, so it needs no special configuration — and the forwarder sends the
-focused tab's URL along with the window. Your `urls-contains` entries then apply to
-forwarded browsers just as they do locally, including an in-app navigation that never
-changes the window title.
+A forwarded browser can match on its **website**, not only its window title. Install the
+[browser extension](/using/website-detection/) on the **remote** machine. It reports to
+`127.0.0.1` there and needs no configuration, and the forwarder sends the focused tab's URL
+with the window. Your `urls-contains` entries then apply to forwarded browsers as they do
+locally, including in-app navigation that does not change the window title.
 
-This works only over the authenticated connection: it needs the `--report-rpc` setup above, and the
-legacy relay in the next section does not send the URL.
+This needs the authenticated `--report-rpc` setup above. The legacy relay in the next section
+does not send the URL.
 
 ## If it does not work
 
@@ -280,31 +271,29 @@ legacy relay in the next section does not send the URL.
 | Forwarder: `Using this machine's local window-report authkey` | `--report-authkey-file` was omitted | Add it, pointing at the key copied in step 2 |
 | Forwarder: `control protocol mismatch … restart so versions match` | The two machines run incompatible PolyKybdHost versions | Update both to the same version |
 | Forwarder tray: **no host (finding the keyboard computer needs a paired forwarder)** | The detection is on, but the forwarder is not paired and has no `--report-rpc` | Pair it (**Pair with the Keyboard Computer…**), or start it with `--report-rpc` and `--report-authkey-file` |
-| Forwarder tray: **no host (waiting for a Remote Desktop or NoMachine connection)** | The detection is on and nobody is connected to port 4000 or 3389 on this machine | Connect with NoMachine or Remote Desktop, and check that the remote-desktop server really listens on those ports |
+| Forwarder tray: **no host (waiting for a Remote Desktop or NoMachine connection)** | The detection is on and nobody is connected to port 4000 or 3389 on this machine | Connect with NoMachine or Remote Desktop, and check that the remote-desktop server listens on those ports |
 | Forwarder: `Connection timed out` on port 50162 | The forwarder is still using the legacy relay | Add `--report-rpc` (and the key file), or see the legacy section below |
 | Keyboard machine: `Remote overlay entries are configured but the legacy plaintext window relay (TCP 50162) is disabled` | Same as above, seen from the other side | As above |
 | Both logs look fine, keycaps do not change | The keyboard machine's focused window is not a `remote` mapping entry | Focus your remote-desktop client, and check it has a `remote: true` entry (see [Before you start](#before-you-start)) |
 | A forwarded browser matches its title but never a `urls-contains` entry | The URL is not reaching the keyboard machine | Check the extension is installed on the **remote** machine and its Options page reports *Connected*, and that the forwarder runs with `--report-rpc` (the legacy relay never sends the URL) |
 
-Collecting the logs takes one click on each side: the forwarder's **Help & About**
-submenu has the same **Report a Problem…** and **Collect logs…** entries as the keyboard
-machine's, and a forwarder report says so on its first line. Because the two programs run on different
-computers, a bundle from one never contains the other's log — collect from **both**.
+The forwarder's **Help & About** submenu has the same **Report a Problem…** and **Collect
+logs…** entries as the keyboard machine's, and a forwarder report says so on its first line.
+A bundle from one computer never contains the other's log, so collect from **both**.
 See [Reporting a Problem](/software/reporting-problems/).
 
 ## Legacy plaintext relay (port 50162)
 
-Older versions relayed window reports over a plaintext TCP socket on **port 50162** with no authentication, accepting connections from anywhere on the network. That relay is **disabled by default** since PolyKybdHost 0.10.10 and has been replaced by the authenticated path above.
+Older versions sent window reports over a plaintext TCP socket on **port 50162**, with no authentication and open to the whole network. Since PolyKybdHost 0.10.10 this relay is **disabled by default**; the authenticated connection above replaces it.
 
-If you have an existing setup built on it and want to keep using it for now, enable it on the keyboard machine and restart:
+To keep using an existing setup for now, enable it on the keyboard machine and restart:
 
 ```bash
 polyctl settings set dev_legacy_plaintext_relay true
 ```
 
-The forwarder then needs no extra flags — plain `--host <IP>` uses it. In the settings dialog the option only appears when [developer mode](/software/usage/#developer-mode) is on.
+The forwarder then needs no extra flags: plain `--host <IP>` uses it. The settings dialog shows this option only when [developer mode](/software/usage/#developer-mode) is on.
 
 <Aside type="caution">
-  Anything that can reach port 50162 on the keyboard machine can inject window reports, and there is no way to restrict who. Prefer the authenticated setup above; use this only on a network you trust, and only as a temporary step before you move to the authenticated setup.
+  Anything that can reach port 50162 on the keyboard machine can inject window reports, and you cannot restrict who. Use this only on a network you trust, and only until you move to the authenticated setup.
 </Aside>
-

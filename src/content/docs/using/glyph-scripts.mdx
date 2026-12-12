@@ -8,10 +8,9 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 <SupportedSince protocol={9} note="expanded script set in v10" />
 
-A **glyph script** is a purely cosmetic override that redraws the **letter and digit legends**
-on the keycaps in an alternative script, while leaving everything else — app overlays, the
-language layer, [shortcut hints](/using/shortcut-hints/) — exactly as it was. It changes the look of the keycaps without
-changing what the keys actually type.
+A **glyph script** redraws the **letter and digit legends** on the keycaps in another script.
+It changes only the look, not what the keys type. App overlays, the language layer and
+[shortcut hints](/using/shortcut-hints/) stay as they were.
 
 ![The keycap legends cycling through every glyph script — Standard, Tengwar, runes, Aurebesh, Standard Galactic, Cirth, IBM VGA, Commodore 64 (screen), Amiga, APL, Braille and Commodore 64 (keycap)](/img/glyph-scripts.gif)
 
@@ -19,7 +18,7 @@ changing what the keys actually type.
 
 | Script | Notes |
 |---|---|
-| **Standard** | Normal legends (the default — glyph script off). |
+| **Standard** | Normal legends (the default, glyph script off). |
 | **Tengwar** | Elvish-style feanorian script. Caseless. |
 | **Runes** | Elder Futhark runic. |
 | **Aurebesh** | Blocky sci-fi alphabet. |
@@ -34,21 +33,20 @@ changing what the keys actually type.
 
 <Aside type="note">
 The scripts that have their own numerals (Tengwar, C64, …) also restyle the digit row; the
-others leave numbers as normal. A key whose glyph the chosen script can't draw simply keeps its
-normal legend — so the board never shows a blank key.
+others leave numbers as normal. A key whose glyph the chosen script can't draw keeps its
+normal legend, so no key is blank.
 </Aside>
 
 ## Selecting a script
 
-- **On the keyboard** — a key on the settings layer, under **More…**. Like the idle-style key
-  it names the active value — `SCRIPT:` over the current script — and each tap moves to the
-  next one, and after the last one it returns to Standard.
-- **Settings dialog** — tray menu → **Settings… → Keyboard → Keycap Script**, pick a script
+- **On the keyboard**: a key on the settings layer, under **More…**. It shows `SCRIPT:` over
+  the current script. Each tap moves to the next one; after the last one it returns to Standard.
+- **Settings dialog**: tray menu → **Settings… → Keyboard → Keycap Script**, pick a script
   (or **Standard** to turn it off) and click **OK** (host 1.28.2; older hosts: tray menu →
   **Keycap Script**).
-- **Command line** — `polyctl glyph-script tengwar` (or `standard`, `runes`, `c64`, `c64keys`, `braille`, …).
+- **Command line**: `polyctl glyph-script tengwar` (or `standard`, `runes`, `c64`, `c64keys`, `braille`, …).
 
-Your choice is saved on the keyboard and persists across reboots.
+The choice is saved on the keyboard and kept after a reboot.
 
 ## Placement: centred or top-left
 
@@ -56,28 +54,28 @@ Your choice is saved on the keyboard and persists across reboots.
 
 Placement needs firmware 1.10.2 and host 1.19.58 or newer.
 
-By default the script's letters and digits are drawn large and centred. An app overlay draws
-its icon on the right half of the keycap and clears a small border around it, so it can cut
-into a centred letter. **Top-left** draws the letters and digits in the top-left corner
-instead, and they stay whole next to the icon. On the Commodore 64 (keycap) script, the letter
+By default the script's letters and digits are drawn large and centred. An app overlay icon on
+the right half of the keycap, with its cleared border, can cut into a centred letter.
+**Top-left** draws the letters and digits in the top-left corner, where they stay whole next
+to the icon. On the Commodore 64 (keycap) script, the letter
 and its two PETSCII graphics move to the left half of the key.
 
 ![The letter P with a pause icon on the right of the keycap, in the Commodore 64 screen font (top) and the Commodore 64 keycap script (bottom). Left: centred, where the icon cuts into the letter. Right: top-left, where the letter stays whole.](../../../assets/using/glyph-script-placement.png)
 
-- **Settings dialog** — **Settings… → Keyboard → Script placement**: **Centred on the keycap**
+- **Settings dialog**: **Settings… → Keyboard → Script placement**: **Centred on the keycap**
   or **In the top-left corner**. The row is greyed out when the keyboard's firmware is older
   than 1.10.2. Hosts older than 1.28.2 have the two entries at the bottom of the tray's
   **Keycap Script** menu.
-- **Command line** — `polyctl glyph-script --placement top-left` (or `centre`). It can be
-  combined with a script: `polyctl glyph-script c64 --placement top-left`.
+- **Command line**: `polyctl glyph-script --placement top-left` (or `centre`). You can
+  combine it with a script: `polyctl glyph-script c64 --placement top-left`.
 
 The placement applies to every script and is saved on the keyboard with the script.
 Choosing a script does not change the placement.
 
 ## Per application
 
-Some app overlays switch the lettering while their app is in front, and switch it back when
-you leave the app. This needs PolyKybdHost 1.20.0.
+Some app overlays switch the lettering while their app is in front (PolyKybdHost 1.20.0 or
+later).
 
 | App | Script | Placement |
 |---|---|---|
@@ -99,9 +97,7 @@ To give your own app overlay a script, see the `glyph_script:` key in
 ## Requirements
 
 Glyph scripts are drawn from a **`fantasy` font-pack bundle** that PolyKybdHost flashes to the
-keyboard automatically the first time it connects (see [Font Packs & Resources](/firmware/font-packs/)).
-Until that bundle is present the override falls back to the normal Latin legends, so nothing
-breaks if it hasn't been flashed yet.
+keyboard the first time it connects (see [Font Packs & Resources](/firmware/font-packs/)).
+Until that bundle is present, the keycaps show the normal Latin legends.
 
-To make the normal legends bigger instead of changing their style, use a separate setting:
-see [Legend Size](/using/legend-size/).
+To make the normal legends bigger instead, see [Legend Size](/using/legend-size/).

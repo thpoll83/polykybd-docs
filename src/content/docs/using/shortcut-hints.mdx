@@ -5,8 +5,8 @@ description: The icons a keycap shows while you hold a modifier, for the operati
 
 import { Aside } from '@astrojs/starlight/components';
 
-Hold a modifier and some keycaps show an icon on their right half: what that key combination will
-do. Hold Win and the `L` key shows a padlock, `V` shows the clipboard history, `D` shows
+Hold a modifier and some keycaps show an icon on their right half for what that key combination
+does. Hold Win and the `L` key shows a padlock, `V` shows the clipboard history, `D` shows
 the desktop. The legend stays on the left half of the key.
 
 These hints cover the **operating system's own shortcuts**: locking the screen, switching
@@ -16,9 +16,8 @@ and modifier, the overlay takes priority and the hint stays hidden.
 
 <Aside type="note">
 **App shortcuts are not hints.** `Ctrl+S`, `Ctrl+C` or `Alt+F` do what the focused
-program defines, and some programs have no save at all. Those keys are handled by the
-program's [app overlay](/using/overlays/), which draws them per program. On macOS the same
-holds for `Cmd` plus a letter or digit. The macOS screenshot and log-out shortcuts
+program defines. The program's [app overlay](/using/overlays/) draws those keys. On macOS the
+same holds for `Cmd` plus a letter or digit. The macOS screenshot and log-out shortcuts
 (`Cmd+Shift+3`, `4`, `5` and `Cmd+Shift+Q`) are system shortcuts and show a hint.
 </Aside>
 
@@ -120,18 +119,17 @@ later. That host version ships the `symbol` font pack with their icons.
 
 ## How the keyboard knows your OS
 
-PolyKybdHost tells the keyboard which operating system it runs on, and updates it automatically.
+PolyKybdHost tells the keyboard which operating system it runs on.
 In a [multi-machine setup](/using/multi-machine/) it follows the machine you are working on:
 while a forwarded window has focus, the keycaps show that machine's hints. Until the host has
 reported an OS, the keyboard uses the Windows set.
 
 On the split72 you can [set an OS by hand](/using/keymaps/#the-operating-system) on the settings layer
-instead. The same setting also decides the GUI key's icon, and on macOS swaps GUI and Alt.
+instead. This setting also decides the GUI key's icon, and on macOS swaps GUI and Alt.
 
 ## What you need
 
-- **The `symbol` [font pack](/firmware/font-packs/).** The hint icons are drawn from it. A
-  keyboard without the pack shows no hints, and each key keeps its plain legend.
-  PolyKybdHost flashes the pack on connect.
+- **The `symbol` [font pack](/firmware/font-packs/).** The hint icons are drawn from it. Without
+  the pack, each key keeps its plain legend. PolyKybdHost flashes the pack on connect.
 - **Firmware 1.8.4 or later** for the icon set described here: one family of 34×34 icons,
   and no hints on app shortcuts.

@@ -7,12 +7,10 @@ import { Aside } from '@astrojs/starlight/components';
 
 _Last updated: 2026-10-15_
 
-This documentation site uses **Google Analytics 4** to count visits, so we can see which
-pages people actually read and which ones nobody can find. It is **off until you accept** —
-nothing is stored in your browser unless you accept the small cookie prompt in the corner.
-
-This page describes exactly what that collects, and lets you change your choice whenever
-you like.
+This documentation site uses **Google Analytics 4** to count visits, to see which pages
+people read and which ones they cannot find. It is **off until you accept** the cookie
+prompt in the corner. Until then nothing is stored in your browser. You can change your
+choice below at any time.
 
 ## Your current setting
 
@@ -23,25 +21,25 @@ you like.
   </p>
 </div>
 
-Turning it off also deletes the analytics cookies described below. The choice is remembered
-per browser (and per device), so you may see the prompt again on another one.
+Turning it off also deletes the analytics cookies listed below. The choice is saved per
+browser and per device, so you may see the prompt again on another one.
 
 ## What it collects
 
 Once you accept, Google Analytics records, for each page you open:
 
-- The **page address and title**, and the **referrer** — the page or search that sent you here.
-- An **approximate location** (city level at best), derived from your IP address.
+- The **page address and title**, and the **referrer** (the page or search that sent you here).
+- An **approximate location** (city level at most), from your IP address.
 - Your **browser, operating system, device type** and screen size.
 - **Timestamps**, so visits can be grouped into sessions.
 
 ## What it never collects
 
 - **Nothing you type.** There are no forms on this site, and no keystrokes are recorded.
-- **Nothing from your keyboard or from PolyKybdHost.** This is website traffic only —
-  the host application's own reporting is separate, described in
+- **Nothing from your keyboard or from PolyKybdHost.** This is website traffic only.
+  The host application's own reporting is described in
   [Usage Data & Privacy](/software/telemetry/).
-- **No name, email, or account** — the site has no login.
+- **No name, email or account.** The site has no login.
 - **Nothing at all** if you decline, or before you answer.
 
 ## Cookies
@@ -53,28 +51,27 @@ Accepting lets Google Analytics set two first-party cookies in your browser:
 | `_ga` | Distinguishes one visitor from another |
 | `_ga_8JB88YY4E5` | Keeps track of the current session |
 
-Both are set by the site you are on, not by a third-party domain, and neither is used for
-advertising. Their exact lifetime is set by Google Analytics — your browser's developer
-tools will show the current expiry. Turning analytics off using the control above deletes
-both.
+Both are set by this site, not by a third-party domain, and neither is used for
+advertising. Google Analytics sets their lifetime; your browser's developer tools show the
+current expiry. Turning analytics off with the control above deletes both.
 
 ## Before you answer
 
 Until you accept, the tag runs in Google's **Consent Mode** with storage denied. In that
-state it sets no cookies and sends only anonymous, cookieless signals — no identifier that
-can track you between visits. Declining keeps it that way permanently.
+state it sets no cookies and sends only anonymous, cookieless signals, with no identifier
+that can track you between visits. Declining keeps it in this state.
 
 <Aside type="note">
-Advertising features are always switched off: `ad_storage`, `ad_user_data` and
-`ad_personalization` are denied and are never granted, whatever you choose here. Accepting
+Advertising features are always off: `ad_storage`, `ad_user_data` and
+`ad_personalization` are always denied, whatever you choose here. Accepting
 enables `analytics_storage` and nothing else.
 </Aside>
 
 ## The video on the home page
 
-The home page embeds a video from YouTube. Until you accept, it is a plain link: your
-browser contacts YouTube only if you click it. Once you accept, the video starts muted as
-soon as the home page opens, unless your system asks for reduced motion. The player loads
+The home page embeds a YouTube video. Until you accept, it is a plain link, and your
+browser contacts YouTube only if you click it. After you accept, the video starts muted when
+the home page opens, unless your system asks for reduced motion. The player loads
 from `youtube-nocookie.com`, and YouTube's own
 [privacy policy](https://policies.google.com/privacy) covers what it receives.
 Turning analytics off returns the video to a plain link. The build video on the assembly
@@ -82,7 +79,7 @@ overview never starts on its own: it loads from YouTube only when you click it.
 
 ## Where the data goes
 
-Collected data is processed by **Google** as the analytics provider, under
+**Google** processes the collected data as the analytics provider, under
 [their terms](https://business.safety.google/adsprocessorterms/). It is used only to
 understand documentation traffic. It is not sold, and it is not shared with anyone else.
 

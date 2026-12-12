@@ -5,8 +5,6 @@ description: Complete bill of materials for a full PolyKybd Split72 build.
 
 import { Aside } from '@astrojs/starlight/components';
 
-This page lists every part needed for a complete PolyKybd Split72 build.
-
 ## Required parts
 
 ### PCBs
@@ -29,7 +27,7 @@ This page lists every part needed for a complete PolyKybd Split72 build.
 | M3 hex nuts | 8 | Required for case revision r4+ |
 
 <Aside>
-If you use CNC aluminium cases instead of resin-printed ones, add threaded inserts to the screw holes. Resin prints accept M3 screws directly.
+If you use CNC aluminium cases instead of resin-printed ones, add threaded inserts to the screw holes. Resin-printed cases from revision r4 onward hold the M3 hex nuts listed above.
 </Aside>
 
 ### Switches & keycaps
@@ -42,10 +40,9 @@ If you use CNC aluminium cases instead of resin-printed ones, add threaded inser
 | Transparent relegendable keycap covers (1U) | 58 | e.g. AliExpress relegendable keycaps |
 | Transparent relegendable keycap covers (1.25U) | 14 | — |
 
-Three stem profiles are available — **Flat**, **Stepped** (in a sculpted and a uniform variation)
-and **Curved**. They all use the same 72 pieces, so the choice is only about feel. See
-[Keycap Stems](/assembly/keycap-stems/) for the pictures, the plate filenames and how many of
-each to print.
+There are three stem profiles: **Flat**, **Stepped** (sculpted or uniform) and **Curved**. All
+use the same 72 pieces, so the choice only changes the feel. [Keycap Stems](/assembly/keycap-stems/)
+has the plate filenames and how many of each to print.
 
 ![Flat profile](../../../assets/assembly/profile_flat.jpg)
 
@@ -70,15 +67,14 @@ each to print.
 | USB-C to USB-A or USB-C cable | 1 | Connects to the host computer |
 
 <Aside>
-A USB-C to USB-A cable + USB-A to USB-C adapter combination only works in one orientation. Use a native USB-C to USB-C cable to avoid confusion.
+A USB-C to USB-A cable with a USB-A to USB-C adapter only works in one orientation. Use a USB-C to USB-C cable.
 </Aside>
 
 ## Optional parts
 
 ### Printed extras
 
-Neither is needed for a working keyboard — see
-[Tenting Legs & LED Diffuser](/assembly/printed-extras/):
+Both are optional. See [Tenting Legs & LED Diffuser](/assembly/printed-extras/):
 
 | Part | Quantity | Notes |
 |---|---|---|
@@ -88,12 +84,11 @@ Neither is needed for a working keyboard — see
 ### Expansion slot
 
 <Aside type="caution">
-Each half has a **single physical expansion slot**, and only one part can occupy it per side. You
-can still fit a different one on each half (e.g. the sensor on the left and a trackpad on the
-right). Decide which one you want per side before you start.
+Each half has **one expansion slot**, which holds one part. You can fit a different part on each
+half (for example the sensor on the left and a trackpad on the right). Decide which part goes on
+each side before you start.
 
-The slot is one *mechanical* space served by **three separate electrical connections** — they are
-not variants of one connector:
+The slot is one *mechanical* space with **three separate electrical connections**:
 
 | Part | Connects to |
 |---|---|
@@ -106,7 +101,7 @@ not variants of one connector:
 
 Either of these fits the PCB footprint:
 
-- **EVQWGD001** — Note: remove the last pin before soldering. This encoder is no longer in production.
+- **EVQWGD001**: remove the last pin before soldering. This encoder is no longer in production.
 - **Alps EC11 encoder**
 
 ![EVQWGD001 encoder](../../../assets/assembly/evqwgd001.png)
@@ -126,9 +121,9 @@ A trackpad only works on the **right** half. The firmware reads the pad there on
 </Aside>
 
 <Aside type="tip">
-**Take the 35mm pad.** The firmware is configured for it (`CIRQUE_PINNACLE_DIAMETER_MM 35`),
-and the gesture zones were fitted on a 35mm pad. A 23mm pad works, but it packs the same zones
-into about a third of the area.
+**Take the 35mm pad.** The firmware and its gesture zones are configured for it
+(`CIRQUE_PINNACLE_DIAMETER_MM 35`). A 23mm pad works, but it has the same zones in about a third
+of the area.
 </Aside>
 
 Either pad needs a 3D-printed holder:
@@ -139,23 +134,20 @@ Either pad needs a 3D-printed holder:
 | 23mm | Slim / low insert | `parts/export/cirque_insert/cirque23_slim_insert_r8.stl` |
 | 23mm | High insert | `parts/export/cirque_insert/cirque23_insert_high_r1.stl` |
 
-All are in the [PolyKybd hardware repo](https://github.com/thpoll83/PolyKybd) under `parts/export/cirque_insert/`; the `_4p` suffix means the mesh is a four-up print plate. The OpenSCAD sources (`parts/cirque_insert/cirque35_insert.scad`, `cirque23_slim_insert.scad`, `cirque23_insert.scad`) are there too if you want to adjust the fit.
-
-Only one pointing device can be installed per half.
+All are in the [PolyKybd hardware repo](https://github.com/thpoll83/PolyKybd) under `parts/export/cirque_insert/`. The `_4p` suffix means the mesh is a four-up print plate. To adjust the fit, edit the OpenSCAD sources (`parts/cirque_insert/cirque35_insert.scad`, `cirque23_slim_insert.scad`, `cirque23_insert.scad`).
 
 ### Ambient-light + proximity sensor (highly recommended)
 
 | Option | Part | Notes |
 |---|---|---|
-| Light + proximity sensor | Pimoroni LTR-559 breakout | Plus a 5-pin 2.54mm pin header. Solders to the sensor's own labelled `3-6V / SDA / SCL / INT / GND` footprint on the Split72 PCB — a separate connector from the encoder and pointing-device connectors in the same expansion slot. |
+| Light + proximity sensor | Pimoroni LTR-559 breakout | Plus a 5-pin 2.54mm pin header. Solders to its own labelled `3-6V / SDA / SCL / INT / GND` footprint on the Split72 PCB, separate from the encoder and pointing-device connectors. |
 
-With the sensor fitted, the keyboard sets keycap brightness from the measured light level and
-wakes the displays when your hand approaches — see [Display Brightness](/using/brightness/). It is
-optional in firmware (the firmware works normally without it) and works on either half. Split72 only — the Split42 has
-no expansion port.
+With the sensor, the keyboard sets keycap brightness from the measured light level and wakes the
+displays when your hand approaches (see [Display Brightness](/using/brightness/)). The firmware
+works normally without it. It works on either half. Split72 only: the Split42 has no expansion port.
 
 <Aside type="caution">
-The sensor must be soldered **before** the plate goes on — it does not fit through the plate hole,
-so it cannot be added later without an almost complete disassembly. Fit it as the very first
-assembly step (see the [Step-by-Step Build Guide](/assembly/step-by-step/)).
+Solder the sensor **before** the plate goes on. It does not fit through the plate hole, so adding
+it later needs an almost complete disassembly. Fit it as the first assembly step (see the
+[Step-by-Step Build Guide](/assembly/step-by-step/)).
 </Aside>

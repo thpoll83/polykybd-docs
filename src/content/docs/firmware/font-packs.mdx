@@ -1,6 +1,6 @@
 ---
 title: Font Packs & Resources
-description: How PolyKybd stores the large glyph set that draws symbols, CJK, emoji, flags and fantasy scripts — and why the keyboard sometimes flashes fonts on connect.
+description: How PolyKybd stores the glyphs for symbols, CJK, emoji, flags and fantasy scripts, and why the keyboard sometimes flashes fonts on connect.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -9,22 +9,22 @@ import AiSkill from '../../../components/AiSkill.astro';
 
 <SupportedSince protocol={6} note="per-bundle versioning & auto-flash" />
 
-PolyKybd can draw an enormous range of glyphs on its keycaps — Latin, and also
-symbols, CJK, emoji, country flags and the [glyph scripts](/using/glyph-scripts/). That
-glyph set is far too big to compile into the firmware image, so it's split in two.
+PolyKybd draws Latin, symbols, CJK, emoji, country flags and the
+[glyph scripts](/using/glyph-scripts/) on its keycaps. This glyph set is too big for the
+firmware image, so it is split in two.
 
 ## Resident fonts vs the font pack
 
 - **Resident fonts** are compiled into the firmware. They cover ASCII text and the essential
-  interface symbols, so the keyboard always renders basic legends **even with no font pack flashed**.
+  interface symbols, so basic legends render **even with no font pack flashed**.
   In the emoji picker, a key whose glyph is only in the pack then shows **Glyph missing!**.
-- **The font pack** lives in the keyboard's **external QSPI flash** (the 4–6 MB resource
-  region) and holds everything else. It's flashed separately from the firmware and survives a
+- **The font pack** is in the keyboard's **external QSPI flash** (the 4–6 MB resource
+  region) and holds everything else. It is flashed separately from the firmware and survives a
   firmware update.
 
-The pack is not one single file. It is a set of independently-versioned **bundles**
+The pack is a set of independently versioned **bundles**
 (symbols, Middle-Eastern, syllabic, Asian, flags, emoji, the `fantasy` script bundle, and
-`latinbig`, which carries the bigger faces for the [legend size](/using/legend-size/)).
+`latinbig`, which has the bigger faces for the [legend size](/using/legend-size/)).
 Slot 9 holds the dictionary for [emoji search](/using/emoji-search/), in the language you
 choose.
 
@@ -32,18 +32,19 @@ choose.
 
 ## Flashed automatically on connect
 
-You normally never manage the pack by hand. When PolyKybdHost connects, the keyboard reports
-the version of each bundle it holds, and the host **flashes only the bundles that are missing or
-out of date**. That's what the *"Updating fonts — do not unplug"* screen is: a font-pack bundle
-being written. The nine shipped bundles are about 1 MB together. With firmware 1.9.6 and
-host 1.17.31 or newer the bundle data goes over the keyboard's
-[fast link](/beyond-qmk/firmware-update/#the-fast-link) when its serial port can be
-opened, and over HID when it cannot. The fast link moves it in about a
-quarter of the time HID needs (about 11 KB/s over HID, so about a minute and a half for all nine);
-each bundle's slot erase adds time on both paths.
+When PolyKybdHost connects, the keyboard reports the version of each bundle it holds. The host
+then **flashes only the bundles that are missing or out of date**. The
+*"Updating fonts — do not unplug"* screen means a bundle is being written.
 
-To manage the pack yourself instead, turn off **Settings → Keyboard → Send font packs on connect** (*Update on connect* before host 1.28.9)
-(`fontpack_auto_flash`). The host then flashes bundles only when you ask.
+The nine shipped bundles are about 1 MB together. With firmware 1.9.6 and host 1.17.31 or newer,
+the data goes over the keyboard's [fast link](/beyond-qmk/firmware-update/#the-fast-link) when
+its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all nine
+take about a minute and a half. The fast link needs about a quarter of that time. Each bundle's
+slot erase adds time on both paths.
+
+To manage the pack yourself, turn off **Settings → Keyboard → Send font packs on connect**
+(*Update on connect* before host 1.28.9, `fontpack_auto_flash`). The host then flashes bundles
+only when you ask.
 
 While a bundle is being written, the keycap legends do not change. Shift, Caps Lock and layer
 keys still type correctly but do not repaint the keycaps. The legends update as soon as the
@@ -51,14 +52,13 @@ bundle is written.
 
 ## Checking and updating it yourself
 
-The tray's **Updates** menu has a **Keyboard fonts** row that shows the
-status: it reads *"Keyboard fonts: up to date"* when nothing is stale, or
-*"Update keyboard fonts (2)…"* when something is — with the outdated bundles named in
-its tooltip. Clicking it flashes exactly those.
+The tray's **Updates** menu has a **Keyboard fonts** row. It reads
+*"Keyboard fonts: up to date"* when nothing is stale, or *"Update keyboard fonts (2)…"* when
+something is. Its tooltip names the outdated bundles, and a click flashes them.
 
 ![The tray Updates submenu: check for host update, check for firmware update, "Update keyboard fonts (1)…", and, on Linux, allow access to the keyboard (udev rule)](../../../assets/software/tray-updates-submenu.png)
 
-For troubleshooting you can also manage the pack from the CLI:
+To troubleshoot, manage the pack from the CLI:
 
 ```sh
 polyctl fontpack status        # show device-vs-shipped versions per bundle
@@ -67,20 +67,19 @@ polyctl fontpack flash <id>    # force-flash one bundle
 polyctl fontpack wipe [id]     # empty one bundle (or all)
 ```
 
-Wiping a bundle is harmless while **Send font packs on connect** is on: the host re-flashes it on the next connect. With it off, restore the bundle yourself with `polyctl fontpack sync`. The same
-per-bundle view and a wipe are available in the tray under **Developer → Font Pack**
-(see [developer mode](/software/usage/#developer-mode)).
+While **Send font packs on connect** is on, a wiped bundle is re-flashed on the next connect.
+With it off, restore the bundle with `polyctl fontpack sync`. The tray shows the same per-bundle
+view and a wipe under **Developer → Font Pack** (see [developer mode](/software/usage/#developer-mode)).
 
 <Aside type="note">
-Where the pack sits in the 8 MB flash map, and how the resident + pack fonts are merged at
-boot, is covered in [System Model & Data Flow](/development/system-model/#where-resources-live--the-8-mb-flash).
-Generating the fonts themselves is a development task — see
-[Display Graphics & Fonts](/development/display-graphics/).
+[System Model & Data Flow](/development/system-model/#where-resources-live--the-8-mb-flash) shows
+where the pack sits in the 8 MB flash map and how resident and pack fonts are merged at boot.
+To generate the fonts, see [Display Graphics & Fonts](/development/display-graphics/).
 </Aside>
 
 <AiSkill name="reship-fontpack-bundle">
 The **`reship-fontpack-bundle`** skill refreshes a bundle's shipped
-`.plyf` from the committed firmware headers when the host and firmware bytes differ — no
-`fontconvert` build needed. To make a single glyph render with **no** pack flashed, the
+`.plyf` from the committed firmware headers when the host and firmware bytes differ. It needs no
+`fontconvert` build. To make a single glyph render with **no** pack flashed, the
 companion **`make-font-resident`** skill moves it into the compiled-in resident set.
 </AiSkill>

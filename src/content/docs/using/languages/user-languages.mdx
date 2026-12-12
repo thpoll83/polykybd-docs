@@ -8,14 +8,13 @@ import { Aside } from '@astrojs/starlight/components';
 Part of [Languages & Unicode Input](/using/languages/).
 
 <Aside type="caution" title="Needs firmware 1.15.0 and host 1.30.0">
-User languages need firmware 1.15.0 and host 1.30.0 or newer (HID protocol v41). An older
-keyboard has no slots, and the host then reports that the firmware has no user language slots.
+Firmware 1.15.0 and host 1.30.0 or newer (HID protocol v41). On older firmware the host reports
+that the firmware has no user language slots.
 </Aside>
 
-The keyboard has three **user language slots**. Each slot holds one keycap language that you
-define: the legends of the 54 letter, number and punctuation keys, and a language code. A filled
-slot works like a [built-in language](/using/languages/language-list/): selecting it redraws the
-keycaps, and the host switches the computer's layout to the one for that code.
+The keyboard has three **user language slots**. Each holds one keycap language that you define.
+A filled slot works like a [built-in language](/using/languages/language-list/): selecting it
+redraws the keycaps, and the host switches the computer's layout to the one for that code.
 
 ## What a slot holds
 
@@ -36,9 +35,9 @@ A legend you leave out shows what a built-in language would show:
 | Caps legend | The Shift legend: Caps Lock acts as Shift. |
 | AltGr legend | No AltGr legend. |
 
-The keyboard can draw only characters that the built-in fonts or the installed
+The keyboard draws only characters that the built-in fonts or the installed
 [font packs](/firmware/font-packs/) have. When the tools below store a slot, they list the
-characters the keyboard has no glyph for.
+characters that have no glyph.
 
 ## A new language or an override
 
@@ -49,11 +48,10 @@ Each slot has one of two kinds of code.
   Select it by its code, or press the Globe key again while the language layer is open: each
   press steps to the next language, filled slots included. The slot shows the flag of a built-in
   language from the same country. When there is none, it shows an outline flag with the slot
-  number 1, 2 or 3 in it, and the code beside it. This flag needs no font pack.
+  number 1, 2 or 3 and the code beside it. This flag needs no font pack.
 - **An override.** A built-in language has the code. While the slot is filled, it replaces that
-  language: selecting the code selects the slot, the language-layer key of the built-in selects
-  the slot, and the slot uses the built-in's flag. Clear the slot to get the built-in language
-  back.
+  language: the code and the built-in's language-layer key select the slot, and the slot uses
+  the built-in's flag. Clear the slot to get the built-in language back.
 
 Two slots cannot have the same code.
 
@@ -82,9 +80,8 @@ The key names are `KC_A`–`KC_Z`, `KC_1`–`KC_0`, `KC_MINUS`, `KC_EQUAL`, `KC_
 `KC_RIGHT_BRACKET`, `KC_BACKSLASH`, `KC_NONUS_HASH`, `KC_SEMICOLON`, `KC_QUOTE`, `KC_GRAVE`,
 `KC_COMMA`, `KC_DOT`, `KC_SLASH` and `KC_NONUS_BACKSLASH`.
 
-The assistant then selects the language with `set_language` and the code. The assistant's
-`undo` tool puts back what the slot held before the last `define_language` or
-`clear_language_slot`.
+The assistant then selects the language with `set_language` and the code. Its `undo` tool
+restores what the slot held before the last `define_language` or `clear_language_slot`.
 
 <Aside type="note">
 The slot numbers in the tools and in `polyctl` are `0`, `1` and `2`. The outline flag on the
@@ -114,8 +111,8 @@ The JSON file has the same form as `keys` above.
 
 ## Both halves
 
-The keyboard stores each slot in its own 4 KB of flash, so a slot stays after a restart and a
-firmware update. The half connected to the computer copies a stored slot to the other half
-within about a minute. While a slot is being written, the keycaps show the built-in language it
-overrides, or en-US, and they return to the slot when the write is complete. A write that stops
-early (for example, the cable is pulled) leaves the slot empty.
+Each slot is stored in its own 4 KB of flash, so it stays after a restart and a firmware update.
+The half connected to the computer copies a stored slot to the other half within about a minute.
+While a slot is being written, the keycaps show the built-in language it overrides, or en-US,
+until the write is complete. A write that stops early (for example, the cable is pulled) leaves
+the slot empty.
