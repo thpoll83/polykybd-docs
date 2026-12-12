@@ -1,6 +1,6 @@
 ---
 title: Mines
-description: A mine sweeper hidden in the idle screen. Every keycap is one cell, nothing reaches the computer, and one key returns to the idle animation.
+description: A minesweeper hidden in the idle screen. Every keycap is one cell, nothing reaches the computer, and one key returns to the idle animation.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -8,9 +8,8 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 <SupportedSince firmware="1.9.1" note="Mines" />
 
-Mines is a mine sweeper played on the keycaps. Each key above the thumb row is one cell, so
-the keyboard is the screen and the controller at once. It sits behind the idle screen, it is
-quiet to play, and one key puts the idle animation back.
+Mines is a minesweeper played on the keycaps. Each key above the thumb row is one cell. You
+start it from the idle screen, and one key puts the idle animation back.
 
 ![The Mines board on a split72 mid-game: opened cells show numbers or stay dark, hidden cells are dotted squares, two cells show flags, and the thumb row shows Hide, the flag counter, the level and New](../../../assets/using/mines-board.png)
 
@@ -19,16 +18,16 @@ quiet to play, and one key puts the idle animation back.
 1. Wait until the keyboard shows its [idle animation](/using/idle/) (Pulse, Jitter or Eden).
 2. **Hold the AI key for one second.** Hyper works the same way.
 
-A short tap on that key only wakes the keyboard, like any other key, so the game does not start
-by accident. Pressing another key while you hold it cancels the start.
+A short tap on that key only wakes the keyboard, like any other key. Pressing another key while
+you hold it cancels the start.
 
 From firmware 1.13.2, the split72 layouts QWERTY, Stag, Colemak DH and Workman have the AI key
 where Hyper was; on QWERTY it is the key left of `Y`. Neo and the split42's default layout have
-neither key; give one a key with the [Keymap Editor](/using/keymap-editor/) to play there.
+neither key; add one with the [Keymap Editor](/using/keymap-editor/) to play there.
 
 <Aside type="note">
 You cannot start Mines from the IDDQD demo. Pick Pulse, Jitter or Eden as your
-[idle style](/using/idle/#idle-styles) to play Mines.
+[idle style](/using/idle/#idle-styles).
 </Aside>
 
 ## Play
@@ -39,7 +38,7 @@ You cannot start Mines from the IDDQD demo. Pick Pulse, Jitter or Eden as your
 | split42 | 12 × 3 (36) | 6 |
 
 The board is the main block of both halves side by side. The inner edge of the left half
-counts as next to the inner edge of the right half, as if the gap were not there.
+counts as next to the inner edge of the right half.
 
 | To | Do |
 |---|---|
@@ -48,8 +47,7 @@ counts as next to the inner edge of the right half, as if the gap were not there
 | Open all neighbours of a number | Tap the number once its neighbours have that many flags. A wrong flag loses the game. |
 
 The first tap of a game never hits a mine: it always opens at least the 3 × 3 area around
-the key. When a tap opens an empty area, the keys open one after another, outward from the
-key you tapped.
+the key. When a tap opens an empty area, the cells open outward from the key you tapped.
 
 ![A tap opens an empty area: the cells around the tapped key open one at a time, spreading outward](/img/mines-reveal.gif)
 
@@ -62,7 +60,7 @@ The thumb row holds the controls:
 | Right thumb row, second from the end | `Lv 1`, `Lv 2`… or `Boom` | The level, or that you hit a mine. |
 | Right thumb row, outermost | `New`, or `Next` after a win | A new board. |
 
-On the split42 the same four controls sit on the thumb keys: `Hide` and the flag counter on
+On the split42 the same four controls are on the thumb keys: `Hide` and the flag counter on
 the left, the level and `New` on the right.
 
 When you hit a mine, the board shows every mine, marks the one you hit, and crosses out any
@@ -83,7 +81,7 @@ split42, the most that still leaves the first tap a free 3 × 3 area.
 ## Hide and resume
 
 Tap **`Hide`** and the normal legends come back for a moment, then the idle animation
-starts again. If you type something in that moment, the keyboard stays awake for typing. After
+starts again. If you type in that moment, the keyboard stays awake for typing. After
 **two minutes** without a key press the game hides itself the same way.
 
 Hold the AI key (or Hyper) on the idle screen again to resume:
@@ -92,8 +90,8 @@ Hold the AI key (or Hyper) on the idle screen again to resume:
 - a cleared board goes on to the next level;
 - a lost board starts again at level 1.
 
-The game is stored only in the keyboard's working memory. Unplugging the keyboard or restarting it ends
-the game.
+The game is stored only in the keyboard's working memory. Unplugging or restarting the keyboard
+ends the game.
 
 <Aside type="caution">
 While Mines runs, **no key press reaches the computer.** Every key is a cell or a control.

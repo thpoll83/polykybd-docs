@@ -6,42 +6,38 @@ description: What PolyKybd draws for an app nobody has made artwork for — its 
 import { Aside } from '@astrojs/starlight/components';
 
 [Context-Aware Overlays](/using/overlays/) cover a long list of apps. For any other app,
-PolyKybd collects what information it can by itself. There is nothing to install or configure.
+PolyKybd collects what information it can by itself, with nothing to install or configure:
 
-Two things happen together:
-
-- **Shortcuts the app publishes get an icon on their key** — Ctrl+S gets a floppy disk,
-  Ctrl+B a bold *B* — read from the same accessibility information a screen reader uses.
-- **The app's own icon appears on Escape**, on every modifier layer, confirming which app
+- **Shortcuts the app publishes get an icon on their key.** Ctrl+S gets a floppy disk,
+  Ctrl+B a bold *B*. PolyKybd reads them from the same accessibility information a screen
+  reader uses.
+- **The app's own icon appears on Escape**, on every modifier layer, to show which app
   those icons belong to.
 
 <Aside type="note">
-**The Escape icon only appears when shortcut icons do.** If nothing could be read from the
+The Escape icon only appears when shortcut icons do. If nothing could be read from the
 app, the keyboard stays as it was.
-</Aside>
 
-<Aside type="note">
-This is a fall-back, not a replacement. Where a hand-made overlay exists it always takes priority, key
-by key — see [When an app already has artwork](#when-an-app-already-has-artwork).
+Where a hand-made overlay exists, it takes priority key by key. See
+[When an app already has artwork](#when-an-app-already-has-artwork).
 </Aside>
 
 ## The icon on Escape
 
-PolyKybdHost asks three sources in order and takes the first that is still recognisable when reduced to
-a 1-bit 72×40 keycap:
+PolyKybdHost tries three sources in order and takes the first that is still recognisable
+when reduced to a 1-bit 72×40 keycap:
 
-1. **The icon the app itself ships** — the executable's own icon on Windows, the
-   `.desktop` entry or icon theme on Linux, the bundle's icon on macOS. This is always correct,
-   because it is the picture you already associate with that app.
+1. **The icon the app itself ships**: the executable's icon on Windows, the `.desktop`
+   entry or icon theme on Linux, the bundle's icon on macOS.
 2. **[Simple Icons](https://simpleicons.org/)** (CC0), the real brand mark where one exists.
 3. **[Material Design Icons](https://pictogrammers.com/library/mdi/)** (Apache-2.0), which
-   covers the Microsoft family that Simple Icons does not include.
+   covers the Microsoft apps that Simple Icons does not include.
 
 ## Icons for the app's shortcuts
 
-Most applications already publish its shortcuts — that is how a screen reader can
-announce them. PolyKybd reads the same information, matches each label to a concept, and
-draws a small icon in the bottom-right corner of that key, clear of the key's own legend.
+Most applications publish their shortcuts so that a screen reader can announce them.
+PolyKybd reads the same information, matches each label to a concept, and draws a small
+icon in the bottom-right corner of that key, clear of the key's own legend.
 
 | Your platform | Where the shortcuts come from | Status |
 | --- | --- | --- |
@@ -51,7 +47,7 @@ draws a small icon in the bottom-right corner of that key, clear of the key's ow
 
 ### Linux: which apps work
 
-What an app publishes depends on its toolkit, so on Linux it varies by app family:
+What an app publishes depends on its toolkit:
 
 | App family | Example | What PolyKybd gets |
 | --- | --- | --- |
@@ -60,17 +56,14 @@ What an app publishes depends on its toolkit, so on Linux it varies by app famil
 | **GTK4**, older than 4.18 | Ubuntu 24.04's GTK 4.14 | Nothing: these versions report every shortcut as blank |
 | **Qt / KDE** | Kate | The shortcuts in its menus (host 1.17.0+) |
 
-Nothing breaks when an app publishes nothing — the keyboard simply stays as it was,
-Escape included.
-
 If you develop an app, [Make Your App's Shortcuts Readable](/howto/app-shortcuts-for-developers/)
 lists what to publish on each platform.
 
 <Aside type="note">
-**Qt and KDE apps only publish shortcuts while the desktop's accessibility switch is on**, and
-KDE Plasma leaves it off unless a screen reader is running. So PolyKybdHost turns it on the
-first time it reads an app (setting **Turn on accessibility**, on by default). It
-does not start a screen reader, and the switch stays on until you log out.
+**Qt and KDE apps only publish shortcuts while the desktop's accessibility switch is on.**
+KDE Plasma leaves it off unless a screen reader is running, so PolyKybdHost turns it on the
+first time it reads an app (setting **Turn on accessibility**, on by default). It does not
+start a screen reader, and the switch stays on until you log out.
 
 If an app was already open when PolyKybdHost started and its keys show no icons, restart the
 app once.
@@ -78,7 +71,7 @@ app once.
 
 <Aside type="tip">
 **Shortcuts that appear later are detected too** (host 1.17.0+). Some apps only add items
-like Save, Undo and Copy once a document is open — Kate's welcome page has none of them.
+like Save, Undo and Copy once a document is open; Kate's welcome page has none of them.
 PolyKybdHost reads the app again when its window title changes, for example when a document
 opens.
 </Aside>
@@ -86,24 +79,21 @@ opens.
 ### macOS: one permission first
 
 <Aside type="caution">
-**macOS asks for permission once, and until you grant it PolyKybd cannot read any shortcuts.** The
-Accessibility API returns an empty menu for an app that has not been trusted — which
-looks exactly like an app with no shortcuts, so there is nothing on screen to tell you
-which it is. Grant it in **System Settings → Privacy & Security → Accessibility**, then
-restart PolyKybdHost.
+**Until you grant the Accessibility permission, PolyKybd cannot read any shortcuts.** For an
+untrusted app the Accessibility API returns an empty menu, which looks the same as an app
+with no shortcuts. PolyKybd never opens the permission dialog itself. Grant it in
+**System Settings → Privacy & Security → Accessibility**, then restart PolyKybdHost.
 
 ⚠️ **The permission is per executable.** A terminal you launched the app from and a packaged
 PolyKybd app are separate entries, so allowing one does not allow the other.
-PolyKybd never opens the permission dialog
-itself, so you have to go to System Settings.
 </Aside>
 
 ### What gets an icon and what doesn't
 
-An icon is drawn only when the shortcut's label maps to a concept the icon set covers —
+An icon is drawn only when the shortcut's label maps to a concept the icon set covers:
 Save, Copy, Paste, Find, Undo, Bold, Print and so on. A label the host cannot match
-confidently gets no icon, because a plausible but wrong icon is
-worse than none. Key combinations that the operating system uses (such as Alt+Tab) are skipped too.
+confidently gets no icon, because a wrong icon is worse than none. Key combinations that the
+operating system uses (such as Alt+Tab) are skipped.
 
 Labels are matched in English and in the 19 other languages PolyKybdHost's menus are
 translated into (host 1.19.40 or later), so a German *Speichern* gets the same save icon as
@@ -112,23 +102,20 @@ matches English labels only.
 
 ## When an app already has artwork
 
-If a hand-made overlay covers the app, it takes priority, but **per key**, not for the whole window.
-Every key the artwork draws keeps exactly what its author intended, and the generic icons
-fill only the keys it leaves blank.
-
-Turn that off (see below) and an app with artwork shows exactly what was drawn for it and
-nothing else.
+A hand-made overlay takes priority **per key**, not for the whole window. Every key the
+artwork draws keeps what its author drew, and the generic icons fill only the keys it leaves
+blank. Turn that off (see [Settings](#settings)) and an app with artwork shows only what was
+drawn for it.
 
 ## Working on another computer
 
-In a [multi-machine setup](/using/multi-machine/) the app runs on one computer while the
-keyboard is plugged into another. The shortcuts are read on the machine the app is actually
-running on and sent across as text, so a forwarded app gets the same icons a local one does.
+In a [multi-machine setup](/using/multi-machine/) the app runs on one computer and the
+keyboard is plugged into another. The shortcuts are read on the machine the app runs on
+and sent across as text, so a forwarded app gets the same icons as a local one.
 
 <Aside type="note">
 This needs PolyKybdHost updated on **both** machines. An older forwarder still relays the
-window title, so hand-made overlays keep working — but it sends no shortcuts, so a forwarded
-app gets nothing generic until it is updated.
+window title, so hand-made overlays keep working, but it sends no shortcuts.
 </Aside>
 
 ## Settings
@@ -144,23 +131,19 @@ All six are in **Settings…** in the tray menu, section **Keycap icons**, and a
 | **Download icons from the internet** (*Download missing icons*) | Whether app logos and shortcut icons may be downloaded from simple-icons and Iconify. Off: icons already downloaded keep working; new ones are skipped. |
 | **Linux → Turn on accessibility** | Linux only. Whether PolyKybdHost may turn on the desktop's accessibility switch so Qt and KDE apps publish their shortcuts. Off: only apps that publish anyway (GTK) are read. |
 
-**Icons for apps without an overlay** switches everything off: nothing generic is drawn and the
-other settings have no effect.
-
 <Aside type="tip">
-On a managed or offline machine the two you probably want are **Read shortcuts from app menus**
-(the only one that governs reading another program) and **Download icons from the internet** (the
-only one that uses the network).
+On a managed or offline machine, the two settings that matter most are **Read shortcuts from
+app menus** (the only one that reads another program) and **Download icons from the
+internet** (the only one that uses the network).
 </Aside>
 
 ## Privacy
 
 Everything happens on your own computer. The host reads the focused app's shortcut labels
-locally and never sends them anywhere; the only network request is for the icon set itself,
+locally and never sends them anywhere. The only network request is for the icon set itself,
 and it is cached after the first time. Nothing about which apps you use leaves the machine.
 
 <Aside type="note">
-For an app to look exactly right rather than only recognisable, use a hand-made overlay. It is a
-template image plus a one-line mapping entry — [Create App Overlays](/howto/app-overlays/)
-explains the steps, and it takes precedence over everything on this page.
+For an app to look exactly right, use a hand-made overlay: a template image plus a one-line
+mapping entry. [Create App Overlays](/howto/app-overlays/) explains the steps.
 </Aside>
