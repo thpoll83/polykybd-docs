@@ -84,8 +84,9 @@ shortcuts, such as new tab, copy and paste, because the terminal reads those key
 under a website (PolyKybdHost 1.19.40).
 
 - **Programs that write their own title** need no setup: Claude Code, Gemini CLI, GitHub Copilot
-  CLI, Grok Build, Kimi Code CLI, Mistral Vibe, OpenCode, Qwen Code, Midnight Commander and
-  Zellij.
+  CLI, Grok Build, Kimi Code CLI, Mistral Vibe, OpenCode, Qwen Code, Midnight Commander, gitui,
+  Far Manager (while its panels are shown) and Zellij. vifm writes its own title when its
+  `title` option is on.
 - **The other programs write no title**, so the shell must put the running command there. fish,
   Nushell, xonsh, cmd.exe and zsh with oh-my-zsh do this already. For bash, zsh and PowerShell,
   use *Integrations… → Terminals* in the tray (PolyKybdHost 1.25.0), or
@@ -99,6 +100,10 @@ under a website (PolyKybdHost 1.19.40).
   title. It needs GDB 8.0 or later built with Python, and is tested on Linux only. Without the
   script, GDB writes no title, so it needs the shell setup above and shows the prompt set in both
   states.
+
+Inside Midnight Commander, the editor (F4) and the viewer (F3) keep Midnight Commander's title,
+so its set stays shown. The mcedit and mcview sets are shown when you run `mcedit` or `mcview`
+as their own commands.
 
 A Kimi Code session that has a title, and a named Qwen Code session while it waits for input, show
 only the session name in the title, so their sets are not shown then.
