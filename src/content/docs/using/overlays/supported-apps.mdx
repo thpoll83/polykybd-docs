@@ -50,17 +50,21 @@ means that platform gets the default set, if the app runs there.
 | | Photopea | ✓ | | Only the editor, not the learn and blog pages |
 | | Todoist | ✓ | | Also the desktop app |
 | | Monkeytype, keybr | ✓ | | The typing test pages only. On macOS keybr shows only Enter. In Firefox, Monkeytype's command line key (Ctrl+Shift+P) is left out, because Firefox uses it |
+| | Penpot, Onshape, Lucidchart | ✓ | | Only the editors: the Penpot workspace on `design.penpot.app`, documents on `cad.onshape.com`, and Lucidchart documents on `lucid.app`. Self-hosted Penpot and Onshape company sites keep the browser's set |
 | **Office & documents** | Word, Excel, PowerPoint, Outlook | ✓ | | |
 | | OneNote | ✓ | | |
 | | Visio, Microsoft 365 Copilot, Microsoft Copilot | | | |
 | | Acrobat | ✓ | | |
 | | SumatraPDF, Okular | | | |
+| | Zotero | | ✓ | Windows and Linux. The library, tabs, note editor and the reader's annotation keys. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
+| | calibre | | | Windows and Linux. The main library window; the e-book viewer and editor keep the generic icons. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
 | | LibreOffice Writer, Calc, Impress | ✓ | | Identified by window title; Draw, Base and Math get a shared LibreOffice set |
 | | WPS Office Writer, Spreadsheets, Presentation | | | Windows and Linux. In the all-in-one window, the set follows the file extension in the title |
 | | ONLYOFFICE Document, Spreadsheet, Presentation | ✓ | | One window for all three: the set follows the file extension in the title. On macOS the tabbed main window gets the Document set |
 | **Creative** | Photoshop, Illustrator, After Effects, Premiere Pro | ✓ | | |
 | | DaVinci Resolve | ✓ | | |
 | | Kdenlive | ✓ | | |
+| | Shotcut | | ✓ | Windows and Linux. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
 | | darktable | ✓ | | One set for lighttable and darkroom, because the window title does not change with the view. Where a key does different things in the two views, the darkroom action is drawn |
 | | GIMP, Krita | ✓ | | |
 | | Inkscape | | | |
@@ -98,6 +102,8 @@ means that platform gets the default set, if the app runs there.
 | | JetBrains IDEs: IntelliJ IDEA, PyCharm, CLion, WebStorm, GoLand, Rider, PhpStorm, RubyMine, DataGrip, RustRover, Android Studio | ✓ | ✓ | Linux has separate GNOME and KDE sets |
 | | Sublime Text | ✓ | ✓ | |
 | | Notepad++ | | | |
+| | gedit, Geany | | | Windows and Linux. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
+| | GNOME Text Editor | | | Linux only |
 | | KiCad | ✓ | | PCB editor, schematic, symbol and footprint editors, 3D viewer and Gerber viewer, identified by window title. The macOS set is for the PCB editor |
 | | Eclipse, Arduino IDE 2 | ✓ | ✓ | |
 | | STM32CubeIDE | ✓ | ✓ | The Eclipse set with the C/C++ editor keys |
@@ -110,11 +116,13 @@ means that platform gets the default set, if the app runs there.
 | | [Vim, Neovim, Emacs, GNU nano](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode) | | | In a terminal, and GUI Vim and Emacs. A set per mode, with the plugin |
 | | Cursor, Windsurf / Devin Desktop, Zed | ✓ | ✓ | |
 | | GitKraken | ✓ | | |
+| | Sublime Merge | | ✓ | Windows and Linux. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
 | | Sourcetree | ✓ | | Windows and macOS |
 | | SQL Server Management Studio | | | Windows only |
 | **Notes** | Obsidian, Notion desktop app | ✓ | | |
 | | Joplin, Logseq | ✓ | | |
 | | Evernote | ✓ | | Windows and macOS |
+| | Anki | | | Windows and Linux. The main window: deck list, deck overview and reviewer. The Browse and Add windows keep the generic icons. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
 | **Communication** | Slack, Discord, Teams, Zoom | ✓ | | |
 | | Webex, Webex Meetings | ✓ | | |
 | | Thunderbird | ✓ | ✓ | The compose window has its own set |
@@ -237,6 +245,10 @@ mcedit, mcview, nnn, vifm, ncdu, tig, gitui, lazydocker and Far Manager need **P
 
 YouTube Music, Google Maps, Slack, Discord and Spotify on the web, Facebook, Wikipedia,
 Lichess, Feedly and Inoreader need **PolyKybdHost 1.31.3**.
+
+Anki, Zotero, calibre, Shotcut, gedit, Geany, GNOME Text Editor, Sublime Merge, Penpot, Onshape
+and Lucidchart need **PolyKybdHost 1.31.6**. These sets were not tested with an installed copy of
+the app: the process names and window titles come from each project's source and package files.
 
 Firefox, Blender, the ArtCraft apps (except AniCraft, TextureCraft and MaterialCraft), Cursor,
 Windsurf, Zed, LM Studio and Jan need **PolyKybdHost 1.17.18 or later**. The games, the three slicers, Eclipse, Arduino IDE 2, Ghidra,
