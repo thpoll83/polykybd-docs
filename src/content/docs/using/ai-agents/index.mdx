@@ -6,10 +6,10 @@ description: See the state of your AI coding agents on the number row, and bring
 import { Aside } from '@astrojs/starlight/components';
 import SupportedSince from '../../../../components/SupportedSince.astro';
 
-<SupportedSince protocol={31} />
-<SupportedSince label="Host 1.22.4+" title="Minimum PolyKybdHost version this feature needs" />
+<SupportedSince firmware="1.13.9" />
+<SupportedSince label="Host 1.28.2+" title="Minimum PolyKybdHost version this page describes" />
 
-Agent keys need firmware **1.13.0** and PolyKybdHost **1.22.4** or later.
+This page describes firmware **1.13.9** and PolyKybdHost **1.28.2** or later.
 
 Each AI coding agent session (Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Qwen Code
 and others) gets one number-row key, **1** to **0**. The key's light shows the agent's state.
@@ -20,7 +20,7 @@ that agent's window to the front.
 
 ### The cards
 
-From PolyKybdHost 1.28.2, a card shows:
+A card shows:
 
 - the agent's mark at the top left, cut by the top edge of the display;
 - the session's title in up to three lines. A longer title is split into pages that change
@@ -52,21 +52,20 @@ the running effect.
 While an agent waits, a ripple runs over the keycaps from its number key every 4 seconds
 (split72). When several agents wait, they take turns.
 
-From firmware 1.13.6, when an agent finishes its turn (working to done), the same ripple runs
+When an agent finishes its turn (working to done), the same ripple runs
 from its number key three times, 4 seconds apart (split72). The ripple of a waiting agent runs
 first. Press the key to stop it.
 
-From firmware 1.13.9 and PolyKybdHost 1.27.6, an agent on another page gets the ripple too: it
+An agent on another page gets the ripple too: it
 runs from the **AI key**, every 4 seconds while the agent waits and three times when it
 finishes. Hold the AI key and press **Esc** to get to that page. Paging rings no key.
 
 ## The AI key
 
-From firmware 1.13.2, the split72 layouts QWERTY, Stag, Colemak DH and Workman have the AI key
-where Hyper was. On QWERTY it is the key left of **Y**. A keyboard with a stored keymap gets this
-change once, at the first start after the update. Only keys that still hold Hyper there become
-the AI key; your remapped keys and macros stay. PolyKybdHost 1.22.8 names the change in the
-firmware update dialog.
+The split72 layouts QWERTY, Stag, Colemak DH and Workman have the AI key where Hyper was. On
+QWERTY it is the key left of **Y**. A keyboard with a stored keymap gets this change once, at
+the first start after the update. Only keys that still hold Hyper there become the AI key; your
+remapped keys and macros stay.
 
 Neo and the split42 have no AI key by default. In the [keymap editor](/using/keymap-editor/),
 the AI key is the first tile on the **User / Macro** tab, labelled **AI**. From the command
@@ -84,7 +83,7 @@ In AI mode, more keys have a job:
 | Key | In AI mode |
 |---|---|
 | **1** to **0** | Bring that agent's window forward. |
-| **Esc** | Next page, when more than 10 agents run. From firmware 1.13.9 it shows the page, for example **Next 1/2**. It blinks red when an agent on another page waits. When AI mode ends, the keys show page 1 again. |
+| **Esc** | Next page, when more than 10 agents run. It shows the page, for example **Next 1/2**. It blinks red when an agent on another page waits. When AI mode ends, the keys show page 1 again. |
 | **-** | Start dictation. The default is Win+H on Windows; set your own shortcut in **Settings → AI agents → Dictation shortcut**. |
 | **+** (the **=** key) | Bring the next waiting agent forward. It blinks red while any agent waits. |
 
@@ -92,7 +91,7 @@ In AI mode, more keys have a job:
 
 Outside AI mode, the number key of a **waiting** agent works as a hold key. Hold it longer than
 the tapping term to bring the agent's window forward, as AI key + number does. A tap types the
-digit. From firmware 1.13.6, the key of a **finished** agent works the same way while its ripple
+digit. The key of a **finished** agent works the same way while its ripple
 runs and for 4 seconds after the last one (split72). The keys of other agents are not delayed.
 
 ## Turn it on
@@ -114,7 +113,7 @@ the hooks for you:
 
 - Tray menu: **AI Agents → Set Up Hooks…**, or **Integrations… → AI agents**. Tick the agents and
   click **Install**. Each row shows the agent's settings file and whether the hooks are set up.
-  **Remove** takes them out again. Needs PolyKybdHost 1.25.0.
+  **Remove** takes them out again.
 - Command line: `polyctl agents hooks install <agent>`, where `<agent>` is `claude-code`,
   `codex`, `copilot`, `gemini`, `qwen` or `opencode`.
 
@@ -137,7 +136,7 @@ window title is no longer used. Turn this off in
 
 ### Check the hooks
 
-When an agent's key does not change, run `polyctl agents hooks check` (PolyKybdHost 1.28.2). It
+When an agent's key does not change, run `polyctl agents hooks check`. It
 shows:
 
 - where the hooks send their reports, and whether that host answers within 4 seconds;
@@ -166,20 +165,20 @@ You can give that file to the agent and ask it to set itself up.
 - When you end a session (`/exit`, `/clear`, logout), its key is freed.
 - When an editor or the Claude desktop app restarts the agent's process, the key stays as idle
   until the agent reports again. If you press such a key and no window is found for it, the key
-  is freed (PolyKybdHost 1.22.8 and later).
+  is freed.
 - An idle or stale agent that reports nothing for 4 hours is removed (**Settings → AI agents →
   Remove idle agents after**; 0 turns this off).
 
 The keyboard clears all agent keys when the computer sleeps, and when the host sends nothing for
 30 seconds (for example after the host app closed). The host sends them again when it runs.
-From PolyKybdHost 1.22.8, the agents that reported through a hook stay across a restart of the
+The agents that reported through a hook stay across a restart of the
 app, with their key, state and title. An agent on this computer whose process ended meanwhile
 is not restored.
 
 ## Remove an agent
 
 A session that ends without telling the host (a closed terminal, a crashed agent, a cloud
-session you deleted) keeps its key. From PolyKybdHost 1.23.3:
+session you deleted) keeps its key. To free it:
 
 - Tray menu: **AI Agents → Remove Agent** lists every agent. Click one to free its key.
 - **AI Agents → Remove Agent → Remove All Inactive** removes every agent that is **idle**,
@@ -200,7 +199,7 @@ All in **Settings → AI agents**:
 | **Dictation shortcut** | `agents_dictation_shortcut` | empty | The shortcut **-** sends in AI mode, for example `<cmd>+h` or `<ctrl>+<alt>+d`. Empty: Win+H on Windows, nothing on macOS and Linux. |
 | **Agents from other computers** | `agents_remote_enabled` | off | Shows the agents of computers with a paired forwarder. |
 | **Raise agent windows on this computer** | `agents_raise_here` | off | On a forwarder's computer: a key press on one of its agents also brings the agent's window forward there. |
-| **Hide agent titles and folders** | `agents_anonymize` | off | On a forwarder's computer: its agents send no title, folder or window title to the keyboard computer (1.28.30). See [AI agents on another computer](/using/ai-agents/remote-agents/). |
+| **Hide agent titles and folders** | `agents_anonymize` | off | On a forwarder's computer: its agents send no title, folder or window title to the keyboard computer. Needs PolyKybdHost 1.28.30. See [AI agents on another computer](/using/ai-agents/remote-agents/). |
 | **Stale after (minutes)** | `agents_stale_minutes` | 30 | A working agent that reports nothing for this long shows as stale. 0: never. |
 | **Remove idle agents after (minutes)** | `agents_forget_minutes` | 240 | An idle or stale agent that reports nothing for this long is removed. 0: never. |
 
@@ -211,14 +210,14 @@ All in **Settings → AI agents**:
 | `polyctl agents list [--json]` | The agents the host knows, by page and key. |
 | `polyctl agents label <agent> <session> <text>` | Set the text an agent's card shows. |
 | `polyctl agents forget <agent> <session>` | Remove an agent and free its key. |
-| `polyctl agents forget --inactive` | Remove every idle, done or stale agent (1.23.3). |
-| `polyctl agents cloud [connect\|disconnect]` | Show, create or delete the cloud-session channel (1.23.3). |
-| `polyctl agents cloud join-code` | Print the join code of this computer's channel (1.28.2). |
-| `polyctl agents cloud join [CODE] [--replace]` | Join the channel of another computer (1.28.2). |
-| `polyctl agents cloud leave` | Remove the channel from this computer only (1.28.2). |
+| `polyctl agents forget --inactive` | Remove every idle, done or stale agent |
+| `polyctl agents cloud [connect\|disconnect]` | Show, create or delete the cloud-session channel |
+| `polyctl agents cloud join-code` | Print the join code of this computer's channel |
+| `polyctl agents cloud join [CODE] [--replace]` | Join the channel of another computer |
+| `polyctl agents cloud leave` | Remove the channel from this computer only |
 | `polyctl agents report <agent> <session> <state>` | Report a state by hand: `working`, `waiting`, `done`, `idle`, `stale` or `ended`. |
 | `polyctl agents hooks install\|uninstall <agent>` | Write or remove the hooks, as above. |
-| `polyctl agents hooks check [agent]` | Check the hooks, the host they report to and the last hook runs (1.28.2). |
+| `polyctl agents hooks check [agent]` | Check the hooks, the host they report to and the last hook runs |
 | `polyctl attention <row> <col> [--count N] [--period-ms MS]` | Run the ripple on any key, by its matrix position (firmware protocol 32). `--cancel` ends it. |
 
 ## More AI agent pages

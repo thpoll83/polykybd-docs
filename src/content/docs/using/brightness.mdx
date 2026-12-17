@@ -5,6 +5,8 @@ description: Set keycap brightness by hand, follow the daylight automatically, o
 
 import { Aside } from '@astrojs/starlight/components';
 
+This page describes PolyKybdHost 1.28.9 or later.
+
 You can set the brightness of the per-key OLEDs by hand, from the daylight, or from an optional
 light sensor.
 
@@ -12,7 +14,7 @@ light sensor.
 
 - **On the keyboard**: the brightness preset keys step the keycap OLEDs up and down.
 - **In PolyKybdHost**: **Settings… → Brightness → Keycap brightness**: pick a level and
-  click **OK** (host 1.28.9; older hosts: the tray's **Brightness** submenu).
+  click **OK**.
 - **Command line**: `polyctl brightness <0–50>` (50 is full brightness).
 
 A manual change switches automatic mode off, so the keyboard keeps the level you picked.
@@ -23,8 +25,7 @@ A manual level stays until you turn automatic mode back on, or until the keyboar
 reconnects to PolyKybdHost (after a reboot, a replug or a host restart). On every connect
 the host sets its brightness mode again. To turn automatic mode on yourself, choose
 **Automatic** in **Settings… → Brightness → Keycap brightness** and click **OK**, or run
-`polyctl brightness --auto`. Hosts older than 1.28.9 have **Brightness → Back to
-automatic** in the tray menu.
+`polyctl brightness --auto`.
 
 ![Settings, Brightness section: Keycap brightness with the pictures Automatic, Off, 1%, 50% and 100%, then the Follow daylight, Online location lookup and Online sunlight data switches](../../../assets/software/settings-brightness.png)
 

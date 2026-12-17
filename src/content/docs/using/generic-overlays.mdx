@@ -5,6 +5,8 @@ description: What PolyKybd draws for an app nobody has made artwork for — its 
 
 import { Aside } from '@astrojs/starlight/components';
 
+This page describes PolyKybdHost 1.28.12 or later.
+
 [Context-Aware Overlays](/using/overlays/) cover a long list of apps. For any other app,
 PolyKybd collects what information it can by itself, with nothing to install or configure:
 
@@ -96,9 +98,8 @@ confidently gets no icon, because a wrong icon is worse than none. Key combinati
 operating system uses (such as Alt+Tab) are skipped.
 
 Labels are matched in English and in the 19 other languages PolyKybdHost's menus are
-translated into (host 1.19.40 or later), so a German *Speichern* gets the same save icon as
-*Save*. The app's language does not have to match the system language. An older host
-matches English labels only.
+translated into, so a German *Speichern* gets the same save icon as
+*Save*. The app's language does not have to match the system language.
 
 ## When an app already has artwork
 
@@ -120,15 +121,15 @@ window title, so hand-made overlays keep working, but it sends no shortcuts.
 
 ## Settings
 
-All six are in **Settings…** in the tray menu, section **Keycap icons**, and are **on** by default. The names are those of host 1.28.12; older hosts use the names in brackets. **Turn on accessibility** applies to Linux only, so other systems show five of the six. On Linux it shows after you turn on the section's **Advanced** switch.
+All six are in **Settings…** in the tray menu, section **Keycap icons**, and are **on** by default. **Turn on accessibility** applies to Linux only, so other systems show five of the six. On Linux it shows after you turn on the section's **Advanced** switch.
 
 | Setting | What it controls |
 | --- | --- |
-| **Icons for apps without an overlay** (*Generic icons*) | The whole feature. Off: no Escape mark and no shortcut icons for any app. |
+| **Icons for apps without an overlay** | The whole feature. Off: no Escape mark and no shortcut icons for any app. |
 | **Apps with their own overlay → Add the Escape mark** | Whether an app that already has artwork also gets its mark on Escape, when the artwork leaves Escape blank. |
-| **Apps with their own overlay → Fill blank keys from the app's menus** (*Add icons from the app's menus* in 1.28.9, *Add shortcut icons* before) | Whether such an app is also read for its shortcuts, with icons on the keys its artwork leaves blank. Off: such an app shows its artwork and its Escape mark only. |
-| **Read shortcuts from app menus** (*Shortcut icons*) | Whether the focused app's menus are read for its shortcuts at all. Off: no shortcut icons, and an app without artwork gets no Escape mark either, since that mark only accompanies shortcut icons. An app with artwork still gets its mark when **Add the Escape mark** is on. |
-| **Download icons from the internet** (*Download missing icons*) | Whether app logos may be downloaded from Simple Icons and Iconify (which serves Material Design Icons). Off: logos already downloaded keep working; new ones are skipped. This setting does not stop the shortcut icon fonts; see [Privacy](#privacy). |
+| **Apps with their own overlay → Fill blank keys from the app's menus** | Whether such an app is also read for its shortcuts, with icons on the keys its artwork leaves blank. Off: such an app shows its artwork and its Escape mark only. |
+| **Read shortcuts from app menus** | Whether the focused app's menus are read for its shortcuts at all. Off: no shortcut icons, and an app without artwork gets no Escape mark either, since that mark only accompanies shortcut icons. An app with artwork still gets its mark when **Add the Escape mark** is on. |
+| **Download icons from the internet** | Whether app logos may be downloaded from Simple Icons and Iconify (which serves Material Design Icons). Off: logos already downloaded keep working; new ones are skipped. This setting does not stop the shortcut icon fonts; see [Privacy](#privacy). |
 | **Linux → Turn on accessibility** | Linux only. Whether PolyKybdHost may turn on the desktop's accessibility switch so Qt and KDE apps publish their shortcuts. Off: only apps that publish anyway (GTK) are read. |
 
 <Aside type="tip">

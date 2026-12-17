@@ -7,6 +7,8 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 import { Aside } from '@astrojs/starlight/components';
 
+This page describes PolyKybdHost 1.28.2 or later.
+
 The Keymap Editor in PolyKybdHost remaps any key on any layer without recompiling or reflashing firmware. Changes take effect at once and are stored on the keyboard.
 
 ![The PolyKybdHost Layout Editor: both halves of the split72 drawn on their case plates, each with its 0.96 inch status panel lit, layer tabs named Qwerty, Stag!, ColemkDH, Neo, Workman, Fn, Numpad and Utility across the top, and a keycode picker below](../../../assets/using/layout-editor.png)
@@ -59,7 +61,7 @@ how legible a legend will be on the hardware.
 
 <SupportedSince label="Host 0.19.1+"
                 title="Minimum PolyKybdHost version this feature needs"
-                note="Symbol / Preview / Real; previews alone since 0.14.13" />
+                note="Symbol / Preview / Real" />
 
 <Aside type="note">
 Not every key has a preview. The firmware draws a few keys only when you press them, so
@@ -99,7 +101,7 @@ The marks are drawn at half size, so a four-modifier key (`HYPR`) is crowded. On
 <SupportedSince protocol={29} note="firmware 1.11.3, host 1.21.4" />
 
 Two times decide what a dual-function key does. Change them in **Settings… → Keyboard →
-Tap-Hold Timing** (host 1.28.2; older hosts: the tray menu's **Tap-Hold Timing…**), or with
+Tap-Hold Timing**, or with
 [`polyctl tap-terms`](/software/cli/). The keyboard stores both, so they stay set after a
 restart and work without the host running.
 
@@ -165,8 +167,7 @@ in the editor. While it is on, the keycaps show capital letters.
 Caps Word does not change Caps Lock on the computer.
 
 <Aside type="note">
-Auto Shift and Caps Word need keyboard firmware 1.11.6 or later, and Auto Shift in the
-tray dialog needs PolyKybdHost 1.21.14 or later. On older firmware the tray dialog shows
+Auto Shift and Caps Word need keyboard firmware 1.11.6 or later. On older firmware the tray dialog shows
 the Auto Shift fields disabled.
 </Aside>
 
