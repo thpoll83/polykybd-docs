@@ -206,7 +206,9 @@ export default defineConfig({
               label: 'Workflows',
               items: [
                 { label: 'Multi-Machine Setup', slug: 'using/multi-machine' },
+                { label: 'Multi-Machine: Manual Setup', slug: 'using/multi-machine/manual-setup' },
                 { label: 'AI Agent Keys', slug: 'using/ai-agents' },
+                { label: 'Hooks, Settings and Commands', slug: 'using/ai-agents/hooks-and-settings' },
                 { label: 'AI Agents in the Cloud', slug: 'using/ai-agents/remote-agents' },
                 { label: 'AI Assistant Control (MCP)', slug: 'using/ai-agents/mcp' },
               ],
