@@ -66,7 +66,7 @@ that need a keyboard attached:
 | **Updates** | **Check for host update…** updates PolyKybdHost on this machine. There is no firmware or font entry: those are only on the machine the keyboard is connected to. |
 | **Pair with the Keyboard Computer…** | Enter the code from the keyboard machine, so this forwarder connects without a key file. |
 | **Switch to Keyboard Mode…** | Only for a forwarder that started from the **Start as a forwarder** setting: turns the setting off and restarts as the normal app. |
-| **Integrations…** | The same [Integrations](/software/usage/#integrations) window as on the keyboard machine, for this machine: **AI agents** writes the [agent hooks](/using/ai-agents/#set-up-the-hooks) here, so its agents show on the keyboard's number row. **Terminals** sets up bash, zsh and PowerShell for the [terminal program overlays](/using/overlays/mode-aware-apps/#terminal-programs), because the forwarder reports this machine's window titles. **Editors** installs the [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode) and the GDB script. **Browser** copies the [browser extension](/using/website-detection/#installing-the-browser-extension) for the browsers on this machine. |
+| **Integrations…** | The same [Integrations](/software/usage/#integrations) window as on the keyboard machine, for the programs on this machine. See [below](#integrations-on-the-remote-machine). |
 | **Settings** | The few settings that apply here: the light/dark theme, the [interface language](/software/usage/#interface-language), the [browser-URL](/using/website-detection/) options and [finding the keyboard machine from the connection](/using/multi-machine/manual-setup/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop). Each machine follows its own system language, so the forwarder can run in a different language from the keyboard machine. |
 | **Help & About** | About, the log viewer, **Open config folder**, **Report a Problem…** and **Collect logs…** — the same set, for *this* machine's logs. |
 | **Quit** | Stop forwarding and close. |
@@ -77,6 +77,19 @@ that need a keyboard attached:
   you forward to your own desktop, both are in the same tray. The forwarder's mark turns
   **grey when its reports are not arriving**, and back to colour when they are.
 </Aside>
+
+### Integrations on the remote machine
+
+Install the integrations on the machine where the programs run:
+
+- **AI agents** writes the [agent hooks](/using/ai-agents/#set-up-the-hooks), so this machine's
+  agents show on the keyboard's number row.
+- **Terminals** sets up bash, zsh and PowerShell for the
+  [terminal program overlays](/using/overlays/mode-aware-apps/#terminal-programs).
+- **Editors** installs the
+  [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode)
+  and the GDB script.
+- **Browser** copies the [browser extension](/using/website-detection/#installing-the-browser-extension).
 
 ### Pausing
 
