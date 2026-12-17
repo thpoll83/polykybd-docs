@@ -25,7 +25,6 @@ hero:
       variant: secondary
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import rgbBothHalves from '../../assets/landing/rgb-both-halves.jpg';
 import rgbKeycapsCloseup from '../../assets/landing/rgb-keycaps-closeup.jpg';
@@ -36,6 +35,12 @@ import deskFrontDesk from '../../assets/landing/desk-front-desk.jpg';
 import deskPlanning from '../../assets/landing/desk-planning.jpg';
 import deskDesigner from '../../assets/landing/desk-designer.jpg';
 import deskGamer from '../../assets/landing/desk-gamer.jpg';
+import tourOverlays from '../../assets/using/overlay-icons-on-keys.jpg';
+import tourLanguages from '../../assets/using/legends-greek-render.jpg';
+import tourAgents from '../../assets/using/ai-agent-cards.png';
+import tourEmoji from '../../assets/using/emoji-layer-closeup.jpg';
+import tourIntl from '../../assets/using/intl-picker-closeup.jpg';
+import tourMidi from '../../assets/using/midi-layer.png';
 
 <div class="pk-strip" data-pk-strip>
 <div class="pk-strip__panel">
@@ -75,60 +80,47 @@ import deskGamer from '../../assets/landing/desk-gamer.jpg';
 </div>
 </div>
 
-## Browse the docs
+## What it does
 
-<CardGrid>
-  <LinkCard
-    title="Introduction"
-    href="/introduction/architecture/"
-    description="How the keyboard, firmware and host app fit together."
-  />
-  <LinkCard
-    title="Setup"
-    href="/setup/installation/"
-    description="Install PolyKybdHost and WinCompose, and flash the firmware onto a finished board."
-  />
-  <LinkCard
-    title="Using the Keyboard"
-    href="/using/first-run/"
-    description="First start and tutorials, overlays, languages, keymaps, macros, brightness, idle and multi-machine use."
-  />
-  <LinkCard
-    title="Host Software"
-    href="/software/overview/"
-    description="The tray app, settings, the daemon/client model, the polyctl CLI and problem reports."
-  />
-  <LinkCard
-    title="Firmware"
-    href="/firmware/overview/"
-    description="What runs on the RP2040: keyboard variants, font packs and what PolyKybd adds to QMK."
-  />
-  <LinkCard
-    title="Hardware & Assembly"
-    href="/assembly/overview/"
-    description="Parts list, PCB, case, displays, switches, the step-by-step build, schematics and modification."
-  />
-  <LinkCard
-    title="Customize & Extend"
-    href="/howto/edit-keymap/"
-    description="Edit the keymap, add a language or glyph script, create app overlays, build from source."
-  />
-  <LinkCard
-    title="Development"
-    href="/development/system-model/"
-    description="System model, firmware development, display graphics, the test rig and contributing."
-  />
-  <LinkCard
-    title="Reference"
-    href="/reference/hid-protocol/"
-    description="The HID protocol and the glossary."
-  />
-  <LinkCard
-    title="Privacy"
-    href="/software/telemetry/"
-    description="What the host app sends, website analytics and the browser extension."
-  />
-</CardGrid>
+<div class="pk-tour">
+
+<a class="pk-tour__item" href="/using/overlays/">
+  <Image src={tourOverlays} widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 400px" loading="lazy" alt="Keycaps of a PolyKybd showing app overlay icons next to their letters: a magnifier, a brush, a speech bubble and other tool icons." />
+  <span class="pk-tour__title">Keys that follow the app</span>
+  <span class="pk-tour__text">Switch to another app and the keycaps show its shortcuts as icons. Over 300 apps, games and websites are covered.</span>
+</a>
+
+<a class="pk-tour__item" href="/using/languages/">
+  <Image src={tourLanguages} widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 400px" loading="lazy" alt="Rendered PolyKybd keycaps with Greek legends: σ, δ, φ, γ, ε and ρ, with the digits and symbols above them." />
+  <span class="pk-tour__title">Every layout on the keys</span>
+  <span class="pk-tour__text">Pick a keyboard language and every legend changes to it, Greek, Arabic, Japanese or Elvish included.</span>
+</a>
+
+<a class="pk-tour__item" href="/using/ai-agents/">
+  <Image src={tourAgents} widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 400px" loading="lazy" alt="Eight keycaps in AI mode: agent cards with session titles and state icons, a microphone for dictation and a waiting count." />
+  <span class="pk-tour__title">AI agent keys</span>
+  <span class="pk-tour__text">Each AI coding agent gets a number key. Its light shows when the agent works, waits for you or is done.</span>
+</a>
+
+<a class="pk-tour__item" href="/using/languages/emoji-layer/">
+  <Image src={tourEmoji} widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 400px" loading="lazy" alt="Close-up of PolyKybd keycaps on the emoji layer, each display showing a different emoji face." />
+  <span class="pk-tour__title">Emoji on a layer</span>
+  <span class="pk-tour__text">The emoji layer turns the keycaps into an emoji picker, with the categories as tabs on the top row.</span>
+</a>
+
+<a class="pk-tour__item" href="/using/languages/intl-layer/">
+  <Image src={tourIntl} widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 400px" loading="lazy" alt="Close-up of keycaps showing accented letters such as ŏ, ö, œ and ø." />
+  <span class="pk-tour__title">Accents without codes</span>
+  <span class="pk-tour__text">Hold the Intl key and each letter shows an accented form. Press it to type that letter.</span>
+</a>
+
+<a class="pk-tour__item" href="/using/midi/">
+  <Image src={tourMidi} widths={[400, 800]} sizes="(max-width: 50rem) 100vw, 400px" loading="lazy" alt="The MIDI layer on a split72: note names and staff notes on the keys of both halves, with control keys on the outer columns." />
+  <span class="pk-tour__title">A MIDI controller</span>
+  <span class="pk-tour__text">The keyboard is also a USB MIDI device. On its MIDI layer each key shows its note on a staff.</span>
+</a>
+
+</div>
 
 ## The ecosystem
 

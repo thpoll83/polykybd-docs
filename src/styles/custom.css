@@ -564,3 +564,49 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Landing page feature tour (.pk-tour): one picture, a title and one line per
+   feature, three to a row (one below 50rem). The whole tile is a link, so
+   photo-zoom.js leaves the picture alone. */
+.sl-markdown-content .pk-tour {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.sl-markdown-content .pk-tour__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  color: var(--sl-color-white); /* Starlight swaps white and black in the light theme */
+  text-decoration: none;
+}
+.sl-markdown-content .pk-tour__item:hover {
+  border-color: var(--sl-color-accent);
+}
+.sl-markdown-content .pk-tour__item img:not([src$='.svg']) {
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0.3rem;
+}
+.sl-markdown-content .pk-tour__item > * {
+  margin: 0;
+}
+.sl-markdown-content .pk-tour__title {
+  font-weight: 600;
+  font-size: var(--sl-text-lg);
+}
+.sl-markdown-content .pk-tour__text {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}
+@media (max-width: 50rem) {
+  .sl-markdown-content .pk-tour {
+    grid-template-columns: 1fr;
+  }
+}
