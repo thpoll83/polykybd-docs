@@ -1,0 +1,112 @@
+---
+title: "AI Agent Keys: Hooks, Settings and Commands"
+description: How the agent hooks report to PolyKybdHost, how to check them, when an agent's key is freed, and the agent settings and polyctl commands.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Part of [AI Agent Keys](/using/ai-agents/). This page describes firmware 1.13.9 and PolyKybdHost
+1.28.2 or later.
+
+## How the hooks work
+
+An agent reports its state to the host through a **hook**: on each event (prompt sent, tool
+started, permission asked, turn finished) the agent runs one `polyctl` command. The host writes
+the hooks for you:
+
+- Tray menu: **AI Agents → Set Up Hooks…**, or **Integrations… → AI agents**. Tick the agents and
+  click **Install**. Each row shows the agent's settings file and whether the hooks are set up.
+  **Remove** takes them out again.
+- Command line: `polyctl agents hooks install <agent>`, where `<agent>` is `claude-code`,
+  `codex`, `copilot`, `gemini`, `qwen` or `opencode`.
+
+The installer shows the change and asks before it writes. It keeps the hooks you wrote yourself
+and saves a copy of each file as `<file>.polykybd.bak`. `--dry-run` only shows the change;
+`polyctl agents hooks uninstall <agent>` removes the hooks again.
+
+The hook sends the session id, the event, the state, the working folder and the agent's process
+id. For Claude Code it also sends the session's title (the terminal tab text, which can describe
+your work). It never sends your prompt, the transcript or tool arguments.
+
+The Codex installer writes Codex's `notify` setting, which reports only that a turn finished, so a
+Codex key shows **done** but never **working** or **waiting**. If your Codex version has hooks for
+more events, write them by hand with the setup guide below.
+
+Agents without hooks (Gemini, Codex, Qwen, OpenCode, Copilot, Kimi, Grok, Vibe) are also found
+from their terminal window's title, with less detail. Once an agent reports through a hook, its
+window title is no longer used. Turn this off in
+**Settings → AI agents → Find by window title**. This does not work on macOS.
+
+## Check the hooks
+
+When an agent's key does not change, run `polyctl agents hooks check`. It
+shows:
+
+- where the hooks send their reports, and whether that host answers within 4 seconds;
+- for each agent, whether its hooks are installed;
+- the last three hook runs of each agent.
+
+`polyctl agents hooks check claude-code` checks one agent. The command exits with code 1 when the
+host does not answer or a hook file is broken.
+
+Each hook run writes one line to `agent_hooks.log` in the PolyKybdHost config folder: the agent,
+the event, the state, the start of the session id, where the report went and how it ended. It
+has no prompt text, title or file content. A report that does not finish in 4 seconds shows
+as `timeout in connect` (the host cannot be reached, for example from a container) or
+`timeout in report` (the host accepted the connection and did not answer). The log is included
+in **Collect logs…** and `polyctl logs bundle`, and the log viewer shows it.
+
+For other agents, or to write the hooks by hand, see the setup guide in the host repository:
+[`docs/agent-keys-agent-setup.md`](https://github.com/thpoll83/PolyKybdHost/blob/main/docs/agent-keys-agent-setup.md).
+You can give that file to the agent and ask it to set itself up.
+
+## When an agent leaves its key
+
+- An agent on this computer whose process ends is removed at once. An agent on another computer
+  that ends without a session-end event follows only the time rules below. A **waiting** or **done** key is never removed by time. Pressing a **done** key
+  makes it **idle**.
+- When you end a session (`/exit`, `/clear`, logout), its key is freed.
+- When an editor or the Claude desktop app restarts the agent's process, the key stays as idle
+  until the agent reports again. If you press such a key and no window is found for it, the key
+  is freed.
+- An idle or stale agent that reports nothing for 4 hours is removed (**Settings → AI agents →
+  Remove idle agents after**; 0 turns this off).
+
+The keyboard clears all agent keys when the computer sleeps, and when the host sends nothing for
+30 seconds (for example after the host app closed). The host sends them again when it runs.
+The agents that reported through a hook stay across a restart of the
+app, with their key, state and title. An agent on this computer whose process ended meanwhile
+is not restored.
+
+## Settings
+
+All in **Settings → AI agents**:
+
+| Dialog | Key | Default | What it changes |
+| --- | --- | --- | --- |
+| **Show on the number row** | `agents_enabled` | off | The whole feature. Takes effect at the next keyboard connect. |
+| **Find by window title** | `agents_title_scan` | on | Finds agents in terminal windows that have no hook. Not on macOS. |
+| **Dictation shortcut** | `agents_dictation_shortcut` | empty | The shortcut **-** sends in AI mode, for example `<cmd>+h` or `<ctrl>+<alt>+d`. Empty: Win+H on Windows, nothing on macOS and Linux. |
+| **Agents from other computers** | `agents_remote_enabled` | off | Shows the agents of computers with a paired forwarder. |
+| **Raise agent windows on this computer** | `agents_raise_here` | off | On a forwarder's computer: a key press on one of its agents also brings the agent's window forward there. |
+| **Hide agent titles and folders** | `agents_anonymize` | off | On a forwarder's computer: its agents send no title, folder or window title to the keyboard computer. Needs PolyKybdHost 1.28.30. See [AI agents on another computer](/using/ai-agents/remote-agents/). |
+| **Stale after (minutes)** | `agents_stale_minutes` | 30 | A working agent that reports nothing for this long shows as stale. 0: never. |
+| **Remove idle agents after (minutes)** | `agents_forget_minutes` | 240 | An idle or stale agent that reports nothing for this long is removed. 0: never. |
+
+## From the command line
+
+| Command | What it does |
+|---|---|
+| `polyctl agents list [--json]` | The agents the host knows, by page and key. |
+| `polyctl agents label <agent> <session> <text>` | Set the text an agent's card shows. |
+| `polyctl agents forget <agent> <session>` | Remove an agent and free its key. |
+| `polyctl agents forget --inactive` | Remove every idle, done or stale agent |
+| `polyctl agents cloud [connect\|disconnect]` | Show, create or delete the cloud-session channel |
+| `polyctl agents cloud join-code` | Print the join code of this computer's channel |
+| `polyctl agents cloud join [CODE] [--replace]` | Join the channel of another computer |
+| `polyctl agents cloud leave` | Remove the channel from this computer only |
+| `polyctl agents report <agent> <session> <state>` | Report a state by hand: `working`, `waiting`, `done`, `idle`, `stale` or `ended`. |
+| `polyctl agents hooks install\|uninstall <agent>` | Write or remove the hooks, as above. |
+| `polyctl agents hooks check [agent]` | Check the hooks, the host they report to and the last hook runs |
+| `polyctl attention <row> <col> [--count N] [--period-ms MS]` | Run the ripple on any key, by its matrix position (firmware protocol 32). `--cancel` ends it. |
+

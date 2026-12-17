@@ -1,0 +1,148 @@
+---
+title: Multi-Machine Setup
+description: Use one PolyKybd keyboard across multiple computers with PolyKybdHost forwarder mode.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This page describes PolyKybdHost 1.28.56 or later.
+
+In forwarder mode, one PolyKybd serves several computers. The keyboard is connected to one
+machine. When you work on another machine through a remote-desktop client, the keycaps follow
+the active window on that machine.
+
+## How it works
+
+```mermaid
+flowchart LR
+    remote["<b>Remote machine</b><br/>PolyForwarder<br/>watches active window,<br/>sends window info"]
+    keyboard["<b>Keyboard machine</b><br/>PolyHost<br/>owns HID device,<br/>updates displays"]
+    kbd(["PolyKybd"])
+    remote -- "window reports<br/>(TCP 50163)" --> keyboard -- USB --> kbd
+```
+
+- **Keyboard machine**: runs PolyKybdHost in normal mode and is connected to the keyboard.
+- **Remote machine(s)**: run PolyKybdHost as a forwarder, with no keyboard attached.
+
+When focus changes on a remote machine, it sends the window title and app info to the keyboard machine, which updates the key displays.
+
+## Set it up
+
+These steps need no terminal on the remote machine. For the command-line options, a key file
+instead of pairing, and other remote-desktop clients, see
+[Manual Setup and Options](/using/multi-machine/manual-setup/).
+
+1. **Keyboard machine: accept forwarders.** In **Settings… → Connections → Forwarders**, turn on
+   **Accept forwarders**, click **OK** and restart PolyKybdHost. Allow inbound TCP on
+   **port 50163** in this machine's firewall.
+2. **Keyboard machine: get a pairing code.** In the tray menu choose **AI Agents → Pair a
+   Forwarder…**. Anyone with the code can send window and agent reports to this machine, so
+   share it only over a channel you trust.
+3. **Remote machine: switch to a forwarder.** Install PolyKybdHost, then choose **Maintenance →
+   Switch to Forwarder…** in its tray menu. It restarts as a forwarder and asks to pair: choose
+   **Yes** and enter the code from step 2.
+4. **Connect** from the keyboard machine with NoMachine or Windows Remote Desktop Connection.
+   The forwarder finds the keyboard machine's address from that connection.
+
+While the remote-desktop window has focus, the keycaps follow the app focused inside the remote
+session. When you switch back to a local window, they follow that window again. Other
+remote-desktop clients need one entry in the overlay mapping: see
+[Use another remote-desktop client](/using/multi-machine/manual-setup/#use-another-remote-desktop-client).
+
+To go back, choose **Switch to Keyboard Mode…** in the forwarder's tray menu.
+
+## The forwarder's tray menu
+
+The forwarder puts its own icon in the remote machine's tray. Its menu has the same
+layout as [the keyboard machine's](/software/usage/#system-tray-menu), without the entries
+that need a keyboard attached:
+
+![The PolyKybdHost forwarder tray menu: a status line reading "Forwarding to 192.168.1.100", then Pause, Updates, Pair with the Keyboard Computer, Integrations, Settings, Help & About and Quit](../../../../assets/using/tray-menu-forwarder.png)
+
+| Entry | What it does |
+|---|---|
+| *Status line* | Where this machine is forwarding to, and whether the reports are arriving. Clicking it is a shortcut for **Pause**. |
+| **Pause** | Stop sending this machine's active window. Reads **Resume** while paused. |
+| **Updates** | **Check for host update…** updates PolyKybdHost on this machine. There is no firmware or font entry: those are only on the machine the keyboard is connected to. |
+| **Pair with the Keyboard Computer…** | Enter the code from the keyboard machine, so this forwarder connects without a key file. |
+| **Switch to Keyboard Mode…** | Only for a forwarder that started from the **Start as a forwarder** setting: turns the setting off and restarts as the normal app. |
+| **Integrations…** | The same [Integrations](/software/usage/#integrations) window as on the keyboard machine, for this machine: **AI agents** writes the [agent hooks](/using/ai-agents/#set-up-the-hooks) here, so its agents show on the keyboard's number row. **Terminals** sets up bash, zsh and PowerShell for the [terminal program overlays](/using/overlays/mode-aware-apps/#terminal-programs), because the forwarder reports this machine's window titles. **Editors** installs the [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode) and the GDB script. **Browser** copies the [browser extension](/using/website-detection/#installing-the-browser-extension) for the browsers on this machine. |
+| **Settings** | The few settings that apply here: the light/dark theme, the [interface language](/software/usage/#interface-language), the [browser-URL](/using/website-detection/) options and [finding the keyboard machine from the connection](/using/multi-machine/manual-setup/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop). Each machine follows its own system language, so the forwarder can run in a different language from the keyboard machine. |
+| **Help & About** | About, the log viewer, **Open config folder**, **Report a Problem…** and **Collect logs…** — the same set, for *this* machine's logs. |
+| **Quit** | Stop forwarding and close. |
+
+<Aside type="tip">
+  **The icon shows which app is which.** Both marks are a grid of keycaps whose unlit
+  keys spell a letter: **P** on the machine with the keyboard, **F** on a forwarder. If
+  you forward to your own desktop, both are in the same tray. The forwarder's mark turns
+  **grey when its reports are not arriving**, and back to colour when they are.
+</Aside>
+
+### Pausing
+
+**Pause** stops this machine from sending its window titles, for example while you do
+something on the remote machine that the other computer should not see. Nothing is sent
+while paused, and the status line says so. Resuming sends the current window at once, so
+the keycaps update without a switch of application.
+
+<Aside type="note">
+  Pause is per machine and is not kept across restarts. It affects only
+  *this* forwarder: the keyboard keeps following what the keyboard machine, and
+  any other forwarder, reports.
+</Aside>
+
+## Checking that it works
+
+The forwarder's status line reads **Forwarding to &lt;address&gt;** when reports are
+arriving and **Cannot reach &lt;address&gt;** when they are not, and the tray mark turns
+grey to match.
+
+For more detail, focus a window on the remote machine and watch the two logs.
+The forwarder logs the window it saw:
+
+```
+Active App: 'Document1 - Word' winword 12345678
+```
+
+The keyboard machine's log (the **Daemon Log** tab in the log viewer) shows the matching change once the remote-desktop client is focused:
+
+```
+Remote App Changed: "winword", Title: "Document1 - Word"  Handle: 12345678
+```
+
+If the forwarder logs windows but the keyboard machine never does, the reports are not arriving.
+See [Troubleshooting](#troubleshooting).
+
+## Website-aware overlays for a forwarded browser
+
+A forwarded browser can match on its **website**, not only its window title. Install the
+[browser extension](/using/website-detection/) on the **remote** machine. It reports to
+`127.0.0.1` there and needs no configuration, and the forwarder sends the focused tab's URL
+with the window. Your `urls-contains` entries then apply to forwarded browsers as they do
+locally, including in-app navigation that does not change the window title.
+
+This needs a paired forwarder, or one started with `--report-rpc`. The
+[legacy relay](/using/multi-machine/manual-setup/#legacy-plaintext-relay-port-50162) does not
+send the URL.
+
+## Troubleshooting
+
+| What you see | What it means | Fix |
+|---|---|---|
+| Forwarder tray: **Cannot reach &lt;address&gt;**, icon grey | Reports are not arriving — the rows below say why | Open the forwarder's **Help & About → Log file…** for the reason |
+| Forwarder tray: **Forwarding paused** | Somebody pressed **Pause** on this machine | Click **Resume** |
+| Forwarder: `Window-report RPC to … failed: timed out` | Nothing is listening, or a firewall is dropping the connection | Confirm that **Accept forwarders** is on (`polyctl settings get window_report_network_enabled`), that it was restarted afterwards, and that port 50163 is allowed |
+| Forwarder: `Using this machine's local window-report authkey` | `--report-authkey-file` was omitted | Add it, pointing at the [copied key](/using/multi-machine/manual-setup/#copy-the-authentication-key-to-the-remote-machine) |
+| Forwarder: `control protocol mismatch … restart so versions match` | The two machines run incompatible PolyKybdHost versions | Update both to the same version |
+| Forwarder tray: **no host (finding the keyboard computer needs a paired forwarder)** | The detection is on, but the forwarder is not paired and has no `--report-rpc` | Pair it (**Pair with the Keyboard Computer…**), or start it with `--report-rpc` and `--report-authkey-file` |
+| Forwarder tray: **no host (waiting for a Remote Desktop or NoMachine connection)** | The detection is on and nobody is connected to port 4000 or 3389 on this machine | Connect with NoMachine or Remote Desktop, and check that the remote-desktop server listens on those ports |
+| Forwarder: `Connection timed out` on port 50162 | The forwarder is still using the legacy relay | Add `--report-rpc` (and the key file), or see [the legacy relay](/using/multi-machine/manual-setup/#legacy-plaintext-relay-port-50162) |
+| Keyboard machine: `Remote overlay entries are configured but the legacy plaintext window relay (TCP 50162) is disabled` | Same as above, seen from the other side | As above |
+| Both logs look fine, keycaps do not change | The keyboard machine's focused window is not a `remote` mapping entry | Focus your remote-desktop client, and check it has a `remote: true` entry (see [Use another remote-desktop client](/using/multi-machine/manual-setup/#use-another-remote-desktop-client)) |
+| A forwarded browser matches its title but never a `urls-contains` entry | The URL is not reaching the keyboard machine | Check the extension is installed on the **remote** machine and its Options page reports *Connected*, and that the forwarder runs with `--report-rpc` (the legacy relay never sends the URL) |
+
+The forwarder's **Help & About** submenu has the same **Report a Problem…** and **Collect
+logs…** entries as the keyboard machine's, and a forwarder report says so on its first line.
+A bundle from one computer never contains the other's log, so collect from **both**.
+See [Reporting a Problem](/software/reporting-problems/).
+
