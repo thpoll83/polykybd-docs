@@ -17,18 +17,20 @@ This page describes PolyKybdHost 1.28.9 or later.
 
 | Entry | What it does |
 |---|---|
-| *Status line* | The connected keyboard and its firmware. Clicking it is a shortcut for **Pause** below. |
-| **Pause** | Stop communicating with the keyboard. The keys still type, but the overlays stop updating. Reads **Resume** while paused. |
+| *Status line* | The connected keyboard and its firmware. Click it to pause. |
+| **Pause** | Stop updating the keycaps. The keys still type. Reads **Resume** while paused. |
 | **Language** | Pick the keyboard's layout language, grouped by region. |
-| **AI Agents** | The [agent keys](/using/ai-agents/): show them on the number row, the list of agents (click one to bring its window forward), **Set Up Hooks…** (opens [Integrations](#integrations) at **AI agents**), **Pair a Forwarder…** and **Connect Cloud Sessions…**. |
+| **AI Agents** | The [agent keys](/using/ai-agents/): the list of agents, hooks, forwarders and cloud sessions. |
 | **Configure Keymap** | Remap keys without reflashing. See [Keymap Editor](/using/keymap-editor/). |
 | **Tutorials…** | Step-by-step guides that ring the keys to press. See [Tutorials](/using/tutorials/). |
-| **Updates** | Host app, keyboard firmware, keyboard fonts, and [WinCompose](/setup/wincompose/) (Windows). On Linux also **Allow access to the keyboard (udev rule)…**. |
-| **Maintenance** | Fix left/right sides, reset overlays or the keymap, flash a firmware file, enter the bootloader, read the keyboard's crash record, open the config folder. See [below](#maintenance). |
-| **Integrations…** | Installs the PolyKybd parts for other programs: agent hooks, the terminal title line, editor plugins and the browser extension. See [below](#integrations). |
-| **Settings** | Interface language, theme, the keycap brightness and daylight brightness, daemon mode, and in the **Keyboard** section the settings stored on the keyboard: idle display, keycap script and size, tap-hold timing. The [Settings Reference](/software/settings/) explains each one a user may want to change. |
-| **Help & About** | About, the log viewer, **Report a Problem…** and **Collect logs…** (see [Reporting a Problem](/software/reporting-problems/)). The About window has a **Basics** section that explains the words PolyKybd uses (legend, keyboard language, layer, overlay, font pack, firmware, forwarder), each with a picture. |
-| **Quit & stop background daemon** | Closes the tray app and stops the background daemon, which releases the keyboard. When daemon mode is off, the entry is a plain **Quit**. To close only the tray app and keep the keyboard connected, use **Maintenance → Only quit GUI**. |
+| **Updates** | Update the host app, the firmware, the keyboard fonts and WinCompose. See [Firmware updates](#firmware-updates). |
+| **Maintenance** | Repair and reset tools. See [Maintenance](#maintenance). |
+| **Integrations…** | Install the PolyKybd parts for other programs. See [Integrations](#integrations). |
+| **Settings** | All settings. See the [Settings Reference](/software/settings/). |
+| **Help & About** | About, logs and problem reports. See [Help & About](#help--about). |
+| **Quit & stop background daemon** | Close the tray app and release the keyboard. See [Quitting](#quitting). |
+
+On Linux, **Updates** also has **Allow access to the keyboard (udev rule)…**.
 
 Two entries only appear when they apply: **Install WinCompose…** while
 [WinCompose](/setup/wincompose/) is not running, and a **Firmware newer than this
@@ -78,6 +80,19 @@ here changes files on this computer only, so it works without the keyboard conne
 | **Read keyboard crash record** | Reads the keyboard's last [crash record](/software/reporting-problems/#when-the-keyboard-firmware-crashes) from both halves. |
 | **Open config folder** | Opens the folder with `settings.yaml` and the overlay mapping. Works with the keyboard unplugged. |
 | **Only quit GUI** | Closes the tray app. The background daemon keeps running, so the keyboard stays connected. Shown only when a daemon owns the keyboard, which is the default, and available with the keyboard unplugged too. |
+
+### Help & About
+
+**Help & About** has the About window, the log viewer, **Report a Problem…** and **Collect
+logs…** (see [Reporting a Problem](/software/reporting-problems/)). The About window has a
+**Basics** section that explains the words PolyKybd uses (legend, keyboard language, layer,
+overlay, font pack, firmware, forwarder), each with a picture.
+
+### Quitting
+
+**Quit & stop background daemon** closes the tray app and stops the background daemon, which
+releases the keyboard. When daemon mode is off, the entry is a plain **Quit**. To close only
+the tray app and keep the keyboard connected, use **Maintenance → Only quit GUI**.
 
 ### Developer mode
 
