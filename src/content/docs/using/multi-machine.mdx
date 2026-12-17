@@ -5,6 +5,8 @@ description: Use one PolyKybd keyboard across multiple computers with PolyKybdHo
 
 import { Aside } from '@astrojs/starlight/components';
 
+This page describes PolyKybdHost 1.28.56 or later.
+
 In forwarder mode, one PolyKybd serves several computers. The keyboard is connected to one machine, and the key displays follow the active window on the machine you work on.
 
 ## How it works
@@ -38,7 +40,7 @@ nxplayer:
 
 The pattern matches a session window, titled `<host> - NoMachine`. The connection chooser, titled `NoMachine` alone, does not match.
 
-From PolyKybdHost 1.28.29 it also covers the Windows Remote Desktop Connection client:
+It also covers the Windows Remote Desktop Connection client:
 
 ```yaml
 mstsc:
@@ -72,7 +74,7 @@ After the restart the log should contain:
 Window-report network listener on 0.0.0.0:50163 (auth-gated, 'window.report' only)
 ```
 
-<Aside type="tip" title="Pair instead of copying the key (PolyKybdHost 1.22.4+)">
+<Aside type="tip" title="Pair instead of copying the key">
 Instead of steps 2 and 3 you can pair the forwarder: choose **AI Agents → Pair a Forwarder…** in
 the keyboard machine's tray menu, then **Pair with the Keyboard Computer…** in the forwarder's tray
 menu, enter the code and restart the forwarder. A paired forwarder uses the authenticated
@@ -86,7 +88,7 @@ the keyboard machine, so share the code only over a channel you trust. See
 
 The connection is authenticated with a shared key, so each remote machine needs a copy of the keyboard machine's key file. The file is created the first time the listener starts, so do this **after** step 1.
 
-The file is **`polykybd-winreport.authkey`** in PolyKybdHost's config folder. Open the folder from the tray menu with **Maintenance → Open config folder** (before host 1.28.2: **Help & About**), or go directly to:
+The file is **`polykybd-winreport.authkey`** in PolyKybdHost's config folder. Open the folder from the tray menu with **Maintenance → Open config folder**, or go directly to:
 
 | Platform | Location |
 |---|---|
@@ -114,7 +116,7 @@ python -m polyhost --host-file /path/to/host.txt --report-rpc --report-authkey-f
 
 If you moved the listener to another port, add `--report-port <n>` to match.
 
-### Let the forwarder find the keyboard machine's address (NoMachine and Remote Desktop, PolyKybdHost 1.28.31)
+### Let the forwarder find the keyboard machine's address (NoMachine and Remote Desktop)
 
 When you reach the remote machine through NoMachine or Remote Desktop (RDP), the connection comes
 from the keyboard machine. The forwarder can read the keyboard machine's address from it, so you
@@ -134,7 +136,7 @@ uses the address at the other end. While nobody is connected, the tray status re
 machines. It reads the system's connection table directly, so it starts no extra program and does
 not depend on the language of Windows.
 
-From PolyKybdHost 1.28.32 it looks only while you use the remote computer:
+It looks only while you use the remote computer:
 
 - Each window change starts a look, at most one every 5 seconds.
 - While an address is found, it looks again every 60 seconds, to notice a closed connection or
@@ -159,7 +161,7 @@ status reads **no host (finding the keyboard computer needs a paired forwarder)*
   NoMachine takes priority. If the connection table cannot be read, the forwarder keeps the last address.
 </Aside>
 
-#### Older way: a timer and a file (PolyKybdHost 1.28.29, Linux)
+#### Older way: a timer and a file (Linux)
 
 On a Linux remote machine you can run `autorun_forwarder/remote_deploy_scripts.sh` from the
 [PolyKybdHost folder](https://github.com/thpoll83/PolyKybdHost/tree/main/autorun_forwarder), as the
@@ -167,7 +169,7 @@ user who runs the forwarder. It installs a systemd user timer that writes the co
 address to `~/.config/PolyHost/host_ip` every 30 seconds, and the forwarder starts with
 `--host-file ~/.config/PolyHost/host_ip`. The setting above does the same without the timer.
 
-### Switch an installed PolyKybdHost to a forwarder (PolyKybdHost 1.28.56)
+### Switch an installed PolyKybdHost to a forwarder
 
 You do not need a terminal. On the remote machine, open the tray menu of the normal PolyKybdHost
 app and choose **Maintenance → Switch to Forwarder…**. After you confirm, PolyKybdHost turns on
@@ -202,10 +204,10 @@ that need a keyboard attached:
 | *Status line* | Where this machine is forwarding to, and whether the reports are arriving. Clicking it is a shortcut for **Pause**. |
 | **Pause** | Stop sending this machine's active window. Reads **Resume** while paused. |
 | **Updates** | **Check for host update…** updates PolyKybdHost on this machine. There is no firmware or font entry: those are only on the machine the keyboard is connected to. |
-| **Pair with the Keyboard Computer…** | Enter the code from the keyboard machine, so this forwarder connects without a key file. Needs PolyKybdHost 1.22.4. |
-| **Switch to Keyboard Mode…** | Only for a forwarder that started from the **Start as a forwarder** setting: turns the setting off and restarts as the normal app. Needs PolyKybdHost 1.28.56. |
+| **Pair with the Keyboard Computer…** | Enter the code from the keyboard machine, so this forwarder connects without a key file. |
+| **Switch to Keyboard Mode…** | Only for a forwarder that started from the **Start as a forwarder** setting: turns the setting off and restarts as the normal app. |
 | **Integrations…** | The same [Integrations](/software/usage/#integrations) window as on the keyboard machine, for this machine: **AI agents** writes the [agent hooks](/using/ai-agents/#set-up-the-hooks) here, so its agents show on the keyboard's number row. **Terminals** sets up bash, zsh and PowerShell for the [terminal program overlays](/using/overlays/mode-aware-apps/#terminal-programs), because the forwarder reports this machine's window titles. **Editors** installs the [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode) and the GDB script. **Browser** copies the [browser extension](/using/website-detection/#installing-the-browser-extension) for the browsers on this machine. Needs PolyKybdHost 1.25.0 on this machine. |
-| **Settings** | The few settings that apply here: the light/dark theme, the [interface language](/software/usage/#interface-language), the [browser-URL](/using/website-detection/) options and, from 1.28.31, [finding the keyboard machine from the connection](#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop-polykybdhost-12831). Each machine follows its own system language, so the forwarder can run in a different language from the keyboard machine. |
+| **Settings** | The few settings that apply here: the light/dark theme, the [interface language](/software/usage/#interface-language), the [browser-URL](/using/website-detection/) options and [finding the keyboard machine from the connection](#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop). Each machine follows its own system language, so the forwarder can run in a different language from the keyboard machine. |
 | **Help & About** | About, the log viewer, **Open config folder**, **Report a Problem…** and **Collect logs…** — the same set, for *this* machine's logs. |
 | **Quit** | Stop forwarding and close. |
 
@@ -284,7 +286,7 @@ See [Reporting a Problem](/software/reporting-problems/).
 
 ## Legacy plaintext relay (port 50162)
 
-Older versions sent window reports over a plaintext TCP socket on **port 50162**, with no authentication and open to the whole network. Since PolyKybdHost 0.10.10 this relay is **disabled by default**; the authenticated connection above replaces it.
+A plaintext TCP socket on **port 50162** can also receive window reports, with no authentication and open to the whole network. It is **off by default**; the authenticated connection above replaces it.
 
 To keep using an existing setup for now, enable it on the keyboard machine and restart:
 

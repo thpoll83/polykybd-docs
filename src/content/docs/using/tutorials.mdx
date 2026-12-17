@@ -6,7 +6,10 @@ description: Step-by-step guides in the host app that ring the keys to press, sh
 import { Aside } from '@astrojs/starlight/components';
 import SupportedSince from '../../../components/SupportedSince.astro';
 
-<SupportedSince label="Host 1.26.0+" title="Minimum PolyKybdHost version this feature needs" />
+<SupportedSince firmware="1.13.7" />
+<SupportedSince label="Host 1.28.2+" title="Minimum PolyKybdHost version this page describes" />
+
+This page describes firmware 1.13.7 and PolyKybdHost 1.28.2 or later.
 
 Some features of the PolyKybd are on layers you open with a key combination, such as the
 brightness keys on the Utility layer or the RGB keys on the Settings layer. A tutorial in the
@@ -15,8 +18,7 @@ you have pressed it.
 
 ## Start a tutorial
 
-Open the tray menu and choose **Tutorials…** (before host 1.28.2: **Help & About →
-Tutorials…**). The dialog lists the tutorials by category, each with a short description.
+Open the tray menu and choose **Tutorials…**. The dialog lists the tutorials by category, each with a short description.
 Select one and click **Start**.
 
 While a tutorial runs, the dialog shows the current step with **Back**, **Next** and **Stop**.
@@ -34,12 +36,6 @@ On the keyboard:
 If you leave the layer a step is about, for example with a key that opens a layer for one key
 press only, the tutorial goes back to the step that opens the layer.
 
-<Aside type="note" title="What needs which version">
-The ringing key needs firmware 1.13.0 (protocol 32). The text on the status displays, the
-dark keys and the steps that end by themselves need **firmware 1.13.7** (protocol 35). With
-older firmware the dialog shows the text, and every step ends with **Next**.
-</Aside>
-
 ## The tutorials
 
 | Tutorial | Category | What it shows |
@@ -52,8 +48,6 @@ older firmware the dialog shows the text, and every step ends with **Next**.
 | Qwerty, Colemak and other layouts | Languages and accents | The five letter layouts on the Settings layer |
 | Emoji search | Emoji | Search mode, typing a word, the results and the Clear, Space and Backspace keys ([emoji search](/using/emoji-search/)) |
 | Record a macro | Other | REC on the Utility layer, picking a slot, recording, stopping and playing the [macro](/using/macros/) |
-
-The first two need host 1.26.0. The other six need host 1.27.6.
 
 <Aside type="caution" title="split72 only for five of them">
 RGB lighting, Accented letters, Keyboard language, the layouts and Emoji search use the

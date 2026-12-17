@@ -6,11 +6,11 @@ description: "Light up the AI keys for Claude Code cloud sessions and for agents
 import { Aside } from '@astrojs/starlight/components';
 import SupportedSince from '../../../../components/SupportedSince.astro';
 
-Part of [AI Agent Keys](/using/ai-agents/).
+Part of [AI Agent Keys](/using/ai-agents/). This page describes PolyKybdHost 1.28.30 or later.
 
 ## Claude Code cloud sessions
 
-From PolyKybdHost 1.23.3, Claude Code sessions that run in the cloud (claude.ai/code, also
+Claude Code sessions that run in the cloud (claude.ai/code, also
 when started from the Claude desktop app) get agent keys too. A cloud session cannot reach your
 computer, so its hooks report to the PolyKybd relay, a small service on Cloudflare. The host
 keeps a connection to the relay.
@@ -33,8 +33,7 @@ the cloud environment; the key then shows `user`.
 
 If the title or prompt words must not leave the cloud environment, even encrypted, set
 `POLYKYBD_CLOUD_ANONYMOUS=1` there. The hook then sends only the state and the session address,
-and the keys show **Agent 1**, **Agent 2** and so on, in key order (PolyKybdHost 1.28.2; an older
-host shows **Claude Code**). From PolyKybdHost 1.28.30, the **Connect Cloud Sessions** dialog has
+and the keys show **Agent 1**, **Agent 2** and so on, in key order. The **Connect Cloud Sessions** dialog has
 the box **Do not send titles or folder names**, which shows this variable with a Copy button. The
 box stores nothing; only the variable in the cloud environment counts. A session that already
 runs keeps its title.
@@ -50,7 +49,7 @@ Pressing the key of a cloud session only brings an open window forward:
 
 ### Cloud sessions on more than one computer
 
-From PolyKybdHost 1.28.2, up to 4 computers can show the same cloud sessions. They share one
+Up to 4 computers can show the same cloud sessions. They share one
 channel on the relay, which sends every report to each of them.
 
 1. On the computer that is connected, open **AI Agents → Connect Cloud Sessions…** and click
@@ -133,8 +132,8 @@ To also bring the agent's own window forward on the other computer, turn on
 **Settings → AI agents → Raise agent windows on this computer** in the forwarder there.
 
 To keep what the agents there work on off the keyboard computer, turn on
-**Settings → AI agents → Hide agent titles and folders** in the forwarder (PolyKybdHost 1.28.30,
-off by default). The agent hooks then send no title, no folder name and no window title. A
+**Settings → AI agents → Hide agent titles and folders** in the forwarder (off by
+default). The agent hooks then send no title, no folder name and no window title. A
 session that has no ID of its own is known by its folder, and the keyboard computer gets only a
 short code made from it. The keys show the agent's name, for example **Claude Code 1**,
 **Claude Code 2**. Each report still has the computer's name, because the keyboard computer

@@ -6,7 +6,10 @@ description: Swap the keycap letter and digit legends for a fantasy or retro scr
 import { Aside } from '@astrojs/starlight/components';
 import SupportedSince from '../../../components/SupportedSince.astro';
 
-<SupportedSince protocol={9} note="expanded script set in v10" />
+<SupportedSince firmware="1.10.2" />
+<SupportedSince label="Host 1.28.2+" title="Minimum PolyKybdHost version this page describes" />
+
+This page describes firmware 1.10.2 and PolyKybdHost 1.28.2 or later.
 
 A **glyph script** redraws the **letter and digit legends** on the keycaps in another script.
 It changes only the look, not what the keys type. App overlays, the language layer and
@@ -42,17 +45,12 @@ normal legend, so no key is blank.
 - **On the keyboard**: a key on the settings layer, under **More…**. It shows `SCRIPT:` over
   the current script. Each tap moves to the next one; after the last one it returns to Standard.
 - **Settings dialog**: tray menu → **Settings… → Keyboard → Keycap Script**, pick a script
-  (or **Standard** to turn it off) and click **OK** (host 1.28.2; older hosts: tray menu →
-  **Keycap Script**).
+  (or **Standard** to turn it off) and click **OK**.
 - **Command line**: `polyctl glyph-script tengwar` (or `standard`, `runes`, `c64`, `c64keys`, `braille`, …).
 
 The choice is saved on the keyboard and kept after a reboot.
 
 ## Placement: centred or top-left
-
-<SupportedSince protocol={26} />
-
-Placement needs firmware 1.10.2 and host 1.19.58 or newer.
 
 By default the script's letters and digits are drawn large and centred. An app overlay icon on
 the right half of the keycap, with its cleared border, can cut into a centred letter.
@@ -63,9 +61,7 @@ and its two PETSCII graphics move to the left half of the key.
 ![The letter P with a pause icon on the right of the keycap, in the Commodore 64 screen font (top) and the Commodore 64 keycap script (bottom). Left: centred, where the icon cuts into the letter. Right: top-left, where the letter stays whole.](../../../assets/using/glyph-script-placement.png)
 
 - **Settings dialog**: **Settings… → Keyboard → Script placement**: **Centred on the keycap**
-  or **In the top-left corner**. The row is greyed out when the keyboard's firmware is older
-  than 1.10.2. Hosts older than 1.28.2 have the two entries at the bottom of the tray's
-  **Keycap Script** menu.
+  or **In the top-left corner**.
 - **Command line**: `polyctl glyph-script --placement top-left` (or `centre`). You can
   combine it with a script: `polyctl glyph-script c64 --placement top-left`.
 
@@ -74,8 +70,7 @@ Choosing a script does not change the placement.
 
 ## Per application
 
-Some app overlays switch the lettering while their app is in front (PolyKybdHost 1.20.0 or
-later).
+Some app overlays switch the lettering while their app is in front.
 
 | App | Script | Placement |
 |---|---|---|
@@ -89,7 +84,6 @@ VICE's Plus/4, PET and CBM-II emulators have other keyboards and keep your lette
   keyboard connects.
 - **A change you make while such an app is in front** (tray menu or `polyctl glyph-script`)
   becomes the choice that is restored afterwards.
-- **On firmware older than 1.10.2** only the script changes; the letters stay centred.
 
 To give your own app overlay a script, see the `glyph_script:` key in
 [Overlays for Your Own Apps](/howto/app-overlays/).

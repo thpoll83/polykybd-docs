@@ -16,7 +16,10 @@
   window.__polyLegacyAnchors = true;
 
   var MAP = {
-  "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12844": "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12856",
+  "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12844": "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder",
+  "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder-polykybdhost-12856": "/using/multi-machine/#switch-an-installed-polykybdhost-to-a-forwarder",
+  "/using/multi-machine/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop-polykybdhost-12831": "/using/multi-machine/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop",
+  "/using/multi-machine/#older-way-a-timer-and-a-file-polykybdhost-12829-linux": "/using/multi-machine/#older-way-a-timer-and-a-file-linux",
   "/reference/hid-protocol/#dimmed-icons": "/reference/hid-protocol/overlay-mapping/#dimmed-icons",
   "/reference/hid-protocol/#firmware-update-and-font-packs": "/reference/hid-protocol/message-formats/#firmware-update-and-font-packs",
   "/reference/hid-protocol/#icon-library-fills": "/reference/hid-protocol/overlay-mapping/#icon-library-fills",

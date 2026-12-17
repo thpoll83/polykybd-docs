@@ -38,16 +38,15 @@ For each shortcut the host takes the **key combination**, which selects the key,
 4. **Single key combinations only.** A sequence such as Ctrl+K, Ctrl+S needs two presses and
    one key cannot show it, so it is skipped.
 5. **The menu must exist when the window is focused.** The host reads an app once, and
-   (host 1.17.0 and later) again when its window title changes. If your app adds Save, Undo
+   again when its window title changes. If your app adds Save, Undo
    and Copy only after a document opens, also change the window title then (for example to the
-   document name). An older host reads the app once only, so publish the shortcuts before the
-   window is first focused.
+   document name).
 
 <Aside type="note">
-**Labels in 20 languages are matched** (host 1.19.40 or later): English and the 19 other
+**Labels in 20 languages are matched**: English and the 19 other
 languages of PolyKybdHost's own menus, for example German *Speichern*, French *Enregistrer* or
 Japanese *保存*. Use the term the platform uses in that language. A label the host does not
-know gets no icon; the host does not guess. An older host matches English labels only.
+know gets no icon; the host does not guess.
 </Aside>
 
 These shortcuts are always dropped:

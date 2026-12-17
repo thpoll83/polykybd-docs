@@ -13,24 +13,21 @@ Right-click the tray icon:
 
 ![The PolyKybdHost tray menu: a status line naming the connected Split72 and its firmware, then Pause, Selected Language, AI Agents, Configure Keymap, Tutorials, Updates, Maintenance, Integrations, Settings, Help & About and Quit & stop background daemon](../../../assets/software/tray-menu.png)
 
-The menu as of host 1.28.9. Hosts older than 1.28.9 also have **Brightness**, now in
-[Settings → Brightness](/software/settings/#brightness). Hosts older than 1.28.2 also
-have **Idle Display**, **Keycap Script**, **Keycap Size** and **Tap-Hold Timing…**, now
-in [Settings → Keyboard](/software/settings/#keyboard).
+This page describes PolyKybdHost 1.28.9 or later.
 
 | Entry | What it does |
 |---|---|
 | *Status line* | The connected keyboard and its firmware. Clicking it is a shortcut for **Pause** below. |
 | **Pause** | Stop communicating with the keyboard. The keys still type, but the overlays stop updating. Reads **Resume** while paused. |
 | **Language** | Pick the keyboard's layout language, grouped by region. |
-| **AI Agents** | The [agent keys](/using/ai-agents/): show them on the number row, the list of agents (click one to bring its window forward), **Set Up Hooks…** (opens [Integrations](#integrations) at **AI agents**), **Pair a Forwarder…** and **Connect Cloud Sessions…**. Needs PolyKybdHost 1.22.4. |
+| **AI Agents** | The [agent keys](/using/ai-agents/): show them on the number row, the list of agents (click one to bring its window forward), **Set Up Hooks…** (opens [Integrations](#integrations) at **AI agents**), **Pair a Forwarder…** and **Connect Cloud Sessions…**. |
 | **Configure Keymap** | Remap keys without reflashing. See [Keymap Editor](/using/keymap-editor/). |
 | **Tutorials…** | Step-by-step guides that ring the keys to press. See [Tutorials](/using/tutorials/). |
 | **Updates** | Host app, keyboard firmware, keyboard fonts, and [WinCompose](/setup/wincompose/) (Windows). On Linux also **Allow access to the keyboard (udev rule)…**. |
 | **Maintenance** | Fix left/right sides, reset overlays or the keymap, flash a firmware file, enter the bootloader, read the keyboard's crash record, open the config folder. See [below](#maintenance). |
-| **Integrations…** | Installs the PolyKybd parts for other programs: agent hooks, the terminal title line, editor plugins and the browser extension. See [below](#integrations). Needs PolyKybdHost 1.25.0. |
+| **Integrations…** | Installs the PolyKybd parts for other programs: agent hooks, the terminal title line, editor plugins and the browser extension. See [below](#integrations). |
 | **Settings** | Interface language, theme, the keycap brightness and daylight brightness, daemon mode, and in the **Keyboard** section the settings stored on the keyboard: idle display, keycap script and size, tap-hold timing. The [Settings Reference](/software/settings/) explains each one a user may want to change. |
-| **Help & About** | About, the log viewer, **Report a Problem…** and **Collect logs…** (see [Reporting a Problem](/software/reporting-problems/)). From host 1.28.9 the About window has a **Basics** section that explains the words PolyKybd uses (legend, keyboard language, layer, overlay, font pack, firmware, forwarder), each with a picture. |
+| **Help & About** | About, the log viewer, **Report a Problem…** and **Collect logs…** (see [Reporting a Problem](/software/reporting-problems/)). The About window has a **Basics** section that explains the words PolyKybd uses (legend, keyboard language, layer, overlay, font pack, firmware, forwarder), each with a picture. |
 | **Quit & stop background daemon** | Closes the tray app and stops the background daemon, which releases the keyboard. When daemon mode is off, the entry is a plain **Quit**. To close only the tray app and keep the keyboard connected, use **Maintenance → Only quit GUI**. |
 
 Two entries only appear when they apply: **Install WinCompose…** while
@@ -54,7 +51,7 @@ bundles named in its tooltip. See [Font Packs](/firmware/font-packs/).
 
 **Integrations…** opens one window for everything PolyKybdHost installs into other
 programs so that the keyboard can follow them. Like the Settings window, it has the
-categories on the left and one page per category on the right. Needs PolyKybdHost 1.25.0.
+categories on the left and one page per category on the right.
 
 | Category | What it installs |
 | --- | --- |
@@ -78,9 +75,9 @@ here changes files on this computer only, so it works without the keyboard conne
 | **Reset keymap to default…** | Puts layers 0 to 8 back to the firmware's default keymap, encoders included, and **deletes every [macro](/using/macros/)**. It asks first. There is no undo. |
 | **Flash firmware file (.bin)…** | Installs a firmware `.bin` over USB. See [Firmware updates](#firmware-updates). |
 | **Activate bootloader…** | Restarts the keyboard into its USB bootloader, for flashing a `.uf2` by hand. See [Flashing the Firmware](/setup/flashing/). |
-| **Read keyboard crash record** | Reads the keyboard's last [crash record](/software/reporting-problems/#when-the-keyboard-firmware-crashes) from both halves. Was in **Help & About** before host 1.28.2. |
-| **Open config folder** | Opens the folder with `settings.yaml` and the overlay mapping. Works with the keyboard unplugged. Was in **Help & About** before host 1.28.2. |
-| **Only quit GUI** | Closes the tray app. The background daemon keeps running, so the keyboard stays connected. Shown only when a daemon owns the keyboard, which is the default, and available with the keyboard unplugged too. Needs PolyKybdHost 1.19.40; older versions have a plain **Quit** at the top level instead. |
+| **Read keyboard crash record** | Reads the keyboard's last [crash record](/software/reporting-problems/#when-the-keyboard-firmware-crashes) from both halves. |
+| **Open config folder** | Opens the folder with `settings.yaml` and the overlay mapping. Works with the keyboard unplugged. |
+| **Only quit GUI** | Closes the tray app. The background daemon keeps running, so the keyboard stays connected. Shown only when a daemon owns the keyboard, which is the default, and available with the keyboard unplugged too. |
 
 ### Developer mode
 
@@ -111,7 +108,7 @@ a daemon, it is "Quit".
 
 ## Interface language
 
-PolyKybdHost 1.17.0 and later show their menus and dialogs in your operating system's
+PolyKybdHost shows its menus and dialogs in your operating system's
 language. It reads the language you set for the system's interface, not your keyboard
 layout or your date and number format. Twenty languages are available:
 
@@ -168,7 +165,7 @@ for what it contains.
 ## Firmware updates
 
 **Updates → Check for keyboard firmware update…** fetches the latest release, and **Maintenance → Flash firmware file
-(.bin)…** takes a `.bin` you already have. From PolyKybdHost 1.17.18 the check also
+(.bin)…** takes a `.bin` you already have. The check also
 works when the keyboard does not report its version. Flashing works even when the
 keyboard's protocol does not match this app. From the command line, use
 `polyctl fw flash`. See [Command Line](/software/cli/) and
