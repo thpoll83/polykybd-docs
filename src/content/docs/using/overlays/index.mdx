@@ -40,21 +40,17 @@ An app's shortcuts depend on the platform: Sublime Text binds `Cmd+P` on macOS a
 Windows and Linux. Where an app has per-OS overlays, the host picks the one for your OS: `Cmd`
 artwork on macOS, `Ctrl` artwork elsewhere. There is nothing to configure.
 
-<Aside type="tip">
+<Aside type="note">
 This follows the computer the **app** runs on, not the one your keyboard is plugged into. If you
 use the keyboard with a Mac over a [multi-machine setup](/using/multi-machine/), you get the Mac
 artwork.
-</Aside>
 
-<Aside type="tip">
 Many web apps share one browser process, so the app name is not enough.
 [Website-Aware Overlays](/using/website-detection/) match the overlay to the focused tab's
 **URL**, so Jira, GitHub and Miro each get their own layer. The website's layer is
 [on top of the browser's](/using/website-detection/#the-browsers-shortcuts-stay-underneath), so
 the browser's own shortcuts stay on the keys the website does not use.
-</Aside>
 
-<Aside type="note">
 For the HID commands, the compression path and how both halves stay in sync, see [System Model & Data Flow](/development/system-model/#overlay-data-path--an-app-switch)
 and the [HID Protocol Reference](/reference/hid-protocol/overlay-mapping/#overlay-addressing).
 </Aside>

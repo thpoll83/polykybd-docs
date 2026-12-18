@@ -46,9 +46,7 @@ python generate_fonts.py --check   # CI: verify headers are up to date
 
 <Aside type="note">
 Byte-reproducible headers require the **pinned** `fontconvert` build (FreeType 2.13.3 / HarfBuzz 2.6.7). A distro build of FreeType/HarfBuzz renders a few glyphs about 1 px differently, which gives false diffs against the committed headers.
-</Aside>
 
-<Aside type="tip">
 Start PolyKybdHost with `--dev 2` to see the raw HID overlay traffic and check that the firmware receives and renders the expected data.
 </Aside>
 

@@ -113,9 +113,7 @@ key keeps its legend and the icon is drawn over it.
    pixels and your Ctrl/Alt/Shift channels are blank.
 
    ![GIMP's Export Image as PNG dialog with "Save color values from transparent pixels" ticked and 8bpc RGBA selected](../../../assets/overlays/overlay-gimp-export.png)
-   </Aside>
 
-   <Aside type="tip">
    To draw each modifier separately, split the image into its R/G/B/A channels with GIMP's
    **`decompose`**, and merge them back with **`compose`** before export. `compose` fails if
    any extra channel is left over, so keep only R/G/B/A. The shipped `.xcf` files in
@@ -164,27 +162,21 @@ key keeps its legend and the icon is drawn over it.
    - `titles-startswith` matches the whole first *word(s)*, not any prefix string.
 
    For a finer match, use `title:`, which works differently (see below).
-   </Aside>
 
-   <Aside type="note">
    **`title:` is a filter, not a fifth sub-map.** The four keys in the table select a nested
    entry with its own overlay. `title:` (a regex over the whole title) and `url:` are a
    **constraint on the entry that declares them**, checked only *after* all sub-maps were tried.
    If the regex does not match, the entry is rejected and matching continues. It can reject an
    entry but never select a different overlay. When the title is empty or unknown, a `title:`
    regex is skipped, so the entry still applies.
-   </Aside>
 
-   <Aside type="note">
    **A known URL takes priority over the title.** For an entry that declares `urls-contains`, the
    `titles-contains` map is used only when the URL is *unknown* (no browser extension reporting,
    or a non-browser window), not when the URL matched no key. So while the extension reports,
    a Google search for "jira" keeps the plain browser overlay. `titles-startswith` /
    `titles-endswith` and entries without `urls-contains` are not affected.
-   </Aside>
 
-   <Aside type="caution" title="When the process is not the app">
-   Several Windows 11 apps do not run in a process with their own name. Calculator and Sound
+   **When the process is not the app.** Several Windows 11 apps do not run in a process with their own name. Calculator and Sound
    Recorder are both `ApplicationFrameHost.exe`; **Sticky Notes runs inside `ONENOTE.EXE`**. Key
    such an entry on the host process, separate the windows by title, and add **`icon:`**, the
    slug used to look up the generic mark on `ESC`:

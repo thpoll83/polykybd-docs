@@ -53,10 +53,8 @@ PolyKybdHost can see all of the following while it runs. **None of it is collect
 <Aside type="note">
   The code enforces this: the report is built from a fixed list of fields, and the test
   suite fails if that list changes by accident.
-</Aside>
 
-<Aside type="note" title="The Linux session and desktop are mapped to fixed values before they are sent">
-  Those two values come from `XDG_SESSION_TYPE` and `XDG_CURRENT_DESKTOP`, which are
+**The Linux session and desktop are mapped to fixed values before they are sent.** Those two values come from `XDG_SESSION_TYPE` and `XDG_CURRENT_DESKTOP`, which are
   free text on your machine. PolyKybdHost maps them to a fixed list before it builds the
   report, and sends anything it does not recognise as `other`, so the raw text never
   leaves your computer. `polyctl telemetry preview` shows the value your system is
