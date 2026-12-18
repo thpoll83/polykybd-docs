@@ -32,6 +32,7 @@ A background daemon owns the keyboard connection. The tray app and the [`polyctl
 | macOS | Supported |
 | Linux (GNOME/X11) | Supported |
 | Linux (KDE Plasma) | Supported (D-Bus integration) |
+| Linux (Xfce, Cinnamon, COSMIC, MATE) | Detected from 1.36.2: the desktop's shortcut hints and <kbd>GUI</kbd> logo |
 
 ## Repositories
 
