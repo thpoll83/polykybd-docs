@@ -8,7 +8,9 @@ qmk_firmware), so re-run this after a firmware release changes a modifier legend
 
     python3 scripts/gen_modifier_icons.py --qmk ../qmk_firmware
 
-The code points are the ones keycode_helper.c returns for the modifier keys. Needs Pillow.
+keycap_preview.py reads the font headers with PolyKybdHost's tools/gfx_font.py, from a
+PolyKybdHost checkout next to qmk_firmware (../PolyKybdHost). The code points are the ones
+keycode_helper.c returns for the modifier keys. Needs Pillow.
 """
 import argparse
 import importlib.util
@@ -40,14 +42,17 @@ def main():
     from PIL import Image
 
     qmk = os.path.abspath(args.qmk)
+    docs = os.path.abspath(args.docs)
     skill = os.path.join(qmk, ".claude", "skills", "keycap-layout-preview")
-    os.chdir(os.path.join(qmk, "keyboards", "polykybd"))  # keycap_preview reads paths relative to it
+    host_tools = os.path.join(os.path.dirname(qmk), "PolyKybdHost", "tools", "gfx_font.py")
+    if not os.path.isfile(host_tools):
+        sys.exit(f"keycap_preview.py needs {host_tools}: check out PolyKybdHost next to qmk_firmware")
     sys.path.insert(0, skill)
     spec = importlib.util.spec_from_file_location("keycap_preview", os.path.join(skill, "keycap_preview.py"))
     K = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(K)
 
-    out_dir = os.path.join(args.docs, "public", "img", "modifiers")
+    out_dir = os.path.join(docs, "public", "img", "modifiers")
     os.makedirs(out_dir, exist_ok=True)
     for name, cp in GLYPHS.items():
         ink = K.full_ink(cp, 40, 30)
