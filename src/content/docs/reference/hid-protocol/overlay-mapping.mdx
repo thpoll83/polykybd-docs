@@ -118,7 +118,7 @@ between the two uploads nothing.
 
 The host puts dimmed and plain pairs in separate reports. It dims the keys that still show a
 browser's shortcut under a [website's overlay](/using/website-detection/#browser-keys-are-drawn-dimmed),
-except the program icon on Esc. Below v23 the host never sets the bit: a v21 or v22 keyboard
+except the program icon on <kbd>Esc</kbd>. Below v23 the host never sets the bit: a v21 or v22 keyboard
 masks the width with `0x1F` and would draw a flagged report at full strength anyway.
 
 ### Keys without a legend
@@ -132,7 +132,7 @@ shows. Every pair sets or clears the mark, so a key that moves to a plain pair g
 Marked pairs go in the same reports as plain ones. A slot below 424 still fits a 10-bit value;
 a higher slot needs 11 bits, which the host chooses per pair. The host marks
 the keys an overlay file lists (see [keys without a legend](/howto/app-overlays/#keys-without-a-legend)
-in the overlay how-to), such as the full-cell mark on Esc of the Age of Empires II sets.
+in the overlay how-to), such as the full-cell mark on <kbd>Esc</kbd> of the Age of Empires II sets.
 
 A keyboard before v25 refuses a `to` of 600 or more as outside the pool and leaves the key
 blank, so the host adds the 600 only from v25. To an older keyboard the host sends the plain

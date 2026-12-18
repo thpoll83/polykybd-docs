@@ -26,8 +26,6 @@ GLYPHS = {
     "command": 0x2318,   # TECHNICAL_COMMAND, Command on macOS
     "gui-windows": 0x100019,  # ICON_OS_WINDOWS
     "gui-linux": 0x10001A,    # ICON_OS_LINUX
-    "gui-gnome": 0x10001D,    # ICON_OS_GNOME
-    "gui-kde": 0x10001E,      # ICON_OS_KDE
 }
 CELL = 48
 
