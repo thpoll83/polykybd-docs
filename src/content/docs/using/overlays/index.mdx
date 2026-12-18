@@ -7,18 +7,13 @@ import { Aside } from '@astrojs/starlight/components';
 
 This is the main PolyKybd feature: every key's OLED shows an image ("overlay") for **the app
 you are using**. Switch from your browser to your editor and all 72 keycaps change to that app's
-shortcuts.
+shortcuts: PolyKybdHost watches which window is focused, and when the app changes it sends
+that app's keycap images to the keyboard over USB. Both halves update.
 
 Overlays need [PolyKybdHost](/software/overview/). Without it, the keyboard shows the static
 legends built into the firmware.
 
 ![Close-up of the left half's keycaps with GIMP's overlay active: each key shows its letter in the top-left and that key's GIMP tool in the bottom-right, rendered from the KiCad models](../../../../assets/using/overlay-icons-on-keys.jpg)
-
-## How it works
-
-1. PolyKybdHost watches which window is focused on your computer.
-2. When the active app changes, it sends that app's keycap images to the keyboard over USB,
-   and both halves update.
 
 ## Modifier combinations
 

@@ -52,6 +52,7 @@ keyboards/polykybd/
 ```
 
 All behaviour is in the keyboard-level `poly_keymap.c`, which `rules.mk` compiles for both variants. Each variant's `<variant>/keymaps/default/keymap.c` is **data only**: `keymaps[]`, `encoder_map[]` and, on RGB variants, `g_led_config`. A feature added to `poly_keymap.c` applies to both keyboards. The legacy `polykybd.c` / `polykybd.h` still exist, but most of the logic is in `poly_keymap.c`.
+To add a keymap, follow [Edit the Keymap](/howto/edit-keymap/#route-2--qmk-firmware-source).
 
 ## Build and flash
 
@@ -62,11 +63,6 @@ core voltage raised to 1.15 V; see [200 MHz System Clock](/beyond-qmk/system-clo
 ## Firmware signing
 
 Released firmware is signed with Ed25519, and the keyboard checks the signature before it installs an update over HID. A build you compiled yourself is unsigned: either sign it with `dev/tools/sign_firmware.py`, or flash it and press **A** on the keyboard when it asks. The full workflow, key rotation and the DOOM pack signature are on [Firmware Signing](/beyond-qmk/signing/).
-
-## Adding a new keymap
-
-Create and edit a keymap as described in [Edit the Keymap](/howto/edit-keymap/#route-2--qmk-firmware-source).
-Keep keymap files data only. Put behaviour in the shared `poly_keymap.c`.
 
 ## Display rendering
 
