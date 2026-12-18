@@ -9,7 +9,8 @@ a language is added or changed:
 
 Inputs:
   * keys_com/lang_layer.c     the picker's regions and their language order
-  * lang/lut/*.yaml          each language's key cells (an empty cell = the en-US key)
+  * lang/lang_lut.xlsx or    each language's key cells (an empty cell = the en-US key);
+    lang/lut/*.yaml           the host's Lang reads whichever the checkout has
   * fonts/                    the flag glyphs and the label font, drawn by the host's
                               tools/lang_layer_demo.py exactly as the firmware draws them
 Language and country names are the English names from Qt's QLocale (CLDR data).
