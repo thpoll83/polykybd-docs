@@ -42,7 +42,7 @@ The status `[2]` is `.` when the result `[3]` is `0`, else `!`.
 | `9` | The flash did not read back |
 | `10` | A firmware update or another flash write is running |
 
-The 3456 legend bytes are one legend after the other: key 0 normal, Shift, Caps, AltGr, then
+The 3456 legend bytes are one legend after the other: key 0 normal, <kbd>Shift</kbd>, Caps, <kbd>AltGr</kbd>, then
 key 1, and so on. Keys 0..52 are keycodes `0x04` (`KC_A`) to `0x38` (`KC_SLASH`), key 53 is
 `KC_NONUS_BACKSLASH`. Each legend is 4 `u32` code points, `0` after the last one.
 
@@ -85,12 +85,12 @@ key press.
 #### MacCompose
 
 `SET_UNICODE_MODE` value `6` (v38) is the macOS mode, but the keyboard holds F20 instead of
-Option while it types the hex digits of a character. The host reads the digits between F20
+<kbd>Option</kbd> while it types the hex digits of a character. The host reads the digits between F20
 down and F20 up, removes them and types the character. This works with every macOS input
 source. The plain macOS mode needs the Unicode Hex Input source.
 
 - The keyboard keeps MacCompose in RAM only. A set with `[3]` zero stores the plain macOS mode,
-  so a keyboard used on a Mac without the host types Option + hex digits again.
+  so a keyboard used on a Mac without the host types <kbd>Option</kbd> + hex digits again.
 - Any other change of the unicode mode ends MacCompose: another `SET_UNICODE_MODE` value or a
   unicode-mode key on the keyboard.
 - A character above U+FFFF is typed as a UTF-16 surrogate pair (8 hex digits), as in macOS mode.

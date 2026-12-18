@@ -8,7 +8,7 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 ## What are layers?
 
-Layers work like the Shift key, but for the whole layout. You define several complete keymaps
+Layers work like the <kbd>Shift</kbd> key, but for the whole layout. You define several complete keymaps
 and switch between them with a key. Every key display shows the key's function on the active layer.
 
 PolyKybd uses QMK's **dynamic keymap** with **9 host-remappable layers**, so you can write remaps
@@ -49,12 +49,12 @@ the layer.
 
 ### The operating system
 
-The keyboard needs to know which operating system it is typing into, mostly for the **GUI
-key** (Win, Cmd or Super):
+The keyboard needs to know which operating system it is typing into, mostly for the **<kbd>GUI</kbd>
+key** (<kbd>Win</kbd>, <kbd>Cmd</kbd> or <kbd>Super</kbd>):
 
 - **Its icon** follows the OS: the Windows logo, the Linux penguin, the GNOME foot, the KDE
   logo or the Android head. With no OS known it shows ❖.
-- **On macOS the GUI and Alt keys swap**, so the modifier row reads Ctrl, Option, Command as on
+- **On macOS the <kbd>GUI</kbd> and <kbd>Alt</kbd> keys swap**, so the modifier row reads <kbd>Ctrl</kbd>, <kbd>Option</kbd>, <kbd>Command</kbd> as on
   a Mac keyboard. The keycaps show ⌥ and ⌘, and each key sends what its keycap shows.
 - **On macOS, Print Screen, Scroll Lock and Pause show what macOS does with them.** macOS reads
   them as F13, F14 and F15: Print Screen shows `F13` (macOS has no default action for it),
@@ -163,13 +163,13 @@ the letter, hold it for the modifier.
 
 | | Left hand | Right hand |
 |---|---|---|
-| **GUI** (Win/Cmd) | `a` | `i` |
-| **Alt** | `s` | `o` |
-| **Ctrl** | `h` | `e` |
-| **Shift** | `t` | `n` |
+| <kbd>GUI</kbd> (<kbd>Win</kbd>/<kbd>Cmd</kbd>) | `a` | `i` |
+| **<kbd>Alt</kbd>** | `s` | `o` |
+| **<kbd>Ctrl</kbd>** | `h` | `e` |
+| **<kbd>Shift</kbd>** | `t` | `n` |
 
 The order is the Miryoku GACS arrangement: outside in, mirrored across the two halves, so the
-two strongest fingers press Ctrl and Shift.
+two strongest fingers press <kbd>Ctrl</kbd> and <kbd>Shift</kbd>.
 
 A key with a hold modifier draws a small badge in its corner.
 
@@ -178,8 +178,8 @@ A key with a hold modifier draws a small badge in its corner.
   There is no separate setting: to turn them off, pick a different base layout on the
   [settings layer](#the-utility-and-settings-layers).
 
-**Right ring is Alt, not AltGr.** The Miryoku arrangement puts **AltGr** on the right ring finger. PolyKybd uses plain Alt
-  there, because AltGr on this keyboard is a separate function with its own keycap legends.
+**Right ring is <kbd>Alt</kbd>, not <kbd>AltGr</kbd>.** The Miryoku arrangement puts **<kbd>AltGr</kbd>** on the right ring finger. PolyKybd uses plain <kbd>Alt</kbd>
+  there, because <kbd>AltGr</kbd> on this keyboard is a separate function with its own keycap legends.
 </Aside>
 
 The keyboard uses a 200 ms tapping term by default, with QMK's **chordal hold** and **Flow Tap**, so

@@ -259,6 +259,12 @@
 .sl-markdown-content tr:has(img.pk-hint-icon) > td {
   vertical-align: middle;
 }
+/* Several icons in one cell (the GUI key's per-OS logos on using/overlays) sit in a row. */
+.sl-markdown-content td img.pk-hint-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 4px 2px 0;
+}
 
 .sl-markdown-content img:not([src$='.svg']):hover {
   filter: brightness(1.06);
@@ -625,4 +631,22 @@
   .sl-markdown-content .pk-tour {
     grid-template-columns: 1fr;
   }
+}
+
+/* Modifier keys (Ctrl, Shift, Alt, GUI and their macOS names) are written as <kbd>:
+   a rounded frame on a gray background, so a key name reads as a key. */
+.sl-markdown-content kbd {
+  display: inline;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 0.35em;
+  background: var(--sl-color-gray-5);
+  color: var(--sl-color-white);
+  font-family: var(--__sl-font);
+  font-size: 0.85em;
+  line-height: 1;
+  white-space: nowrap;
+}
+:root[data-theme='light'] .sl-markdown-content kbd {
+  background: var(--sl-color-gray-6);
 }

@@ -18,19 +18,44 @@ legends built into the firmware.
 ## Modifier combinations
 
 Hold a modifier and the keycaps show what each key does *with that modifier*. An overlay can
-draw an image for all **16 combinations** of Ctrl, Shift, Alt and GUI (Command on macOS, Win
-elsewhere; Option is Alt):
+draw an image for all **16 combinations** of the four modifiers. On Windows and Linux they are
+<kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd> and <kbd>GUI</kbd> (the Windows or <kbd>Super</kbd> key):
 
 | Modifiers held | Combinations |
 | --- | --- |
 | None | the plain key |
-| One | Ctrl · Shift · Alt · GUI |
-| Two | Ctrl+Shift · Ctrl+Alt · Alt+Shift · GUI+Ctrl · GUI+Shift · GUI+Alt |
-| Three | Ctrl+Alt+Shift · GUI+Ctrl+Shift · GUI+Alt+Shift · GUI+Ctrl+Alt |
-| Four | GUI+Ctrl+Alt+Shift |
+| One | <kbd>Ctrl</kbd> · <kbd>Shift</kbd> · <kbd>Alt</kbd> · <kbd>GUI</kbd> |
+| Two | <kbd>Ctrl</kbd>+<kbd>Shift</kbd> · <kbd>Ctrl</kbd>+<kbd>Alt</kbd> · <kbd>Alt</kbd>+<kbd>Shift</kbd> · <kbd>GUI</kbd>+<kbd>Ctrl</kbd> · <kbd>GUI</kbd>+<kbd>Shift</kbd> · <kbd>GUI</kbd>+<kbd>Alt</kbd> |
+| Three | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> · <kbd>GUI</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd> · <kbd>GUI</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> · <kbd>GUI</kbd>+<kbd>Ctrl</kbd>+<kbd>Alt</kbd> |
+| Four | <kbd>GUI</kbd>+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> |
 
-An app's overlay shows the combinations its author drew. Most draw the plain key, Ctrl, Alt,
-Shift and the common two-key combinations such as Ctrl+Shift. A key with no image for the
+On macOS the same four modifiers are <kbd>Control</kbd>, <kbd>Option</kbd>, <kbd>Shift</kbd>
+and <kbd>Command</kbd>. The combinations are in the same order as in the table above:
+
+| Modifiers held | Combinations |
+| --- | --- |
+| None | the plain key |
+| One | <kbd>Control</kbd> · <kbd>Shift</kbd> · <kbd>Option</kbd> · <kbd>Command</kbd> |
+| Two | <kbd>Control</kbd>+<kbd>Shift</kbd> · <kbd>Control</kbd>+<kbd>Option</kbd> · <kbd>Option</kbd>+<kbd>Shift</kbd> · <kbd>Control</kbd>+<kbd>Command</kbd> · <kbd>Shift</kbd>+<kbd>Command</kbd> · <kbd>Option</kbd>+<kbd>Command</kbd> |
+| Three | <kbd>Control</kbd>+<kbd>Option</kbd>+<kbd>Shift</kbd> · <kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>Command</kbd> · <kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>Command</kbd> · <kbd>Control</kbd>+<kbd>Option</kbd>+<kbd>Command</kbd> |
+| Four | <kbd>Control</kbd>+<kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>Command</kbd> |
+
+The names, the symbols macOS uses, and the legends the keycaps show:
+
+| Windows and Linux | macOS | macOS symbol | Keycap on Windows and Linux | Keycap on macOS |
+| --- | --- | --- | --- | --- |
+| <kbd>Ctrl</kbd> | <kbd>Control</kbd> | ⌃ | <img src="/img/modifiers/ctrl.png" alt="Ctrl keycap: the helm symbol" width="34" height="34" class="pk-hint-icon" /> | <img src="/img/modifiers/mac-control.png" alt="Control keycap: a caret" width="34" height="34" class="pk-hint-icon" /> |
+| <kbd>Shift</kbd> | <kbd>Shift</kbd> | ⇧ | <img src="/img/modifiers/shift.png" alt="Shift keycap: an outlined up arrow" width="34" height="34" class="pk-hint-icon" /> | <img src="/img/modifiers/shift.png" alt="Shift keycap: an outlined up arrow" width="34" height="34" class="pk-hint-icon" /> |
+| <kbd>Alt</kbd> | <kbd>Option</kbd> | ⌥ | <img src="/img/modifiers/alt.png" alt="Alt keycap: the alternative-key symbol" width="34" height="34" class="pk-hint-icon" /> | <img src="/img/modifiers/option.png" alt="Option keycap: the option symbol" width="34" height="34" class="pk-hint-icon" /> |
+| <kbd>GUI</kbd> | <kbd>Command</kbd> | ⌘ | <img src="/img/modifiers/gui-windows.png" alt="GUI keycap on Windows: the Windows logo" width="34" height="34" class="pk-hint-icon" /> <img src="/img/modifiers/gui-linux.png" alt="GUI keycap on Linux: the penguin" width="34" height="34" class="pk-hint-icon" /> <img src="/img/modifiers/gui-gnome.png" alt="GUI keycap on GNOME: the foot" width="34" height="34" class="pk-hint-icon" /> <img src="/img/modifiers/gui-kde.png" alt="GUI keycap on KDE: the KDE logo" width="34" height="34" class="pk-hint-icon" /> | <img src="/img/modifiers/command.png" alt="Command keycap: the command symbol" width="34" height="34" class="pk-hint-icon" /> |
+
+The <kbd>GUI</kbd> keycap shows the logo of your system: Windows, the Linux penguin, the GNOME
+foot or the KDE logo. On macOS the <kbd>GUI</kbd> and <kbd>Alt</kbd> keys swap places, so the row
+reads <kbd>Control</kbd>, <kbd>Option</kbd>, <kbd>Command</kbd> as on a Mac keyboard (see
+[The operating system](/using/keymaps/#the-operating-system)).
+
+An app's overlay shows the combinations its author drew. Most draw the plain key, <kbd>Ctrl</kbd>, <kbd>Alt</kbd>,
+<kbd>Shift</kbd> and the common two-key combinations such as <kbd>Ctrl</kbd>+<kbd>Shift</kbd>. A key with no image for the
 modifiers you hold shows its normal legend. See [Create App Overlays](/howto/app-overlays/) for
 how each combination is drawn.
 

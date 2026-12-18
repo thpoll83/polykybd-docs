@@ -35,7 +35,7 @@ For each shortcut the host takes the **key combination**, which selects the key,
    *Undo*, *Redo*, *Find*, *Replace*, *Print*, *Bold*, *Italic*, *Zoom In* and many more.
    *Save* gets the save icon. *Store document* gets no icon.
 3. **One action per label.** *Save and close* cannot be matched to one icon.
-4. **Single key combinations only.** A sequence such as Ctrl+K, Ctrl+S needs two presses and
+4. **Single key combinations only.** A sequence such as <kbd>Ctrl</kbd>+K, <kbd>Ctrl</kbd>+S needs two presses and
    one key cannot show it, so it is skipped.
 5. **The menu must exist when the window is focused.** The host reads an app once, and
    again when its window title changes. If your app adds Save, Undo
@@ -51,10 +51,10 @@ know gets no icon; the host does not guess.
 
 These shortcuts are always dropped:
 
-- **Alt + one letter that appears in the item's label.** That is a menu mnemonic (Alt+F for
-  *File*), which works only while the menu is open. A real Alt+letter shortcut whose letter
+- **<kbd>Alt</kbd> + one letter that appears in the item's label.** That is a menu mnemonic (<kbd>Alt</kbd>+F for
+  *File*), which works only while the menu is open. A real <kbd>Alt</kbd>+letter shortcut whose letter
   is in its own label is also dropped.
-- **Alt+Space and Alt+F4.** The operating system owns them.
+- **<kbd>Alt</kbd>+Space and <kbd>Alt</kbd>+F4.** The operating system owns them.
 - **A mnemonic without a modifier**, such as the underlined letter inside an open menu.
 
 ## Windows

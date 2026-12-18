@@ -25,10 +25,10 @@ modifier variant** of that key:
 
 | File | Red | Green | Blue | Alpha |
 |---|---|---|---|---|
-| `*.mods.png` (primary) | Ctrl | Alt | Shift | no modifier |
-| `*.combo.mods.png` (combo) | Ctrl+Shift | Ctrl+Alt | Alt+Shift | GUI |
-| `*.extra.mods.png` (extra) | Ctrl+Alt+Shift | GUI+Shift | GUI+Alt | GUI+Ctrl |
-| `*.gui.mods.png` (GUI combos) | GUI+Ctrl+Shift | GUI+Alt+Shift | GUI+Ctrl+Alt | GUI+Ctrl+Alt+Shift |
+| `*.mods.png` (primary) | <kbd>Ctrl</kbd> | <kbd>Alt</kbd> | <kbd>Shift</kbd> | no modifier |
+| `*.combo.mods.png` (combo) | <kbd>Ctrl</kbd>+<kbd>Shift</kbd> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd> | <kbd>Alt</kbd>+<kbd>Shift</kbd> | <kbd>GUI</kbd> |
+| `*.extra.mods.png` (extra) | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> | <kbd>GUI</kbd>+<kbd>Shift</kbd> | <kbd>GUI</kbd>+<kbd>Alt</kbd> | <kbd>GUI</kbd>+<kbd>Ctrl</kbd> |
+| `*.gui.mods.png` (GUI combos) | <kbd>GUI</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd> | <kbd>GUI</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> | <kbd>GUI</kbd>+<kbd>Ctrl</kbd>+<kbd>Alt</kbd> | <kbd>GUI</kbd>+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd> |
 | `*.png` (plain) | — | — | — | grayscale → no modifier only |
 
 GIMP's **Channels** panel shows the four layers of one RGBA image:
@@ -37,11 +37,11 @@ GIMP's **Channels** panel shows the four layers of one RGBA image:
 
 **White pixels are drawn on the OLED; all other pixels are ignored.** Save as **straight
 (non-premultiplied) RGBA**: a transparent pixel must keep its R/G/B bytes, because those
-channels are the Ctrl/Alt/Shift variants (see the export step below).
+channels are the <kbd>Ctrl</kbd>/Alt/Shift variants (see the export step below).
 
 Fixed limits:
 
-- **All sixteen modifier combinations work.** Draw the GUI combinations in the `extra` and
+- **All sixteen modifier combinations work.** Draw the <kbd>GUI</kbd> combinations in the `extra` and
   `GUI combos` files.
 - The same icon on several variants uses **no extra space**. The host stores byte-identical
   images once on the keyboard.
@@ -73,11 +73,11 @@ The generator writes the marked keys into a `polykybd-no-legend` text chunk of t
 painted by hand can have the same chunk. It is a space-separated list of
 `<modifier>:<keycode>` pairs, both in decimal:
 
-- `<modifier>` is the modifier bitmask: `0` none, `1` Ctrl, `2` Shift, `4` Alt, `8` GUI. Add the
-  values for a combination, for example `3` for Ctrl+Shift.
+- `<modifier>` is the modifier bitmask: `0` none, `1` <kbd>Ctrl</kbd>, `2` <kbd>Shift</kbd>, `4` <kbd>Alt</kbd>, `8` <kbd>GUI</kbd>. Add the
+  values for a combination, for example `3` for <kbd>Ctrl</kbd>+<kbd>Shift</kbd>.
 - `<keycode>` is the HID keycode of the key, for example `4` for A, `41` for Esc and `62` for F5.
 
-The chunk `0:62 1:62 0:41` marks F5, Ctrl+F5 and Esc. Use it only where the icon replaces the
+The chunk `0:62 1:62 0:41` marks F5, <kbd>Ctrl</kbd>+F5 and Esc. Use it only where the icon replaces the
 keycap; on a normal shortcut icon the legend tells you which key it is. With older firmware the
 key keeps its legend and the icon is drawn over it.
 
@@ -90,7 +90,7 @@ key keeps its legend and the icon is drawn over it.
    in GIMP. A shipped source shows how the channels and cell grid are organised.
 
 2. **Look up the app's real shortcuts** in its menus, help or shortcut reference. Note the
-   modifiers of each one. Every combination of Ctrl, Shift, Alt and GUI can be drawn.
+   modifiers of each one. Every combination of <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd> and <kbd>GUI</kbd> can be drawn.
 
    <Aside type="caution">
    Check app-specific meanings. Outlook `Ctrl+F` is *Forward*, not Find; Excel `Ctrl+-` deletes
@@ -110,7 +110,7 @@ key keeps its legend and the icon is drawn over it.
    <Aside type="caution">
    In GIMP's *Export Image as PNG* dialog, set the format to **8bpc RGBA** and **tick "Save color
    values from transparent pixels"**. Otherwise GIMP discards the R/G/B bytes under transparent
-   pixels and your Ctrl/Alt/Shift channels are blank.
+   pixels and your <kbd>Ctrl</kbd>/Alt/Shift channels are blank.
 
    ![GIMP's Export Image as PNG dialog with "Save color values from transparent pixels" ticked and 8bpc RGBA selected](../../../assets/overlays/overlay-gimp-export.png)
 
@@ -246,13 +246,13 @@ key keeps its legend and the icon is drawn over it.
      - { key: P, mods: [CMDCTRL, SHIFT], icon: palette.png, label: command palette }
    ```
 
-   From one spec, the generator renders `<output>.*` with `CMDCTRL` as Ctrl and
-   `<output>_mac.*` with it as Cmd, and writes the `os: macos:` branch that selects between
+   From one spec, the generator renders `<output>.*` with `CMDCTRL` as <kbd>Ctrl</kbd> and
+   `<output>_mac.*` with it as <kbd>Cmd</kbd>, and writes the `os: macos:` branch that selects between
    them. `CMDCTRL`, `CMD_OR_CTRL` and `CMDORCTRL` are all accepted (GTK calls it `<Primary>`,
    Electron `CmdOrCtrl`).
 
-   A plain `CTRL` binding stays **Ctrl on every platform**, because macOS and its apps also
-   have real Ctrl shortcuts. Both spellings can be used in one file.
+   A plain `CTRL` binding stays **<kbd>Ctrl</kbd> on every platform**, because macOS and its apps also
+   have real <kbd>Ctrl</kbd> shortcuts. Both spellings can be used in one file.
 
    <Aside type="note" title="It swaps a modifier — it cannot remap a shortcut">
    Use `CMDCTRL` when an app's macOS keymap is its Windows keymap with a different modifier.
@@ -261,7 +261,7 @@ key keeps its legend and the icon is drawn over it.
    repository has examples:
 
    - **VS Code: one spec.** It registers most shortcuts as `KeyMod.CtrlCmd`, so 22 bindings are
-     `CMDCTRL` and 3 stay Ctrl (macOS keeps `⌃G`, `` ⌃` ``, `⌃F5`). Eight remapped actions are
+     `CMDCTRL` and 3 stay <kbd>Ctrl</kbd> (macOS keeps `⌃G`, `` ⌃` ``, `⌃F5`). Eight remapped actions are
      left out, not approximated.
    - **Sublime Text: two specs.** `CMDCTRL` would reproduce only 21 of its 40 macOS bindings, and
      `Cmd+Shift+[`/`]` is fold/unfold on Windows but *cycle tab* on macOS, so it would draw a
