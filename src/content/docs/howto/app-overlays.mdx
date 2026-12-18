@@ -208,8 +208,10 @@ key keeps its legend and the icon is drawn over it.
                    sublime_mac_template.extra.mods.png, sublime_mac_template.gui.mods.png]
    ```
 
-   Accepted keys are `windows`, `macos`, `linux`, plus `linux_gnome` / `linux_kde` when a desktop
-   environment needs its own artwork (a plain `linux:` branch also covers those two). An OS the
+   Accepted keys are `windows`, `macos`, `linux`, plus `linux_gnome`, `linux_kde`, `linux_xfce`,
+   `linux_cinnamon`, `linux_cosmic` and `linux_mate` when a desktop environment needs its own
+   artwork (a plain `linux:` branch also covers those six). The last four need PolyKybdHost 1.36.2
+   or later. An OS the
    host cannot identify uses the entry's own `overlay:`.
 
    <Aside type="caution" title="Repeat title:/url: constraints inside an os: branch">
