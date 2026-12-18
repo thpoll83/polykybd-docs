@@ -58,6 +58,7 @@ IDs are in hex, with the decimal form where the source uses it.
 | **GET_DEFAULT_LAYER** | `0x16` (22) | Read/select the persisted default layer. |
 | **HW_ID** | `0x32` (50) | **v37+.** Read-only. The 8-byte unique ID of the flash chip of each half, with a flag per half that says whether its ID is valid. The host hashes the IDs for the [keyboard ID](/software/telemetry/#the-keyboard-id) of the usage report. |
 | **USER_LANG** | `0x33` (51) | **v41+.** The three [user language slots](/using/languages/user-languages/): info, begin, data, commit, clear and read. A filled slot with a new code is added to the GET_LANG_LIST_PACKED list. The DOOM build answers info with no slots. |
+| **SCREEN_FX** | `0x34` (52) | **v42+.** Start or stop a screen effect: up to four 8x8 sprites that move as particles over every keycap for up to 300 seconds. The split42 NACKs a start. |
 
 ### Overlays — the bulk data path
 
