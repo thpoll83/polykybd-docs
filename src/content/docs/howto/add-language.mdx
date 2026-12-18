@@ -13,7 +13,7 @@ language picker. The user side is described in [Languages & Unicode Input](/usin
 per-key codepoint map drawn on the OLEDs, a font that can render those codepoints, and a host
 hint that switches the OS input source. The firmware never composes characters.
 
-You edit a spreadsheet, run code generators and check the result in a preview tool. The full
+You edit the language tables, run code generators and check the result in a preview tool. The full
 decision table and every implemented locale are in the firmware repo at
 `keyboards/polykybd/docs/lang/future-languages.md`.
 
@@ -37,12 +37,12 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
 
    | Kind | When | Work |
    |---|---|---|
-   | **Fold** | The OS layout is plain US-QWERTY (e.g. Indonesian) | No key column — falls back to en-US; just a host fold `xx=us` |
-   | **Clone** | A distinct layout identical to one already present | Copy the source column; inherits its AltGr legends |
+   | **Fold** | The OS layout is plain US-QWERTY (e.g. Indonesian) | No layout file — falls back to en-US; just a host fold `xx=us` |
+   | **Clone** | A distinct layout identical to one already present | Copy the source layout file; inherits its AltGr legends |
    | **Clone + override** | A base layout plus a few extra AltGr letters (Welsh, Irish) | Clone, then override those few keys |
    | **New mapping** | A different keymap or new script (Sami, Pashto) | Transcribe from xkb; maybe a new font |
 
-   **Identical keymap → fold; different keymap → its own column.**
+   **Identical keymap → fold; different keymap → its own layout file.**
 
 2. **Get the layout data from xkb**, the reference (`/usr/share/X11/xkb/symbols/<file>`). Its
    level-3 (AltGr) legends match Linux **and** Windows exactly. macOS Option differs, but the
@@ -51,20 +51,22 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
    ISO-639-2/3 language needs a 2-char **pseudo-code** stored verbatim (Hawaiian `hw`,
    Sorani `ku-IQ`).
 
-3. **Add the per-key column.** The layouts are in the spreadsheet `lang/lang_lut.xlsx`, with
-   one colour-coded column group per language and one row per key. Open it in LibreOffice Calc
-   (or Excel). Add your language as a new column of per-key codepoints: by hand for a small
-   clone/override, or by extending one of the `lang/_gen_*_cols.py` helper scripts, which emit
-   the column and patch the sheet.
+3. **Add the layout file.** Each layout is one YAML file in `lang/lut/key_lut/`, named by its
+   position and code (`001-de-de.yaml`). It holds one row per key: `KC_Q: [base, shift, caps,
+   altgr]`, with `null` for an empty cell, which falls back to the en-US key. The file numbers
+   must have no gap.
 
-   ![lang_lut.xlsx open in LibreOffice Calc — colour-coded column groups, one per language, with a row per physical key](../../../assets/howto/lang-lut-spreadsheet.png)
+   - For a small clone or override, copy the source layout's file under the next number and
+     change the few cells, by hand or with `lang/scripts/lut_edit.py set-cell`.
+   - For a new mapping, write the cells into a JSON spec, by hand or by extending one of the
+     `lang/scripts/_gen_*_cols.py` helpers, and append it with
+     `lang/scripts/lut_edit.py add-layouts <spec.json> <code>`.
 
-   <Aside type="caution">
-   Do not *Save As* over `lang_lut.xlsx` from openpyxl. It drops the cached formula values that
-   the code generator reads, and corrupts **every** existing language without a warning. Edit it
-   in a spreadsheet program, or make only targeted changes with the helper scripts, and always
-   regenerate from a clean committed base.
-   </Aside>
+   To edit in a spreadsheet instead, export the tables with `lang/scripts/yaml_to_xlsx.py`,
+   edit the workbook in LibreOffice Calc or Excel, and import it again with
+   `lang/scripts/xlsx_to_yaml.py`. The import reads values only. The YAML files stay the source.
+
+   ![The exported language tables open in LibreOffice Calc — colour-coded column groups, one per language, with a row per physical key](../../../assets/howto/lang-lut-spreadsheet.png)
 
 4. **Handle fonts, if needed.** Latin-1 and Latin Extended-A/B are already present, so most
    European languages need **no** font work. A new script (Cherokee, Ethiopic) needs a Noto
@@ -72,7 +74,7 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
    [Display Graphics & Fonts](/development/display-graphics/) and the
    [Font Packs](/firmware/font-packs/) page.
 
-5. **Regenerate the code-generated files.** The spreadsheet feeds several files through `cog`.
+5. **Regenerate the code-generated files.** The tables in `lang/lut/` feed several files through `cog`.
    Regenerate all of them; otherwise the language is only partly set up and "not selectable":
 
    ```sh
@@ -123,6 +125,6 @@ See [Contributing](/development/contributing/) for how to open the pull requests
 
 <AiSkill name="add-polykybd-language">
 The **`add-polykybd-language`** skill runs all of these steps: it classifies the layout, builds
-the key column from xkb, handles fonts and glyphs, regenerates every generated file, updates the
+the layout file from xkb, handles fonts and glyphs, regenerates every generated file, updates the
 host folds and the frozen index table, and verifies the keycaps with the preview tool.
 </AiSkill>
