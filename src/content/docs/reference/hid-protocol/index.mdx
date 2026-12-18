@@ -156,9 +156,7 @@ A COMMIT with `'x'` in `[2]` cancels a pending prompt. HID can only deny: accept
 <Aside type="caution">
 A host older than `?` treats it as a generic failure. Its progress dialog stops while the
 keyboard shows the prompt for the full 60 s. Update PolyKybdHost before you flash an unsigned image.
-</Aside>
 
-<Aside type="note">
 The bulk overlay commands (`0x0A`, `0x10`/`0x11`, `0x12`/`0x13`, `0x29`, and mapping on v3) are not ACK'd per chunk. After a burst, the host sends a `GET_ID` liveness check instead of waiting for replies. `0x2A` is the exception: the host needs its answer to know which icons it still has to upload.
 </Aside>
 

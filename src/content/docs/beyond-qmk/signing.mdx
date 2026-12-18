@@ -62,9 +62,7 @@ A firmware you compiled yourself is unsigned, so the keyboard asks before it app
 The answer is a **keypress**, not a checkbox in the host app. Signing protects against anything that can send HID to the keyboard, and an attacker could send a confirmation over that channel too. A physical keypress cannot be produced remotely.
 
 For the same reason there is **no** confirmation for an image whose signature fails to verify. A prompt there would let an attacker tell the user to press A. If the host reports that the signature does not match, download the `.bin` and `.sig` again from the same release.
-</Aside>
 
-<Aside type="tip">
 Orange means **you cannot type**. It breathes during this prompt, where only **A** and **R** work, and is solid while a staged image is applied. Cyan means a font pack or firmware is transferring, and the keyboard still works normally.
 </Aside>
 
