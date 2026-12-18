@@ -98,6 +98,38 @@ source. The plain macOS mode needs the Unicode Hex Input source.
   the keyboard refuses it.
 - Firmware before v38 refuses value `6`, so the host sends it only from v38.
 
+### Screen effects
+
+**v42+.** `0x34` SCREEN_FX draws up to four 8x8 sprites as particles over every keycap of a
+half. The keyboard knows no effect by name: the host sends the sprites and how they move.
+
+| ID | Request `[2..]` | Reply `[3..]` |
+|---|---|---|
+| `0x34` SCREEN_FX start | `[2]` `1`, then the layout below | — (`!` if any value is out of range, on a split42, or when the other half does not confirm) |
+| `0x34` SCREEN_FX stop | `[2]` `0` | — |
+
+The start request, all one report:
+
+- `[3]` particle count `1..48` per half, `[4]` sprite count `1..4`.
+- `[5]` vx and `[6]` vy: signed, in quarter pixels per frame, `-32..32`.
+- `[7]` jitter `0..16` (quarter pixels per frame), `[8]` drift `0..4` px, `[9]` drift period
+  `4..64` frames (when drift > 0).
+- `[10]` spawn: `0` top, `1` bottom, `2` left, `3` right, `4` anywhere, `5` burst. An edge
+  needs a speed that moves onto the board; a burst needs vx > 0 and a life > 0.
+- `[11]` life `0..255` frames (`0`: a particle reappears when it leaves the board).
+- `[12]` flags: bit 0 halo (a black ring around each lit pixel); bit 1 per key (every
+  particle on every key, needs spawn `4`); bits 4..7 draw sprite 0..3 scaled to 16x16 px;
+  bit 2 scales them to 32x32 px instead; bit 3 uses EPX instead of pixel doubling. Bits 2
+  and 3 need a scaled sprite.
+- `[13]` gravity `0..4` (quarter pixels per frame added to vy every frame). A bottom spawn
+  with gravity needs vy² ≥ 384 × gravity.
+- `[14..15]` seconds `1..300` and `[16..17]` frame time `100..1000` ms, both little-endian.
+- `[18..49]` the four sprites, 8 rows each, one byte per row, bit 7 is the left pixel.
+
+The keyboard checks the whole report before anything changes. The half connected to the computer sends the
+request to the other half; each half then runs its own particles and timer, so nothing is
+sent per frame. A keyboard before v42 NACKs `0x34` as unknown.
+
 ### Macros and crash record
 
 | ID | Request `[2..]` | Reply `[3..]` |
