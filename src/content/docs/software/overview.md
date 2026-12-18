@@ -16,8 +16,6 @@ Without PolyKybdHost, the keyboard works as a standard QMK keyboard, and the dis
 - Flashes new firmware to the keyboard over HID
 - Supports multi-machine setups: one keyboard, several computers
 
-## Daemon and client model
-
 A background daemon owns the keyboard connection. The tray app and the [`polyctl`](/software/cli/) command are clients of it, so you can quit the tray app without losing the connection. See [Daemon & Client Model](/software/architecture/).
 
 ## Operating modes

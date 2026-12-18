@@ -16,7 +16,22 @@
   window.__polyLegacyAnchors = true;
 
   var MAP = {
-  "/introduction/architecture/#overview": "/introduction/architecture/#how-the-parts-work-together",
+  "/assembly/case/#felt-case-alternative": "/assembly/case/",
+  "/assembly/displays/#the-easy-way-kit-displays": "/assembly/displays/",
+  "/development/contributing/#from-pull-request-to-merge": "/development/contributing/#contributing-to-the-firmware",
+  "/development/contributing/#support-the-project": "/development/contributing/",
+  "/development/firmware/#adding-a-new-keymap": "/development/firmware/#repository-structure",
+  "/reference/browser-extension-privacy/#where-the-data-goes": "/reference/browser-extension-privacy/#where-the-data-goes-and-what-is-stored",
+  "/reference/browser-extension-privacy/#what-it-stores": "/reference/browser-extension-privacy/#where-the-data-goes-and-what-is-stored",
+  "/reference/website-analytics/#where-the-data-goes": "/reference/website-analytics/#what-it-collects",
+  "/software/overview/#daemon-and-client-model": "/software/overview/#what-it-does",
+  "/setup/installation/#autostart": "/setup/installation/#startup-options",
+  "/using/keymap-editor/#opening-the-editor": "/using/keymap-editor/",
+  "/using/macros/#interrupting-one": "/using/macros/",
+  "/using/overlays/#how-it-works": "/using/overlays/",
+  "/using/tutorials/#from-the-command-line": "/using/tutorials/#start-a-tutorial",
+  "/introduction/architecture/#overview": "/introduction/architecture/",
+  "/introduction/architecture/#how-the-parts-work-together": "/introduction/architecture/",
   "/using/first-run/#skipping-it": "/using/first-run/#skipping-it-and-seeing-it-again",
   "/using/first-run/#seeing-it-again": "/using/first-run/#skipping-it-and-seeing-it-again",
   "/using/first-run/#more-tutorials-in-the-host-app": "/using/first-run/#skipping-it-and-seeing-it-again",

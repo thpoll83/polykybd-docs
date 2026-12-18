@@ -35,7 +35,7 @@ The installer:
    password. Unplug the keyboard and plug it in again afterwards;
 5. on macOS, runs `brew install hidapi`;
 6. offers to start PolyKybdHost. On its first start it registers itself to start at login
-   (see [Autostart](#autostart)).
+   (see [Startup options](#startup-options)).
 
 Nothing is added to your `PATH`, and no other Python on the computer is used or changed.
 
@@ -177,10 +177,8 @@ python -m polyhost --host <IP>      # forwarder mode (remote machine)
 python -m polyhost --portable       # skip autostart registration
 ```
 
+PolyKybdHost can start at login. Each start adds it, without asking, to your OS startup entries (a non-elevated scheduled task on Windows, a `.desktop` entry on Linux, a `launchd` plist on macOS). Use `--portable` to skip this and remove any existing entry.
+
 <Aside>
 The daemon/client split is explained in [Daemon & Client Model](/software/architecture/). Use `--no-daemon` while developing, so your code runs in the same process as the GUI. The `polyctl` command-line tool controls a running daemon; see [Command Line](/software/cli/).
 </Aside>
-
-## Autostart
-
-PolyKybdHost can start at login. Each start adds it, without asking, to your OS startup entries (a non-elevated scheduled task on Windows, a `.desktop` entry on Linux, a `launchd` plist on macOS). Use `--portable` to skip this and remove any existing entry.

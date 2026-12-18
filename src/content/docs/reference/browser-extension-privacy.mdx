@@ -26,7 +26,7 @@ It does **not** read page content, form data, cookies or history. It sends a rep
 browser starts, when the extension is installed, and on tab switches, navigation and
 window-focus changes. It never opens a page.
 
-## Where the data goes
+## Where the data goes and what is stored
 
 - Reports are sent **only to `http://127.0.0.1` (localhost)**: the PolyKybdHost application
   on the **same computer**.
@@ -34,11 +34,8 @@ window-focus changes. It never opens a page.
   PolyKybd / PolyTasten, or to any third party.
 - The data is used only at that moment, to select the matching keyboard overlay or to switch
   to the tab PolyKybdHost asked for. The extension does not log or keep your browsing activity.
-
-## What it stores
-
-- Only your **settings** (the host port and an optional token), in the browser's extension
-  storage on your device. No browsing data is stored.
+- It stores only your **settings** (the host port and an optional token), in the browser's
+  extension storage on your device. No browsing data is stored.
 
 ## Data sharing / selling
 
