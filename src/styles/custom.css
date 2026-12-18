@@ -244,6 +244,22 @@
   }
 }
 
+/* Shortcut-hint icons (using/shortcut-hints): the 34x34 keycap icon at its pixel size,
+   in a black frame like the language keys above, two shortcuts to a table row. */
+.sl-markdown-content img.pk-hint-icon:not([src$='.svg']) {
+  box-sizing: content-box;
+  width: 34px;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  border: 4px solid #000;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+.sl-markdown-content tr:has(img.pk-hint-icon) > td {
+  vertical-align: middle;
+}
+
 .sl-markdown-content img:not([src$='.svg']):hover {
   filter: brightness(1.06);
 }
