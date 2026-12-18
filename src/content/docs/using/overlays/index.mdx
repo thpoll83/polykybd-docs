@@ -47,8 +47,10 @@ An overlay is **only pictures**. It changes what the keycaps show, not what the 
   Nothing is remapped, and the keyboard types normally when PolyKybdHost is closed.
 - **The host reads the focused window locally.** To pick an overlay, PolyKybdHost reads the
   focused app's name and window title, and with the
-  [browser extension](/using/website-detection/) the tab's address. It does not send them
-  anywhere; see [Usage Data & Privacy](/software/telemetry/) for what the daily report contains.
+  [browser extension](/using/website-detection/) the tab's address. They stay on your computers: in a
+  [multi-machine setup](/using/multi-machine/) a forwarder sends them to the keyboard computer
+  over its authenticated connection, and nowhere else. See
+  [Usage Data & Privacy](/software/telemetry/) for what the daily report contains.
 - **The keyboard receives only the images.** They go over USB, and the keyboard keeps them in
   RAM, so they are gone when it loses power.
 

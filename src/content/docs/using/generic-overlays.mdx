@@ -144,9 +144,10 @@ The host reads the focused app's shortcut labels on your own computer and never 
 anywhere. The only network requests download icons:
 
 - **App logos**, while **Download icons from the internet** is on. The host asks for the logo by
-  a name made from the app's name: Simple Icons from the jsDelivr CDN (for example
+  a name made from the app's name or process name, or by the `icon:` name its
+  [overlay mapping](/howto/app-overlays/) sets: Simple Icons from the jsDelivr CDN (for example
   `.../icons/gimp.svg`) and Material Design Icons from Iconify (for example `microsoft-word`).
-  Those servers see the name of an app you use, once per app. Turn the setting off to stop
+  Those servers see which app you use, once per app. Turn the setting off to stop
   these requests; logos already downloaded keep working.
 - **The shortcut icon fonts** (Material Symbols from Google Fonts, Fluent from GitHub), while
   **Read shortcuts from app menus** is on, whatever **Download icons from the internet** says.
