@@ -57,7 +57,7 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x0C` OVERLAY_FLAGS off | `[2]` flags to clear, same bits | — |
 | `0x0D` SET_BRIGHTNESS | `[2]` level `0..50`; `[3]` flags: bit 0 volatile, bit 1 auto on, bit 2 auto off | — (`!` if level > 50) |
 | `0x0E` KEYPRESS | `[2..3]` keycode, **big-endian**; `[4]` `0` press, else release | — (`!` unless debug mode is on, see below) |
-| `0x0F` IDLE_STATE | `[2]` `0` wake, `2` switch the displays off now (v44+), any other value start idle | Value `2`: ACK, or NACK while an ACCEPT/REJECT prompt or a game is on the keycaps |
+| `0x0F` IDLE_STATE | `[2]` `0` wake, `2` switch the displays off now (v44+; before v44 it starts idle), any other value start idle | Value `2`: ACK, or NACK while an ACCEPT/REJECT prompt or a game is on the keycaps |
 | `0x14` SET_UNICODE_MODE | `[2]` `0` Linux, `1` macOS, `2` Windows, `3` WinCompose, `4` BSD, `6` MacCompose (v38); `[3]` non-zero = this session only (v17) | — (`!` for `5`, for `7` and up, and for `6` before v38) |
 | `0x17` BOOTLOADER | — | — then the keyboard enters the bootloader |
 | `0x18` DISPLAY_OFF | — | — |
