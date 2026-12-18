@@ -148,7 +148,7 @@ fonts, so the host, firmware and shipped bundles are versioned together.
 |---|---|
 | `overlay_pool[600][360]` | ≈ 211 KiB — the live keycap images, addressed indirectly so variants sharing artwork share a slot |
 | `display_to_pool[1440]` | display position → pool slot (90 slots × 16 modifier variants) |
-| display position | `slot + 90 × modifier_variant`; since v12 the variant is the modifier bitmask (<kbd>Ctrl</kbd>/Shift/Alt/GUI), so all 16 combinations are addressable |
+| display position | `slot + 90 × modifier_variant`; since v12 the variant is the modifier bitmask (<kbd>Ctrl</kbd>/<kbd>Shift</kbd>/<kbd>Alt</kbd>/<kbd>GUI</kbd>), so all 16 combinations are addressable |
 | `g_all_fonts` | resident fonts ++ the flashed font-pack bundles, assembled at boot |
 
 ## Runtime processes
