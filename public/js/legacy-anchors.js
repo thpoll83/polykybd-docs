@@ -16,6 +16,9 @@
   window.__polyLegacyAnchors = true;
 
   var MAP = {
+  "/using/first-run/#skipping-it": "/using/first-run/#skipping-it-and-seeing-it-again",
+  "/using/first-run/#seeing-it-again": "/using/first-run/#skipping-it-and-seeing-it-again",
+  "/using/first-run/#more-tutorials-in-the-host-app": "/using/first-run/#skipping-it-and-seeing-it-again",
   "/using/tutorials/#write-your-own": "/howto/write-tutorial/",
   "/using/ai-agents/#check-the-hooks": "/using/ai-agents/hooks-and-settings/#check-the-hooks",
   "/using/ai-agents/#when-an-agent-leaves-its-key": "/using/ai-agents/hooks-and-settings/#when-an-agent-leaves-its-key",
