@@ -146,9 +146,9 @@ A keycap image is addressed by **90 keycap slots × 16 modifier variants**:
 overlay_index = keycode_slot + 90 * modifier_variant
 ```
 
-Since v12 the modifier variant is the modifier bitmask: bit 0 Ctrl, bit 1 Shift, bit 2 Alt,
-bit 3 GUI. All 16 combinations are addressable (variant 0 = bare, 5 = Ctrl+Alt, 10 = GUI+Shift,
-15 = all four). Before v12 there were 9 variants and GUI could not be combined with anything.
+Since v12 the modifier variant is the modifier bitmask: bit 0 <kbd>Ctrl</kbd>, bit 1 <kbd>Shift</kbd>, bit 2 <kbd>Alt</kbd>,
+bit 3 <kbd>GUI</kbd>. All 16 combinations are addressable (variant 0 = bare, 5 = <kbd>Ctrl</kbd>+<kbd>Alt</kbd>, 10 = <kbd>GUI</kbd>+<kbd>Shift</kbd>,
+15 = all four). Before v12 there were 9 variants and <kbd>GUI</kbd> could not be combined with anything.
 
 The index is an address, not storage. It selects an entry in a lookup table that points at one
 of 600 slots in the image pool (360 bytes each, ≈ 211 KiB). Variants with the same artwork share

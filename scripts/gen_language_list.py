@@ -174,19 +174,19 @@ def main():
         if own is not None and ref != i and ref != us:
             if altgr(ref) == altgr(i):
                 return f"Same layout as {L.langs[ref]}"
-            return f"Same layout as {L.langs[ref]}, with its own AltGr characters"
+            return f"Same layout as {L.langs[ref]}, with its own <kbd>AltGr</kbd> characters"
         if own is not None and ref != us:
             return own
         moved = any(val(i, r, v) != L.cell(us, r, v) for r in KEY_ROWS for v in (0, 1))
         base = "QWERTY" if moved else "US layout"
         chars = added_chars(i)
         if own is not None:                      # US letters, another script on AltGr
-            return f"US layout, with {own.split(' with ')[-1]} on AltGr"
+            return f"US layout, with {own.split(' with ')[-1]} on <kbd>AltGr</kbd>"
         if not chars:
             return base
         if len(chars) <= 16:
             return f"{base}, adds " + " ".join(chars)
-        return f"{base}, with its own AltGr characters"
+        return f"{base}, with its own <kbd>AltGr</kbd> characters"
 
     countries = {}
     for loc in QLocale.matchingLocales(QLocale.AnyLanguage, QLocale.AnyScript, QLocale.AnyCountry):
@@ -218,8 +218,8 @@ def main():
                "the keycap draws it. The notes say what the keycaps show:\n\n"
                "- **US layout**: the keys are the US layout. The language changes what the "
                "operating system types.\n"
-               "- **US layout, with its own AltGr characters**: the letters stay on the US "
-               "layout, and the keycaps add the extra characters of the language on AltGr.\n"
+               "- **US layout, with its own <kbd>AltGr</kbd> characters**: the letters stay on the US "
+               "layout, and the keycaps add the extra characters of the language on <kbd>AltGr</kbd>.\n"
                "- **Same layout as …**: the keycaps are the same as for the named language.\n"
                "- **QWERTZ**, **AZERTY**, **Own layout** or **… script**: the language has its "
                "own layout.\n")
