@@ -1,0 +1,98 @@
+---
+/**
+ * SystemSketch: a stylised picture of the PolyKybd system for the introduction page.
+ * A monitor with the program in front, an arrow for what PolyKybdHost sends over USB,
+ * and the two keyboard halves with a few keycaps showing shortcut icons.
+ * Drawn with currentColor and Starlight tokens, so it follows the light and dark theme.
+ */
+const cols = 6, rows = 4, k = 26, gap = 6;
+const half = (x0: number, y0: number, icons: Record<string, string>) => {
+  const keys = [];
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++)
+      keys.push({ x: x0 + 14 + c * (k + gap), y: y0 + 14 + r * (k + gap), id: `${r},${c}`, icon: icons[`${r},${c}`] });
+  return keys;
+};
+const W = 14 * 2 + cols * k + (cols - 1) * gap;   // half width
+const H = 14 * 2 + (rows + 1) * k + rows * gap;   // half height, with the thumb row
+const leftX = 590, rightX = leftX + W + 40, kbY = 52;
+// The thumb row: three keys on the inner side of each half.
+const thumbs = (x0: number, inner: 'left' | 'right') => {
+  const start = inner === 'right' ? cols - 3 : 0;
+  return [0, 1, 2].map((i) => ({ x: x0 + 14 + (start + i) * (k + gap), y: kbY + 14 + rows * (k + gap), id: `t${i}`, icon: undefined }));
+};
+const left = [...half(leftX, kbY, { '1,1': 'save', '1,4': 'find', '2,2': 'cut' }), ...thumbs(leftX, 'right')];
+const right = [...half(rightX, kbY, { '1,1': 'undo', '0,3': 'copy', '2,4': 'paste' }), ...thumbs(rightX, 'left')];
+const tiltL = `rotate(-7 ${leftX + W / 2} ${kbY + H / 2})`;
+const tiltR = `rotate(7 ${rightX + W / 2} ${kbY + H / 2})`;
+---
+
+<figure class="pk-sketch">
+  <svg viewBox="0 0 1100 310" role="img" aria-labelledby="pk-sketch-title pk-sketch-desc">
+    <title id="pk-sketch-title">How PolyKybd works</title>
+    <desc id="pk-sketch-desc">A computer screen shows the program you are using. An arrow from the computer to the keyboard says that PolyKybdHost sends that program's shortcut icons over USB. The two keyboard halves show small icons on some keycaps: save, find, cut, copy, paste and undo.</desc>
+
+    <!-- computer -->
+    <g class="pk-sketch__line">
+      <rect x="40" y="40" width="300" height="190" rx="14" />
+      <path d="M160 230 L150 262 M220 230 L230 262 M130 264 H250" />
+    </g>
+    <rect class="pk-sketch__screen" x="56" y="56" width="268" height="158" rx="6" />
+    <rect class="pk-sketch__accent" x="56" y="56" width="268" height="22" rx="6" />
+    <circle class="pk-sketch__dot" cx="72" cy="67" r="4" />
+    <circle class="pk-sketch__dot" cx="86" cy="67" r="4" />
+    <circle class="pk-sketch__dot" cx="100" cy="67" r="4" />
+    <g class="pk-sketch__soft">
+      <rect x="76" y="96" width="150" height="10" rx="5" />
+      <rect x="76" y="120" width="220" height="10" rx="5" />
+      <rect x="76" y="144" width="190" height="10" rx="5" />
+      <rect x="76" y="168" width="120" height="10" rx="5" />
+    </g>
+    <text class="pk-sketch__label" x="190" y="302" text-anchor="middle">Your computer, with PolyKybdHost</text>
+
+    <!-- arrow -->
+    <path class="pk-sketch__arrow" d="M375 150 H545" />
+    <path class="pk-sketch__arrowhead" d="M545 140 L563 150 L545 160 Z" />
+    <text class="pk-sketch__small" x="466" y="132" text-anchor="middle">the program's</text>
+    <text class="pk-sketch__small" x="466" y="178" text-anchor="middle">shortcut icons, over USB</text>
+
+    <!-- keyboard halves -->
+    {[{ ks: left, x: leftX, tilt: tiltL }, { ks: right, x: rightX, tilt: tiltR }].map((h) => (
+    <g transform={h.tilt}>
+    <rect class="pk-sketch__case" x={h.x} y={kbY} width={W} height={H} rx="16" />
+    {h.ks.map((q) => (
+      <g>
+        <rect class="pk-sketch__key" x={q.x} y={q.y} width={k} height={k} rx="5" />
+        {q.icon === 'save' && <g class="pk-sketch__glyph"><rect x={q.x + 7} y={q.y + 7} width="12" height="12" rx="1.5" /><rect class="pk-sketch__glyphfill" x={q.x + 10} y={q.y + 7} width="6" height="4" /></g>}
+        {q.icon === 'find' && <g class="pk-sketch__glyph"><circle cx={q.x + 12} cy={q.y + 12} r="5" /><path d={`M${q.x + 16} ${q.y + 16} L${q.x + 20} ${q.y + 20}`} /></g>}
+        {q.icon === 'cut' && <g class="pk-sketch__glyph"><circle cx={q.x + 9} cy={q.y + 18} r="3" /><circle cx={q.x + 17} cy={q.y + 18} r="3" /><path d={`M${q.x + 10} ${q.y + 15} L${q.x + 17} ${q.y + 6} M${q.x + 16} ${q.y + 15} L${q.x + 9} ${q.y + 6}`} /></g>}
+        {q.icon === 'copy' && <g class="pk-sketch__glyph"><rect x={q.x + 7} y={q.y + 9} width="10" height="11" rx="1.5" /><path d={`M${q.x + 10} ${q.y + 6} H${q.x + 19} V${q.y + 16}`} /></g>}
+        {q.icon === 'paste' && <g class="pk-sketch__glyph"><rect x={q.x + 7} y={q.y + 7} width="12" height="13" rx="1.5" /><rect class="pk-sketch__glyphfill" x={q.x + 10} y={q.y + 5} width="6" height="4" rx="1" /></g>}
+        {q.icon === 'undo' && <g class="pk-sketch__glyph"><path d={`M${q.x + 9} ${q.y + 10} H${q.x + 16} A4 4 0 0 1 ${q.x + 16} ${q.y + 18} H${q.x + 10}`} /><path d={`M${q.x + 12} ${q.y + 7} L${q.x + 8} ${q.y + 10} L${q.x + 12} ${q.y + 13}`} /></g>}
+        {!q.icon && <rect class="pk-sketch__legend" x={q.x + 8} y={q.y + 8} width="6" height="6" rx="1" />}
+      </g>
+    ))}
+    </g>
+    ))}
+    <text class="pk-sketch__label" x={leftX + W + 20} y="302" text-anchor="middle">PolyKybd, both halves</text>
+  </svg>
+</figure>
+
+<style>
+  .pk-sketch { margin: 1.5rem 0; }
+  .pk-sketch svg { width: 100%; height: auto; max-width: 56rem; display: block; margin: 0 auto; }
+  .pk-sketch__line { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+  .pk-sketch__screen { fill: var(--sl-color-gray-6); }
+  .pk-sketch__accent { fill: var(--sl-color-accent); }
+  .pk-sketch__dot { fill: var(--sl-color-gray-6); }
+  .pk-sketch__soft rect { fill: var(--sl-color-gray-4); }
+  .pk-sketch__arrow { fill: none; stroke: var(--sl-color-accent); stroke-width: 4; stroke-linecap: round; }
+  .pk-sketch__arrowhead { fill: var(--sl-color-accent); }
+  .pk-sketch__case { fill: var(--sl-color-gray-5); stroke: currentColor; stroke-width: 3; }
+  .pk-sketch__key { fill: #0b0d12; stroke: var(--sl-color-gray-3); stroke-width: 1; }
+  .pk-sketch__legend { fill: #e6e6e6; }
+  .pk-sketch__glyph { fill: none; stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pk-sketch__glyphfill { fill: #ffffff; stroke: none; }
+  .pk-sketch__label { fill: currentColor; font-size: 20px; font-weight: 600; }
+  .pk-sketch__small { fill: var(--sl-color-gray-2); font-size: 17px; }
+</style>

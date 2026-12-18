@@ -16,6 +16,7 @@
   window.__polyLegacyAnchors = true;
 
   var MAP = {
+  "/introduction/architecture/#overview": "/introduction/architecture/#how-the-parts-work-together",
   "/using/first-run/#skipping-it": "/using/first-run/#skipping-it-and-seeing-it-again",
   "/using/first-run/#seeing-it-again": "/using/first-run/#skipping-it-and-seeing-it-again",
   "/using/first-run/#more-tutorials-in-the-host-app": "/using/first-run/#skipping-it-and-seeing-it-again",
