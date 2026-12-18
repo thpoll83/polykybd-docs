@@ -1,0 +1,55 @@
+---
+title: Write a Tutorial
+description: Write your own step-by-step tutorial for the PolyKybdHost tutorial dialog as one YAML file.
+---
+
+This page describes firmware 1.13.7 and PolyKybdHost 1.28.2 or later. For the shipped tutorials
+and how to start one, see [Tutorials](/using/tutorials/).
+
+A tutorial is one YAML file. Click **Open tutorials folder** in the dialog, put the file there
+and open the dialog again. The folder is `tutorials/` beside `settings.yaml`:
+
+| Platform | Folder |
+|---|---|
+| Windows | `%LOCALAPPDATA%\PolyHost\PolyHost\tutorials\` |
+| macOS | `~/Library/Application Support/PolyHost/tutorials/` |
+| Linux | `~/.config/PolyHost/tutorials/` |
+
+A file with the same `id` as a shipped tutorial replaces it. A file the host cannot use is
+listed in the dialog with the reason, for example a status line that is too wide.
+
+```yaml
+id: utility-media
+category: other            # layers, languages, light, emoji, editor or other
+title: Media keys
+summary: Play, pause and change the volume from the Utility layer.
+steps:
+  - guide_to_layer: Utility
+    say: ["Hold Fn, then tap", "the ringed key"]
+    text: Hold Fn and tap the ringed key. The keyboard stays on the Utility layer.
+    wait: {layer: Utility}
+  - point: {keycode: KC_MPLY}
+    spotlight: [{keycode: KC_MPRV}, {keycode: KC_MNXT}, {keycode: KC_VOLD}, {keycode: KC_VOLU}]
+    say: ["Play / pause", ""]
+    text: The media keys are on the right half. Press Next when you are done.
+  - point: {keycode: KC_BASE}
+    say: ["This key goes", "back to typing"]
+    wait: {press: KC_BASE}
+```
+
+The fields of a step:
+
+| Field | What it does |
+|---|---|
+| `say` | One or two lines for the status displays: ASCII only, at most 128 pixels wide each and 59 characters together |
+| `text` | The longer text in the dialog |
+| `point` | The key that rings: `{keycode: KC_...}`, `{layer_key: NAME}` (the key that opens that layer) or `{key: [row, col]}` |
+| `guide_to_layer` | Ring the way to a layer, key by key |
+| `spotlight` | The keys that stay lit; `[]` keeps only the ringing key lit, `{layer: NAME}` every key of that layer |
+| `reveal` | `{from: {keycode: ...}}`: the wave that lights all keys again |
+| `wait` | `next` (the default), `{seconds: N}`, `{layer: NAME}`, `{press: KC_...}`, `{key: {keycode: ...}}` (that key position, whatever it types) or `{leave: NAME}` |
+
+Keycodes use QMK's names, PolyKybd's own names (`KC_BASE`, `KC_DAUTO`, ...), `MO(n)`, `TO(n)`,
+`TG(n)` or `OSL(n)`. A keycode is looked up in the keymap the keyboard holds, so a key you
+moved in the [Keymap Editor](/using/keymap-editor/) is found at its new place. Layer names
+are the ones the Keymap Editor shows, plus `Settings`, `Language`, `Intl` and `Emoji`.
