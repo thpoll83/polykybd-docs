@@ -20,11 +20,42 @@ legends built into the firmware.
 2. When the active app changes, it sends that app's keycap images to the keyboard over USB,
    and both halves update.
 
-## Modifier variants
+## Modifier combinations
 
-Each key of an overlay stores **16 variants**, one for every combination of Ctrl, Shift, Alt
-and GUI (Command on macOS, Win elsewhere). Hold a modifier and the keycaps show what each key
-does *with that modifier*.
+Hold a modifier and the keycaps show what each key does *with that modifier*. An overlay can
+draw an image for all **16 combinations** of Ctrl, Shift, Alt and GUI (Command on macOS, Win
+elsewhere; Option is Alt):
+
+| Modifiers held | Combinations |
+| --- | --- |
+| None | the plain key |
+| One | Ctrl · Shift · Alt · GUI |
+| Two | Ctrl+Shift · Ctrl+Alt · Alt+Shift · GUI+Ctrl · GUI+Shift · GUI+Alt |
+| Three | Ctrl+Alt+Shift · GUI+Ctrl+Shift · GUI+Alt+Shift · GUI+Ctrl+Alt |
+| Four | GUI+Ctrl+Alt+Shift |
+
+An app's overlay shows the combinations its author drew. Most draw the plain key, Ctrl, Alt,
+Shift and the common two-key combinations such as Ctrl+Shift. A key with no image for the
+modifiers you hold shows its normal legend. See [Create App Overlays](/howto/app-overlays/) for
+how each combination is drawn.
+
+## What an overlay changes
+
+An overlay is **only pictures**. It changes what the keycaps show, not what the keys do:
+
+- **The keys type the same.** Every key sends the same keycode with or without an overlay.
+  Nothing is remapped, and the keyboard types normally when PolyKybdHost is closed.
+- **The host reads the focused window locally.** To pick an overlay, PolyKybdHost reads the
+  focused app's name and window title, and with the
+  [browser extension](/using/website-detection/) the tab's address. They stay on your computers: in a
+  [multi-machine setup](/using/multi-machine/) a forwarder sends them to the keyboard computer
+  over its authenticated connection, and nowhere else. See
+  [Usage Data & Privacy](/software/telemetry/) for what the daily report contains.
+- **The keyboard receives only the images.** They go over USB, and the keyboard keeps them in
+  RAM, so they are gone when it loses power.
+
+For apps without an overlay, the host can download app logos; that request names the app. See
+[Apps With No Overlay](/using/generic-overlays/#privacy).
 
 ## What you need
 

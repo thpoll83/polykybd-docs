@@ -140,12 +140,19 @@ shortcut icon fonts) and **Download icons from the internet** (app logos).
 
 ## Privacy
 
-Everything happens on your own computer. The host reads the focused app's shortcut labels
-locally and never sends them anywhere. The only network requests download icons: app
-logos from Simple Icons and Material Design Icons (served by Iconify), and the shortcut icon
-fonts (Material Symbols from Google Fonts, Fluent from GitHub). The fonts are downloaded while
-**Read shortcuts from app menus** is on, whatever **Download icons from the internet** says. Each
-download is cached. Nothing about which apps you use leaves the machine.
+The host reads the focused app's shortcut labels on your own computer and never sends them
+anywhere. The only network requests download icons:
+
+- **App logos**, while **Download icons from the internet** is on. The host asks for the logo by
+  a name made from the app's name or process name, or by the `icon:` name its
+  [overlay mapping](/howto/app-overlays/) sets: Simple Icons from the jsDelivr CDN (for example
+  `.../icons/gimp.svg`) and Material Design Icons from Iconify (for example `microsoft-word`).
+  Those servers see which app you use, once per app. Turn the setting off to stop
+  these requests; logos already downloaded keep working.
+- **The shortcut icon fonts** (Material Symbols from Google Fonts, Fluent from GitHub), while
+  **Read shortcuts from app menus** is on, whatever **Download icons from the internet** says.
+
+Each download is cached.
 
 <Aside type="note">
 For an app to look exactly right, use a hand-made overlay: a template image plus a one-line
