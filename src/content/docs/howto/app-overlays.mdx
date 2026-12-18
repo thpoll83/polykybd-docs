@@ -54,7 +54,7 @@ Fixed limits:
 ### Keys without a legend
 
 The keyboard draws the key's legend first, clears 3 px around your icon, and then draws the icon.
-An icon that fills the whole cell, such as a large program mark on Esc, would leave pieces of the
+An icon that fills the whole cell, such as a large program mark on <kbd>Esc</kbd>, would leave pieces of the
 legend around it. From **firmware 1.9.15 and PolyKybdHost 1.17.82** a key can be drawn without its
 legend: the keyboard clears the whole cell first.
 
@@ -75,9 +75,9 @@ painted by hand can have the same chunk. It is a space-separated list of
 
 - `<modifier>` is the modifier bitmask: `0` none, `1` <kbd>Ctrl</kbd>, `2` <kbd>Shift</kbd>, `4` <kbd>Alt</kbd>, `8` <kbd>GUI</kbd>. Add the
   values for a combination, for example `3` for <kbd>Ctrl</kbd>+<kbd>Shift</kbd>.
-- `<keycode>` is the HID keycode of the key, for example `4` for A, `41` for Esc and `62` for F5.
+- `<keycode>` is the HID keycode of the key, for example `4` for <kbd>A</kbd>, `41` for <kbd>Esc</kbd> and `62` for <kbd>F5</kbd>.
 
-The chunk `0:62 1:62 0:41` marks F5, <kbd>Ctrl</kbd>+F5 and Esc. Use it only where the icon replaces the
+The chunk `0:62 1:62 0:41` marks <kbd>F5</kbd>, <kbd>Ctrl</kbd>+<kbd>F5</kbd> and <kbd>Esc</kbd>. Use it only where the icon replaces the
 keycap; on a normal shortcut icon the legend tells you which key it is. With older firmware the
 key keeps its legend and the icon is drawn over it.
 
@@ -93,7 +93,7 @@ key keeps its legend and the icon is drawn over it.
    modifiers of each one. Every combination of <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd> and <kbd>GUI</kbd> can be drawn.
 
    <Aside type="caution">
-   Check app-specific meanings. Outlook `Ctrl+F` is *Forward*, not Find; Excel `Ctrl+-` deletes
+   Check app-specific meanings. Outlook <kbd>Ctrl</kbd>+<kbd>F</kbd> is *Forward*, not Find; Excel <kbd>Ctrl</kbd>+<kbd>-</kbd> deletes
    cells. If a key has no default in that app, leave it blank. Do not invent one.
    </Aside>
 
@@ -196,8 +196,8 @@ key keeps its legend and the icon is drawn over it.
    parent with only title branches makes every branch unreachable.
    </Aside>
 
-   If the app's shortcuts differ per platform, add an `os:` branch. Sublime Text uses `Cmd` on
-   macOS and `Ctrl` elsewhere:
+   If the app's shortcuts differ per platform, add an `os:` branch. Sublime Text uses <kbd>Cmd</kbd> on
+   macOS and <kbd>Ctrl</kbd> elsewhere:
 
    ```yaml
    sublime_text:
@@ -239,7 +239,7 @@ key keeps its legend and the icon is drawn over it.
 
    Two hand-written sets repeat the same shortcut list and drift apart. A binding file for
    `scripts/generate_app_overlays.py` can instead use **`CMDCTRL`**, the OS-relative command
-   modifier: `Ctrl` on Windows/Linux and `Cmd` on macOS:
+   modifier: <kbd>Ctrl</kbd> on Windows/Linux and <kbd>Cmd</kbd> on macOS:
 
    ```yaml
    bindings:

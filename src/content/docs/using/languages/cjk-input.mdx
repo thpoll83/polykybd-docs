@@ -16,7 +16,7 @@ printed JIS keycap.
 The two layouts differ only in punctuation. The OS turns a key into a character with its own
 keyboard layout setting, so pick the layout that matches it:
 
-- **ja-JP** is for the Japanese (JIS, 106/109-key) layout: <kbd>Shift</kbd>+2 is `"`, `@` sits next to P, and
+- **ja-JP** is for the Japanese (JIS, 106/109-key) layout: <kbd>Shift</kbd>+<kbd>2</kbd> is `"`, `@` sits next to P, and
   `:` is on the key right of `;`. The `` ` `` key is 半角/全角 there, an IME toggle, and shows
   **英数** over **かな**.
 - **ja-US** is for the US (101-key) layout, with the US punctuation on the 14 keys where JIS
@@ -47,28 +47,28 @@ What the key sends depends on the active language and the OS:
 
 | Language | Windows | Linux, Android | macOS |
 |---|---|---|---|
-| ko-KR | 한/영: switches between Hangul and Latin | 한/영 | <kbd>Ctrl</kbd>+Space: the previous input source, so Hangul ↔ Latin only while those are the last two you used |
-| ja-JP | Caps Lock, which is 英数 on a JIS layout; <kbd>Shift</kbd>+Caps Lock is Caps Lock | Caps Lock, as on Windows | tap: 英数 ↔ かな; <kbd>Shift</kbd>+tap: katakana (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+K) |
-| ja-US, tap | IME off ↔ hiragana (<kbd>Shift</kbd>+Caps Lock / <kbd>Ctrl</kbd>+Caps Lock) | 無変換 ↔ カタカナひらがな | 英数 ↔ かな |
-| ja-US, <kbd>Shift</kbd>+tap | katakana (<kbd>Alt</kbd>+Caps Lock) | katakana (<kbd>Shift</kbd>+カタカナひらがな) | katakana (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+K) |
+| ko-KR | 한/영: switches between Hangul and Latin | 한/영 | <kbd>Ctrl</kbd>+<kbd>Space</kbd>: the previous input source, so Hangul ↔ Latin only while those are the last two you used |
+| ja-JP | <kbd>Caps Lock</kbd>, which is 英数 on a JIS layout; <kbd>Shift</kbd>+<kbd>Caps Lock</kbd> is <kbd>Caps Lock</kbd> | <kbd>Caps Lock</kbd>, as on Windows | tap: 英数 ↔ かな; <kbd>Shift</kbd>+tap: katakana (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) |
+| ja-US, tap | IME off ↔ hiragana (<kbd>Shift</kbd>+<kbd>Caps Lock</kbd> / <kbd>Ctrl</kbd>+<kbd>Caps Lock</kbd>) | 無変換 ↔ カタカナひらがな | 英数 ↔ かな |
+| ja-US, <kbd>Shift</kbd>+tap | katakana (<kbd>Alt</kbd>+<kbd>Caps Lock</kbd>) | katakana (<kbd>Shift</kbd>+<kbd>カタカナひらがな</kbd>) | katakana (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) |
 | en-US, en-CA, en-AU, en-NZ, en-IN, en-PH, en-SG | Right <kbd>Alt</kbd> | Right <kbd>Alt</kbd> | Right <kbd>Option</kbd> (⌥), for typing accented letters and symbols |
 | any other language | Non-US Backslash, as before | Non-US Backslash, as before | Non-US Backslash, as before |
 
-On ja-JP the key is a plain Caps Lock on Windows and Linux, because a JIS layout already has the
-IME keys: Caps Lock is 英数 and the `` ` `` key is 半角/全角. macOS treats Caps Lock as Caps Lock
+On ja-JP the key is a plain <kbd>Caps Lock</kbd> on Windows and Linux, because a JIS layout already has the
+IME keys: <kbd>Caps Lock</kbd> is 英数 and the `` ` `` key is 半角/全角. macOS treats <kbd>Caps Lock</kbd> as <kbd>Caps Lock</kbd>
 even on a JIS keyboard type, so there ja-JP keeps the 英数/かな key. On ja-US, Windows uses Microsoft
-IME's Caps Lock shortcuts, which need no IME setting and work on the 101-key layout.
+IME's <kbd>Caps Lock</kbd> shortcuts, which need no IME setting and work on the 101-key layout.
 
 The keycap shows the label a Korean or Japanese keyboard prints: **한/영** on Korean, and **英数**
 over **かな** on Japanese, which changes to **カナ** while you hold <kbd>Shift</kbd>. Where the key is Caps
-Lock it shows the Caps Lock legend. On the US-style English layouts it shows the <kbd>Alt</kbd> legend, or ⌥
+Lock it shows the <kbd>Caps Lock</kbd> legend. On the US-style English layouts it shows the <kbd>Alt</kbd> legend, or ⌥
 on macOS. On Windows that Right <kbd>Alt</kbd> is also the compose key of [WinCompose](/setup/wincompose/).
 On macOS the key is Right <kbd>Option</kbd>, the key that types characters (⌥E for an accent, ⌥2 for ™).
 These labels are built into the firmware, so they show without a font pack. On every other
 language the key shows that layout's Non-US Backslash legend.
 
 On ja-US, and on ja-JP under macOS, the keyboard cannot detect the IME's mode. If you change the
-mode another way (the mouse, <kbd>Alt</kbd>+` or a Caps Lock shortcut), the next press can select the mode
+mode another way (the mouse, <kbd>Alt</kbd>+` or a <kbd>Caps Lock</kbd> shortcut), the next press can select the mode
 you are already in. Press once more and the key matches the IME mode again.
 
 <Aside type="note" title="A keyboard with a saved keymap keeps the old key">
