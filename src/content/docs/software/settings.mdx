@@ -66,12 +66,13 @@ key in `settings.yaml`: the dialog reads them from the keyboard when it opens an
 changed value when you click **OK**. A row stays greyed out until the keyboard answers, or
 when the keyboard's firmware does not have that setting.
 
-![Settings, Keyboard section: Idle display with the idle animation as four keycap pictures (Pulse, Jitter, IDDQD, Eden) and Idle After, then Keycaps with the keycap scripts as keycap pictures](../../../assets/software/settings-keyboard.png)
+![Settings, Keyboard section: Idle display with the idle animation as four keycap pictures (Pulse, Jitter, IDDQD, Eden), Idle After and Displays off after, then Keycaps with the keycap scripts as keycap pictures](../../../assets/software/settings-keyboard.png)
 
 | Dialog | Command line | What it changes |
 | --- | --- | --- |
 | **Idle display → Idle animation** | `polyctl idle-style` | What the keycaps show while you are away. See [Idle & Burn-in Protection](/using/idle/). |
 | **Idle display → Idle After** | `polyctl idle-timeout` | How long the keyboard waits before the idle animation starts. |
+| **Idle display → Displays off after** | `polyctl turn-off` | How long after the last key press the keycaps switch off. Needs firmware 1.20.0 and host 1.35.0. See [When the displays switch off](/using/idle/#when-the-displays-switch-off). |
 | **Keycaps → Keycap Script** | `polyctl glyph-script` | The script of the letter and digit legends. See [Glyph Scripts](/using/glyph-scripts/). |
 | **Keycaps → Script placement** *(Advanced)* | `polyctl glyph-script --placement` | Centred, or in the top-left corner beside an app icon. |
 | **Keycaps → Keycap Size** | `polyctl glyph-size` | How large a key's main legend is drawn. See [Legend Size](/using/legend-size/). |

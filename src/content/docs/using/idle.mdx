@@ -20,7 +20,8 @@ through a few states while you are not typing and wakes immediately when you pre
    over about 10 seconds.
 3. **Idle**: the [idle style](#idle-styles) starts. On a split72 that is the Eden
    screensaver by default, at a low, steady brightness. On a split42 it is Pulse.
-4. **Off**: after **20 minutes** without a key press the keycaps switch off entirely.
+4. **Off**: after the [turn-off time](#when-the-displays-switch-off) (**20 minutes** unless
+   you change it) without a key press, the keycaps switch off entirely.
 
 Any key press wakes them. If the optional [light sensor](/using/brightness/#on-board-light-sensor-optional)
 is fitted, reaching toward the board also wakes them.
@@ -41,17 +42,43 @@ Set it in any of three places:
 - **On the keyboard**: a key on the settings layer, under **More…** (see
   [the settings layer](/using/keymaps/#more)), next to the idle-style key. It shows a small
   clock face over the current value.
-- **Settings dialog**: tray menu → **Settings… → Keyboard → Idle After** (host 1.28.2; older
-  hosts: tray menu → **Idle Display** → **Idle After**).
+- **Settings dialog**: tray menu → **Settings… → Keyboard → Idle After**.
 - **Command line**: `polyctl idle-timeout 30sec` (or `15sec`, `45sec`, `1min`, `2min`,
   `5min`; with no argument it prints the current one).
 
 The choice is saved on the keyboard and kept after a reboot and a reconnect.
 
-<Aside type="note" title="Switching off is a separate, fixed timer">
-A shorter timeout makes the **fade** and the **idle animation** start earlier. It does not
-change step 4: the displays still switch off after **20 minutes** without a key press.
-</Aside>
+A shorter timeout makes the fade and the idle animation start earlier. The displays still
+switch off at the [turn-off time](#when-the-displays-switch-off), unless that time comes before
+the fade has finished.
+
+## When the displays switch off
+
+<SupportedSince protocol={44} note="turn-off time" />
+
+This section needs firmware 1.20.0 and host 1.35.0. With older firmware the keycaps always
+switch off after 20 minutes.
+
+The time from the last key press until the keycaps switch off is a setting on the keyboard,
+with five fixed choices: **5 min · 10 min · 20 min · 30 min · 60 min**. The default is
+**20 minutes**.
+
+Set it in either of two places:
+
+- **Settings dialog**: tray menu → **Settings… → Keyboard → Displays off after**.
+- **Command line**: `polyctl turn-off 10min` (or `5min`, `20min`, `30min`, `60min`; with no
+  argument it prints the current one).
+
+The choice is saved on the keyboard and kept after a reboot and a reconnect. The displays
+never switch off before the fade has finished: with **Idle After** and **Displays off after**
+both at 5 minutes, they switch off 11 seconds after the fade starts.
+
+To switch them off at once, run `polyctl turn-off now`. The next key press wakes them, as
+described under [the idle sequence](#the-idle-sequence).
+
+On a Mac, the host also switches the keycaps off when macOS wakes in the background with the
+screen still asleep (Power Nap, or a wake for network access). When the screen wakes, the
+keycaps wake too.
 
 ## Idle styles
 
@@ -91,8 +118,34 @@ plays the [tutorial](/using/first-run/) after the intro; the host's replay plays
 
 The choice is saved on the keyboard and kept after a reboot.
 
-<Aside type="note" title="Split72 owners updating from an older firmware">
-Eden became the split72 default in **v0.17.0**. A split72 that was on Pulse before that update
-starts in **Eden** once. Set it back from any of the three places above and it stays set.
-</Aside>
+## Troubleshooting
+
+### The keycaps light up while the Mac sleeps
+
+macOS wakes in the background for Power Nap and network access while the screen stays
+asleep. Each of these wakes turns USB back on, and the keycaps light up. With firmware 1.20.0
+and host 1.35.0, the host switches them off again within about two seconds, and its log
+shows:
+
+```
+The system woke with the display asleep (a macOS DarkWake): turning the keyboard displays off.
+```
+
+If the keycaps stay lit, check that the host is running and that both versions are current.
+To see the background wakes, run `pmset -g log | grep -E 'DarkWake|Wake from'` in Terminal.
+To stop them, turn off **Power Nap** and **Wake for network access** in System Settings
+(**Battery → Options**, or **Energy Saver** on a desktop Mac).
+
+### `polyctl turn-off now` reports that the keyboard refused
+
+The keyboard does not switch off while the keycaps show a confirmation prompt (**ACCEPT** /
+**REJECT**) or while a game runs on them:
+
+```
+error: The keyboard refused to turn its displays off (a prompt or a game is showing)
+```
+
+Answer the prompt or end the game, then run the command again. The host log shows
+`The keyboard kept its displays on` when it skipped a background-wake turn-off for the same
+reason.
 

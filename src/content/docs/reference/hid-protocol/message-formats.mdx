@@ -57,7 +57,7 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x0C` OVERLAY_FLAGS off | `[2]` flags to clear, same bits | — |
 | `0x0D` SET_BRIGHTNESS | `[2]` level `0..50`; `[3]` flags: bit 0 volatile, bit 1 auto on, bit 2 auto off | — (`!` if level > 50) |
 | `0x0E` KEYPRESS | `[2..3]` keycode, **big-endian**; `[4]` `0` press, else release | — (`!` unless debug mode is on, see below) |
-| `0x0F` IDLE_STATE | `[2]` `0` wake, else start idle | — |
+| `0x0F` IDLE_STATE | `[2]` `0` wake, `2` switch the displays off now (v44+; before v44 it starts idle), any other value start idle | Value `2`: ACK, or NACK while an ACCEPT/REJECT prompt or a game is on the keycaps |
 | `0x14` SET_UNICODE_MODE | `[2]` `0` Linux, `1` macOS, `2` Windows, `3` WinCompose, `4` BSD, `6` MacCompose (v38); `[3]` non-zero = this session only (v17) | — (`!` for `5`, for `7` and up, and for `6` before v38) |
 | `0x17` BOOTLOADER | — | — then the keyboard enters the bootloader |
 | `0x18` DISPLAY_OFF | — | — |
@@ -70,7 +70,7 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x20` PROFILER | `[2]` `0` reset, `1` read, `2` log; `[3]` page (read) | `[3]` page, `[4..]` snapshot. Profiler builds only; others answer `!`. See [Main-Loop Profiler](/beyond-qmk/loop-profiler/). |
 | `0x22` GLYPH_SIZE | `[2]` `0xFF` query, or `0` small, `1` medium, `2` large | `[3]` size (`!` if out of range) |
 | `0x23` GET_LAYER_NAMES | — | See [Layer names](/reference/hid-protocol/#layer-names--the-reply-format) |
-| `0x28` IDLE_TIMEOUT | `[2]` `0xFF` query, or preset `0..5` (15 s, 30 s, 45 s, 1 min, 2 min, 5 min) | `[3]` preset, `[4..5]` `u16` seconds (`!` if out of range) |
+| `0x28` IDLE_TIMEOUT | `[2]` `0xFF` query, or preset `0..5` (15 s, 30 s, 45 s, 1 min, 2 min, 5 min). v44+: `0xFE` query the turn-off time, or `0x80` + preset `0..4` (5, 10, 20, 30, 60 min) to set it | `[3]` preset, `[4..5]` `u16` seconds (`!` if out of range). v44+: `[6]` echoes the request byte `[2]` |
 | `0x2C` TAP_TERMS | `[2]` `0` query, `1` set; `[3..4]` `u16` tapping term ms; `[5..6]` `u16` Flow Tap term ms; `0xFFFF` keeps a term. v30: `[7]` Auto Shift `0` keep, `1` off, `2` on; `[8..9]` `u16` Auto Shift timeout ms, `0` keeps it | `[3..4]` tapping term, `[5..6]` Flow Tap term, `[7]` bit 0 = this firmware has Flow Tap, bit 1 = has Auto Shift (v30), bit 2 = Auto Shift is on; `[8..9]` Auto Shift timeout (on `!` too) |
 | `0x2D` AI | `[2]` op: `0` query; `1` set keys: `[3..12]` state of keys 1..0 (`0` empty, `1` working, `2` waiting, `3` done, `4` idle, `5` stale), `[13]` flags (bit 0 Esc attention, bit 1 more than one page, bit 2 an agent waits, bit 3 the `-`/`+` cards are set), `[14..37]` 12 `u16` pool slots (keys 1..0, `-`, `+`; `0xFFFF` no card), **v36+:** `[38]` page (0-based), `[39]` page count (`0` = no page, the v35 behaviour), `[40]` finished-elsewhere counter; `2` read events: `[3]` last seq seen | op 0: `[3]` AI mode, `[4]` newest event seq, `[5]` number keys found, `[6]` Esc found. op 1: no data. op 2: `[3]` newest seq, `[4]` count (0..8), then (seq, key) pairs, oldest first; key `0..8` keys **1** to **9**, `9` key **0** (the same order as the states), `10` Esc, `11` `-`, `12` `=` (`+`), **v36+:** `13` AI mode left with more than one page |
 | `0x2E` AI_CARD | `[2..3]` `u16`: bits 0..9 pool slot, bits 12..14 segment `0..5`; `[4..63]` the 60-byte segment | — (`!` for a slot of 600 or more, a segment past 5, or a segment the other half did not confirm) |
