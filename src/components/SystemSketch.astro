@@ -21,7 +21,9 @@ const outlines = board.halves.map((h) => h.outline.map(([x, y]) => `${px(x).toFi
 // Icons on the left half, where the usual Ctrl shortcuts are (QWERTY): Z X C V, S, F.
 const icons: Record<string, string> = { '3,1': 'undo', '3,2': 'cut', '3,3': 'copy', '3,4': 'paste', '2,2': 'save', '2,4': 'find' };
 const K = 26;                         // icon drawing box
-const keys = board.keys.map((k) => {
+// 3,7 and 8,0 are the expansion slots (an encoder or a trackball), not keys: leave them out.
+const SLOTS = new Set(['3,7', '8,0']);
+const keys = board.keys.filter((k) => !SLOTS.has(k.id)).map((k) => {
   const inset = 0.07;
   const s = (Math.min(k.w, k.h) - 2 * inset) * U / K;
   return {
@@ -33,8 +35,8 @@ const keys = board.keys.map((k) => {
   };
 });
 // The cable runs in the gap between the halves: from the left half's inner edge to the
-// right half's, at the height of the second key row, with a small sag.
-const CY = 2.4;
+// right half's, below the expansion slots, hanging in a loop like the real cable.
+const CY = 3.6;
 const edgeX = (outline: number[][], y: number, pick: (a: number, b: number) => number) => {
   let best: number | undefined;
   outline.forEach(([x1, y1], i) => {
@@ -82,12 +84,12 @@ const cr = { x: px(edgeX(right, CY, Math.min)), y: py(CY) };
     <text class="pk-sketch__small" x="457" y="178" text-anchor="middle">shortcut icons, over USB</text>
 
     <!-- keyboard -->
-    <path class="pk-sketch__cable" d={`M${cl.x} ${cl.y} C ${cl.x + 12} ${cl.y + 14}, ${cr.x - 12} ${cr.y + 14}, ${cr.x} ${cr.y}`} />
+    <path class="pk-sketch__cable" d={`M${cl.x} ${cl.y} C ${cl.x + 10} ${cl.y + 70}, ${cr.x - 10} ${cr.y + 70}, ${cr.x} ${cr.y}`} />
     {outlines.map((pts) => <polygon class="pk-sketch__case" points={pts} />)}
     {displays.map((d) => (
       <g>
         <rect class="pk-sketch__panel" x={px(d.cx - d.w / 2)} y={py(d.cy - d.h / 2)} width={d.w * U} height={d.h * U} rx="3" />
-        <text class="pk-sketch__mark" x={px(d.cx)} y={py(d.cy)} font-size={d.h * U * 1.05} text-anchor="middle" dominant-baseline="central">{d.mark}</text>
+        <text class="pk-sketch__mark" x={px(d.cx)} y={py(d.cy)} font-size={d.h * U * 0.75} text-anchor="middle" dominant-baseline="central">{d.mark}</text>
       </g>
     ))}
     {keys.map((q) => (
