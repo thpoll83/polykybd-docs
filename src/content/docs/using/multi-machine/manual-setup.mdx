@@ -48,7 +48,7 @@ Then **restart PolyKybdHost**. The setting is read only at startup.
 
 Allow inbound TCP on **port 50163** in the keyboard machine's firewall.
 
-<Aside type="caution">
+<Aside type="note">
   Only the background daemon starts the listener, not a GUI running with `--no-daemon`. Daemon mode is the default. If you turned it off, check with `polyctl settings get daemon_mode` and turn it back on.
 </Aside>
 

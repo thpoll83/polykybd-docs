@@ -150,15 +150,13 @@ key keeps its legend and the icon is drawn over it.
 
    The existing Chrome and JetBrains entries show the full pattern.
 
-   <Aside type="caution">
+   <Aside type="note">
    The title maps compare **whole words, not substrings**. The title is split on whitespace:
 
    - `titles-contains: Doc` matches `My Doc here` but **not** `My Docs here`.
    - A key of several words (`titles-contains: Google Docs`) matches only when those words are
      next to each other in the title. When keys of different lengths match at the same place,
      the longest is used, whatever the YAML order, so `Claude Code` takes priority over `Claude`.
-     This needs **PolyKybdHost 1.13 or newer**. On 1.12.x and older, a key containing a space
-     never matches.
    - `titles-startswith` matches the whole first *word(s)*, not any prefix string.
 
    For a finer match, use `title:`, which works differently (see below).
@@ -256,7 +254,7 @@ key keeps its legend and the icon is drawn over it.
    A plain `CTRL` binding stays **Ctrl on every platform**, because macOS and its apps also
    have real Ctrl shortcuts. Both spellings can be used in one file.
 
-   <Aside type="caution" title="It swaps a modifier — it cannot remap a shortcut">
+   <Aside type="note" title="It swaps a modifier — it cannot remap a shortcut">
    Use `CMDCTRL` when an app's macOS keymap is its Windows keymap with a different modifier.
    Scope the individual binding ([below](#when-one-platform-diverges-only--except)) when only one
    or two shortcuts differ. Write two specs by hand when the keymap is *different*. The

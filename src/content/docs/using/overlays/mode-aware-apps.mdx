@@ -66,7 +66,7 @@ Without a plugin, a terminal shows its own overlay or the shortcuts the host fin
 plugins send only the editor's name, its mode, whether it has the focus, its process ID and the
 time since the last keypress, and only to `127.0.0.1` on this computer.
 
-<Aside type="caution">
+<Aside type="note">
 A terminal tells the editor through focus events that it lost the focus. In **tmux**, turn them
 on with `set -g focus-events on` in `~/.tmux.conf`, or the editor keeps reporting while you work
 in another tab. An editor in an SSH session runs on the other computer, so its reports go to that
@@ -108,7 +108,7 @@ as their own commands.
 A Kimi Code session that has a title, and a named Qwen Code session while it waits for input, show
 only the session name in the title, so their sets are not shown then.
 
-<Aside type="caution">
+<Aside type="note">
 In **tmux**, the terminal keeps the title tmux had when it started, and the tmux set is shown. Add
 `set -g set-titles on` and `set -g set-titles-string '#T'` to `~/.tmux.conf` to pass the
 program's title on. In **Windows Terminal**, keep the profile setting *Suppress title changes*
