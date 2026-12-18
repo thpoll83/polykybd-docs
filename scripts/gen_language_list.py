@@ -9,7 +9,8 @@ a language is added or changed:
 
 Inputs:
   * keys_com/lang_layer.c     the picker's regions and their language order
-  * lang/lang_lut.xlsx        each language's key cells (an empty cell = the en-US key)
+  * lang/lang_lut.xlsx or    each language's key cells (an empty cell = the en-US key);
+    lang/lut/key_lut/*.yaml   the host's Lang reads whichever the checkout has
   * fonts/                    the flag glyphs and the label font, drawn by the host's
                               tools/lang_layer_demo.py exactly as the firmware draws them
 Language and country names are the English names from Qt's QLocale (CLDR data).
@@ -25,7 +26,9 @@ import unicodedata
 LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Norwegian",
                  "nb": "Norwegian", "ay": "Aymara", "cr": "Cree", "fj": "Fijian",
                  "ty": "Tahitian", "sm": "Samoan", "ky": "Kyrgyz", "nv": "Navajo",
-                 "mi": "Māori", "gn": "Guarani"}
+                 "mi": "Māori", "gn": "Guarani",
+                 "zg": "Standard Moroccan Tamazight", "nq": "N'Ko", "gd": "Scottish Gaelic",
+                 "ug": "Uyghur", "or": "Odia"}
 
 # unicodedata name prefix -> script name shown in the notes
 SCRIPTS = [
@@ -86,7 +89,7 @@ def main():
     pk = os.path.join(os.path.abspath(args.qmk), "keyboards", "polykybd")
     off, langs, labels, _spp, nreg = ll.parse_lang_layer(
         fw_file(pk, "keys_com/lang_layer.c"), fw_file(pk, "keys_com/lang_layer.h"))
-    L = Lang(os.path.join(pk, "lang", "lang_lut.xlsx"),
+    L = Lang(os.path.join(pk, "lang"),
              load_named_glyphs(os.path.join(pk, "lang", "named_glyphs.h")))
     g_all = load_all_fonts(font_dir(pk))
     nano = ll.load_one_font(os.path.join(font_dir(pk), "nano_font.h"),
@@ -210,10 +213,9 @@ def main():
                "description: Every keyboard language PolyKybd ships, with the key that selects it "
                "in the language picker.\n---\n\n"
                "Part of [Languages & Unicode Input](/using/languages/).\n\n"
-               f"PolyKybd ships **{off[nreg]} keyboard languages**. They are listed here by the "
-               "tab they are on in the language picker. The first column shows the key that "
-               "selects the language, as the keycap draws it.\n\n"
-               "The notes say what the keycaps show:\n\n"
+               f"PolyKybd ships **{off[nreg]} keyboard languages**, listed by their tab in the "
+               "language picker. The first column shows the key that selects the language, as "
+               "the keycap draws it. The notes say what the keycaps show:\n\n"
                "- **US layout**: the keys are the US layout. The language changes what the "
                "operating system types.\n"
                "- **US layout, with its own AltGr characters**: the letters stay on the US "
