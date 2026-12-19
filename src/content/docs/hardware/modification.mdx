@@ -22,28 +22,45 @@ All design files are in the [PolyKybd hardware repo](https://github.com/thpoll83
 | `poly_kybd/poly_kybd_split72_plate_right.kicad_pro` | Right aluminum plate |
 | `poly_kybd/poly_kybd_split72_plate_left.kicad_pro` | Left aluminum plate |
 
-The `backup/` directory contains older revisions for reference.
+The current board revision is v3.4. The schematics in the repo have the title block Rev 3.3.
 
-## Exporting gerbers for manufacture
+## Exporting for manufacture
 
-After making changes in KiCad:
+The committed exports (gerbers, BOM and CPL) come from the KiCad plugin
+**Fabrication Toolkit** (JLCPCB format). Its settings are in
+`poly_kybd/fabrication-toolkit-options.json`. Change `ARCHIVE_NAME` to the side and revision you
+export, for example `PolyKybd_Split72_L_3.3`.
 
-1. Open the PCB editor
-2. **File → Plot** — select Gerber format, output to a new folder
-3. **File → Fabrication Outputs → Drill Files** — generate drill files into the same folder
-4. Zip the folder contents and upload to your PCB manufacturer
+1. Install the Fabrication Toolkit plugin from the KiCad Plugin and Content Manager.
+2. Open the board in the PCB editor and run the plugin. It writes the gerber zip, the BOM and
+   the CPL (`*_positions.csv`).
+3. Fix the socket side in the CPL. The 36 hot-swap sockets are soldered on the back, but their
+   footprints are placed on `F.Cu`, so every export lists them as `top`:
+
+   ```sh
+   python poly_kybd/tools/fix_cpl_layers.py <positions.csv>          # correct the file
+   python poly_kybd/tools/fix_cpl_layers.py <positions.csv> --check  # report only
+   ```
+
+   The tool reads the side from the board's solder paste, so it finds every part whose
+   placement layer is wrong. Running it twice is safe.
+4. Compare the BOM with the schematic. The plugin builds the BOM from the **footprint fields of
+   the board** (`MPN`, `LCSC`, `JLC`, `Manufacturer`), not from the schematic. *Update PCB from
+   Schematic* does not update these fields unless you enable field updates, so a part changed
+   only in the schematic is ordered as the old part. Check every reference after each export.
 
 <Aside type="caution">
-After exporting, check the hot-swap socket orientation in the 3D viewer before ordering. The key switch footprints, which include the sockets, are on the front copper layer (`F.Cu`) of the board file, so every pick-and-place (CPL) export lists all 36 sockets as `top`. For manufacturing they must be on the back side: change them to `bottom`.
+Do not regenerate the exports of revisions that were already made (v3.1, v3.2). They are the
+record of what was manufactured, and the v3.2 CPL is the reference for the socket-side check.
+`poly_kybd/Gerber/PCB/FABRICATION-NOTES.md` has the details and the part decisions.
 </Aside>
 
-## Exporting BOM and pick-and-place
-
-Python scripts in the repo root create JLCPCB-format exports:
+The silkscreen artwork in the board files is simplified to print resolution. If you import new
+artwork, simplify it the same way (0.01 mm tolerance) before you commit the board. The tool
+changes only the silkscreen polygons:
 
 ```sh
-python bom_csv_jlcpcb.py           # generate BOM
-python kicad_csv_pos_to_jlcpcb_cpl_csv.py  # generate CPL (pick and place)
+python poly_kybd/tools/simplify_silkscreen.py <in.kicad_pcb> <out.kicad_pcb> 0.01
 ```
 
 ## 3D case modification
@@ -64,6 +81,15 @@ Three part groups have a **build script** instead. Use it, not a manual export:
 parts/keycap_stem/build_stems.sh   # every stem plate in keycap_stem/variants/
 parts/diffuser/build_frame.sh      # regenerate the LED diffuser frame from the PCB, then verify
 parts/build_parts.sh               # the simple parts whose .scad top level IS the plate
+```
+
+The metal case and the moulded (injection) keycap stems are not meshes. They are built as B-Rep
+STEP files with build123d (pinned to 0.12.0):
+
+```bash
+make -C parts/case/step              # metal case -> export/case/metal-case-{left,right}.step
+make -C parts/keycap_stem/step       # moulded stems -> export/keycap_stem/stem_S_{1U,1U25}.step + A3 drawing
+make -C parts/keycap_stem/step verify  # compare the STEP solid with the .scad
 ```
 
 Each script keeps the committed mesh when only facet order or floating-point rounding changed. A re-run with no geometry change

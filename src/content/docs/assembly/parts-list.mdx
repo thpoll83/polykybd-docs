@@ -56,7 +56,7 @@ has the plate filenames and how many of each to print.
 |---|---|---|
 | 0.42" OLED displays with FPC | 72 | Must be 14-pin; see [Displays & FPC Extension](/assembly/displays/) |
 | 0.96" status displays (FPW096W001Z0) | 2 | Optional; ~40mm FPC cable |
-| Status display holder | 2 | STL: `parts/export/display_holder/display_holder_r1.stl` |
+| Status display holder | 2 | STL: `parts/export/display_holder/display_holder_r1.stl` (`display_holder_10p.stl`: ten on one plate) |
 | Dummy display holder (if no status display) | 2 | STL: `parts/export/display_holder/display_holder_dummy_r1.stl` |
 
 ### Cables
@@ -97,6 +97,19 @@ The slot is one *mechanical* space with **three separate electrical connections*
 | Cirque trackpad | A 12-pin FPC running to **J37 — a flex socket on the *back* of the PCB** |
 </Aside>
 
+### Expansion slot inserts
+
+Each expansion slot is closed by a 3D-printed insert. Print the one for the part you fit:
+
+| Slot holds | Insert | STL |
+|---|---|---|
+| Light + proximity sensor, or nothing | Cover insert | `parts/export/cover_insert/cover_insert_r3_10p.stl` (ten on one plate) |
+| Rotary encoder | Rotary encoder insert | `parts/export/rotary_enc_insert/rotary_enc_insert_r1.stl` (`_r1_10p`: ten on one plate) |
+| Cirque trackpad | Trackpad holder | See [Pointing devices](#pointing-devices-choose-one) |
+
+For the light sensor, you drill a 5mm hole into the cover insert (see the
+[Step-by-Step Build Guide](/assembly/step-by-step/#light-and-proximity-sensor-ltr-559)).
+
 ### Rotary encoder
 
 Either of these fits the PCB footprint:
@@ -110,9 +123,9 @@ Either of these fits the PCB footprint:
 
 | Option | Part | Notes |
 |---|---|---|
-| Trackball | [Pimoroni Trackball](https://mou.sr/3rmFiAO) | Solder header without the plastic distance holder |
 | **Trackpad (recommended)** | Cirque **TM035035-2024-003 (35mm)** | Remove R1 on back to switch to I2C; needs 12-pin FPC ~50–70mm, running to **J37** on the back of the keyboard PCB |
 | Trackpad (smaller) | Cirque TM023023-2024-002 (23mm) | Same wiring; a smaller target for the same gestures |
+| Trackball | [Pimoroni Trackball](https://mou.sr/3rmFiAO) | Needs a custom firmware build; see [Trackball](#trackball) |
 
 <Aside type="caution">
 A trackpad only works on the **right** half. The firmware reads the pad there only
@@ -132,7 +145,16 @@ Either pad needs a 3D-printed holder:
 | 23mm | Slim / low insert | `parts/export/cirque_insert/cirque23_slim_insert_r8.stl` |
 | 23mm | High insert | `parts/export/cirque_insert/cirque23_insert_high_r1.stl` |
 
-All are in the [PolyKybd hardware repo](https://github.com/thpoll83/PolyKybd) under `parts/export/cirque_insert/`. The `_4p` suffix means the mesh is a four-up print plate. To adjust the fit, edit the OpenSCAD sources (`parts/cirque_insert/cirque35_insert.scad`, `cirque23_slim_insert.scad`, `cirque23_insert.scad`).
+All are in the [PolyKybd hardware repo](https://github.com/thpoll83/PolyKybd) under `parts/export/cirque_insert/`. A `_4p`, `_6p` or `_10p` suffix means the mesh holds four, six or ten pieces on one print plate (for example `cirque23_insert_r8_10p.stl`). To adjust the fit, edit the OpenSCAD sources (`parts/cirque_insert/cirque35_insert.scad`, `cirque23_slim_insert.scad`, `cirque23_insert.scad`).
+
+### Trackball
+
+The released firmware is built for the Cirque trackpad only. A Pimoroni trackball needs a custom
+firmware build: in `keyboards/polykybd/split72/rules.mk`, set
+`POINTING_DEVICE_DRIVER = pimoroni_trackball` instead of `cirque_pinnacle_i2c`, then
+[build and flash](/howto/build-and-flash/) the firmware. Like the trackpad, the trackball works
+on the **right** half only (`POINTING_DEVICE_RIGHT`). Solder its header without the plastic
+distance holder (see the [Step-by-Step Build Guide](/assembly/step-by-step/#trackball)).
 
 ### Ambient-light + proximity sensor (highly recommended)
 
