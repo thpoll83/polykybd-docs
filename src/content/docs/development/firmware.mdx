@@ -75,14 +75,8 @@ Released firmware is signed with Ed25519, and the keyboard checks the signature 
 
 Pass a build option with `-e` to `qmk compile`, for example
 `qmk compile -kb polykybd/split72 -km default -e POLYKYBD_BOOT_INTRO=no`. All of them are
-defined in `keyboards/polykybd/rules.mk`.
-
-| Option | Effect |
-|---|---|
-| `POLYKYBD_FORCE_HAND=left\|right` | The image writes the half's handedness stamp at boot; see [Build & Flash](/howto/build-and-flash/#set-the-side-of-each-half) |
-| `POLYKYBD_BOOT_INTRO=no` | No first-run intro (Eden and the tutorial) |
-| `POLYKYBD_BULK_PIPE=no` | No CDC-ACM fast link; the host uses raw HID only |
-| `POLYKYBD_HIL=left\|right\|stamp` | Test-rig image with a fixed split role; see [HIL Test Rig](/development/test-rig/#forcing-master--slave-on-the-rig) |
+defined in `keyboards/polykybd/rules.mk`. The list is in
+[Keyboard Variants → Build options](/firmware/variants/#build-options).
 
 ## Developer tools
 
