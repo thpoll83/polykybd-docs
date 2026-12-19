@@ -167,6 +167,7 @@ export default defineConfig({
                 { label: 'Website-Aware Overlays', slug: 'using/website-detection' },
                 { label: 'Apps With No Overlay', slug: 'using/generic-overlays' },
                 { label: 'Shortcut Hints', slug: 'using/shortcut-hints' },
+                { label: 'Linux Desktops', slug: 'using/shortcut-hints/linux' },
               ],
             },
             {
