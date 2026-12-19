@@ -21,9 +21,11 @@ The keyboard-specific files are in:
 keyboards/polykybd/
 ```
 
-The shared keymap logic (display rendering, language selection, idle/suspend) is in
-`poly_keymap.c`. The HID command handler is in `hid_com.c`, and split synchronisation in
-`split_sync.c`. All of it is compiled for every variant.
+The shared key handling and keycap legends (display refresh, language selection,
+idle/suspend, the QMK callbacks) are in `keys_com/`, with `keys_com/poly_keymap.c` as the
+main file. The HID command handler is in `lib/hid/hid_com.c`, split synchronisation in
+`lib/split_link/split_sync.c`, and the firmware update in `lib/fw_update/`. All of it is
+compiled for every variant.
 
 ## The hardware it targets
 

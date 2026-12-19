@@ -22,24 +22,27 @@ firmware image, so it is split in two.
   region) and holds everything else. It is flashed separately from the firmware and survives a
   firmware update.
 
-The pack is a set of independently versioned **bundles**
-(symbols, Middle-Eastern, syllabic, Asian, flags, emoji, the `fantasy` script bundle, and
-`latinbig`, which has the bigger faces for the [legend size](/using/legend-size/)).
-Slot 9 holds the dictionary for [emoji search](/using/emoji-search/), in the language you
-choose.
+The pack is a set of independently versioned **bundles**: symbols, Middle-Eastern,
+syllabic, Asian, flags, emoji, the `fantasy` script bundle, `latinbig` (the bigger faces
+for the [legend size](/using/legend-size/)), and the keycap icon library (`icons.plyi`,
+slot 8), which has the icons that [app overlays](/using/overlays/) share. Slot 9 holds the dictionary for
+[emoji search](/using/emoji-search/), in the language you choose.
 
 ![A contact sheet of country-flag glyphs from the flags bundle, each dithered to a 1-bit 72×40 keycap bitmap](../../../assets/firmware/flag-glyphs.png)
 
 ## Flashed automatically on connect
 
 When PolyKybdHost connects, the keyboard reports the version of each bundle it holds. The host
-then **flashes only the bundles that are missing or out of date**. The
-*"Updating fonts — do not unplug"* screen means a bundle is being written.
+then **flashes only the bundles that are missing or out of date**. While it does, the
+host shows the message *"Updating keyboard font pack — please wait, do not unplug…"*
+and the tray tooltip shows the percentage. The status OLED shows *Fontpack:* with the
+bundle name and *Upload...*, or *Erasing...* while a slot is erased.
 
-The nine shipped bundles are about 1 MB together. With firmware 1.9.6 and host 1.17.31 or newer,
+The nine shipped bundles are about 1.25 MB together, and the icon library is a third of
+that. With firmware 1.9.6 and host 1.17.31 or newer,
 the data goes over the keyboard's [fast link](/beyond-qmk/firmware-update/#the-fast-link) when
 its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all nine
-take about a minute and a half. The fast link needs about a quarter of that time. Each bundle's
+take about two minutes. The fast link needs about a quarter of that time. Each bundle's
 slot erase adds time on both paths.
 
 To manage the pack yourself, turn off **Settings → Keyboard → Send font packs on connect**

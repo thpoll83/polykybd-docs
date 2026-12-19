@@ -1,6 +1,6 @@
 ---
 title: Community Modules
-description: The seven QMK community modules in modules/polykybd/ (core1 launcher, CRC32, RLE, PRC image decoder, Monocypher, OS action shortcuts, LTR-559 driver), what each does, and how to use one in another keyboard.
+description: The nine QMK community modules in modules/polykybd/ (core1 launcher, CRC32, RLE, PRC image decoder, Monocypher, OS action shortcuts, LTR-559 driver, Cirque trackpad gestures, OLED I2C diagnostics), what each does, and how to use one in another keyboard.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -14,15 +14,17 @@ another QMK keyboard can use it.
 
 | Module | What it does | Used by PolyKybd for | Tests |
 |---|---|---|---|
-| `polymod_core1` | Starts the RP2040's second core with its own stack, with a launch handshake that can time out; raw SIO FIFO helpers; an optional stack high-water probe (`CORE1_STACK_HWM`) | [The second core](/beyond-qmk/core1/) | none (RP2040 registers only) |
-| `polymod_crc32` | Table-driven CRC-32, the same checksum as zlib's `crc32()` | [Split link](/beyond-qmk/split-link/) request checks, staged image checks | none |
+| `polymod_core1` | Starts the RP2040's second core with its own stack, with a launch handshake that can time out; holds it in reset during flash writes (`core1_hold()` / `core1_release()`, nested); raw SIO FIFO helpers; an optional stack high-water probe (`CORE1_STACK_HWM`) | [The second core](/beyond-qmk/core1/) | `make test:polymod_core1_owner` (20 tests of the hold logic against a fake chip) |
+| `polymod_crc32` | Table-driven CRC-32, the same checksum as zlib's `crc32()` | [Split link](/beyond-qmk/split-link/) request checks, staged image checks | `make test:polymod_crc32` (4 tests against a bitwise reference) |
 | `polymod_rle` | Decoder for the [bit-run RLE](/reference/hid-protocol/image-encodings/#rle-overlay-encoding) overlay format; can resume mid-byte across reports | Compressed overlay uploads | none |
 | `polymod_prc` | Decoder for [PRC](/reference/hid-protocol/image-encodings/#prc-predictive-range-coding)-coded 1-bit images: each pixel is predicted from its 10 decoded neighbours and range-coded against a fixed table. Ships PolyKybd's table v1 and a [tool to train your own](/beyond-qmk/prc-decoder/#training-a-table-for-your-images) | PRC overlay uploads (HID `0x29`) | `make test:polymod_prc` (golden vectors from the host's encoder) |
 | `polymod_monocypher` | [Monocypher](https://monocypher.org) 4.0.2, unmodified: Ed25519 signature check and SHA-512 | [Firmware signing](/beyond-qmk/signing/) | `make test:polymod_monocypher` (RFC 8032 test vectors) |
 | `polymod_os_actions` | One keycode per action ("Copy", "Lock", "Search"), sent as the correct key combination for the host OS: Windows, macOS, Linux, Android, or a Ctrl-based fallback | The OS-aware action keys | `make test:polymod_os_actions` |
 | `polymod_ltr559` | Driver for the LTR-559 ambient-light and proximity sensor on I2C address `0x23`; probes for the sensor, stops after a few tries when none is fitted, keeps a rolling lux average | [Ambient-light brightness](/using/brightness/) | `make test:polymod_ltr559` (19 tests against a mock sensor and bus) |
+| `polymod_cirque_gestures` | Gesture layer for a Cirque Pinnacle trackpad in absolute mode: tap, corner right-click and the scroll dial, decided from the pad's coordinates with its own touch threshold | [Trackpad gestures](/using/trackpad/#the-gestures) (split72 only) | `make test:polymod_cirque_gestures` (46 tests from measured pad data) |
+| `polymod_oled_i2c_diag` | Retries a failed I2C write to a QMK OLED once and describes the failure on the console (error class, bus lines, time since the last good write); stops retrying after a run of failures | Status OLED diagnostics | `make test:polymod_oled_i2c_diag` (15 tests of the bookkeeping and console text) |
 
-All seven are licensed GPL-2.0-or-later, except Monocypher, which keeps its upstream
+All nine are licensed GPL-2.0-or-later, except Monocypher, which keeps its upstream
 BSD-2-Clause OR CC0-1.0 licence.
 
 PolyKybd-specific behaviour stays in the keyboard code. For example, `ltr559_policy.c`
@@ -57,7 +59,10 @@ directory into your own tree under the same `modules/polykybd/` path.
    `keyboard_post_init_user()` runs, and each housekeeping pass has a new reading. Do not
    also call the module's init or task functions yourself.
 
-`polymod_core1` only works on the RP2040. `polymod_ltr559` needs QMK's I2C driver. The
+`polymod_core1` only works on the RP2040. `polymod_ltr559` needs QMK's I2C driver.
+`polymod_cirque_gestures` needs a Cirque Pinnacle as the pointing device, in absolute mode
+(the QMK default), and compiles to nothing otherwise. `polymod_oled_i2c_diag` needs
+`OLED_ENABLE` with the I2C transport on ChibiOS, and compiles to nothing otherwise. The
 other five are plain C.
 
 ### Training a PRC table for your images
@@ -69,12 +74,14 @@ on [PRC Image Decoder](/beyond-qmk/prc-decoder/).
 ## Writing a new module
 
 Move a part of the firmware into a module only when it uses no PolyKybd types and does
-not touch the displays, the HID protocol or the overlay stack. `poly_keymap.c`,
-`hid_com.c` and the display code stay in `keyboards/polykybd/`.
+not touch the displays, the HID protocol or the overlay stack. The keymap logic
+(`keys_com/`), the HID handler (`lib/hid/hid_com.c`) and the display code stay in
+`keyboards/polykybd/`.
 
-- The fork is on community module API 1.1.2. The hooks available are listed in
+- The fork is on community module API 1.1.3. The hooks available are listed in
   `data/constants/module_hooks/*.hjson`. API 1.1.2 adds split transactions owned by a
-  module (`SPLIT_TRANSACTION_IDS_MODULE_<MODULE>`).
+  module (`SPLIT_TRANSACTION_IDS_MODULE_<MODULE>`), and API 1.1.3 adds an EEPROM data
+  block per module (`eeconfig_read_<module>_datablock()` and the related functions).
 - If you define a module's top-level hook yourself (for example
   `housekeeping_task_<module>()`), call `housekeeping_task_<module>_kb()` from it.
   Otherwise the keyboard and keymap versions of that hook never run.

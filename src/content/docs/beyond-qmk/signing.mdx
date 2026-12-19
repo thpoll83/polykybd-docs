@@ -53,7 +53,16 @@ A firmware you compiled yourself is unsigned, so the keyboard asks before it app
    python3 keyboards/polykybd/dev/tools/sign_firmware.py --privkey fw_signing_key.bin out.bin
    ```
 
-2. **Or confirm it on the keyboard.** Flash it. When you select the `.bin`, PolyKybdHost tells you that no `.sig` is next to it. At the end of the transfer every key goes dark except a large **A / ACCEPT** on the left home-row index key (`D`) and a large **R / REJECT** on the right one (`J`). The status OLED shows *"Unsigned firmware! — A = ACCEPT"* / *"R = REJECT"*, the backlight breathes orange, and the host shows *"Confirm on the KEYBOARD…"* while it waits. Press **A** to accept the image.
+   `sign_firmware.py` does not check the result. To check that the signature matches
+   the public key a keyboard has, run `verify_firmware_sig.py` with the `fw_pubkey.h` of
+   the firmware that keyboard runs. It exits with 0 for a valid signature, 1 for an
+   invalid one and 2 for an input it cannot use:
+
+   ```sh
+   python3 keyboards/polykybd/dev/tools/verify_firmware_sig.py out.bin --pubkey-header keyboards/polykybd/base/fw_pubkey.h
+   ```
+
+2. **Or confirm it on the keyboard.** Flash it. When you select the `.bin`, PolyKybdHost tells you that no `.sig` is next to it. At the end of the transfer every key goes dark except a large **A / ACCEPT** on the left home-row index key (<kbd>D</kbd>) and a large **R / REJECT** on the right one (<kbd>J</kbd>). The status OLED shows *"Unsigned firmware! — A = ACCEPT"* / *"R = REJECT"*, the backlight breathes orange, and the host shows *"Confirm on the KEYBOARD…"* while it waits. Press the key that shows **A** to accept the image.
 
    The prompt lasts **60 seconds**, and a timeout counts as *reject*. It authorises only the image being flashed now. The next unsigned flash asks again, and nothing is kept after a reboot. While the prompt is shown, the keyboard ignores all other keys.
 </Steps>
@@ -80,7 +89,10 @@ A check on the slave would add risk to the link and protect against nothing.
 
 The `.plyx` engine pack is executable code sent over the same HID transport as a font
 pack. It has a 64-byte Ed25519 signature, made with the same key, directly after the
-image. The signature covers the pack header as well as the image. The header holds the
+image. `keyboards/polykybd/dev/tools/sign_doompack.py <pack>.plyx` adds it (or replaces
+it) in place. It reads the key the same way as `sign_firmware.py` (`--privkey` or the
+`FW_SIGNING_KEY` environment variable) and checks the new signature against
+`base/fw_pubkey.h` before it writes the file. The signature covers the pack header as well as the image. The header holds the
 entry offset and the RAM base, the two fields an attacker would edit to redirect a signed
 image.
 
@@ -118,8 +130,11 @@ installed firmware does not know. That is an invalid signature, not a missing on
 every keyboard refuses it with no prompt. To recover, sign the release again with the old
 key, or flash it over BOOTSEL/UF2.
 
-Two checks stop a misconfigured fork from publishing an unusable release. A release build
+Three checks stop a misconfigured fork from publishing an unusable release. A release build
 with no `FW_SIGNING_KEY` secret **fails**, because an unsigned release would teach every
-user to press A without checking. If `fw_pubkey.h` is the all-zero placeholder, the
+user to press A without checking. The release build also runs `verify_firmware_sig.py`
+against the `fw_pubkey.h` of the previous firmware release, the key that keyboards run
+now, and fails when the signature does not verify. This catches a secret that was
+changed too early. If `fw_pubkey.h` is the all-zero placeholder, the
 firmware refuses every image, because that key is a small-order curve point and a
 signature against it could be forged.
