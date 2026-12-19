@@ -5,12 +5,13 @@ description: What this documentation site measures with Google Analytics, what i
 
 import { Aside } from '@astrojs/starlight/components';
 
-_Last updated: 2026-10-15_
+_Last updated: 2026-12-19_
 
 This documentation site uses **Google Analytics 4** to count visits, to see which pages
-people read and which ones they cannot find. It is **off until you accept** the cookie
-prompt in the corner. Until then nothing is stored in your browser. You can change your
-choice below at any time.
+people read and which ones they cannot find. It sets **no cookies until you accept** the
+prompt in the corner. Before you answer, and after you decline, the page still sends
+cookieless signals to Google (see [Before you answer](#before-you-answer)). You can change
+your choice below at any time.
 
 ## Your current setting
 
@@ -44,7 +45,8 @@ understand documentation traffic. It is not sold, and it is not shared with anyo
   The host application's own reporting is described in
   [Usage Data & Privacy](/software/telemetry/).
 - **No name, email or account.** The site has no login.
-- **Nothing at all** if you decline, or before you answer.
+- **No cookie and no identifier** if you decline, or before you answer. Only the
+  cookieless signals described under [Before you answer](#before-you-answer) are sent.
 
 ## Cookies
 
@@ -61,9 +63,19 @@ current expiry. Turning analytics off with the control above deletes both.
 
 ## Before you answer
 
-Until you accept, the tag runs in Google's **Consent Mode** with storage denied. In that
-state it sets no cookies and sends only anonymous, cookieless signals, with no identifier
-that can track you between visits. Declining keeps it in this state.
+The Google Analytics tag loads on every page, also before you answer. Until you accept,
+it runs in Google's **Consent Mode** with `analytics_storage` denied. In that state it
+reads and writes no cookies, and for each page it sends Google a cookieless signal with:
+
+- the page address, a timestamp, your browser's user agent and the referrer;
+- your consent state and a random number that is new on each page load.
+
+There is no identifier in it that links two pages or two visits. Like any request, it
+reaches Google from your IP address. Google uses these signals to estimate the visits it
+cannot measure directly
+([Google's description](https://developers.google.com/tag-platform/security/concepts/consent-mode)).
+Declining keeps the tag in this state. The only way to send nothing is to block
+`googletagmanager.com` in your browser, for example with a content blocker.
 
 <Aside type="note">
 Advertising features are always off: `ad_storage`, `ad_user_data` and
