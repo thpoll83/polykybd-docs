@@ -16,7 +16,7 @@ little-endian. "—" means no payload.
 
 | ID | Request `[2..]` | Reply `[3..]` |
 |---|---|---|
-| `0x06` GET_ID | — | Status `[2]` is `*` instead of `.` on the first GET_ID after a boot. ASCII `<board> <fw version> P<protocol> HW<hw version> `, NUL; then `V`, `n`, `n × u16` font-pack bundle versions; then `G`, `u16` state generation. A block that does not fit is left out whole. |
+| `0x06` GET_ID | — | Status `[2]` is `*` instead of `.` on the first GET_ID after a boot. ASCII `<board> <fw version> P<protocol> HW<hw version> `, NUL; then `V`, `n`, `n × u16` font-pack bundle versions; then `G`, `u16` state generation; then (v28) `A`, `u8` what draws on the keycaps: `0` nothing, `1` boot intro, `2` Eden screensaver. The host waits with a font-pack flash while it is not `0`. A block that does not fit is left out whole. |
 | `0x07` GET_LANG | — | `[3..6]` language code, 4 ASCII (`deDE`) |
 | `0x09` CHANGE_LANG | `[2..5]` language code, 4 ASCII | — (`!` if unknown; before v41 an unknown code was answered `.` and the language did not change) |
 | `0x16` GET_DEFAULT_LAYER | — | `[3]` default layer |
@@ -56,17 +56,18 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x0B` OVERLAY_FLAGS on | `[2]` flags to set: bit 0 show overlays, 1 map all, 2 mirror to both halves, 5 reset buffers, 6 reset usage, 7 reset mapping | — |
 | `0x0C` OVERLAY_FLAGS off | `[2]` flags to clear, same bits | — |
 | `0x0D` SET_BRIGHTNESS | `[2]` level `0..50`; `[3]` flags: bit 0 volatile, bit 1 auto on, bit 2 auto off | — (`!` if level > 50) |
-| `0x0E` KEYPRESS | `[2..3]` keycode, **big-endian**; `[4]` `0` press, else release | — (`!` unless debug mode is on, see below) |
+| `0x0E` KEYPRESS | `[2..3]` keycode, **big-endian**; `[4]` `0` press, else release | — (`!` unless debug mode is on, see below, and for a keycode on neither the active nor the default layer) |
 | `0x0F` IDLE_STATE | `[2]` `0` wake, `2` switch the displays off now (v44+; before v44 it starts idle), any other value start idle | Value `2`: ACK, or NACK while an ACCEPT/REJECT prompt or a game is on the keycaps |
 | `0x14` SET_UNICODE_MODE | `[2]` `0` Linux, `1` macOS, `2` Windows, `3` WinCompose, `4` BSD, `6` MacCompose (v38); `[3]` non-zero = this session only (v17) | — (`!` for `5`, for `7` and up, and for `6` before v38) |
 | `0x17` BOOTLOADER | — | — then the keyboard enters the bootloader |
-| `0x18` DISPLAY_OFF | — | — |
+| `0x18` DISPLAY_OFF | — | — (also writes all unsaved settings to EEPROM, as `0x1A`, and stops idle tracking until the next wake) |
 | `0x19` SET_HANDEDNESS | `[2]` `0` = the USB half is left, else right; `[3]` (v24) [Rev.2 mark](/hardware/old-rev2-boards/) of the USB half: `0` keep, `1` remove, `2` set | — then both halves reboot (`!` if `[3]` > 2) |
 | `0x1A` SAVE_MRU | — | — (writes all unsaved settings, the default layer and the recent emoji and language picks to EEPROM) |
 | `0x1C` IDLE_STYLE | `[2]` `0xFF` query, or `0` pulse, `1` jitter, `2` DOOM demo, `3` Eden | `[3]` style |
-| `0x1D` SET_OS | `[2]` `0xFF` query, `0xFE` auto, or OS: `0` unknown, `1` Windows, `2` macOS, `3` Linux, `4` Android, `6` GNOME, `7` KDE, and from v45 `8` Xfce, `9` Cinnamon, `10` COSMIC, `11` MATE; `[3]` bit 0 = pin (manual) | `[3]` active OS, `[4]` `1` if auto |
+| `0x1D` SET_OS | `[2]` `0xFF` query, `0xFE` auto, or OS: `0` unknown, `1` Windows, `2` macOS, `3` Linux, `4` Android, `6` GNOME, `7` KDE, and from v45 `8` Xfce, `9` Cinnamon, `10` COSMIC, `11` MATE (`5` is reserved, do not send it); `[3]` bit 0 = pin (manual) | `[3]` active OS, `[4]` `1` if auto (`!` for `12` and up) |
 | `0x1E` GLYPH_SCRIPT | `[2]` `0xFF` query (or, with a placement op, keep the script), or script `0..0xFE` (any value accepted); since v26 `[3]` placement op: `0` keep, `1` centre, `2` top-left, `3` and up refused | `[3]` script; since v26 `[4]` placement (`0` centre, `1` top-left) |
 | `0x1F` REPLAY_ANIM | — | — |
+| `0x2B` REBOOT | — | — sent first, then both halves restart. Unsaved settings are written to EEPROM first, as before every restart; nothing else is stored. |
 | `0x20` PROFILER | `[2]` `0` reset, `1` read, `2` log; `[3]` page (read) | `[3]` page, `[4..]` snapshot. Profiler builds only; others answer `!`. See [Main-Loop Profiler](/beyond-qmk/loop-profiler/). |
 | `0x22` GLYPH_SIZE | `[2]` `0xFF` query, or `0` small, `1` medium, `2` large | `[3]` size (`!` if out of range) |
 | `0x23` GET_LAYER_NAMES | — | See [Layer names](/reference/hid-protocol/#layer-names--the-reply-format) |
@@ -74,13 +75,55 @@ empty. Sending the last data chunk or a commit again is answered `0` and changes
 | `0x2C` TAP_TERMS | `[2]` `0` query, `1` set; `[3..4]` `u16` tapping term ms; `[5..6]` `u16` Flow Tap term ms; `0xFFFF` keeps a term. v30: `[7]` Auto Shift `0` keep, `1` off, `2` on; `[8..9]` `u16` Auto Shift timeout ms, `0` keeps it | `[3..4]` tapping term, `[5..6]` Flow Tap term, `[7]` bit 0 = this firmware has Flow Tap, bit 1 = has Auto Shift (v30), bit 2 = Auto Shift is on; `[8..9]` Auto Shift timeout (on `!` too) |
 | `0x2D` AI | `[2]` op: `0` query; `1` set keys: `[3..12]` state of keys 1..0 (`0` empty, `1` working, `2` waiting, `3` done, `4` idle, `5` stale), `[13]` flags (bit 0 <kbd>Esc</kbd> attention, bit 1 more than one page, bit 2 an agent waits, bit 3 the `-`/`+` cards are set), `[14..37]` 12 `u16` pool slots (keys 1..0, `-`, `+`; `0xFFFF` no card), **v36+:** `[38]` page (0-based), `[39]` page count (`0` = no page, the v35 behaviour), `[40]` finished-elsewhere counter; `2` read events: `[3]` last seq seen | op 0: `[3]` AI mode, `[4]` newest event seq, `[5]` number keys found, `[6]` <kbd>Esc</kbd> found. op 1: no data. op 2: `[3]` newest seq, `[4]` count (0..8), then (seq, key) pairs, oldest first; key `0..8` keys **1** to **9**, `9` key **0** (the same order as the states), `10` <kbd>Esc</kbd>, `11` `-`, `12` `=` (`+`), **v36+:** `13` AI mode left with more than one page |
 | `0x2E` AI_CARD | `[2..3]` `u16`: bits 0..9 pool slot, bits 12..14 segment `0..5`; `[4..63]` the 60-byte segment | — (`!` for a slot of 600 or more, a segment past 5, or a segment the other half did not confirm) |
-| `0x2F` KEY_ATTENTION | `[2]` `0` start, `1` cancel; start: `[3]` row, `[4]` col (matrix position), `[5]` ripple count (`0` until cancelled), `[6]` period in 100 ms, `23..100` | — (`!` for a key without a display or a value out of range) |
+| `0x2F` KEY_ATTENTION | `[2]` `0` start, `1` cancel, `2` [guide](#key_attention-guide) (v34); start: `[3]` row, `[4]` col (matrix position), `[5]` ripple count (`0` until cancelled), `[6]` period in 100 ms, `23..100` | — (`!` for a key without a display or a value out of range) |
 | `0x31` HOST_TUTORIAL | `[2]` op: `0` INFO; `1` TEXT: `[3]` length of line 1, then line 1, then the length of line 2 and line 2 (ASCII `0x20..0x7E`, both lengths `0` clear the text, at most 59 bytes together); `2` SPOTLIGHT: `[3]` bit 0 on, `[4..13]` key mask, bit = row × columns + col; `3` REVEAL: `[3]` row, `[4]` col; `4` ARM: `[3]` count `0..4`, then `{kind, a, b}` per condition: `1` key (`a` row, `b` col), `2` layer on (`a` layer, `b` `0`), `3` keycode pressed (`a` low byte, `b` high byte); `5` POLL; `6` END | op 0: `[3]` op bitmask, `[4]` most conditions, `[5]` watchdog s, `[6]` text bytes. op 5: `[3]` bit 0 text shown, bit 1 spotlight on, bit 2 armed; `[4]` armed count; `[5]` matched bits (one per condition, kept until the next ARM); `[6]` highest active layer. Other ops: no data (`!` for a value out of range) |
 
 `KEYPRESS` types into the focused app, so any program with raw HID access could inject
 keystrokes with it. The firmware refuses it unless debug mode is on. Debug mode is off at
 every boot. The `DB_TOGG` key on the settings layer switches it on, which needs a physical
 key press.
+
+`HOST_TUTORIAL` answers TEXT, SPOTLIGHT, REVEAL and ARM with `!` while the keyboard's own
+[first-run tutorial](/using/first-run/) runs. INFO, POLL and END still answer.
+
+#### KEY_ATTENTION guide
+
+**v34+.** Op `2` of `0x2F` runs the ripple along a path of layer keys to a target layer.
+
+| Byte | Meaning |
+|---|---|
+| `[3]` | Ripple count in total, `0` until the target layer is active or a cancel |
+| `[4]` | Period in 100 ms, `23..100` |
+| `[5]` | Target layer: the guide ends when it is active |
+| `[6]` | Step count `1..4` |
+| `[7..]` | One `{row, col, layer}` per step: the key and the layer it is on |
+
+The keyboard answers `!` and changes nothing for a step on the target layer, two steps on
+one layer, a key without a display or a value out of range.
+
+#### COMBOS
+
+**v33+.** `0x30` reads and sets the runtime combos and tap dances. `[2]` is the op. Set
+changes RAM only; commit writes the flash of both halves.
+
+| Op | Request `[3..]` | Reply `[3..]` |
+|---|---|---|
+| `0` info | — | `[3]` combo slots (16), `[4]` tap-dance slots (16), `[5]` record bytes (10), `[6]` bit 0 = available, `[7..8]` `u16` combo term ms |
+| `1` get | `[3]` kind (`0` combo, `1` tap dance), `[4]` index | `[3]` kind, `[4]` index, `[5..14]` the record |
+| `2` set | `[3]` kind, `[4]` index, `[5..14]` the record | As get, with the record as it is now |
+| `3` commit | — | `[3]` bit 0 = the other half stored it; `!` if this half's flash write failed |
+
+A record is five `u16` values, little-endian. An all-zero record is an empty slot.
+
+- **Combo:** four trigger keycodes, packed from the front (`0` = unused), then the result
+  keycode. A combo needs at least 2 trigger keys and a result.
+- **Tap dance:** the keycodes for tap, hold, double tap and tap-then-hold, then the term in
+  ms (`0` = the global tapping term, else `100..500` in 10 ms steps). An action is a basic
+  keycode (`0x0000..0x1FFF`, modifiers included), `TO()`, `MO()` or `TG()`.
+
+The keyboard answers `!` and changes nothing for a record that breaks these rules. Set and
+commit also answer `!` while a firmware update runs. The DOOM build answers info with
+flags `0` and refuses the other ops.
 
 #### MacCompose
 
@@ -206,6 +249,11 @@ These follow QMK's dynamic-keymap protocol: there is no `P`, `[0]` is the comman
 multi-byte values are **big-endian**. The reply is the request echoed back, with read
 data filled in. Commands not listed get no reply.
 
+For set keycode (`0x05`), reset keymap (`0x06`) and set buffer (`0x13`), the reply has
+`[0]` = `0xFF` when the split link is up and the other half did not acknowledge the write.
+The half the host talks to has stored the write and sends the keymap to the other half
+again. The host can send the write again.
+
 Since v39 (firmware 1.13.40) the keyboard also answers the four ids below, with ids and
 layout from the VIA protocol. An unknown value id or channel is answered with `[0]` set to
 `0xFF`. Firmware before v39 does not reply to these ids.
@@ -235,3 +283,36 @@ The original QMK keymap commands:
 
 The keymap buffer is `layer × rows × columns` keycodes, 2 bytes each, big-endian, as in
 upstream QMK.
+
+### Fast link frames
+
+The fast link is the keyboard's USB serial (CDC-ACM) interface next to raw HID. It
+carries the chunks of a firmware update or a font pack ([the fast link](/beyond-qmk/firmware-update/#the-fast-link));
+BEGIN, SIGNATURE, COMMIT and APPLY stay on raw HID. Raw HID does not announce it: the host
+finds the serial port by the keyboard's USB VID and PID and sends a PING.
+
+Each frame, in both directions:
+
+| Bytes | Field |
+|---|---|
+| 2 | `P` `B` (`0x50 0x42`) |
+| 1 | Command; a reply has command \| `0x80` |
+| 2 | `u16` payload length |
+| n | Payload |
+| 4 | `u32` CRC-32 (zlib) over command, length and payload |
+
+| Command | Request payload | Reply payload |
+|---|---|---|
+| `0x01` PING | — | `[0]` pipe protocol (`2`), `[1..2]` `u16` largest buffered payload (512), `[3]` USB packet size, `[4]` OUT queue depth, `[5..]` firmware version, NUL |
+| `0x02` SINK | Any bytes, any length | No reply. The keyboard counts the bytes and chains a CRC-32 over them |
+| `0x03` STAT | — | Seven `u32`: SINK bytes, good frames, bad frames, resync bytes, SINK CRC-32, first and last SINK time in ms |
+| `0x04` RESET | — | Empty. Sets the STAT counters to zero |
+| `0x05` ECHO | Up to 512 bytes | The same bytes |
+| `0x10` FW_CHUNK | `[0..3]` `u32` offset, then 1..236 data bytes | `[0]` `.` or `!`, `[1..4]` `u32` offset to resume from |
+
+- FW_CHUNK needs pipe protocol 2. The host reads the pipe protocol from PING; the HID
+  `PROTOCOL_VERSION` does not cover the fast link.
+- A frame with a bad CRC, a buffered frame over 512 bytes and an unknown command get no
+  reply. Bytes outside a frame are dropped. A frame that stops for 1 s is dropped.
+- The keyboard handles FW_CHUNK frames while it reads the serial port, so the host sends
+  only a few frames before it waits for their replies (PolyKybdHost sends 4).

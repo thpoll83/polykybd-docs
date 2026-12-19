@@ -80,7 +80,7 @@ of copies of that plate. For example, curved needs one `..._1U25_R1_10p.stl` pla
 
 <Aside>
 Always take the **latest** revision. `revAlpha` was current when this page was written. The
-revision is engraved into every piece, so you can tell printed stems apart later.
+profile and the revision are engraved into every piece, so you can tell printed stems apart later.
 </Aside>
 
 ## Making your own profile
@@ -92,7 +92,7 @@ the tilt `angle` and the `extra_len` that lifts the row:
 
 ```openscad
 include <../keycap_stem.scad>
-ten_connected_pieces_1U(angle = 10, extra_len = 4, txt = str("5    ", revision));
+ten_connected_pieces_1U(angle = 10, extra_len = 4, txt = str("R5   ", revision));
 ```
 
 To add a profile, add a file to that directory. Then run:
@@ -100,8 +100,20 @@ To add a profile, add a file to that directory. Then run:
 ```bash
 parts/keycap_stem/build_stems.sh          # export every variant
 parts/keycap_stem/build_stems.sh 1U_R2    # or just the ones matching
+parts/keycap_stem/build_stems.sh --list   # list the variants
 ```
 
 The script processes every file in the variants directory and needs no editing.
-[`parts/README.md`](https://github.com/thpoll83/PolyKybd/blob/master/parts/README.md) covers the
-rest, including the Noto font the engraved revision needs.
+
+The engraved text needs the Noto Bold font. Without it, OpenSCAD uses another font and the plate
+still exports without an error. If your computer has no Noto font, `build_stems.sh --fetch-font`
+downloads it to `~/.local/share/fonts/` (or install the `fonts-noto-core` package).
+
+## Moulded stems
+
+For injection moulding, the stepped `S` stem is also available as a B-Rep STEP file with an A3
+drawing: `parts/export/keycap_stem/stem_S_1U.step` and `stem_S_1U25.step`, with
+`stem_S_1U_drawing.svg` and `stem_S_1U25_drawing.svg`. They are built from the same
+`keycap_stem.scad` with `make -C parts/keycap_stem/step`.
+[`parts/README.md`](https://github.com/thpoll83/PolyKybd/blob/master/parts/README.md) has the
+details.

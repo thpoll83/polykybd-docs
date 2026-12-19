@@ -132,8 +132,8 @@ names the round and contains the crash record.
 
 **Help & About → Collect logs…**, or the **Collect Logs…** button in the log viewer.
 
-Choose a timeframe — 15 minutes, 1 hour, 24 hours (the default), 7 days, or everything
-on disk — and then either:
+Choose a timeframe (5, 15 or 30 minutes, 1, 3, 12 or 24 hours, 3 or 7 days, or everything
+on disk; the default is 24 hours), and then either:
 
 - **Save Bundle…** writes a `.zip` you can attach anywhere, or
 - **Copy to Clipboard** copies the same content to paste into a chat window.
@@ -168,6 +168,8 @@ polyctl logs show --since 30m --lines 200
 # Just list the log files that were found, and how big they are
 polyctl logs paths
 
+# Empty every log file, including the crash log (asks first; -y skips the question)
+polyctl logs clear
 ```
 
 `--since` accepts `30m`, `2h`, `7d` or `all`. If the logs are in another folder (for

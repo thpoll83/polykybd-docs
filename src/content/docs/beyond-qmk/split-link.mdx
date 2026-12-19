@@ -7,8 +7,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 Standard QMK's split support sends the key matrix, layer and modifier state, and a few
 feature states (RGB, OLED, WPM) between halves. PolyKybd also sends the full display
-state, every overlay image from the host, keymap edits, font packs, firmware images, the
-confirmation prompts, and crash records from the slave. It uses QMK's user RPC
+state, every overlay image from the host, keymap edits, screen effects, font packs,
+firmware images, the confirmation prompts, and crash records from the slave. It uses QMK's user RPC
 transactions with its own integrity check.
 
 ## The wire
@@ -22,18 +22,24 @@ earlier speed.
 ## The transactions
 
 PolyKybd registers its own transaction IDs with `transaction_register_rpc()` in
-`poly_keymap.c`. The main ones:
+`keys_com/board_init.c` (`USER_SYNC_SLAVE_DATA` in `lib/split_link/slave_data.c`). The
+IDs are listed in `config.h`. Add a new ID at the end of that list: during a split
+firmware update an old and a new half talk to each other, and an ID that moves reaches
+the wrong handler on the old half.
 
 | Transaction | Contents |
 |---|---|
 | `USER_SYNC_POLY_DATA` | Display and keyboard state: language, brightness, idle style, flags, the confirm prompt |
 | `USER_SYNC_LAYER_DATA` | Layer and modifier state for the slave's legends |
+| `USER_SYNC_LASTKEY_DATA` | The last Latin key pressed, for the Intl variation keys |
+| `USER_SYNC_LATIN_EX_DATA` | The Intl variation table: picks and remap assignments |
 | `USER_SYNC_OVERLAY_DATA` / `_COMPRESSED_DATA` / `_ROI_DATA` | Overlay images, as the host sent them |
 | `USER_SYNC_OVERLAY_MAP_DATA` | Which overlay goes on which key |
 | `USER_SYNC_DYNAMIC_KEYMAP_DATA` | Keymap edits from the layout editor |
 | `USER_SYNC_FLASH_STAGE` | Firmware and font-pack streams: begin, chunk, commit, status |
 | `USER_SYNC_RESET` | Reboot, bootloader, and "apply the staged firmware" |
 | `USER_SYNC_SLAVE_DATA` | The slave answering: ambient-light sensor readings, its crash record |
+| `USER_SYNC_FX_DATA` | Start and stop of a screen effect (HID `52`) |
 
 Only the master starts a transaction. The slave answers each one with a one-byte verdict.
 

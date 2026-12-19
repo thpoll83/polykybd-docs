@@ -174,7 +174,7 @@
     var state = document.createElement('p');
     state.className = 'pk-consent-control__state';
     state.innerHTML =
-      'Analytics is currently <strong>' +
+      'Analytics cookies are currently <strong>' +
       (granted ? 'on' : 'off') +
       '</strong> in this browser.' +
       (current ? '' : ' You have not been asked yet.');
@@ -182,7 +182,7 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'pk-consent-control__btn';
-    btn.textContent = granted ? 'Turn analytics off' : 'Turn analytics on';
+    btn.textContent = granted ? 'Turn analytics cookies off' : 'Turn analytics cookies on';
     btn.addEventListener('click', function () {
       apply(granted ? 'denied' : 'granted');
       var chip = document.querySelector('.pk-consent');

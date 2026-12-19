@@ -42,13 +42,14 @@ flowchart LR
 
 ## The commands
 
-| Command | Sent for | What core1 does | How core0 knows it is done |
-|---|---|---|---|
-| `CORE1_CMD_DECOMPRESS` | Compressed overlay upload (HID `16`/`17`) | RLE-decompresses one fragment into the overlay pool, and requests a display refresh when that overlay is on screen | `core1_decomp_count` catches up with `core0_decomp_count` |
-| `CORE1_CMD_ROI_UPDATE` | Region overlay upload (HID `18`/`19`) | Copies a rectangle into an overlay | Same counter |
-| `CORE1_CMD_RESET_BIT_IDX` | Start of a new upload | Resets the fragment position to 0 | Not tracked |
-| `CORE1_CMD_EDEN_KEY` + 1 argument word | Eden idle screensaver (firmware 1.5.0+) | Computes one keycap's plasma, ripple and comet pixels into a 360 B buffer | The job writes its sequence number |
-| `CORE1_CMD_CRASH_TEST` | `POLYKYBD_CRASH_TEST` builds only | Makes an unaligned store, to check that a `core1` fault is recorded | — |
+| Command | Value | Sent for | What core1 does | How core0 knows it is done |
+|---|---|---|---|---|
+| `CORE1_CMD_DECOMPRESS` | `0xcafe0001` | Compressed overlay upload (HID `16`/`17`) | RLE-decompresses one fragment into the overlay pool, and requests a display refresh when that overlay is on screen | `core1_decomp_count` catches up with `core0_decomp_count` |
+| `CORE1_CMD_ROI_UPDATE` | `0xcafe0002` | Region overlay upload (HID `18`/`19`) | Copies a rectangle into an overlay | Same counter |
+| `CORE1_CMD_RESET_BIT_IDX` | `0xcafe0003` | Start of a new upload | Resets the fragment position to 0 | Not tracked |
+| `CORE1_CMD_EDEN_KEY` + 1 argument word | `0xcafe0004` | Eden idle screensaver (firmware 1.5.0+) | Computes one keycap's plasma, ripple and comet pixels into a 360 B buffer | The job writes its sequence number |
+| `CORE1_CMD_PARK` | `0xcafe0005` | Every EEPROM write | Stays in its wait loop in RAM until the write is done (see [Flash writes](#flash-writes)) | The park counter increases |
+| `CORE1_CMD_CRASH_TEST` | `0xcafe00ff` | `POLYKYBD_CRASH_TEST` builds only | Makes an unaligned store, to check that a `core1` fault is recorded | — |
 
 While `core1` is still working on a fragment, `raw_hid_pre_receive_kb()` leaves the next
 HID packet in the USB driver's queue (4 packets) for that main-loop pass, so the matrix
@@ -113,20 +114,40 @@ A job must not:
   `core1` does not have;
 - write to flash.
 
-`core1`'s code runs from XIP flash. While `core0` erases or writes flash, it holds
-`core1` in reset (`fw_staging_core1_lockout_begin()`), and a running job is lost. For
-this reason font-pack writes, firmware writes and overlay uploads end the idle session
-first.
+### Flash writes
+
+`core1`'s code runs from XIP flash. A flash erase or write takes the flash out of XIP
+mode, and a `core1` that fetches code during that time stalls. `core0` handles this in
+two ways:
+
+- **EEPROM writes** (settings, keymap edits, the suspend flush, on either half). With
+  interrupts off, `core0` sends `CORE1_CMD_PARK`. `core1` finishes the commands queued
+  before it, returns to its wait loop, which runs from RAM, and acknowledges. It stays
+  in that loop until the write is done, so no job is lost. If `core1` does not
+  acknowledge within 50 ms (`CORE1_FLASH_WAIT_US`), it is stuck in flash code: `core0`
+  forces it into reset, drops its unfinished work, records a stall and relaunches it
+  after the write. Until the relaunch, every hand-over of new work waits.
+- **All other flash writes** (firmware staging, font packs, the crash record, the
+  handedness stamp). `core0` holds `core1` in reset with `core1_hold()` and lets it go
+  with `core1_release()` (`modules/polykybd/polymod_core1/polymod_core1_owner.h`). Holds
+  nest. When the last hold is released, the overlay service is relaunched. A running
+  job is lost, so font-pack writes, firmware writes and overlay uploads end the idle
+  session first.
 
 ### Adding a command
 
 <Steps>
-1. **Add a command word** to `fifo_command_t`, continuing the `0xcafe00NN` series.
+1. **Add a command word** to `fifo_command_t`. The next free value is `0xcafe0006`.
+   Never reuse `0xcafe0005`: the wait loop takes that word as a park request, and the
+   command never reaches the `switch`.
 
 2. **Publish the inputs before pushing the command.** Write them into `volatile` statics,
    call `dmb()`, and then call `multicore_fifo_push_blocking()`. The FIFO only takes
    32-bit words, so anything bigger goes through shared memory. For one small argument,
-   push it as a second word, as `core1_eden_key()` does.
+   push it as a second word, as `core1_eden_key()` does. Call `core1_wait_recovered()`
+   first, and push the command and its argument with interrupts off
+   (`save_and_disable_interrupts()`), so that an EEPROM write cannot put its park word
+   between them.
 
 3. **Handle it in `core1_entry()`.** Read the argument with `multicore_fifo_pop_blocking()`
    if you sent one. Write the result, call `dmb()`, and only then publish completion by
@@ -150,7 +171,8 @@ first.
 
 5. **Check that core1 is free.** DOOM uses `core1` exclusively. Gate your job on a
    predicate like `core1_eden_available()`, which is true only once `core1` has reached
-   `core1_entry()` and DOOM is not running.
+   `core1_entry()`, DOOM is not running, and `core1` is not being relaunched after a
+   stall.
 
 6. **Add the `!USE_CORE1` stub** in the `#else` branch at the bottom of the file, so a
    build without `core1` still links. Decide what the stub does: run the job on `core0`,
@@ -169,22 +191,29 @@ static volatile uint32_t my_job_seq;            // written by core1 when done
 static volatile uint8_t  my_job_out[64];        // result buffer
 
 typedef enum {
-    /* ...existing commands... */
-    CORE1_CMD_MY_JOB = 0xcafe0005,              // followed by ONE argument word
+    /* ...existing commands, 0xcafe0001 to 0xcafe0004... */
+    // 0xcafe0005 is CORE1_CMD_PARK (a #define above this enum): do not reuse it
+    CORE1_CMD_MY_JOB = 0xcafe0006,              // followed by ONE argument word
 } fifo_command_t;
 
 // in core1_entry()'s switch:
 case CORE1_CMD_MY_JOB: {
-    uint32_t seq = multicore_fifo_pop_blocking();
+    const uint32_t seq = multicore_fifo_pop_blocking();
+    core1_last_arg = seq;                       // named in a stall report
     compute_into(my_job_out, seq);              // RAM only: no I/O, no printf
-    dmb();                                      // result stores land first...
+    dmb();                                      // result stores are written first...
     my_job_seq = seq;                           // ...then completion is published
 } break;
 
 // called from core0:
 void core1_my_job(uint32_t seq) {
+    core1_wait_recovered();                     // core1 may be relaunching after a stall
+    // Command and argument in one interrupts-off section: an EEPROM write cannot
+    // then put CORE1_CMD_PARK between them.
+    const uint32_t irq = save_and_disable_interrupts();
     multicore_fifo_push_blocking(CORE1_CMD_MY_JOB);
     multicore_fifo_push_blocking(seq);
+    restore_interrupts(irq);
 }
 bool core1_my_job_done(uint32_t seq) {
     const bool done = (my_job_seq == seq);      // read completion first...

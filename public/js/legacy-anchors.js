@@ -16,6 +16,8 @@
   window.__polyLegacyAnchors = true;
 
   var MAP = {
+  "/hardware/modification/#exporting-gerbers-for-manufacture": "/hardware/modification/#exporting-for-manufacture",
+  "/hardware/modification/#exporting-bom-and-pick-and-place": "/hardware/modification/#exporting-for-manufacture",
   "/assembly/case/#felt-case-alternative": "/assembly/case/",
   "/assembly/displays/#the-easy-way-kit-displays": "/assembly/displays/",
   "/development/contributing/#from-pull-request-to-merge": "/development/contributing/#contributing-to-the-firmware",

@@ -24,7 +24,8 @@ polyctl telemetry preview
 
 | Category | What is sent |
 |---|---|
-| **Versions** | PolyKybdHost version, protocol version |
+| **Versions** | PolyKybdHost version, protocol version, and the version of the report format |
+| **How the app runs** | `daemon` (the background daemon owns the keyboard) or `in-process` (the tray app owns it) |
 | **Your system** | Operating system and coarse release (e.g. `Windows 11`), CPU architecture, Python version — and on Linux, the session type (`x11` / `wayland`) and desktop (`gnome`, `kde`, `xfce`, …) |
 | **Which window tracker** | Which of the three window-tracking backends this machine uses (`pywinctl`, `kde_win_reporter`, `gnome_wayland_reporter`) |
 | **Your keyboard** | Model name, firmware version, protocol version, hardware revision, font-pack versions — and whether one was connected at all |

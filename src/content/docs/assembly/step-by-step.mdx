@@ -20,7 +20,7 @@ This guide covers a complete PolyKybd Split72 build from parts. Have all require
    - **Light + proximity sensor** (Pimoroni LTR-559), *highly recommended*: auto-brightness and
      wake-on-approach. See [Light and proximity sensor](#light-and-proximity-sensor-ltr-559).
    - **Rotary encoder** (Alps EC11 or EVQWGD001). See [Rotary encoder](#rotary-encoder).
-   - **[Trackball](https://mou.sr/3rmFiAO)** (Pimoroni). See [Trackball](#trackball).
+   - **[Trackball](https://mou.sr/3rmFiAO)** (Pimoroni), right half only, needs a custom firmware build. See [Trackball](#trackball).
    - **Cirque trackpad**: the 35mm is recommended, a 23mm also fits. See [Cirque trackpad](#cirque-trackpad).
 
    <Aside type="caution">
@@ -140,32 +140,43 @@ This guide covers a complete PolyKybd Split72 build from parts. Have all require
    Connect all FPCs on one row before you move to the next. This makes it easier to keep track.
    </Aside>
 
-10. **Install M3 nuts into case corners**
-
-    Press the M3 hex nuts into the corner pockets of the 3D-printed case. They should be a firm press fit. If they are loose, secure them with a small drop of CA glue.
-
-11. **Lower the PCB assembly into the case**
-
-    Set the PCB and plate assembly into the case. The PCB should sit flush with the inner case walls. If it does not fit, check that no FPC cable is caught on the walls.
-
-    ![Insert the assembly into the case](../../../assets/assembly/in_case.jpg)
-
-12. **Screw the case together**
-
-    Insert one M3×10 screw at each corner and tighten until snug. Do not overtighten: resin can crack.
-
-13. **Flash the firmware**
+10. **Flash the firmware**
 
     A new board has no firmware, so PolyKybdHost cannot reach it yet. Flash each half on its
     own with the `.uf2` file: see [UF2 bootloader drive](/setup/flashing/#fallback-uf2-bootloader-drive).
     Later updates go through PolyKybdHost, which updates both halves at once.
 
-14. **Connect both halves**
+11. **Test the half before it goes into the case**
+
+    Keep the half connected over USB-C. Fixing a cable or a switch is much easier now than after
+    the case is closed.
+
+    - After a second or two, every keycap display shows characters. If one stays dark, unplug the
+      cable, open the flap of that display's FPC socket, insert the cable again, lock the flap and
+      plug in again.
+    - Press every key once. The display of a pressed key inverts while you hold the key. If it
+      does not, one or both switch pins are probably bent: pull the switch out, straighten the
+      pins and insert it again carefully.
+
+12. **Install M3 nuts into case corners**
+
+    Press the M3 hex nuts into the corner pockets of the 3D-printed case. They should be a firm press fit. If they are loose, secure them with a small drop of CA glue.
+
+13. **Lower the PCB assembly into the case**
+
+    Unplug the USB-C cable. Set the PCB and plate assembly into the case, starting on the inner
+    side, where the USB-C socket for the link cable is. The PCB should sit flush with the inner
+    case walls. If it does not fit, check that no FPC cable is caught on the walls.
+
+    ![Insert the assembly into the case](../../../assets/assembly/in_case.jpg)
+
+14. **Screw the case together**
+
+    Insert one M3×10 screw at each corner and tighten until snug. Do not overtighten: resin can crack.
+
+15. **Connect both halves**
 
     Connect the short USB-C cable between the two halves. Connect the long USB-C cable from either half to your computer. The half that gets USB power becomes the master.
-
-15. **Test all keys**
-
     Check that every key registers, in a text editor or with the QMK key tester (in PolyKybdHost or on the QMK website).
 
 16. **Install PolyKybdHost**
@@ -179,9 +190,11 @@ The Split72 is now assembled.
 
 ## Optional components
 
-The firmware detects each part, so there is nothing to enable. They are **Split72 only**: the
-Split42 has no expansion port. Each half takes **one** of these parts (see step 1). Fit them at
-these points:
+The released firmware finds the light sensor and the Cirque trackpad by itself. The trackball
+needs a custom firmware build (see [Trackball](#trackball)). These parts are **Split72 only**: the
+Split42 has no expansion port. Each half takes **one** of these parts (see step 1), and the slot
+is closed by the matching [printed insert](/assembly/parts-list/#expansion-slot-inserts). Fit
+them at these points:
 
 | Component | When to fit it | Notes |
 |---|---|---|
@@ -222,8 +235,8 @@ Solder it like this:
 
    ![Sensor soldered flush to the PCB](../../../assets/assembly/ltr559_soldered.jpg)
 
-5. Drill a **5mm hole** for the ambient light into the 3D-printed cap on the far right,
-   vertically centered.
+5. Drill a **5mm hole** for the ambient light into the printed cover insert
+   (`parts/export/cover_insert/cover_insert_r3_10p.stl`) on the far right, vertically centered.
 
    ![5mm hole drilled into the cap](../../../assets/assembly/ltr559_cap_hole.jpg)
 </Steps>
@@ -232,6 +245,9 @@ Solder it like this:
 
 Either encoder fits the same PCB footprint. Check its clearance when you fit the plate (step 3),
 and solder it once all the switches are seated and the plate is locked (step 8).
+
+Close the slot with the printed rotary encoder insert
+(`parts/export/rotary_enc_insert/rotary_enc_insert_r1.stl`).
 
 - **Alps EC11 encoder**: place it on the PCB and fit the plate on top to check that it clears.
   Add a strip of Kapton tape over the legs if they come close to the aluminum plate.
@@ -242,7 +258,12 @@ and solder it once all the switches are seated and the plate is locked (step 8).
 
 ### Trackball
 
-The [Pimoroni Trackball](https://mou.sr/3rmFiAO) is soldered to the PCB before the plate goes on.
+The released firmware is built for the Cirque trackpad. A [Pimoroni Trackball](https://mou.sr/3rmFiAO)
+needs a custom firmware build with `POINTING_DEVICE_DRIVER = pimoroni_trackball` in
+`keyboards/polykybd/split72/rules.mk` (see [Build & Flash from Source](/howto/build-and-flash/)), and it works on
+the **right** half only.
+
+The trackball is soldered to the PCB before the plate goes on.
 Solder the header pins without the plastic distance spacer: push the spacer off with pliers after
 soldering, or insert the pins from the front and clip the plastic from the back. Apply Kapton tape
 to the back of the trackball board, then solder it to the PCB flush to the front surface (expect a

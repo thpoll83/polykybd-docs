@@ -68,8 +68,16 @@ screws). These files are not confirmed yet, and the dimensions may change if the
 problem. The printed `r7` case above is the validated one.
 </Aside>
 
-The source is `parts/case/case_polykybd_split72_metal.scad`. The STEP re-authoring pipeline is
-in `parts/case/step/`. The metal case also needs the threaded inserts.
+The source is `parts/case/case_polykybd_split72_metal.scad`. The STEP files are built from it
+with build123d, which is pinned to version 0.12.0 because a different version changes the
+geometry:
+
+```bash
+pip install build123d==0.12.0
+make -C parts/case/step    # writes parts/export/case/metal-case-{left,right}.step and validates them
+```
+
+`parts/case/step/README.md` has the details. The metal case also needs the threaded inserts.
 
 ## Screws and nuts
 
