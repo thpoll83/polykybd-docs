@@ -30,9 +30,10 @@ A background daemon owns the keyboard connection. The tray app and the [`polyctl
 |---|---|
 | Windows 10/11 | Supported |
 | macOS | Supported |
-| Linux (GNOME/X11) | Supported |
+| Linux (GNOME, X11) | Supported |
+| Linux (GNOME, Wayland) | Supported with the Window Reporter extension, installed from [Integrations → GNOME](/software/usage/#gnome-on-wayland) |
 | Linux (KDE Plasma) | Supported (D-Bus integration) |
-| Linux (Xfce, Cinnamon, COSMIC, MATE) | Detected from 1.36.2: the desktop's shortcut hints and <kbd>GUI</kbd> logo |
+| Linux (Xfce, Cinnamon, COSMIC, MATE) | Supported. With host 1.36.2 and firmware 1.21.2, the keycaps show the desktop's own shortcut hints and <kbd>GUI</kbd> logo |
 
 ## Repositories
 

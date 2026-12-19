@@ -25,8 +25,8 @@ HID flashing uses a raw **`.bin`** image, not the `.uf2`.
   <TabItem label="From the tray app">
     <Steps>
     1. Open **PolyKybdHost** (system-tray icon).
-    2. Use the **firmware update** action: the **release-update** flow fetches a published
-       keyboard-firmware release, and **Flash firmware .bin…** picks a local `.bin`.
+    2. Choose **Updates → Check for firmware update…** to fetch the latest published release,
+       or **Maintenance → Flash firmware file (.bin)…** to pick a local `.bin`.
     3. Confirm. The progress is shown during the transfer.
     4. Apply the update when prompted. The keyboard reboots into the new firmware.
     </Steps>
@@ -57,7 +57,7 @@ update when the transfer ends.
 Official firmware releases are **signed**. The keyboard verifies the signature against a key
 built into its firmware before it applies an update.
 
-The **tray app's release-update flow** downloads the release's `.bin.sig` with the `.bin`. If it
+**Updates → Check for firmware update…** downloads the release's `.bin.sig` with the `.bin`. If it
 cannot fetch the signature, it stops with an explanation and does not flash. If you download a
 release **by hand**, also take the `.bin.sig` and **put it in the same folder as the `.bin`**. The
 host looks for it there; without it the keyboard treats the image as unsigned.
