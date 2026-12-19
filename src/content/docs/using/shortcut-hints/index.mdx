@@ -11,7 +11,8 @@ the desktop. The legend stays on the left half of the key.
 
 These hints cover the **operating system's own shortcuts**: locking the screen, switching
 windows, snapping, virtual desktops, screenshots. They come from the firmware, so they work
-with the host app closed. When an [app overlay](/using/overlays/) has its own image for a key
+with the host app closed. The hints for [tiling window managers](/using/shortcut-hints/linux/#tiling-window-managers)
+are the exception: PolyKybdHost reads your key bindings and sends them as images. When an [app overlay](/using/overlays/) has its own image for a key
 and modifier, the overlay takes priority and the hint stays hidden.
 
 <Aside type="note">
@@ -60,7 +61,8 @@ desktop", but <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Left</kbd> sh
 Each Linux desktop binds its own shortcuts, so the hints follow the desktop that
 PolyKybdHost detects: GNOME, KDE Plasma, Xfce, Cinnamon, COSMIC and MATE each have their
 own set. Every desktop shares <kbd>Alt</kbd>+<kbd>Tab</kbd>, <kbd>Alt</kbd>+<kbd>F4</kbd> and <kbd>Ctrl</kbd>+<kbd>Left</kbd> / <kbd>Right</kbd> with Windows.
-[Linux Desktops](/using/shortcut-hints/linux/) lists the hints of each desktop.
+[Linux Desktops](/using/shortcut-hints/linux/) lists the hints of each desktop. On the tiling
+window managers Sway, i3, Hyprland and niri, the hints show your own key bindings.
 
 ### macOS
 
@@ -107,3 +109,6 @@ Android is set only by hand. On Android, <kbd>Alt</kbd>+<kbd>Tab</kbd>, <kbd>Alt
 - **Firmware 1.21.2 and PolyKybdHost 1.36.2 or later** for the Xfce, Cinnamon, COSMIC and MATE
   hints on [Linux Desktops](/using/shortcut-hints/linux/). An older keyboard shows the generic
   Linux hints on those desktops.
+- **PolyKybdHost 1.37.1 or later** for the hints of your key bindings on
+  [tiling window managers](/using/shortcut-hints/linux/#tiling-window-managers). PolyKybdHost
+  sends these icons as images, so they need no font pack.

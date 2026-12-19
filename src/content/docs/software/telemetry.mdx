@@ -27,7 +27,7 @@ polyctl telemetry preview
 | **Versions** | PolyKybdHost version, protocol version, and the version of the report format |
 | **How the app runs** | `daemon` (the background daemon owns the keyboard) or `in-process` (the tray app owns it) |
 | **Your system** | Operating system and coarse release (e.g. `Windows 11`), CPU architecture, Python version — and on Linux, the session type (`x11` / `wayland`) and desktop (`gnome`, `kde`, `xfce`, …) |
-| **Which window tracker** | Which of the three window-tracking backends this machine uses (`pywinctl`, `kde_win_reporter`, `gnome_wayland_reporter`) |
+| **Which window tracker** | Which of the four window-tracking backends this machine uses (`pywinctl`, `kde_win_reporter`, `gnome_wayland_reporter`, `tiling_wm_reporter`) |
 | **Your keyboard** | Model name, firmware version, protocol version, hardware revision, font-pack versions — and whether one was connected at all |
 | **A keyboard ID** | One hash for each keyboard half whose ID is available, so one keyboard counts once on every computer it is used with (see [The keyboard ID](#the-keyboard-id)) |
 | **Counts since the last report** | App starts, keyboard connects, connection drops, firmware flashes, font-pack flashes, host updates |

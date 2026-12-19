@@ -3,7 +3,8 @@
 
 Writes one PNG per shipped hint icon to public/img/hints/<name>.png, white on black,
 at twice the keycap's 34x34 pixels. The icons are drawn by the firmware's own
-dev/tools/hint_icons_stage.py, so re-run this after a firmware release changes them:
+dev/tools/hint_icons_stage.py: its ICONS, and its HOST_ICONS that PolyKybdHost draws for
+the tiling window managers. Re-run this after a release changes them:
 
     python3 scripts/gen_hint_icons.py --qmk ../qmk_firmware
 
@@ -39,7 +40,7 @@ def main():
     out_dir = os.path.join(args.docs, "public", "img", "hints")
     os.makedirs(out_dir, exist_ok=True)
     n = 0
-    for name in stage.ICONS:
+    for name in list(stage.ICONS) + list(getattr(stage, "HOST_ICONS", {})):
         if name in retired:
             continue
         icon = stage.render(name).convert("1")
