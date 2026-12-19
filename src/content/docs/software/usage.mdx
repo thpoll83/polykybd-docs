@@ -13,7 +13,7 @@ Right-click the tray icon:
 
 ![The PolyKybdHost tray menu: a status line naming the connected Split72 and its firmware, then Pause, Selected Language, AI Agents, Configure Keymap, Tutorials, Updates, Maintenance, Integrations, Settings, Help & About and Quit & stop background daemon](../../../assets/software/tray-menu.png)
 
-This page describes PolyKybdHost 1.28.9 or later.
+This page describes PolyKybdHost 1.36.2.
 
 | Entry | What it does |
 |---|---|
@@ -57,14 +57,41 @@ categories on the left and one page per category on the right.
 | --- | --- |
 | **AI agents** | The [agent hooks](/using/ai-agents/#set-up-the-hooks) for Claude Code, Codex, Copilot CLI, Gemini CLI, Qwen Code and OpenCode. |
 | **Terminals** | The line that makes bash, zsh and PowerShell show the running command in the terminal title, for the [terminal program overlays](/using/overlays/mode-aware-apps/#terminal-programs). |
-| **Editors** | The [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode) and the GDB script. |
-| **Browser** | The [browser extension](/using/website-detection/#installing-the-browser-extension) folder for Chromium browsers. |
+| **Editors** | The [plugins that report a program's mode](/using/overlays/mode-aware-apps/): Vim, Neovim, Emacs, GDB, JetBrains IDEs, VS Code and more. See [Editors](#editors). |
+| **Browser** | The [browser extension](/using/website-detection/#installing-the-browser-extension) folder for Chromium browsers and Firefox. |
+| **GNOME** | The PolyKybd Window Reporter GNOME Shell extension. Shown only on a GNOME desktop. See [GNOME on Wayland](#gnome-on-wayland). |
 
 On the AI agents, Terminals and Editors pages, each program has a row with the file that
 changes and its state (**Set up**, **Not set up**, or set up for another copy of the app). Tick
 the rows and click **Install** or **Remove**. A copy of each file is saved before it changes.
 Restart the program, or open a new terminal window, for the change to take effect. Everything
 here changes files on this computer only, so it works without the keyboard connected.
+
+#### Editors
+
+The Editors page has one row per program: Vim, Neovim, Emacs, GDB, IDA, Binary Ninja,
+DaVinci Resolve, Ableton Live, Houdini, the JetBrains IDEs, FreeCAD, Blender, Maya, QGIS,
+Bitwig Studio, VS Code, Cursor, Windsurf, VSCodium, JupyterLab, Godot, Unity and Obsidian. A
+row names what you still do by hand after **Install**, for example enable the add-on in
+Blender. Godot and Unity install per project, Obsidian per vault: **Add a project folder…**
+or **Add a vault…** picks the folder. For JupyterLab the page only shows the `pip` command to
+run with the Python that runs JupyterLab. [`polyctl editor-plugins`](/software/cli/) does the
+same from the command line.
+
+#### GNOME on Wayland
+
+On GNOME with Wayland, the keyboard follows only programs that run under XWayland, unless the
+PolyKybd Window Reporter extension is installed. The extension reports the name and title of
+the focused window. It cannot change any window. In an X11 session it is not needed.
+
+1. Open **Integrations… → GNOME**, tick **Window Reporter** and click **Install**. The app
+   downloads a fixed version of the extension, checks its SHA-256, copies it to GNOME's
+   extensions folder and enables it.
+2. If GNOME loads no user extensions, the page shows a **User extensions** row. Tick it too:
+   it switches on every user extension, not only this one.
+3. Log out and back in. GNOME starts a new extension only at login.
+
+The row then reads *Installed and active*. The extension runs on GNOME Shell 45 to 49.
 
 ### Maintenance
 
@@ -177,7 +204,7 @@ for what it contains.
 
 ## Firmware updates
 
-**Updates → Check for keyboard firmware update…** fetches the latest release, and **Maintenance → Flash firmware file
+**Updates → Check for firmware update…** fetches the latest release, and **Maintenance → Flash firmware file
 (.bin)…** takes a `.bin` you already have. The check also
 works when the keyboard does not report its version. Flashing works even when the
 keyboard's protocol does not match this app. From the command line, use

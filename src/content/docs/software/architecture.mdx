@@ -42,6 +42,7 @@ The protocol is JSON-RPC over that socket. The CLI and the GUI use the same tran
 | Daemon + GUI | *(default)* | Spawns/attaches the daemon, runs the tray GUI as its client |
 | Client only | `--connect[=ENDPOINT]` | Tray GUI as a pure client of an already-running daemon |
 | Headless | `--headless` | The core + control socket only, **no Qt imported** |
+| Daemon + GUI, forced | `--daemon` | As the default, also when the `daemon_mode` setting is off |
 | In-process | `--no-daemon` | Legacy single-process startup (the core runs inside the GUI) |
 
 <Aside>
