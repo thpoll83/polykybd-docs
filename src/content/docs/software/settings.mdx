@@ -86,7 +86,7 @@ The settings of the host:
 | Dialog | Key | Default | What it changes |
 | --- | --- | --- | --- |
 | **Unicode input → Send Unicode input mode** | `unicode_send_composition_mode` | on | Tells the keyboard how this computer takes Unicode input (for example [WinCompose](/setup/wincompose/) or the native method), on connect and whenever it changes. Off, the keyboard keeps the mode it has stored. |
-| **Font packs → Send font packs on connect** (*Update on connect*) | `fontpack_auto_flash` | on | Sends the keyboard the [font packs](/firmware/font-packs/) it is missing or has in an older version, when it connects. Off, you update them yourself from **Updates → Keyboard fonts** or with `polyctl fontpack sync`. |
+| **Font packs → Send font packs on connect** | `fontpack_auto_flash` | on | Sends the keyboard the [font packs](/firmware/font-packs/) it is missing or has in an older version, when it connects. Off, you update them yourself from **Updates → Keyboard fonts** or with `polyctl fontpack sync`. |
 | **Font packs → Font pack file** *(Advanced)* | `fontpack_path` | empty | A `.plyf` file to flash instead of the pack that ships with the app. Empty uses the shipped pack. |
 | **Emoji search → Search language** | `emoji_search_dict` | `en` | The language the keyboard's [emoji search](/using/emoji-search/) uses. |
 | **Emoji search → Own dictionary file** *(Advanced)* | `emoji_search_dict_file` | empty | A dictionary you built yourself (`.plyd`), used instead of *Search language*. |
@@ -178,7 +178,7 @@ Windows).
 | **Usage report → Send usage report** | `telemetry_enabled` | on | The anonymous [daily usage report](/software/telemetry/). |
 | **Usage report → Report address** *(Advanced)* | `telemetry_endpoint` | the project's collector | Where that report goes. Empty sends nothing, like turning it off. |
 | **Usage report → Installation ID** *(Advanced)* | `telemetry_install_id` | generated | The random ID of this installation. See [the random ID](/software/telemetry/#the-random-id). |
-| **Problem detection → Watch the keyboard's messages** (*Watch the keyboard console*) | `problem_scan_keyboard_console` | on | Watches the messages the keyboard sends over USB for known failures. |
+| **Problem detection → Watch the keyboard's messages** | `problem_scan_keyboard_console` | on | Watches the messages the keyboard sends over USB for known failures. |
 | **Problem detection → Watch this app's log** | `problem_scan_host_logs` | on | Watches this app's own log. |
 | **Problem detection → What counts as a problem** | `problem_scan_level` | `errors` | *Errors*, or *Errors and warnings*. |
 | **Logs → Log detail** | `log_detail` | `normal` | How much the app writes to its log: *Normal*, *Debug* or *Detailed*. Applies after a restart. See [Debug logging](/software/usage/#debug-logging). |
@@ -189,8 +189,17 @@ send it.
 
 ## Developer
 
-This section is shown when **Developer mode** is on. Its settings are for testing and are
-off by default.
+This section is shown when **Developer mode** is on. Its settings are for testing.
+
+| Dialog | Key | Default | What it changes |
+| --- | --- | --- | --- |
+| **Add a simulated keyboard** | `dev_mock_enabled` | off | Adds a simulated keyboard next to the real one. The tray's **Developer → Mock Keyboard…** shows its keycaps. |
+| **Simulated keyboard only** | `dev_mock_primary` | off | Uses the simulated keyboard instead of a real one, so the app, `polyctl` and the editors work without hardware. |
+| **Simulated protocol version** | `dev_mock_protocol` | `0` | The protocol version the simulated keyboard reports. `0` is the newest this host knows. |
+| **Track windows without a keyboard** | `dev_run_window_detection_if_not_connected_to_poly_kybd` | off | Tracks the active window also while no keyboard is connected. |
+| **Native Windows language switch** | `dev_win_native_set_language` | off | Windows only, experimental: switches the input language with Win32 calls, and uses the standard method when that fails. |
+| **Legacy plaintext relay** | `dev_legacy_plaintext_relay` | off | Accepts window reports from old forwarders over unencrypted, unauthenticated TCP (port 50162) on every network interface. See [Legacy plaintext relay](/using/multi-machine/manual-setup/#legacy-plaintext-relay-port-50162). |
+| **Force the HID link** | `dev_force_hid_link` | off | Uses only the USB HID channel, as if the keyboard had no fast link, so firmware updates go over HID. |
 
 When you start the app with `--dev`, the flag sets developer mode and the log detail for
 that run, and the **Developer mode** and **Log detail** rows say *Set by --dev for this run*.
