@@ -28,8 +28,19 @@ the running firmware:
 | Range | Use |
 |---|---|
 | 0–2 MB | Running firmware. The linker limits the image to 2 MB, so a larger build fails to link instead of overwriting the staging area. |
-| 2–4 MB | Staging: a 4 KB header, the staged image (at most `0x1F5000` bytes), and three reserved regions at the top: the 32 KB apply log, the 4 KB [crash archive](/beyond-qmk/crash-handler/) and the 4 KB handedness stamp. |
+| 2–4 MB | Staging: a 4 KB header, the staged image (at most `0x1F0000` bytes), and five reserved regions at the top (see below). |
 | 4–8 MB | [Font packs](/firmware/font-packs/) and other resources, with QMK's emulated EEPROM in the top 8 KB. |
+
+The five reserved regions at the top of staging, from the top down. The staged image
+cannot reach them. Of the five, only the apply log is written during an update:
+
+| Size | Region |
+|---|---|
+| 32 KB | The apply log (see [When it goes wrong](#when-it-goes-wrong)) |
+| 4 KB | The [crash archive](/beyond-qmk/crash-handler/) |
+| 4 KB | The handedness stamp |
+| 8 KB | The [combos and tap dances](/using/keymap-editor/#combos-and-tap-dance) set from the host, two copies |
+| 12 KB | The three [user language](/using/languages/user-languages/) slots, 4 KB each |
 
 ## The commands
 
@@ -68,6 +79,13 @@ replies. Every reply has the keyboard's write position, so after a lost frame th
 continues from there. When the port is busy or missing, or the firmware is too old, the
 host sends the chunks over HID. A transfer that started on the serial port finishes over
 HID if the port stops.
+
+The serial port is built in by default. A build with `-e POLYKYBD_BULK_PIPE=no` has no
+serial port and no frame parser, and the host then uses HID for everything:
+
+```sh
+qmk compile -kb polykybd/split72 -km default -e POLYKYBD_BULK_PIPE=no
+```
 
 On Linux the udev rule included with the host (`polyhost/device/99-hid.rules`) also
 grants access to the serial port (its `tty` lines) and stops ModemManager from probing it.
