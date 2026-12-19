@@ -200,6 +200,8 @@ This section is shown when **Developer mode** is on. Its settings are for testin
 | **Native Windows language switch** | `dev_win_native_set_language` | off | Windows only, experimental: switches the input language with Win32 calls, and uses the standard method when that fails. |
 | **Legacy plaintext relay** | `dev_legacy_plaintext_relay` | off | Accepts window reports from old forwarders over unencrypted, unauthenticated TCP (port 50162) on every network interface. See [Legacy plaintext relay](/using/multi-machine/manual-setup/#legacy-plaintext-relay-port-50162). |
 | **Force the HID link** | `dev_force_hid_link` | off | Uses only the USB HID channel, as if the keyboard had no fast link, so firmware updates go over HID. |
+| **Keycap tuner: qmk_firmware folder** | `dev_tuner_qmk_path` | empty | The qmk_firmware checkout that **Developer → Keycap tuner…** builds the local copy from. Empty: a `qmk_firmware` folder next to the app's folder. Host 1.37.1 or later. |
+| **Keycap tuner: remote link** | `dev_tuner_remote_url` | empty | The https link in the Remote field of **Developer → Keycap tuner…**. Host 1.37.1 or later. |
 
 When you start the app with `--dev`, the flag sets developer mode and the log detail for
 that run, and the **Developer mode** and **Log detail** rows say *Set by --dev for this run*.
