@@ -104,6 +104,10 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
    python oled_preview.py --lang xx-YY --channels      # base/Shift/AltGr overlap check
    ```
 
+   To place the legends of a key by hand, use the keycap tuner
+   (`python gen_keycap_tuner.py --lang xx-YY`, or **Developer → Keycap tuner…** in the app).
+   It draws the same way, moves each glyph in 2 px steps and exports the changed cells.
+
 9. **Build and commit.** Compile both variants (`split72` and `split42` share one keymap, so a
    language is added to both at once). Commit the firmware, host and test-rig changes on their
    branches, and document the addition in `docs/lang/future-languages.md`.
@@ -116,6 +120,8 @@ Python environment with `openpyxl cogapp pyyaml fonttools pillow`. You only need
   is never shown. Any key with a preview must also set a base.
 - <kbd>AltGr</kbd> descenders (ŷ ą ę, µ, ¶) can clip the bottom of the 40 px panel. Prefer a per-glyph
   offset over lowering a whole category. Always measure with `oled_preview --overshoot`.
+- A glyph too tall for the panel at any offset (some Tibetan and Hebrew <kbd>AltGr</kbd> legends)
+  can be drawn at 3/4 size: put `HINT_3Q` (`\x1B`) right before it. Firmware 1.21.4 or later.
 - Regenerate **all** generated files (step 5), and keep the frozen `iso_lang_country.py`
   identical in all three repos (step 7).
 
