@@ -8,6 +8,8 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 <SupportedSince protocol={15} />
 
+![The Utility layer of the split72 as the keycaps show it. The top row starts with the REC macro key, then six macro keys on the left half and six on the right half. Each macro key shows the word Macro under the Mayan numeral for its number. The rows below hold the media, volume and display brightness keys.](../../../assets/using/utility-layer-macros.png)
+
 A **macro** is text, or a short sequence of keys, stored on the keyboard and typed when you
 press one key: an email address, a shell command, a phrase you write often.
 
@@ -17,30 +19,44 @@ does. The keyboard keeps working while a macro runs, also during a pause in it.
 On PolyKybd the **keycap shows which macro it is**. A macro key shows a short label along its
 bottom edge, so the row reads `push`, `work mail`, `sign off` rather than M0, M1, M2.
 
-<Aside type="note" title="You need the release that includes them">
-Macros were added after the **v0.15.14** firmware / **v0.13.16** host release. If the Keymap Editor
-has no **Macros** tab, one of the two is older than that: update the host app from the tray
-(**Updates → Check for updates**), then the keyboard from the same menu.
-</Aside>
+If the Keymap Editor has no **Macros** tab, the host app or the firmware is too old. Update the
+host app from the tray (**Updates → Check for updates**), then the keyboard from the same menu.
 
 ## Where they already are
 
-The top row of the **Utility layer** is the macro row: twelve keys, `M0` to `M11` from left to
-right across the two halves.
+The top row of the **Utility layer** is the macro row. The first key is <kbd>REC</kbd>, which
+[records a macro on the keyboard](#recording-on-the-keyboard). The twelve keys after it are
+`M0` to `M11`, from left to right across the two halves.
 
 To reach it, hold <kbd>Fn</kbd> and tap the **top-left** key. This switches to Utility for one
 keypress, so the next key you press runs its macro. To stay on the layer for several macros,
 hold <kbd>Fn</kbd> and tap the last key of the left half's top row, right of <kbd>F5</kbd>.
 
-**Hold <kbd>Shift</kbd>** and the first four keys become `M12` to `M15`. The other eight go blank while
+Hold <kbd>Shift</kbd> and the first four macro keys become `M12` to `M15`. The other eight go blank while
 <kbd>Shift</kbd> is down.
 
-![The twelve macro keycaps on the Utility layer. Each is captioned Macro, with the Mayan numeral for its own number above it. With Shift held the first four show the numerals for twelve to fifteen and the remaining eight are blank.](../../../assets/using/macro-row.png)
+## Recording on the keyboard
 
-<Aside type="note" title="F13–F24 are no longer on the default keymap">
-That row used to be <kbd>F13</kbd> through <kbd>F24</kbd>. They are still normal keycodes. If you use them,
-put them back with the Keymap Editor.
-</Aside>
+Firmware 0.21.0 or later records a macro without the host app:
+
+1. Open the Utility layer (<kbd>Fn</kbd> and the top-left key) and tap <kbd>REC</kbd>. All keycaps go dark
+   except the macro keys and <kbd>REC</kbd>. The status display shows `Pick a macro`.
+2. Tap the macro key to record into. For `M12` to `M15`, press <kbd>Shift</kbd> now and hold it while you tap.
+3. Type. The keys reach the computer as usual. The status display shows `REC M3`, the bytes
+   used, the time, and `REC = stop`.
+4. Open the Utility layer again and tap <kbd>REC</kbd>, which now reads `STOP`. The status
+   display shows `Saved M3`.
+
+To cancel before you pick a slot, tap <kbd>REC</kbd> again.
+
+- The keyboard records what it sends to the computer, so layer keys, dual-function keys and
+  modifiers are stored as the keys they produced.
+- A pause of 150 ms or longer is recorded. A pause longer than 5 seconds is stored as 5 seconds.
+- One recording holds up to 192 bytes, about 50 key taps. When it is full, the recording stops
+  and is saved.
+- A recording with no keystrokes leaves the macro as it was. A recording that does not fit
+  in the [shared store](#how-much-fits) is not saved.
+- The keycap keeps its label and icon. Change them in the Keymap Editor, as below.
 
 ## Writing one
 
@@ -51,7 +67,7 @@ Open the tray menu, choose **Configure Keymap**, then the **Macros** tab beside 
 3. Type **what it types** in the field below.
 4. **Save macro**.
 
-Macro `0` is already on the first key of the Utility row. To put a macro on another key:
+Macros `0` to `15` are already on the [Utility row](#where-they-already-are). To put a macro on another key:
 
 5. Click the key you want it on in the keyboard picture, then **Use on selected key**.
 
@@ -104,7 +120,7 @@ plain words as you build it.
 ### Recording
 
 Instead of adding rows by hand, press **Record** and then press the keys. Every press and
-release is recorded in order. Press **Stop** (or `Esc`) when you are done. The recorded rows
+release is recorded in order. Press **Stop** (or <kbd>Esc</kbd>) when you are done. The recorded rows
 are ordinary steps that you can edit or delete.
 
 - **Pauses are not recorded by default.** A `Wait` between every keystroke makes the list
@@ -193,7 +209,7 @@ outside the basic alphabet, digits and punctuation as you type.
 
 **Choose icon…** opens a picker of the symbols and emoji in the font packs on the keyboard. It
 opens on **Emoji and symbols**. **Show: Every bundle** shows everything on the keyboard, language
-scripts included. Filter by typing a character or a codepoint (`1F4E7`, `U+2699`). <kbd>Clear</kbd>
+scripts included. Filter by typing a character or a codepoint (`1F4E7`, `U+2699`). **Clear**
 removes the icon.
 
 Next to a label, the icon is usually drawn at half size. Under **Icon only, filling the key**, or
