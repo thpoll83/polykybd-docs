@@ -1,0 +1,103 @@
+---
+title: Screen Effects
+description: Snow, rain, stars, bubbles, confetti, fireworks or a blizzard over every keycap display for up to five minutes, started with polyctl fx or from an AI assistant.
+---
+
+import SupportedSince from '../../../components/SupportedSince.astro';
+
+<SupportedSince label="Firmware 1.19.2+, host 1.34.0+" title="Minimum firmware and PolyKybdHost versions this feature needs" />
+
+![The left half of the split72 during the blizzard effect: small white flakes are drawn over every keycap display, on top of the legends, and the legends stay readable](../../../assets/using/screen-effects-blizzard.png)
+
+A screen effect draws small moving pictures, such as snowflakes or raindrops, over every
+keycap display for a limited time. The legends stay under them, and every key keeps working
+while the effect runs. Screen effects are on the split72 only.
+
+## Start an effect
+
+With PolyKybdHost running, start an effect from a terminal:
+
+```bash
+polyctl fx snow              # snow for 60 seconds
+polyctl fx fireworks --for 120
+polyctl fx off               # stop the running effect now
+polyctl fx list              # the effect names
+```
+
+`--for` sets how long the effect runs, from 1 to 300 seconds (default 60). A new effect
+replaces the running one.
+
+| Effect | What it shows |
+|---|---|
+| `snow` | Flakes fall slowly from the top and sway a little |
+| `rain` | Short streaks fall fast and slightly to the left |
+| `stars` | Stars appear at random places and go out again |
+| `bubbles` | Rings rise from the bottom and sway |
+| `confetti` | Small squares and bars fall from the top |
+| `fireworks` | Sparks fly out from one point and fall, then the next burst starts |
+| `blizzard` | Many flakes on every key at once, moving down and to the left |
+| `custom` | Your own pictures and movement, from a file (see below) |
+
+An AI assistant that is connected to PolyKybdHost over [MCP](/using/ai-agents/mcp/) can start
+the same effects with the `screen_effect` tool.
+
+The effect pauses while something else uses the keycap displays: the
+[idle style](/using/idle/), a [tutorial](/using/tutorials/), a firmware prompt or
+[Mines](/using/mines/). It continues when they finish, if its time is not over. A firmware or font-pack update
+stops it.
+
+## Your own effect
+
+`polyctl fx custom --spec effect.json` runs an effect that you describe in a JSON file. A
+sprite is a small picture of up to 8 rows of up to 8 characters: `#` is a lit pixel and `.`
+is a dark one. This file makes hearts rise from the bottom:
+
+```json
+{
+  "sprites": [[".#.#.", "#####", "#####", ".###.", "..#.."]],
+  "count": 10,
+  "vy": -1.5,
+  "drift": 2,
+  "spawn": "bottom"
+}
+```
+
+Speeds are in pixels per frame, in steps of 0.25. A keycap display is 72 × 40 pixels.
+
+| Field | Range | Default | Meaning |
+|---|---|---|---|
+| `sprites` | 1 to 4 sprites | required | The pictures; each particle uses one of them |
+| `count` | 1 to 48 | 18 | Particles on each keyboard half |
+| `vx`, `vy` | −8 to 8 | 0 | Speed to the right and down; a negative value moves left or up |
+| `jitter` | 0 to 4 | 0 | Random extra speed for each particle |
+| `drift`, `period` | 0 to 4 px, 4 to 64 frames | 0, 16 | Sideways wobble, and how many frames one wobble takes |
+| `spawn` | `top`, `bottom`, `left`, `right`, `anywhere`, `burst` | `top` | Where a particle starts |
+| `speed` | 0.25 to 8 | none | For `burst` only, and required there: how fast the sparks fly out |
+| `gravity` | 0 to 1 | 0 | Speed added downwards on every frame |
+| `life` | 0 to 255 frames | 0 | When a particle starts again; 0 means when it leaves the board |
+| `halo` | `true`, `false` | `true` | A black edge around each sprite, so it stays visible over a legend |
+| `scale` | 1, 2 or 4, or one value per sprite | 1 | Draw the sprites at 1×, 2× or 4× size |
+| `smooth` | `true`, `false` | `false` | Smooth the diagonal edges of a scaled sprite |
+| `per_key` | `true`, `false` | `false` | Show every particle on every key, each key at its own offset |
+| `frame_ms` | 100 to 1000 | 200 | Milliseconds from one frame to the next |
+
+Some fields depend on each other:
+
+- A start edge needs a speed that moves onto the board: `top` needs `vy` above 0 or
+  `gravity`, `bottom` needs `vy` below 0, and so on.
+- `burst` needs `speed` and `life`. It does not use `vx`.
+- `bottom` with `gravity` must rise at least 48 pixels. For example, `gravity` 0.25 needs
+  `vy` of −5 or less.
+- `per_key` needs `spawn` `anywhere`, which is the default with it.
+- With `scale` as a list, the scaled sprites of one effect all have the same size: the list
+  holds 1 and either 2 or 4.
+
+PolyKybdHost checks the file before it sends anything, and the error names the field that
+is wrong.
+
+## Troubleshooting
+
+- **`polyctl fx` reports an error from the keyboard**: the keyboard is a split42, or its
+  firmware is older than 1.19.2. [Update the firmware](/setup/flashing/).
+- **Nothing moves**: the idle style, a tutorial or Mines is using the displays. Press a key
+  or end the tutorial, and the effect continues.
