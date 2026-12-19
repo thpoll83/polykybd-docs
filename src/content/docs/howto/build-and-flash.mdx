@@ -96,6 +96,37 @@ Do not pass the `.uf2` to `polyctl fw flash`. HID flashing takes the `.bin`; the
 only for recovery through the bootloader drive.
 </Aside>
 
+## Trackball instead of the trackpad
+
+The released firmware supports the Cirque trackpad only. A Pimoroni trackball needs a custom
+build: in `keyboards/polykybd/split72/rules.mk`, set
+`POINTING_DEVICE_DRIVER = pimoroni_trackball`. The pointing device must be on the right half
+(`POINTING_DEVICE_RIGHT` in `split72/config.h`). The test rig does not test this build.
+
+## Set the side of each half
+
+Both halves take the same image. The image does not say which half is left: each half keeps
+its side in a flash sector of its own (the handedness stamp), and a firmware flash does not
+change it. A half that was never set starts as the right half. Two ways set it:
+
+- **From the host**, with the split cable connected: in the tray menu choose
+  **Maintenance → Fix Left/Right Side → Connected half is LEFT (other is RIGHT)** (or RIGHT),
+  or run `polyctl handedness left` (or `right`). The side you name is the half with the USB
+  cable. Both halves restart with the new setting.
+- **With a provisioning image**, when a half cannot talk to the host: build with
+  `-e POLYKYBD_FORCE_HAND=left` (or `right`), flash its `.uf2` over BOOTSEL, then flash the
+  normal image again. While the provisioning image is on the half, it rewrites the side at
+  every boot that disagrees.
+
+  ```sh
+  qmk compile -kb polykybd/split72 -km default -e POLYKYBD_FORCE_HAND=left
+  ```
+
+QMK's `uf2-split-left` and `uf2-split-right` targets stop with an error: PolyKybd does not use
+`EE_HANDS`, so they would set no side. Do not use the 512-byte stamp UF2 that
+`dev/tools/make_hand_uf2.py` writes: a half flashed with it can stop booting until you flash
+the firmware `.uf2` again. The boot banner's `hand:` line shows the side and where it came from.
+
 ## Next steps
 
 - [Firmware Development](/development/firmware/): repository layout, signing and QMK base version.

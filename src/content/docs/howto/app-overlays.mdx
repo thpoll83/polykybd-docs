@@ -11,8 +11,11 @@ described in [Context-Aware Overlays](/using/overlays/). This HowTo builds a new
 for an application by hand, the same way the shipped overlays were made.
 
 An overlay is an image you paint in an editor such as [GIMP](https://www.gimp.org/), plus a
-one-line entry that tells the host which app it belongs to. The editable sources of every
-built-in overlay are in the host repo under
+one-line entry that tells the host which app it belongs to. Most built-in overlays (279 apps)
+are generated from a binding file in
+[`polyhost/res/overlay_sources/<app>/`](https://github.com/thpoll83/PolyKybdHost/tree/main/polyhost/res/overlay_sources)
+by `scripts/generate_app_overlays.py`; see [the generator](#one-file-for-both-platforms-cmdctrl)
+below. The hand-painted ones keep their GIMP files in
 [`polyhost/res/overlays/src/`](https://github.com/thpoll83/PolyKybdHost/tree/main/polyhost/res/overlays),
 and `template.xcf` there is a blank grid. The format specification is
 `polyhost/res/overlay_specification.md`.
@@ -130,13 +133,15 @@ key keeps its legend and the icon is drawn over it.
    ```
 
    When one process serves many contexts (a browser with several web apps, an IDE), add a
-   sub-map. The host tries them in this fixed order and uses the first match:
+   sub-map. The host tries an `os:` branch first (below), then the sub-maps in this fixed
+   order, and uses the first match:
 
    | Key | Matches on | How |
    | --- | --- | --- |
    | `urls-contains:` | the focused tab's URL | plain substring |
    | `titles-startswith:` | the **first word(s)** of the title | whole words |
    | `titles-endswith:` | the **last word(s)** of the title | whole words |
+   | `titles-match:` | the whole title | regex, keys tried in file order |
    | `titles-contains:` | **any word, or run of adjacent words**, in the title | whole words |
 
    ```yaml
@@ -159,9 +164,10 @@ key keeps its legend and the icon is drawn over it.
      the longest is used, whatever the YAML order, so `Claude Code` takes priority over `Claude`.
    - `titles-startswith` matches the whole first *word(s)*, not any prefix string.
 
-   For a finer match, use `title:`, which works differently (see below).
+   For a signal inside a word, such as a file extension, use `titles-match:`, whose keys are
+   regular expressions. For a filter on the whole entry, use `title:` (see below).
 
-   **`title:` is a filter, not a fifth sub-map.** The four keys in the table select a nested
+   **`title:` is a filter, not a sub-map.** The five keys in the table select a nested
    entry with its own overlay. `title:` (a regex over the whole title) and `url:` are a
    **constraint on the entry that declares them**, checked only *after* all sub-maps were tried.
    If the regex does not match, the entry is rejected and matching continues. It can reject an
@@ -174,10 +180,16 @@ key keeps its legend and the icon is drawn over it.
    a Google search for "jira" keeps the plain browser overlay. `titles-startswith` /
    `titles-endswith` and entries without `urls-contains` are not affected.
 
+   **A web app is drawn on top of its browser.** For an entry that declares `urls-contains`, a
+   matched site gets the browser's overlay first and its own after, so the site's keys replace
+   the browser's and the browser keeps every other key. Set `layer: false` on an entry whose
+   `urls-contains` is not a browser (Blender uses it for its `blender://` context URLs): a
+   matched sub-entry then replaces the parent overlay.
+
    **When the process is not the app.** Several Windows 11 apps do not run in a process with their own name. Calculator and Sound
    Recorder are both `ApplicationFrameHost.exe`; **Sticky Notes runs inside `ONENOTE.EXE`**. Key
    such an entry on the host process, separate the windows by title, and add **`icon:`**, the
-   slug used to look up the generic mark on `ESC`:
+   slug used to look up the generic mark on <kbd>Esc</kbd>:
 
    ```yaml
    onenote:
@@ -237,6 +249,11 @@ key keeps its legend and the icon is drawn over it.
    [Per application](/using/glyph-scripts/#per-application) describes how the user's own
    lettering is restored.
 
+   For a program that takes MIDI input, add `midi: true`. The first time the entry matches,
+   the keyboard shows the way to the MIDI layer ([first-time guide](/using/midi/#first-time-guide)).
+   Put it on the entry that matches, inside an `os:` branch too. It needs firmware 1.13.4 and
+   PolyKybdHost 1.22.16.
+
    ### One file for both platforms: `CMDCTRL`
 
    Two hand-written sets repeat the same shortcut list and drift apart. A binding file for
@@ -266,7 +283,7 @@ key keeps its legend and the icon is drawn over it.
      `CMDCTRL` and 3 stay <kbd>Ctrl</kbd> (macOS keeps `⌃G`, `` ⌃` ``, `⌃F5`). Eight remapped actions are
      left out, not approximated.
    - **Sublime Text: two specs.** `CMDCTRL` would reproduce only 21 of its 40 macOS bindings, and
-     `Cmd+Shift+[`/`]` is fold/unfold on Windows but *cycle tab* on macOS, so it would draw a
+     <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd>/<kbd>]</kbd> is fold/unfold on Windows but *cycle tab* on macOS, so it would draw a
      wrong icon on a real key.
 
    A missing overlay is a blank keycap; a wrong one shows the user incorrect information.
@@ -287,15 +304,20 @@ key keeps its legend and the icon is drawn over it.
      - { key: "-",  mods: [CTRL, ALT], icon: goback.png, label: Go back, only: [linux] }
    ```
 
-   Valid platforms are `windows`, `macos` and `linux`. A binding with neither key applies
-   everywhere. Use `only:` **or** `except:`, never both.
+   Valid platforms are `windows`, `macos`, `linux`, `linux_gnome` and `linux_kde`. `linux`
+   includes GNOME and KDE. A binding with neither key applies everywhere. Use one of the two
+   keys; combine them only to remove one desktop from Linux:
+   `only: [linux], except: [linux_kde]`.
 
-   Example: Linux moves VS Code's **Show Output** to the sequence `Ctrl+K Ctrl+H`, which a
+   Example: Linux moves VS Code's **Show Output** to the sequence <kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>H</kbd>, which a
    keycap cannot draw. Scoping it out leaves a blank key on Linux and keeps the icon on Windows
    and macOS.
 
    A **third** artwork set (`<output>_linux.*`, plus an `os: linux:` branch) is generated only
    when a binding treats Linux differently from the default. `CMDCTRL` alone never causes it.
+   In the same way, a binding that makes GNOME or KDE differ from Linux adds
+   `<output>_gnome.*` or `<output>_kde.*` and its `os:` branch. To change a set's file name, set
+   `output_macos:`, `output_linux:`, `output_gnome:` or `output_kde:` in the binding file.
 
    <Aside type="note">
    Every key of the mapping file, and common mistakes (app names are an exact match, the title
@@ -309,8 +331,9 @@ key keeps its legend and the icon is drawn over it.
 </Steps>
 
 <Aside type="tip">
-**Commit your editable source, not only the exported PNG.** The shipped overlays keep their GIMP
-`.xcf` in `polyhost/res/overlays/src/` so anyone can change them later.
+**Commit your editable source, not only the exported PNG.** A generated overlay keeps its binding
+file in `polyhost/res/overlay_sources/<app>/`; a hand-painted one keeps its GIMP `.xcf` in
+`polyhost/res/overlays/src/`, so anyone can change them later.
 </Aside>
 
 See [Contributing](/development/contributing/) for how to open the pull request, and

@@ -21,37 +21,44 @@ The firmware is on the `PolyKybd` branch of the QMK fork: [github.com/thpoll83/q
 ```
 keyboards/polykybd/
 ├── config.h            — pin assignments, PROTOCOL_VERSION, feature flags
-├── rules.mk            — build flags, enabled QMK features
-├── readme.md           — what each folder holds
-├── keys_com/
-│   └── poly_keymap.c   — shared keymap logic for BOTH variants:
-│                          rendering, HID/overlay handling, language
-│                          selection, idle/suspend, split-sync glue,
-│                          firmware-update state machine, QMK callbacks
+├── rules.mk            — build flags, build options, the shared source list (POLY_SRC)
+├── readme.md           — what each folder holds; every folder has its own README.md
+├── keys_com/           — key handling and keycap legends for BOTH variants:
+│   ├── poly_keymap.c   — QMK callbacks, display refresh, language selection, idle
+│   ├── record.c        — process_record_user(): key events
+│   ├── render_key.c    — keys that need more than a text legend, menus, pickers
+│   ├── custom_keys.c   — settings and utility keycodes
+│   ├── housekeeping.c, power.c, tap_hold.c, lang_layer.c, poly_macro.c, ...
+│   └── layers.h        — layer enum, included by each variant's keymap
 ├── lib/
-│   ├── hid/
-│   │   └── hid_com.c   — raw_hid_receive(): HID command dispatcher
-│   ├── display/
-│   │   ├── fill_overlay.c   — receives overlay segments, RLE decompress
-│   │   └── multicore_exec.c — core1 service loop: overlay decompression and region jobs
-│   ├── split_link/
-│   │   └── split_sync.c     — CRC32-validated split-half synchronisation
-│   ├── system/
-│   │   └── state.c     — shared state structs (EEPROM-persisted)
-│   └── drivers/
-│       └── disp_array.c — per-keycap OLED driver
+│   ├── hid/            — hid_com.c: raw_hid_receive(), the HID command dispatcher
+│   ├── fw_update/      — firmware-update state machine: hid_fw_up.c (HID),
+│   │                     split_fw_up.c (copy to the slave), fw_apply.c (install)
+│   ├── display/        — fill_overlay.c (overlay segments), multicore_exec.c (core1 jobs)
+│   ├── split_link/     — split_sync.c: CRC32-validated split-half synchronisation
+│   ├── system/         — state.c: shared state structs (EEPROM-persisted), boot banner
+│   ├── drivers/        — disp_array.c (per-keycap OLED driver and renderer),
+│   │                     fw_staging.c (staging flash), shift_reg.c, e2prom.c
+│   └── peripherals/    — light-sensor policy (LTR-559)
+├── base/               — logic the host unit tests can link: overlay pool,
+│                         font lookup, font packs, macro decoding, animation plans
 ├── features/           — animations, modes, emoji layer, OS shortcut hints
-├── base/
-│   └── overlay.c       — overlay image pool (600 × 360 B), addressed via
-│                         90 keys × 16 modifier variants
-├── lang/
-│   └── lang_lut.c      — language lookup table (code-generated via cog)
-├── dev/                — tools, scripts, diagnostic and profiling builds
-├── split72/            — variant: keymaps/, halconf.h, mcuconf.h, layout data
-└── split42/            — variant: keymaps/, halconf.h, mcuconf.h, layout data
+├── lang/               — language tables: YAML in lut/, C generated via cog
+├── fonts/              — font headers, font-pack generator (fontpack.py)
+├── doom/               — the DOOM easter egg (test builds only)
+├── dev/                — tools, scripts, fuzz harnesses, diagnostic and profiling builds
+├── split72/            — variant: keyboard.json, config.h, keymaps/, status_oled.c
+└── split42/            — variant: keyboard.json, config.h, keymaps/, status_oled.c
+
+modules/polykybd/       — QMK community modules (polymod_*) that the build compiles:
+                          CRC32, RLE, core1 owner, LTR-559, Monocypher, ...
 ```
 
-All behaviour is in the keyboard-level `poly_keymap.c`, which `rules.mk` compiles for both variants. Each variant's `<variant>/keymaps/default/keymap.c` is **data only**: `keymaps[]`, `encoder_map[]` and, on RGB variants, `g_led_config`. A feature added to `poly_keymap.c` applies to both keyboards. The legacy `polykybd.c` / `polykybd.h` still exist, but most of the logic is in `poly_keymap.c`.
+`rules.mk` compiles the files of `keys_com/`, `lib/`, `features/` and part of `base/` for
+both variants. Each variant's `<variant>/keymaps/default/keymap.c` is **data only**:
+`keymaps[]`, `encoder_map[]` and, on RGB variants, `g_led_config`. A feature added to the
+shared files applies to both keyboards. A variant's `keyboard.json` lists the community
+modules it uses; see [Community Modules](/beyond-qmk/community-modules/).
 To add a keymap, follow [Edit the Keymap](/howto/edit-keymap/#route-2--qmk-firmware-source).
 
 ## Build and flash
@@ -62,11 +69,38 @@ core voltage raised to 1.15 V; see [200 MHz System Clock](/beyond-qmk/system-clo
 
 ## Firmware signing
 
-Released firmware is signed with Ed25519, and the keyboard checks the signature before it installs an update over HID. A build you compiled yourself is unsigned: either sign it with `dev/tools/sign_firmware.py`, or flash it and press **A** on the keyboard when it asks. The full workflow, key rotation and the DOOM pack signature are on [Firmware Signing](/beyond-qmk/signing/).
+Released firmware is signed with Ed25519, and the keyboard checks the signature before it installs an update over HID. A build you compiled yourself is unsigned: either sign it with `dev/tools/sign_firmware.py`, or flash it and press <kbd>A</kbd> on the keyboard when it asks. The full workflow, key rotation and the DOOM pack signature are on [Firmware Signing](/beyond-qmk/signing/).
+
+## Build options
+
+Pass a build option with `-e` to `qmk compile`, for example
+`qmk compile -kb polykybd/split72 -km default -e POLYKYBD_BOOT_INTRO=no`. All of them are
+defined in `keyboards/polykybd/rules.mk`.
+
+| Option | Effect |
+|---|---|
+| `POLYKYBD_FORCE_HAND=left\|right` | The image writes the half's handedness stamp at boot; see [Build & Flash](/howto/build-and-flash/#set-the-side-of-each-half) |
+| `POLYKYBD_BOOT_INTRO=no` | No first-run intro (Eden and the tutorial) |
+| `POLYKYBD_BULK_PIPE=no` | No CDC-ACM fast link; the host uses raw HID only |
+| `POLYKYBD_HIL=left\|right\|stamp` | Test-rig image with a fixed split role; see [HIL Test Rig](/development/test-rig/#forcing-master--slave-on-the-rig) |
+
+## Developer tools
+
+The tools in `keyboards/polykybd/dev/tools/` run from `keyboards/polykybd/`. Each check exits
+with 1 on a failure. `dev/tools/README.md` lists all of them.
+
+| Tool | What it does |
+|---|---|
+| `check_glyph_coverage.py` | Checks that a font has every codepoint a legend draws (runs in CI) |
+| `check_icon_slots.py` | Lists the used and free IconsFont codepoints; `--free` prints the next free one |
+| `check_disp_index.py` | Checks that each key maps to the right keycap display |
+| `ram_report.py` | Free RAM per bank and the largest RAM symbols of an ELF |
+| `status_oled_preview.py` | Renders the split72 status OLED as a PNG from the committed font headers |
+| `sign_firmware.py`, `verify_firmware_sig.py` | Sign a `.bin`, and check a signature |
 
 ## Display rendering
 
-The per-key OLED displays (72×40 px monochrome) use a fork of Adafruit GFX. The rendering and overlay logic is in `keys_com/poly_keymap.c` and `lib/drivers/disp_array.c`. The rendering pipeline and font generation are in [Display Graphics & Fonts](/development/display-graphics/).
+The firmware draws the per-key OLED displays (72×40 px monochrome) with its own C renderer in `lib/drivers/disp_array.c`. `keys_com/render_key.c` decides what each key shows. The font format and the `fontconvert` tool come from the PolyKybd fork of Adafruit GFX; no Adafruit GFX code is compiled into the firmware. The rendering pipeline and font generation are in [Display Graphics & Fonts](/development/display-graphics/).
 
 ## QMK documentation
 
