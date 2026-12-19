@@ -31,6 +31,20 @@ mstsc:
 
 A session window is titled `<computer> - <address> - Remote Desktop Connection`. The connection dialog, titled `Remote Desktop Connection` alone, does not match. The title is in the display language of Windows, so on a localized Windows, change the end of the pattern to that language's title.
 
+The mapping also marks these virtual machines and remote-control viewers as `remote`, without a
+title pattern:
+
+| Program | Process names |
+| --- | --- |
+| VirtualBox (a running VM's window) | `VirtualBoxVM`, `VirtualBox VM` |
+| VMware Workstation, Workstation Player, Remote Console, Fusion | `vmware`, `vmplayer`, `vmrc`, `VMware Fusion` |
+| AnyDesk | `AnyDesk` |
+| TeamViewer | `TeamViewer` |
+
+With no title pattern, every window of VMware, AnyDesk and TeamViewer counts as a session, also
+the library or main window. While one of them is focused and no forwarder report arrives, the
+keycaps go dark. Run a forwarder inside the guest or on the remote computer.
+
 Add an entry the same way for your client. Without one, both logs look fine and the keycaps do not change.
 
 ## Set up from the command line

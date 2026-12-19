@@ -67,7 +67,7 @@ that need a keyboard attached:
 | **Pair with the Keyboard Computer…** | Enter the code from the keyboard machine, so this forwarder connects without a key file. |
 | **Switch to Keyboard Mode…** | Only for a forwarder that started from the **Start as a forwarder** setting: turns the setting off and restarts as the normal app. |
 | **Integrations…** | The same [Integrations](/software/usage/#integrations) window as on the keyboard machine, for the programs on this machine. See [below](#integrations-on-the-remote-machine). |
-| **Settings** | The few settings that apply here: the light/dark theme, the [interface language](/software/usage/#interface-language), the [browser-URL](/using/website-detection/) options and [finding the keyboard machine from the connection](/using/multi-machine/manual-setup/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop). Each machine follows its own system language, so the forwarder can run in a different language from the keyboard machine. |
+| **Settings** | Only the settings that apply on this machine. See [The forwarder's settings](#the-forwarders-settings). |
 | **Help & About** | About, the log viewer, **Open config folder**, **Report a Problem…** and **Collect logs…** — the same set, for *this* machine's logs. |
 | **Quit** | Stop forwarding and close. |
 
@@ -78,6 +78,24 @@ that need a keyboard attached:
   **grey when its reports are not arriving**, and back to colour when they are.
 </Aside>
 
+### The forwarder's settings
+
+The forwarder's **Settings** dialog shows only what this machine acts on. The keyboard
+settings, such as brightness or font packs, are on the keyboard machine.
+
+| Setting | What it does on the forwarder |
+| --- | --- |
+| **Theme** | Light or dark windows. |
+| **Language** | The [interface language](/software/usage/#interface-language). Each machine follows its own system language by default. |
+| **Read shortcuts from app menus** | Reads the shortcuts of this machine's apps, for [apps with no overlay](/using/generic-overlays/). |
+| **Turn on accessibility** | Linux only: lets Qt and KDE apps list their shortcuts. |
+| **Log detail** | How much this machine writes to its log. |
+| **Raise agent windows on this computer** | A key press on one of this machine's [agents](/using/ai-agents/) also brings its window forward here. |
+| **Hide agent titles and folders** | This machine's agents send only their name to the keyboard machine. |
+| **Find the keyboard computer from the connection** | Takes the keyboard machine's address from the [remote-desktop connection](/using/multi-machine/manual-setup/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop). |
+| **Start as a forwarder** | Starts PolyKybdHost as a forwarder on this machine. |
+| **Match the website in the browser**, **Receive browser reports**, **Receiver port**, **Receiver token** | The [browser extension](/using/website-detection/) on this machine. |
+
 ### Integrations on the remote machine
 
 Install the integrations on the machine where the programs run:
@@ -87,8 +105,8 @@ Install the integrations on the machine where the programs run:
 - **Terminals** sets up bash, zsh and PowerShell for the
   [terminal program overlays](/using/overlays/mode-aware-apps/#terminal-programs).
 - **Editors** installs the
-  [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode)
-  and the GDB script.
+  [Vim, Neovim and Emacs plugins](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode),
+  the GDB script and the [mode plugins of the other programs](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin).
 - **Browser** copies the [browser extension](/using/website-detection/#installing-the-browser-extension).
 
 ### Pausing

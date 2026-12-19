@@ -1,29 +1,30 @@
 ---
 title: "Overlays That Follow the Mode"
-description: "Overlays for Blender, Vim, Emacs, nano and terminal programs, which change with the mode of the program."
+description: "Overlays for Blender, Vim, Emacs, the JetBrains IDEs, VS Code and other programs with a mode plugin, and for terminal programs, which change with the mode of the program."
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-Part of [Context-Aware Overlays](/using/overlays/).
+Part of [Context-Aware Overlays](/using/overlays/). This page describes PolyKybdHost 1.36.2.
 
 ## Blender: overlays that follow the mode
 
 Blender's shortcuts depend on the mode and on the editor under the mouse. <kbd>Ctrl</kbd>+<kbd>R</kbd> is Loop Cut
 in Edit Mode, Sculpt Mode has its own brush keys, and the Node Editor has another set. With the
-**PolyKybd Context Reporter** add-on, the keycaps change with the mode. There are 14 shortcut
-sets, from Object and Edit Mesh to Sculpt, Pose, the paint modes, Node, UV, Dope Sheet and Graph
-Editor. Without the add-on, Blender gets an overlay with only the keys all 3D View modes share.
+**PolyKybd Context Reporter** add-on, the keycaps change with the mode. There are 26 shortcut
+sets: the 3D View modes (Object, Edit Mesh, Edit Armature, Edit Curve, Edit Text, Sculpt, Pose,
+the paint modes and the five Grease Pencil modes), the editors (Node, UV, Dope Sheet, Graph,
+Sequencer, Outliner, Text, Clip and NLA), and a global set for the other editors. Without the
+add-on, Blender gets an overlay with only the keys all 3D View modes share.
 
 <Steps>
 
-1. **Build the add-on.** In a PolyKybdHost checkout, run `./build.sh` in the `blender-addon/`
-   folder. It writes `dist/polykybd_context_reporter-<version>.zip`.
+1. **Install the add-on.** Open *Integrations… → Editors* in the tray, tick Blender and press
+   Install, or run `polyctl editor-plugins install --editor blender`. It copies the add-on for each
+   Blender version from 3.6 on that has run on this computer.
 
-2. **Install it in Blender 4.2 or later.** Open *Edit → Preferences → Get Extensions*, then the
-   drop-down at the top right, *Install from Disk…*, and pick the zip. On Blender 3.6–4.1, use
-   *Edit → Preferences → Add-ons → Install…* and tick *PolyKybd Context Reporter*. That older
-   path is untested.
+2. **Turn it on in Blender.** Restart Blender, or use *Refresh Local* in the menu of
+   *Edit → Preferences → Add-ons*, and enable *PolyKybd Context Reporter* there.
 
 3. **Keep PolyKybdHost running.** The add-on reports to the same local receiver as the
    [browser extension](/using/website-detection/), which is on by default. Nothing else needs
@@ -38,7 +39,8 @@ uninstalling it.
 
 <Aside type="note">
 If you set a `browser_report_token` in PolyKybdHost, enter the same value as *Token* in the
-add-on's preferences. The default port, 50164, matches the host's default.
+add-on's preferences. The default port, 50164, matches the host's default. The other plugins on
+this page use the same port and token.
 </Aside>
 
 ## Vim, Emacs and nano: overlays that follow the mode
@@ -49,18 +51,21 @@ the keycaps change with it. This also works in a terminal: while the terminal is
 app, the host shows the mode of the editor you last typed in.
 
 - **Vim and Neovim** get a set per mode: Normal, Insert, Visual, Select, Replace, the command line
-  and the terminal. The plugin is in `vim-plugin/` in a PolyKybdHost checkout. Copy it to
-  `~/.vim/pack/polykybd/start/polykybd` (Vim) or load it with your plugin manager. It needs
-  Vim 8.2.3430 or later, or Neovim 0.7 or later.
-- **Emacs** gets a global set and its own sets for Org and Dired buffers. The package is in
-  `emacs-package/`. On Emacs 29 or later, install it with `package-vc-install` and turn it on
-  with `(polykybd-mode 1)`. Its README lists the other ways.
+  and the terminal, in a terminal and in gVim, MacVim and Neovide. It needs Vim 8.2.3430 or
+  later, or Neovim 0.7 or later. To install it by hand, copy `vim-plugin/` from a PolyKybdHost
+  checkout to `~/.vim/pack/polykybd/start/polykybd` (Vim), or load it with your plugin manager.
+- **Emacs** gets a global set and its own sets for Org and Dired buffers, in a terminal and in its
+  own window. To install it by hand on Emacs 29 or later, use `package-vc-install` with
+  `emacs-package/` and turn it on with `(polykybd-mode 1)`. Its README lists the other ways.
 - **GNU nano** has no plugin. The host finds it by the terminal's window title, like the other
   [terminal programs](#terminal-programs).
 
-*Integrations… → Editors* in the tray (PolyKybdHost 1.25.0) installs the Vim and Neovim plugin
-and the Emacs package. `polyctl editor-plugins install` does the same for every editor it finds,
-including GDB. To choose editors, repeat `--editor vim`, `--editor emacs` and so on.
+*Integrations… → Editors* in the tray installs the Vim and Neovim plugin and the Emacs package,
+and the plugins of the [other programs](#other-programs-with-a-mode-plugin) below.
+`polyctl editor-plugins install` does the same for every program it finds, except GDB, which
+needs `--editor gdb`. To choose programs, repeat `--editor vim`, `--editor emacs` and so on.
+`polyctl editor-plugins status` shows what is set up, and `remove` deletes the copies. After a
+PolyKybdHost update, the host copies the new plugin files over the ones it installed.
 
 Without a plugin, a terminal shows its own overlay or the shortcuts the host finds for it. The
 plugins send only the editor's name, its mode, whether it has the focus, its process ID and the
@@ -73,6 +78,57 @@ in another tab. An editor in an SSH session runs on the other computer, so its r
 computer's `127.0.0.1` and do not reach the host.
 </Aside>
 
+## Other programs with a mode plugin
+
+These programs get a plugin that reports the view, tool window or mode that has the focus. The
+keycaps then show that part's set. Without the plugin, each program shows its main set.
+Install them from *Integrations… → Editors*, or with `polyctl editor-plugins install --editor <name>`.
+
+| Program | `--editor` | The set follows |
+| --- | --- | --- |
+| JetBrains IDEs (2024.2 or later) | `jetbrains` | The tool window: Terminal, Project, Commit, Git, Run, Debug while paused, Services, Find, Problems, Bookmarks, Structure |
+| VS Code, Cursor, Windsurf, VSCodium | `vscode`, `cursor`, `windsurf`, `vscodium` | Editing, a debug session (running or paused), and the diff editor |
+| JupyterLab | `jupyterlab` | Notebook command mode and edit mode, the file editor, the console, the terminal |
+| Godot | `godot` | The 2D, 3D and Script editors, and the running game |
+| Unity (2021.3 or later) | `unity` | The Scene view, the Game view in Play mode, the Animation, Timeline, Search and curve windows |
+| Obsidian | `obsidian` | Reading view, Canvas, Graph view, and Vim Normal and Visual mode in the editor |
+| IDA (8.5 or later) | `ida` | Pseudocode, disassembly, hex view, Local Types and the list windows |
+| Binary Ninja | `binaryninja` | Linear view, hex view, the scripting console and the cross-references pane |
+| DaVinci Resolve | `resolve` | The page: Media, Cut, Edit, Fusion, Color, Fairlight, Deliver |
+| Ableton Live 12 | `ableton` | Session View, Arrangement View, and the MIDI or audio clip view |
+| Bitwig Studio | `bitwig` | The Edit view |
+| Houdini | `houdini` | The pane under the pointer: Network Editor, Animation Editor, Python Shell, Textport |
+| Maya (2022 or later) | `maya` | Graph Editor, Time Editor, UV Editor, Node Editor, Hypershade |
+| QGIS | `qgis` | The digitizing tool, the vertex tool (both with and without Advanced Digitizing), the print layout |
+| FreeCAD | `freecad` | The workbench: Sketcher, Draft, BIM, TechDraw, Assembly, Spreadsheet |
+
+Some programs need a step after Install. The Editors page shows it under each program:
+
+- **JetBrains IDEs, VS Code and its forks, IDA, Binary Ninja, Houdini, FreeCAD:** restart the program. Install copies
+  the JetBrains plugin to every IDE found. For a VS Code Remote SSH, WSL or container window, also
+  install the remote `.vsix` in that window (*Extensions view → … → Install from VSIX*); the
+  Editors page shows its path.
+- **Maya:** restart Maya and tick *Loaded* and *Auto load* for `polykybd_mode_reporter.py` in
+  *Windows → Settings/Preferences → Plug-in Manager*. Install copies it for each Maya version.
+- **QGIS:** restart QGIS and enable *PolyKybd Context Reporter* in *Plugins → Manage and Install
+  Plugins → Installed*. Install copies it to each QGIS profile.
+- **Ableton Live:** restart Live and choose *PolyKybd* as a Control Surface in *Settings → Link,
+  Tempo & MIDI*.
+- **Bitwig Studio:** restart Bitwig and add the controller in *Settings → Controllers → Add
+  Controller*: vendor *PolyKybd*, model *Context Reporter*.
+- **DaVinci Resolve:** restart Resolve once. Then start the script in each Resolve session from
+  *Workspace → Scripts → PolyKybd → polykybd_context_reporter*.
+- **Godot, Unity, Obsidian:** the plugin is installed per project. Choose the project or vault
+  folder on the Editors page, or pass it with `--project <folder>`; it is remembered. Then tick
+  *PolyKybd Reporter* in Godot's *Project → Project Settings → Plugins*, or turn on *PolyKybd Mode
+  Reporter* in Obsidian's *Settings → Community plugins* (Restricted mode must be off). Unity loads
+  the package when it next has the focus.
+- **JupyterLab:** the host cannot know which Python runs JupyterLab, so it does not install the
+  extension. The Editors page and `polyctl editor-plugins status` show the `pip` command to run with
+  that Python. Restart JupyterLab afterwards.
+
+Like the Blender add-on, the plugins send their report only to `127.0.0.1` on this computer.
+
 ## Terminal programs
 
 The host sees only the terminal window, not the program running in it. It finds the program by
@@ -81,7 +137,13 @@ the terminal's **window title**, so the program's name must be in the title.
 While a program's set is shown, the keys the program does not use keep the terminal's own
 shortcuts, such as new tab, copy and paste, because the terminal reads those keys first. They are
 [drawn dimmed](/using/website-detection/#browser-keys-are-drawn-dimmed), as a browser's keys are
-under a website (PolyKybdHost 1.19.40).
+under a website.
+
+This works in Windows Terminal, kitty and WezTerm, which also have their own sets, and in the other
+common terminals: Alacritty, Ghostty, GNOME Terminal and Console, Ptyxis, Konsole, Yakuake, Tilix,
+Terminator, foot, xterm, the Xfce, MATE, LXDE and COSMIC terminals, ConEmu, mintty, Warp, Tabby,
+macOS Terminal and iTerm2, among others. A terminal without its own set keeps the icons for the
+shortcuts it publishes while no program is found.
 
 - **Programs that write their own title** need no setup: Claude Code, Gemini CLI, GitHub Copilot
   CLI, Grok Build, Kimi Code CLI, Mistral Vibe, OpenCode, Qwen Code, Midnight Commander, gitui,
@@ -89,7 +151,7 @@ under a website (PolyKybdHost 1.19.40).
   `title` option is on.
 - **The other programs write no title**, so the shell must put the running command there. fish,
   Nushell, xonsh, cmd.exe and zsh with oh-my-zsh do this already. For bash, zsh and PowerShell,
-  use *Integrations… → Terminals* in the tray (PolyKybdHost 1.25.0), or
+  use *Integrations… → Terminals* in the tray, or
   `polyctl shell-integration install`. Open a new terminal window afterwards.
 - **Codex CLI** writes a title that does not name it. Tick *Also show Codex in the title* in the
   same page (`polyctl shell-integration install --codex`), and the shell wraps the `codex`
