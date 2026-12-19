@@ -1,6 +1,6 @@
 ---
 title: Linux Desktops
-description: The shortcut hints on Linux for GNOME, KDE Plasma, Xfce, Cinnamon, COSMIC and MATE, each with its own default shortcuts.
+description: The shortcut hints on Linux for GNOME, KDE Plasma, Xfce, Cinnamon, COSMIC and MATE, each with its own default shortcuts, and for the tiling window managers Sway, i3, Hyprland and niri, which show your own key bindings.
 ---
 
 This page is part of [Shortcut Hints](/using/shortcut-hints/). It describes firmware 1.21.2 and
@@ -103,6 +103,56 @@ The hints follow the KWin and Spectacle defaults. <kbd>Meta</kbd> is the <kbd>GU
 | <img src="/img/hints/lock.png" width="34" height="34" alt="Lock hint icon" class="pk-hint-icon" /> | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> | Lock | <img src="/img/hints/narrator.png" width="34" height="34" alt="Screen reader hint icon" class="pk-hint-icon" /> | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | Screen reader |
 
 MATE opens its shut-down dialog on <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>, and there is no shut-down icon, so that shortcut shows no hint.
+
+## Tiling window managers
+
+PolyKybdHost 1.37.1 and later also follow Sway, i3, Hyprland and niri. Nothing has to be
+installed. On Sway, Hyprland and niri, PolyKybdHost asks the window manager for the focused
+window, so the keyboard follows native Wayland windows too. On i3, it reads the focused
+window over X11, as on other X11 desktops.
+
+These window managers have no fixed default shortcuts, so the hints come from your own
+configuration. PolyKybdHost reads your key bindings and draws a hint icon on each key that
+starts one of the actions below. Hold the modifiers of a binding, and its key shows the
+icon. A binding with no modifier shows no icon. The icons take priority over an
+[app overlay](/using/overlays/) on the same key and modifiers.
+
+| Window manager | Where the bindings come from | Read again |
+| --- | --- | --- |
+| Sway, i3 | The configuration the window manager loaded, with its `include` files | After a reload of the configuration |
+| Hyprland | The bindings Hyprland reports, so also bindings set with `hyprctl keyword` | After a reload of the configuration |
+| niri | The `binds` block of `~/.config/niri/config.kdl` (or `$XDG_CONFIG_HOME/niri/config.kdl`), one binding per line | When the file changes |
+
+Without a `config.kdl`, niri uses its built-in bindings and the keys show no icons.
+
+A binding that runs a program shows an icon only for a known program: a terminal (for
+example foot, kitty, Alacritty), an app launcher (rofi, wofi, fuzzel, dmenu and others), a
+screenshot tool (grim, flameshot and others) or a screen locker (swaylock, i3lock,
+hyprlock and others). Each icon stands for one action only.
+
+| | Action | | Action |
+| :---: | --- | :---: | --- |
+| <img src="/img/hints/terminal.png" width="34" height="34" alt="Open a terminal hint icon" class="pk-hint-icon" /> | Open a terminal | <img src="/img/hints/launcher.png" width="34" height="34" alt="Open the app launcher hint icon" class="pk-hint-icon" /> | Open the app launcher |
+| <img src="/img/hints/close.png" width="34" height="34" alt="Close the window hint icon" class="pk-hint-icon" /> | Close the window | <img src="/img/hints/fullscreen.png" width="34" height="34" alt="Full screen hint icon" class="pk-hint-icon" /> | Full screen |
+| <img src="/img/hints/maximize.png" width="34" height="34" alt="Maximize hint icon" class="pk-hint-icon" /> | Maximize | <img src="/img/hints/floating.png" width="34" height="34" alt="Floating window on or off hint icon" class="pk-hint-icon" /> | Floating window on or off |
+| <img src="/img/hints/focus_l.png" width="34" height="34" alt="Focus left hint icon" class="pk-hint-icon" /> | Focus left | <img src="/img/hints/focus_r.png" width="34" height="34" alt="Focus right hint icon" class="pk-hint-icon" /> | Focus right |
+| <img src="/img/hints/focus_u.png" width="34" height="34" alt="Focus up hint icon" class="pk-hint-icon" /> | Focus up | <img src="/img/hints/focus_d.png" width="34" height="34" alt="Focus down hint icon" class="pk-hint-icon" /> | Focus down |
+| <img src="/img/hints/move_l.png" width="34" height="34" alt="Move the window left hint icon" class="pk-hint-icon" /> | Move the window left | <img src="/img/hints/move_r.png" width="34" height="34" alt="Move the window right hint icon" class="pk-hint-icon" /> | Move the window right |
+| <img src="/img/hints/move_u.png" width="34" height="34" alt="Move the window up hint icon" class="pk-hint-icon" /> | Move the window up | <img src="/img/hints/move_d.png" width="34" height="34" alt="Move the window down hint icon" class="pk-hint-icon" /> | Move the window down |
+| <img src="/img/hints/split_h.png" width="34" height="34" alt="Split side by side hint icon" class="pk-hint-icon" /> | Split side by side | <img src="/img/hints/split_v.png" width="34" height="34" alt="Split one above the other hint icon" class="pk-hint-icon" /> | Split one above the other |
+| <img src="/img/hints/layout_tabbed.png" width="34" height="34" alt="Tabbed layout hint icon" class="pk-hint-icon" /> | Tabbed layout | <img src="/img/hints/layout_stacked.png" width="34" height="34" alt="Stacked layout hint icon" class="pk-hint-icon" /> | Stacked layout |
+| <img src="/img/hints/layout_toggle.png" width="34" height="34" alt="Change the layout hint icon" class="pk-hint-icon" /> | Change the layout | <img src="/img/hints/resize.png" width="34" height="34" alt="Resize hint icon" class="pk-hint-icon" /> | Resize |
+| <img src="/img/hints/workspace.png" width="34" height="34" alt="Go to a workspace hint icon" class="pk-hint-icon" /> | Go to a workspace | <img src="/img/hints/to_workspace.png" width="34" height="34" alt="Move the window to a workspace hint icon" class="pk-hint-icon" /> | Move the window to a workspace |
+| <img src="/img/hints/desktop_prev.png" width="34" height="34" alt="Previous workspace hint icon" class="pk-hint-icon" /> | Previous workspace | <img src="/img/hints/desktop_next.png" width="34" height="34" alt="Next workspace hint icon" class="pk-hint-icon" /> | Next workspace |
+| <img src="/img/hints/scratchpad.png" width="34" height="34" alt="Show or hide the scratchpad hint icon" class="pk-hint-icon" /> | Show or hide the scratchpad | <img src="/img/hints/to_scratchpad.png" width="34" height="34" alt="Move the window to the scratchpad hint icon" class="pk-hint-icon" /> | Move the window to the scratchpad |
+| <img src="/img/hints/overview.png" width="34" height="34" alt="Overview hint icon" class="pk-hint-icon" /> | Overview | <img src="/img/hints/screenshot.png" width="34" height="34" alt="Screenshot hint icon" class="pk-hint-icon" /> | Screenshot |
+| <img src="/img/hints/snip.png" width="34" height="34" alt="Screenshot of an area hint icon" class="pk-hint-icon" /> | Screenshot of an area | <img src="/img/hints/screenshot_window.png" width="34" height="34" alt="Screenshot of the window hint icon" class="pk-hint-icon" /> | Screenshot of the window |
+| <img src="/img/hints/lock.png" width="34" height="34" alt="Lock hint icon" class="pk-hint-icon" /> | Lock | <img src="/img/hints/log_out.png" width="34" height="34" alt="Exit the window manager hint icon" class="pk-hint-icon" /> | Exit the window manager |
+| <img src="/img/hints/reload.png" width="34" height="34" alt="Reload the configuration hint icon" class="pk-hint-icon" /> | Reload the configuration |  |  |
+
+The rest of the keyboard works as on [other desktops](#other-desktops): those hints, the
+penguin on the <kbd>GUI</kbd> key, and the Linux [OS action keys](/using/keymaps/#the-operating-system).
+PolyKybdHost reads at most 1 MiB of configuration text and 64 `include` files.
 
 ## Other desktops
 
