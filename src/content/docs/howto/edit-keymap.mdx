@@ -49,8 +49,9 @@ keyboards/polykybd/split72/keymaps/default/keymap.c
 keyboards/polykybd/split42/keymaps/default/keymap.c
 ```
 
-The shared keymap *logic* (rendering, HID handling, the QMK callbacks) is in
-`keyboards/polykybd/keys_com/poly_keymap.c`. Both are in the
+The shared keymap *logic* is in `keyboards/polykybd/keys_com/` and `lib/`: the QMK callbacks
+in `keys_com/poly_keymap.c`, key events (`process_record_user()`) in `keys_com/record.c`,
+rendering in `keys_com/render_key.c` and HID handling in `lib/hid/hid_com.c`. All are in the
 [qmk_firmware fork](https://github.com/thpoll83/qmk_firmware/tree/PolyKybd); see
 [Keyboard Variants](/firmware/variants/) for why the logic is shared but the data is per-variant.
 
@@ -62,12 +63,14 @@ The shared keymap *logic* (rendering, HID handling, the QMK callbacks) is in
    qmk new-keymap -kb polykybd/split72 -km my_keymap    # or /split42
    ```
 
-2. **Make the change** in `keymaps[]` (each layer is a `LAYOUT_left_right_stacked(...)` of
-   keycodes):
+2. **Make the change** in `keymaps[]`. On split72 each layer is a
+   `LAYOUT_left_right_stacked(...)` of keycodes; on split42 it is a `POLY_LAYOUT(...)`, which
+   wraps `LAYOUT_lr_stacked42`:
 
    <Tabs>
      <TabItem label="Remap / add a layer">
-       Replace a keycode, or add another `[n] = LAYOUT_left_right_stacked(...)` entry plus a key
+       Replace a keycode, or add another `[n] = LAYOUT_left_right_stacked(...)` entry (split42:
+       `POLY_LAYOUT(...)`) plus a key
        that reaches it: `MO(n)` (momentary) or `TG(n)` (toggle). The keymap already uses all 13
        layers that `DYNAMIC_KEYMAP_LAYER_COUNT` allows (in the variant's `config.h`), so a new
        layer also needs that count raised. Only layers 0–8 can be changed later in the Keymap

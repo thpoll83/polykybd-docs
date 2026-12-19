@@ -122,7 +122,12 @@ The 8 MB external QSPI flash is divided into fixed partitions. The reference map
 | Range | Size | Contents |
 |-------|------|----------|
 | `0x000000–0x200000` | 2 MB | Running firmware (linker `flash1` XIP window) |
-| `0x200000–0x400000` | 2 MB | Firmware-update staging (4 KB header + staged image) |
+| `0x200000–0x3F1000` | 1.94 MB | Firmware-update staging: 4 KB header + staged image (at most `FW_UP_MAX_SIZE`, `0x1F0000`) |
+| `0x3F1000–0x3F4000` | 12 KB | User language slots (3 × 4 KB) |
+| `0x3F4000–0x3F6000` | 8 KB | Combo store: runtime combos and tap dances (2 copies) |
+| `0x3F6000–0x3F7000` | 4 KB | Handedness stamp |
+| `0x3F7000–0x3F8000` | 4 KB | Crash log |
+| `0x3F8000–0x400000` | 32 KB | Firmware apply log |
 | `0x400000–0x600000` | 2 MB | Font pack — independently-versioned bundles, each in its own slot |
 | `0x600000–0x7C0000` | 1.75 MB | DOOM WAD (pinned to the engine's XIP address) |
 | `0x7C0000–0x7FE000` | 248 KB | DOOM engine pack |
@@ -137,8 +142,9 @@ The **firmware partition** limits how many languages and fonts you can add.
 linker's `flash1` length, so a build larger than 2 MB fails to **link** instead of
 overwriting the staging area.
 
-Font-pack bundles are **`.plyf`** files with **ABI version 2**, column-native (OLED page)
-glyph bitmaps (see [Column-native glyph bitmap format](/development/display-graphics/#column-native-glyph-bitmap-format)).
+Font-pack bundles are **`.plyf`** files with **ABI version 3**: column-native (OLED page)
+glyph bitmaps (see [Column-native glyph bitmap format](/development/display-graphics/#column-native-glyph-bitmap-format)),
+each built for the address of its slot ([Font packs](/development/display-graphics/#font-packs)).
 A keyboard rejects a bundle whose ABI does not match its firmware and uses its resident
 fonts, so the host, firmware and shipped bundles are versioned together.
 

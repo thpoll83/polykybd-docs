@@ -6,15 +6,15 @@ description: How the PolyKybd per-key displays are rendered, and how the keycap 
 import { Aside } from '@astrojs/starlight/components';
 import AiSkill from '../../../components/AiSkill.astro';
 
-Each of the 72 per-key OLED displays is a **72×40 pixel monochrome** canvas. Rendering uses a fork of the Adafruit GFX library, adapted for the RP2040 and the FPC-connected display array.
+Each of the 72 per-key OLED displays is a **72×40 pixel monochrome** canvas. The firmware draws it with its own C renderer in `lib/drivers/disp_array.c`; no Adafruit GFX code is compiled into the firmware. The PolyKybd fork of Adafruit GFX supplies the font format (`GFXfont`) and the `fontconvert` tool that generates the font headers.
 
-- **Display rendering / font tooling repo**: [github.com/thpoll83/adafruit-gfx-library](https://github.com/thpoll83/adafruit-gfx-library)
-- **Display driver**: `keyboards/polykybd/` in the QMK firmware fork (`lib/drivers/disp_array.c`, `keys_com/poly_keymap.c`)
+- **Font tooling repo** (`fontconvert`): [github.com/thpoll83/adafruit-gfx-library](https://github.com/thpoll83/adafruit-gfx-library)
+- **Display driver and renderer**: `keyboards/polykybd/` in the QMK firmware fork (`lib/drivers/disp_array.c`; `keys_com/render_key.c` decides what each key shows)
 
 ## The rendering pipeline
 
 1. The firmware keeps the keycap images in a pool of 600 images (`base/overlay.c`, `overlay_pool[600][360]`), addressed through a lookup table of 90 keycap slots × 16 modifier variants.
-2. The Adafruit GFX fork provides the drawing primitives that compose text and bitmaps into the per-keycap framebuffer.
+2. The renderer in `lib/drivers/disp_array.c` draws text, glyphs and bitmaps into the per-keycap framebuffer.
 3. On a key or state change, `lib/drivers/disp_array.c` selects the keycap OLED (through shift-register multiplexing) and writes the bitmap over SPI. `kdisp_invert()` gives instant pressed-key feedback.
 4. **PolyKybdHost** sends per-key overlays over HID in 64-byte reports (protocol v0.7.0+). Overlays are RLE-compressed. The firmware decompresses them, optionally on RP2040 **core1** (`multicore_exec.c`) to keep QMK's main loop responsive. The overlay commands are in the [HID Protocol Reference](/reference/hid-protocol/). Diagrams of the overlay data path and the core1 offload are in [System Model & Data Flow](/development/system-model/#overlay-data-path--an-app-switch).
 
@@ -27,7 +27,8 @@ Keycap fonts are not hand-written C arrays. A config-driven pipeline in the firm
 | File | Role |
 |---|---|
 | `fonts/fonts.yaml` | The only place the fonts are defined. An ordered list of font entries (font file, size, variant, codepoint ranges, weight, bit depth, …) grouped into categories with shared defaults. The list order is the lookup priority: when ranges overlap, the first matching entry is used. |
-| `fonts/generate_fonts.py` | Reads the YAML, runs `fontconvert` once per entry, writes one header per category to `fonts/generated/`, and composes `fonts/gfx_used_fonts.h` (the `ALL_FONTS[]` table). `--check` flags stale headers for CI. |
+| `fonts/generate_fonts.py` | Reads the YAML, runs `fontconvert` once per entry, writes one header per category to `fonts/generated/`, and composes `fonts/gfx_used_fonts.h` (the `RESIDENT_FONTS[]` table, the fonts compiled into the image). The full font order goes to `all_fonts_order.json`; pack fonts are added to `g_all_fonts[]` at runtime. `--check` flags stale headers for CI. |
+| `fonts/fontpack.py` | Builds, validates and lists font-pack bundles from the committed headers, without `fontconvert`. See [Font packs](#font-packs). |
 | `fonts/dl-fonts.sh` | Downloads the Noto source fonts. |
 | `fonts/gen-lang-fonts.sh` | Generates the standalone headers for the language-selection layer — country flag glyphs and the small label font. |
 
@@ -68,12 +69,38 @@ aliases so the generated headers still compile. `fontconvert` writes this layout
 directly. Its dither, edge and outline passes work row-major and are transposed when
 each glyph is written.
 
-<Aside type="caution">
-This layout is **font-pack ABI version 2**. The bitmap byte length is `width × ⌈height/8⌉`
-(ABI 1, row-major: `⌈width × height / 8⌉`), so ABI-1 and ABI-2 packs are incompatible.
-A keyboard **rejects** a pack with the wrong ABI and uses its resident fonts.
-Firmware, host and the flashed `.plyf` bundles change to ABI 2 together.
-</Aside>
+## Font packs
+
+Most glyph data (emoji, symbols, CJK, Indic, Arabic, …) is not in the firmware image. It is
+in **font-pack bundles** in the external flash, which the host updates over HID. The fonts of
+`RESIDENT_FONTS[]` (IconsFont, the `latin` category with Latin, Cyrillic and Greek, the
+status-OLED fonts) stay in the image, so the keyboard works with no pack. The bundle slots are
+in `fonts/generated/fontpack_layout.h`: eight font bundles, the keycap icon library and the
+emoji dictionary.
+
+The format is defined in `base/fontpack.h`, **font-pack ABI version 3**:
+
+- Glyph bitmaps are column-native (the layout above, since ABI 2).
+- Each bundle is built for one flash slot. Its font records hold absolute addresses, so the
+  firmware uses them in flash with no copy in RAM. A bundle written to another address is
+  rejected.
+- The icon library and the emoji dictionary use the same header and ABI number.
+
+A keyboard **rejects** a pack with the wrong ABI and uses its resident fonts. Firmware, host
+and the flashed bundles change ABI together.
+
+```sh
+cd keyboards/polykybd/fonts
+python3 fontpack.py build --out /tmp/fontpack.bin --content-version 3   # one pack, from the committed headers
+python3 fontpack.py validate /tmp/fontpack.bin \
+    --manifest generated/fontpack.manifest.json                       # magic, ABI, CRC, bounds
+python3 fontpack.py dump /tmp/fontpack.bin                           # fonts and ranges
+```
+
+The single pack is for size checks and the validator only: it is built for no flash slot, so
+the keyboard rejects it. Build the per-slot bundles with `python3 generate_fonts.py --emit-bundles <dir>` or the
+`reship-fontpack-bundle` skill below. How the host sends bundles is in
+[Font Packs](/firmware/font-packs/).
 
 <AiSkill name="make-font-resident">
 **`make-font-resident`** moves a glyph into the compiled-in resident set, so it renders

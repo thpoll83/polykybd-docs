@@ -94,7 +94,7 @@ Pass these with `-e` to `qmk compile`. A normal build needs none of them.
 | `POLYKYBD_SPLIT_BAUD=460800` | The split link runs at another speed (see [Split Link Sync](/beyond-qmk/split-link/)) |
 | `POLYKYBD_LOOP_PROFILE=yes` | Adds the [main-loop profiler](/beyond-qmk/loop-profiler/) |
 | `POLYKYBD_CRASH_TEST=yes` | Adds the [crash test triggers](/beyond-qmk/crash-handler/); never for a release |
-| `POLYKYBD_HIL=left` or `right` | A fixed-role image for the [test rig](/development/test-rig/) |
+| `POLYKYBD_HIL=left`, `right`, `yes` or `stamp` | A fixed-role image for the [test rig](/development/test-rig/#forcing-master--slave-on-the-rig); `yes` is the same as `left`, `stamp` takes the role from the handedness stamp |
 
 ### Setting handedness without the host
 
