@@ -36,16 +36,24 @@ The split42 board has 21 keys per half and no RGB or pointing device. This is th
 
 ## One shared keymap
 
-All behaviour is in the keyboard-level **`poly_keymap.c`** (compiled for both variants through
-`SRC` in `rules.mk`): rendering, HID/overlay handling, language selection, idle/suspend, split-sync
-code, the firmware-update state machine, and the QMK `*_user` / `*_kb` callbacks.
+All behaviour is in shared files that the keyboard-level `rules.mk` compiles for both
+variants:
+
+- `keys_com/`: the key handling and keycap legends. `poly_keymap.c` has the QMK
+  `*_user` / `*_kb` callbacks, the display refresh, idle and the language selection.
+  The other files in the folder split out rendering (`render_key.c`), key records
+  (`record.c`), custom keys, tap-hold, power and boot (`board_init.c`).
+- `lib/`: the HID handler (`lib/hid/`), the split-link sync (`lib/split_link/`), the
+  firmware-update state machine (`lib/fw_update/`, with the flash staging in
+  `lib/drivers/fw_staging.c`) and the display drivers.
 
 Each variant's default keymap file is **data only**. It holds the `keymaps[]` array, the
 `encoder_map[]` and, on RGB variants, the LED config:
 
 ```
 keyboards/polykybd/
-├── poly_keymap.c                      ← shared logic, both variants
+├── keys_com/                          ← shared key logic, both variants
+├── lib/                               ← HID, split link, firmware update, drivers
 ├── split72/
 │   └── keymaps/default/keymap.c       ← split72 data only
 └── split42/
@@ -53,12 +61,13 @@ keyboards/polykybd/
 ```
 
 Variant differences are resolved at **compile time**: `polykybd.h` includes the active variant header
-(selected by QMK's `-DKEYBOARD_polykybd_<variant>`), and `RGB_MATRIX_ENABLE` /
-`POINTING_DEVICE_ENABLE` guard the RGB and trackpad code paths.
+(selected by QMK's `-DKEYBOARD_polykybd_<variant>`), and `POINTING_DEVICE_ENABLE` guards
+the trackpad code. split42 has no LEDs fitted, but it compiles the RGB matrix code like
+split72.
 
 <Aside type="tip">
-Edit the per-variant `keymap.c` to change *data*, and `poly_keymap.c` to change
-*behaviour*.
+Edit the per-variant `keymap.c` to change *data*, and the files in `keys_com/` and `lib/`
+to change *behaviour*.
 </Aside>
 
 ## Building a specific variant
@@ -72,3 +81,34 @@ qmk compile -kb polykybd/split42 -km default
 ```
 
 See [Firmware Development](/development/firmware/) for the full toolchain setup.
+
+## Build options
+
+Pass these with `-e` to `qmk compile`. A normal build needs none of them.
+
+| Option | Effect |
+|---|---|
+| `POLYKYBD_BULK_PIPE=no` | No USB serial port, so no [fast link](/beyond-qmk/firmware-update/#the-fast-link); the host uses HID only |
+| `POLYKYBD_BOOT_INTRO=no` | No [first-run intro](/using/first-run/) (Eden and the tutorial) |
+| `POLYKYBD_FORCE_HAND=left` or `right` | The image writes this half's [handedness](#setting-handedness-without-the-host) at boot |
+| `POLYKYBD_SPLIT_BAUD=460800` | The split link runs at another speed (see [Split Link Sync](/beyond-qmk/split-link/)) |
+| `POLYKYBD_LOOP_PROFILE=yes` | Adds the [main-loop profiler](/beyond-qmk/loop-profiler/) |
+| `POLYKYBD_CRASH_TEST=yes` | Adds the [crash test triggers](/beyond-qmk/crash-handler/); never for a release |
+| `POLYKYBD_HIL=left`, `right`, `yes` or `stamp` | A fixed-role image for the [test rig](/development/test-rig/#forcing-master--slave-on-the-rig); `yes` is the same as `left`, `stamp` takes the role from the handedness stamp |
+
+### Setting handedness without the host
+
+The host sets which half is left and which is right with `polyctl handedness left|right`
+([CLI](/software/cli/)). Without the host, build a provisioning image:
+
+```sh
+qmk compile -kb polykybd/split72 -km default -e POLYKYBD_FORCE_HAND=left
+```
+
+Flash it on the left half. At boot it writes the side to the handedness sector if the
+sector says otherwise. Then flash the normal image again; the side stays stored. Do not
+keep or publish a provisioning image: it changes the side on every boot that disagrees.
+
+`keyboards/polykybd/dev/tools/make_hand_uf2.py --side left|right` builds a small UF2 that
+writes only the handedness sector. Releases do not include it: in one test a half did
+not boot after it, and the cause is not known. Use the provisioning image instead.

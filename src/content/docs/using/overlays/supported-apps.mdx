@@ -17,7 +17,7 @@ you hold the modifier, here <kbd>Ctrl</kbd>. Tools and game keys that need no mo
 ## Which apps are covered
 
 These overlays ship with PolyKybdHost and work while it runs, with no setup. The list is for
-PolyKybdHost 1.31.6 or later. An older host has fewer apps: update it from the tray menu with
+PolyKybdHost 1.36.2. An older host has fewer apps: update it from the tray menu with
 **Updates**.
 
 Every app has a default set, drawn with <kbd>Ctrl</kbd> shortcuts. A ✓ under macOS or Linux means the app
@@ -47,6 +47,7 @@ means that platform gets the default set, if the app runs there.
 | | Word, Excel, PowerPoint and OneNote on the web, Teams on the web, Microsoft Copilot | | | |
 | | Figma, Trello, Linear, Overleaf, Jupyter, draw.io, Excalidraw | | | |
 | | YouTube | | | The player keys |
+| | Netflix, Twitch, Prime Video, Disney+ | | | The player pages only. Prime Video also in `/gp/video/` on Amazon stores |
 | | YouTube Music | | | One set on every platform: the site uses <kbd>Ctrl</kbd> on macOS too |
 | | Google Maps | | | `google.<country>/maps` and `maps.google.<country>` |
 | | Slack, Discord, Spotify on the web | ✓ | | The desktop apps' keys. Slack leaves out <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> and <kbd>Ctrl</kbd>+<kbd>W</kbd>, which the browser keeps |
@@ -73,7 +74,7 @@ means that platform gets the default set, if the app runs there.
 | | WPS Office Writer, Spreadsheets, Presentation | | | Windows and Linux. In the all-in-one window, the set follows the file extension in the title |
 | | ONLYOFFICE Document, Spreadsheet, Presentation | ✓ | | One window for all three: the set follows the file extension in the title. On macOS the tabbed main window gets the Document set |
 | **Creative** | Photoshop, Illustrator, After Effects, Premiere Pro | ✓ | | |
-| | DaVinci Resolve | ✓ | | |
+| | DaVinci Resolve | ✓ | | A set per page, with the [plugin](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
 | | Kdenlive | ✓ | | |
 | | Shotcut | | ✓ | Windows and Linux. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
 | | darktable | ✓ | | One set for lighttable and darkroom, because the window title does not change with the view. Where a key does different things in the two views, the darkroom action is drawn |
@@ -82,35 +83,41 @@ means that platform gets the default set, if the app runs there.
 | | Figma | ✓ | | |
 | | Lightroom Classic, InDesign | ✓ | | |
 | | Affinity, Affinity Designer, Photo, Publisher | ✓ | | |
-| | FreeCAD, OpenSCAD | ✓ | ✓ | |
+| | FreeCAD | ✓ | ✓ | A set per workbench, with the [add-on](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | OpenSCAD | ✓ | ✓ | |
 | | Autodesk Fusion | ✓ | | |
-| | [Blender](/using/overlays/mode-aware-apps/#blender-overlays-that-follow-the-mode) | ✓ | | 14 sets that follow the mode, with the add-on |
+| | [Blender](/using/overlays/mode-aware-apps/#blender-overlays-that-follow-the-mode) | ✓ | | 26 sets that follow the mode and the editor, with the add-on |
 | | AutoCAD, Clip Studio Paint | ✓ | | Windows and macOS |
 | | CapCut | ✓ | | Windows and macOS |
-| | Autodesk Maya, Cinema 4D, SideFX Houdini, Foundry Nuke, Adobe Substance 3D Painter | ✓ | | |
+| | Autodesk Maya, SideFX Houdini | ✓ | | A set per panel or pane, with the [plugin](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | Cinema 4D, Foundry Nuke, Adobe Substance 3D Painter | ✓ | | |
 | | SketchUp Pro | ✓ | | Windows and macOS |
 | | Autodesk 3ds Max, Autodesk Inventor | | | Windows only |
 | | OBS Studio | ✓ | ✓ | |
-| **Audio & music** | Ableton Live, FL Studio, REAPER | ✓ | | |
+| **Audio & music** | Ableton Live | ✓ | | A set per view, with the [remote script](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | FL Studio, REAPER | ✓ | | |
 | | MuseScore, Audacity | ✓ | ✓ | |
+| | Audacity 4 | | | Its own set |
 | | Spotify, VLC | ✓ | | |
 | | foobar2000, Winamp | | | Windows only |
 | | mpv, NewAmp, Popamp | ✓ | | |
 | | Soranix | | | One set on every platform, because Soranix uses <kbd>Ctrl</kbd> on macOS too |
 | | Avid Pro Tools | ✓ | | Windows and macOS. The keys without a modifier work only while Commands Keyboard Focus is on |
-| | Steinberg Cubase, Bitwig Studio, Ardour, LMMS | ✓ | | Cubase: Windows and macOS |
+| | Bitwig Studio | ✓ | | The Edit view has its own set, with the [extension](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | Steinberg Cubase, Ardour, LMMS | ✓ | | Cubase: Windows and macOS |
 | | Logic Pro, GarageBand | ✓ | | macOS only, so their one set is drawn for macOS (<kbd>Command</kbd>) |
 | **3D printing** | PrusaSlicer (and its G-code viewer), OrcaSlicer | ✓ | | |
 | | Bambu Studio | ✓ | ✓ | |
-| **Engineering & science** | QGIS, LabVIEW, COMSOL Multiphysics | ✓ | ✓ | |
+| **Engineering & science** | QGIS | ✓ | ✓ | Digitizing, vertex and print layout sets, with the [plugin](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | LabVIEW, COMSOL Multiphysics | ✓ | ✓ | |
 | | Simulink | ✓ | | Chosen by the Simulink Editor's window title. The other MATLAB windows keep the MATLAB set |
 | | PTC Mathcad Prime, OriginPro, Tekla Structures | | | Windows only |
 | | Altium Designer | | | Windows only. The PCB Editor set; a window whose title names a schematic document (`.SchDoc`, `.SchLib`) gets the Schematic Editor set |
 | | OrCAD X Capture | | | Windows only. The schematic page editor |
 | **ArtCraft** | PhotoCraft, VectorCraft, DesignCraft, FigCraft, LightCraft, EffectCraft, FilmCraft, SoundCraft, DeckCraft, WordCraft, GridCraft, PDFCraft, CADCraft, AniCraft, TextureCraft, MaterialCraft | ✓ | | |
-| **Development** | VS Code | ✓ | ✓ | |
+| **Development** | VS Code, VSCodium | ✓ | ✓ | Debug and diff sets, with the [extension](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
 | | Visual Studio | | | |
-| | JetBrains IDEs: IntelliJ IDEA, PyCharm, CLion, WebStorm, GoLand, Rider, PhpStorm, RubyMine, DataGrip, RustRover, Android Studio | ✓ | ✓ | Linux has separate GNOME and KDE sets |
+| | JetBrains IDEs: IntelliJ IDEA, PyCharm, CLion, WebStorm, GoLand, Rider, PhpStorm, RubyMine, DataGrip, RustRover, Android Studio | ✓ | ✓ | Linux has separate GNOME and KDE sets. A set per tool window, with the [plugin](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
 | | Sublime Text | ✓ | ✓ | |
 | | Notepad++ | | | |
 | | gedit, Geany | | | Windows and Linux. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
@@ -119,18 +126,25 @@ means that platform gets the default set, if the app runs there.
 | | Eclipse, Arduino IDE 2 | ✓ | ✓ | |
 | | STM32CubeIDE | ✓ | ✓ | The Eclipse set with the C/C++ editor keys |
 | | IAR Embedded Workbench for Arm | | ✓ | On Linux only if the IDE's process is named `iaridepm` |
-| | IDA Pro, Binary Ninja | ✓ | | |
+| | IDA Pro, Binary Ninja | ✓ | | A set per view, with the [plugin](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
 | | Ghidra, Wireshark, Postman, GitHub Desktop | ✓ | | Ghidra: the CodeBrowser window |
 | | DBeaver | ✓ | ✓ | |
 | | RStudio, MATLAB | ✓ | | |
 | | Mathematica | ✓ | ✓ | |
 | | [Vim, Neovim, Emacs, GNU nano](/using/overlays/mode-aware-apps/#vim-emacs-and-nano-overlays-that-follow-the-mode) | | | In a terminal, and GUI Vim and Emacs. A set per mode, with the plugin |
-| | Cursor, Windsurf / Devin Desktop, Zed | ✓ | ✓ | |
+| | Cursor, Windsurf / Devin Desktop | ✓ | ✓ | Debug and diff sets, with the [extension](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | Zed | ✓ | ✓ | |
+| | JupyterLab Desktop | ✓ | | A set per mode, with the [extension](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | Godot | ✓ | | 2D, 3D, Script and running-game sets, with the [plugin](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | Unity | ✓ | | Scene, Play mode and editor window sets, with the [package](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | draw.io desktop | ✓ | | |
+| | Linear desktop | ✓ | | Windows and macOS |
 | | GitKraken | ✓ | | |
 | | Sublime Merge | | ✓ | Windows and Linux. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
 | | Sourcetree | ✓ | | Windows and macOS |
 | | SQL Server Management Studio | | | Windows only |
-| **Notes** | Obsidian, Notion desktop app | ✓ | | |
+| **Notes** | Obsidian | ✓ | | A set per view, with the [plugin](/using/overlays/mode-aware-apps/#other-programs-with-a-mode-plugin) |
+| | Notion desktop app | ✓ | | |
 | | Joplin, Logseq | ✓ | | |
 | | Evernote | ✓ | | Windows and macOS |
 | | Anki | | | Windows and Linux. The main window: deck list, deck overview and reviewer. The Browse and Add windows keep the generic icons. On macOS no set is shipped, and the app gets [the icons for the shortcuts it publishes](/using/generic-overlays/) |
@@ -139,7 +153,8 @@ means that platform gets the default set, if the app runs there.
 | | Thunderbird | ✓ | ✓ | The compose window has its own set |
 | | Telegram Desktop | ✓ | | On macOS only the app named *Telegram Desktop*; the Mac App Store app named *Telegram* has other keys and keeps the generic icons |
 | | Signal Desktop | ✓ | ✓ | |
-| | WhatsApp | ✓ | ✓ | The Windows and macOS apps. On Linux only the program mark on <kbd>Esc</kbd> shows (PolyKybdHost 1.36.2 or later) |
+| | Teams for Linux | | | Linux. The set of Teams on the web |
+| | WhatsApp | ✓ | ✓ | The Windows and macOS apps. On Linux only the program mark on <kbd>Esc</kbd> shows |
 | **Passwords** | KeePassXC | ✓ | ✓ | |
 | | KeePass 2 | | ✓ | Windows, and Linux with Mono |
 | **AI assistants** | Claude desktop app | ✓ | | Shows the Code tab's shortcuts in both tabs, which share one window |
@@ -167,12 +182,18 @@ means that platform gets the default set, if the app runs there.
 | | Age of Empires II: Definitive Edition | | | The same keys, its own <kbd>Esc</kbd> mark. Windows and Steam with Proton |
 | | Age of Empires IV | | | Default Grid Keys |
 | | Command & Conquer Remastered Collection | | | Keys drawn from your own Tiberian Dawn files when they are installed |
-| | OpenRA: Red Alert, Tiberian Dawn, Dune 2000 | | | Keys drawn from the game files OpenRA installed. Each icon moves to the key you set in OpenRA's hotkey settings |
+| | OpenRA: Red Alert, Tiberian Dawn, Dune 2000, Combined Arms | | | Keys drawn from the game files OpenRA installed. Each icon moves to the key you set in OpenRA's hotkey settings |
 | | Command & Conquer Generals and Zero Hour | | | The hotkeys of the installed language and of your own `CommandMap.ini`. Found by the window title |
 | | Unreal Tournament 2004 | | | Weapons on 1 to 0 are drawn from your own UT2004 files when they are installed. Icons follow the keys in your `User.ini` |
-| | Dune II (the DOS game and OpenDUNE), Dune Legacy | | | Keys drawn from your own `DUNE.PAK` |
+| | Dune II (the DOS game, also in DOSBox, and OpenDUNE), Dune Legacy | | | Keys drawn from your own `DUNE.PAK` |
+| | OpenD2K | | | Keys drawn from the Dune 2000 files it plays |
+| | OpenZ | | | Icons follow your own keys |
+| | KKnD, KKnD 2: Krossfire, OpenKKnD3D | | | The default keys |
 | | StarCraft II | | | Control groups, <kbd>F1</kbd> and <kbd>Backspace</kbd> are drawn from your own StarCraft 1.16.1 files when they are installed. Icons follow your active custom hotkey profile |
-| | Civilization II, Civilization IV (also Warlords and Beyond the Sword), Freeciv, Freeciv21 | | | |
+| | Civilization (in DOSBox), Civilization II, Civilization IV (also Warlords and Beyond the Sword), Freeciv, Freeciv21 | | | |
+| | Europa Universalis IV and V, Crusader Kings III, Hearts of Iron IV, Stellaris, Victoria 3 | | | The default keys |
+| | Cyberpunk 2077, Helldivers 2, Elden Ring, Baldur's Gate 3 | | | The default keys |
+| | World of Warcraft, Final Fantasy XIV | | | The default keys. World of Warcraft: the retail client, not Classic |
 | | Minecraft: Java Edition and Bedrock Edition | ✓ | ✓ | |
 | | Warzone 2100, 0 A.D., fheroes2, DevilutionX | | | |
 | | Warcraft III (classic 1.26 to 1.31), Wargus | | | Warcraft III shows the hotkeys of the installed language and of your `CustomKeys.txt` Reforged shows the default keys |
@@ -229,6 +250,9 @@ listings or players' published config files:
 - Soranix, NewAmp, Popamp, mpv, Kdenlive and darktable.
 - Anki, Zotero, calibre, Shotcut, gedit, Geany, GNOME Text Editor, Sublime Merge, Penpot,
   Onshape and Lucidchart.
+- The Paradox games, Cyberpunk 2077, Helldivers 2, Elden Ring, Baldur's Gate 3, World of Warcraft,
+  Final Fantasy XIV, KKnD, KKnD 2, OpenKKnD3D, OpenZ and OpenD2K.
+- Godot, Unity and Linear desktop.
 
 <Aside type="note">
 The full, current list is `overlay-mapping.poly.yaml` in PolyKybdHost. To add an app yourself,

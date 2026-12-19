@@ -18,6 +18,12 @@ and open the dialog again. The folder is `tutorials/` beside `settings.yaml`:
 A file with the same `id` as a shipped tutorial replaces it. A file the host cannot use is
 listed in the dialog with the reason, for example a status line that is too wide.
 
+An AI assistant can also write a tutorial through the [MCP server](/using/ai-agents/mcp/)
+(`save_tutorial`, PolyKybdHost 1.29.0 or later). The host saves it in `assistant_tutorials/`
+beside `settings.yaml`, at most 64 KiB per file and 50 files. Such a tutorial never replaces a
+shipped tutorial or one of yours with the same `id`; the dialog marks it as made by an AI
+assistant.
+
 ```yaml
 id: utility-media
 category: other            # layers, languages, light, emoji, editor or other
@@ -35,6 +41,21 @@ steps:
   - point: {keycode: KC_BASE}
     say: ["This key goes", "back to typing"]
     wait: {press: KC_BASE}
+```
+
+The fields of a tutorial are `id` (lower-case letters, digits and `-`), `category`, `title`,
+`steps`, and optionally `summary` and `min_protocol`. `min_protocol` is the lowest firmware
+protocol the tutorial needs, for a step that uses a newer firmware feature. The dialog shows
+"needs firmware protocol N" and does not start it on an older keyboard.
+
+`title`, `summary` and `text` can be one text, or a map of language code to text. The dialog
+shows the text for the host's interface language, then the text for the base language
+(`pt` for `pt-BR`), then the English text:
+
+```yaml
+title:
+  en: Media keys
+  de: Medientasten
 ```
 
 The fields of a step:

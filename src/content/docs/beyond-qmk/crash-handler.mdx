@@ -122,17 +122,17 @@ Three things help to diagnose a boot stall:
 ## Testing the handler
 
 A build with `-e POLYKYBD_CRASH_TEST=yes` adds deliberate faults. Hold
-**<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Alt</kbd>** and press a digit:
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd> and press a digit:
 
 | Key | Fault |
 |---|---|
-| `1` | Unaligned word store on `core0` |
-| `2` | Jump to an address with bit 0 clear |
-| `3` | Main-loop hang, about 8 s until the watchdog |
-| `4` | Crash-loop halt |
-| `5` | An interrupt with no handler |
-| `6` | Unaligned store on `core1` (the record reads `core=1`) |
-| `7` | Fault on the slave half |
+| <kbd>1</kbd> | Unaligned word store on `core0` |
+| <kbd>2</kbd> | Jump to an address with bit 0 clear |
+| <kbd>3</kbd> | Main-loop hang, about 8 s until the watchdog |
+| <kbd>4</kbd> | Crash-loop halt |
+| <kbd>5</kbd> | An interrupt with no handler |
+| <kbd>6</kbd> | Unaligned store on `core1` (the record reads `core=1`) |
+| <kbd>7</kbd> | Fault on the slave half |
 
 A normal build compiles none of this code. Triggers 1 and 2 were confirmed on hardware:
 the record's `pc` pointed at the faulting line.

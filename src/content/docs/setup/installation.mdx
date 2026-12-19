@@ -31,13 +31,18 @@ The installer:
 2. downloads [uv](https://docs.astral.sh/uv/) to a temporary folder, checks it against a fixed
    SHA-256 and deletes it at the end. uv downloads Python 3.13 into the install folder;
 3. downloads the latest PolyKybdHost release and installs its packages into the install folder;
-4. on Linux, installs the `hidapi` library and the keyboard's udev rule. `sudo` asks for your
-   password. Unplug the keyboard and plug it in again afterwards;
+4. on Linux, installs the `hidapi` library with `apt`, `dnf` or `pacman`, and the keyboard's
+   udev rule. `sudo` asks for your password. With another package manager, install `hidapi`
+   yourself. Unplug the keyboard and plug it in again afterwards;
 5. on macOS, runs `brew install hidapi`;
 6. offers to start PolyKybdHost. On its first start it registers itself to start at login
    (see [Startup options](#startup-options)).
 
 Nothing is added to your `PATH`, and no other Python on the computer is used or changed.
+
+On GNOME with Wayland, also install the Window Reporter extension from **Integrations… →
+GNOME** in the tray menu, so that the keyboard follows every program. See
+[GNOME on Wayland](/software/usage/#gnome-on-wayland).
 
 <Aside type="caution">
 On **macOS** the app needs `hidapi` from [Homebrew](https://brew.sh) to talk to the keyboard.
@@ -53,6 +58,8 @@ and restart PolyKybdHost.
 |---|---|
 | `POLYKYBD_DIR` | Install into this folder, without asking. |
 | `POLYKYBD_NO_LAUNCH=1` | Do not start the app at the end. |
+| `POLYKYBD_REPO` | Install from this GitHub repository (`owner/name`) instead of `thpoll83/PolyKybdHost`. |
+| `POLYKYBD_REF` | Install this branch, tag or commit instead of the latest release. |
 
 **Updating.** Use **Updates → Check for host update…** in the tray menu, or run the install
 command again.
@@ -175,7 +182,13 @@ python -m polyhost --dev            # developer mode + debug logging
 python -m polyhost --dev 2          # developer mode + verbose debug logging
 python -m polyhost --host <IP>      # forwarder mode (remote machine)
 python -m polyhost --portable       # skip autostart registration
+python -m polyhost --daemon         # use the daemon, even with the daemon_mode setting off
+python -m polyhost --ignore-version # skip the firmware version check
 ```
+
+Use `--ignore-version` only as a last resort, when the keyboard does not connect because its
+firmware version or protocol does not match this app. To update the firmware in that case, use
+[Flashing the Firmware](/setup/flashing/): flashing works without a matching protocol.
 
 PolyKybdHost can start at login. Each start adds it, without asking, to your OS startup entries (a non-elevated scheduled task on Windows, a `.desktop` entry on Linux, a `launchd` plist on macOS). Use `--portable` to skip this and remove any existing entry.
 

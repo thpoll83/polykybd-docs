@@ -5,8 +5,9 @@ description: The PolyKybd Split72 electronics, sheet by sheet - the RP2040 core,
 
 import { Aside } from '@astrojs/starlight/components';
 
-This page describes the PolyKybd Split72 schematics (KiCad project, Rev 3.2) sheet by sheet.
-Repeated per-key and buffer sheets are shown once.
+The current board revision is **v3.4**. This page describes the PolyKybd Split72 schematics sheet
+by sheet, as the KiCad project in the hardware repo shows them (title block Rev 3.3). Repeated
+per-key and buffer sheets are shown once.
 
 <Aside type="tip">
 These images are for **reading** the board. The editable KiCad sources, gerbers and BOM, and how
@@ -51,7 +52,7 @@ from which half is plugged into USB. See [Keyboard Variants](/firmware/variants/
 ## RP2040 — the microcontroller core
 
 This sheet holds all power, USB, clock and boot circuitry: the Raspberry Pi **RP2040** (U10) with its
-decoupling network, the **8 MB QSPI flash** (W25Q64, U9) and the BOOT button, the **12 MHz crystal**
+decoupling network, the **8 MB QSPI flash** (BOYAMICRO BY25Q64ESCIG, U9) and the BOOT button, the **12 MHz crystal**
 (Y1), the **3.3 V step-down regulator** (TLV62569, U1) with its SMMS0420 inductor, the
 **USB-C connector** (USB1) with its ESD protection (TPD4E05, U11) and the VBUS-sense / VSYS
 network (including the 1N5819WS diode, D2).
@@ -83,11 +84,12 @@ hardware.
 
 ## Non-inverting buffers — clean signals across the array
 
-A pair of **SN74LVC1G126** single non-inverting buffers with 3-state outputs and separate A/B supply
-rails (U14, U15). This sheet is instantiated several times (NonInvertingBuffer0…5). It buffers
-the control/data signals across the large key array, so the signal edges stay clean.
+A pair of Nexperia **74AHC1G125GW** single non-inverting buffers with a 3-state output and an
+active-low output enable, on one supply. The sheet is used 7 times per board
+(NonInvertingBuffer0…6, 14 buffers, U12–U25). It buffers the control/data signals across the large
+key array, so the signal edges stay clean.
 
-![Non-inverting buffer schematic — a pair of SN74LVC1G126 3-state buffers, instantiated several times](../../../assets/schematics/schematic_buffer.png)
+![Non-inverting buffer schematic — a pair of 74AHC1G125GW 3-state buffers (U14, U15 on the first instance)](../../../assets/schematics/schematic_buffer.png)
 
 ## Where to go next
 

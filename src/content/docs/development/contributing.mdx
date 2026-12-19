@@ -17,7 +17,7 @@ independent project: if you find it useful, you can support it on [Ko-fi](https:
 | QMK firmware | [thpoll83/qmk_firmware](https://github.com/thpoll83/qmk_firmware) — branch `PolyKybd` |
 | Host software | [thpoll83/PolyKybdHost](https://github.com/thpoll83/PolyKybdHost) |
 | Host app translations | [thpoll83/PolyKybdHost](https://github.com/thpoll83/PolyKybdHost) — one file per language, `polyhost/res/locale/<code>.po`; see [Interface language](/software/usage/#interface-language) |
-| Display rendering | [thpoll83/adafruit-gfx-library](https://github.com/thpoll83/adafruit-gfx-library) |
+| Font converter (`fontconvert`) and font format | [thpoll83/adafruit-gfx-library](https://github.com/thpoll83/adafruit-gfx-library) |
 | Test rig / CI | [thpoll83/polykybd-ctnd](https://github.com/thpoll83/polykybd-ctnd) — the [HIL test & deploy station](/development/test-rig/) |
 
 ## Contributing to the docs
@@ -57,11 +57,11 @@ the line is true.
 flowchart TD
   OPEN["<b>Open a PR</b> against <code>PolyKybd</code><br/>with one bump label, or none for a patch"]
   PUSH(["Push to the PR branch"])
-  CHECKS["<b>Checks on every push</b>, in parallel<br/>lint and format · cppcheck<br/>PolyKybd unit tests, incl. the fuzz corpus replay<br/>Build firmware · Build release shape<br/>J-Bot review"]
-  FUZZ["<b>Fuzz</b>, 11 targets × 60 s"]
+  CHECKS["<b>Checks on every push</b>, in parallel<br/>lint and format · cppcheck<br/>PolyKybd unit tests, incl. the fuzz corpus replay<br/>Build firmware · Build release shape<br/>Generated files match their inputs"]
+  FUZZ["<b>Fuzz</b>, 12 targets × 60 s"]
   HIL["<b>HIL test</b> on the rig<br/>flash both halves, default tier"]
   OPT["<b>Optional HIL runs</b><br/><code>hil-extended</code><br/><code>hil-perf</code><br/><code>hil-doom</code><br/><code>hil-fwapply</code><br/><code>hil-tutorial</code>"]
-  REV["<b>Reviews on request</b><br/><code>@coderabbitai review</code><br/><code>@revix-ai-review review</code>"]
+  REV["<b>Reviews on request</b><br/><code>@coderabbitai review</code><br/><code>@revix-ai-review review</code><br/><code>/jbot</code> (J-Bot)"]
   FIX["<b>Fix the true findings</b><br/>answer the false ones on the thread"]
   MERGE["<b>Merge</b>"]
   BUMP["Version increase from the bump label"]
@@ -85,10 +85,15 @@ flowchart TD
 - **The fuzz jobs** run when the PR changes a parser they test, a header those parsers
   include, a harness under `keyboards/polykybd/dev/fuzz/` or their workflow. They run in
   parallel with the builds. To fuzz longer, start *PolyKybd fuzz* from the Actions tab and
-  set the run time per target (up to about 5 h 30 min).
+  set the run time per target (up to about 5 h 45 min).
 - **Every Wednesday and Sunday at 01:43 UTC** the fuzz workflow runs each target for 5 h
   on `PolyKybd`, continuing from the inputs the previous long run found. A crash opens an
   issue `Fuzz crash: <target>` with the label `fuzz-crash` and a link to the crash input.
+- **Generated files match their inputs** runs `cog --check` on every file with a cog
+  block, and the display-index, icon-slot and glyph-coverage checks. It fails when a
+  generated block no longer matches its input: run the generator again and commit the result.
+- **J-Bot** reviews only when you ask: comment `/jbot` on the PR, or start *J-Bot Code
+  Review* from the Actions tab with the PR number (`.github/workflows/jbot-review.yml`).
 - **The HIL test** waits for *Build firmware*, then flashes the build to the test rig. Each
   optional HIL label starts its own run with the slower checks.
 - **A push cancels a running CodeRabbit review.** Push the fixes for one review together,
@@ -97,8 +102,13 @@ flowchart TD
   release is published later, see [Releases](#releases).
 
 A host app pull request on `thpoll83/PolyKybdHost` follows the same steps without the rig:
-CodeQL, the J-Bot review, and the installer and plugin builds for the files the PR changes.
-The unit suite runs locally with `scripts/run_tests.py`.
+
+- **Host tests** runs the unit suite (`scripts/run_tests.py`) on every PR and every push to
+  `main`, on Linux, macOS and Windows. Run the same script locally before you push.
+- **Host fuzz** runs the Hypothesis tests in `tests/fuzz/` when the PR changes a module they
+  import, and runs them longer every Wednesday and Sunday at 02:17 UTC on `main`.
+- **CodeQL**, and the installer and plugin builds for the files the PR changes.
+- **J-Bot** reviews on a `/jbot` comment, as on the firmware.
 
 ## Releases
 

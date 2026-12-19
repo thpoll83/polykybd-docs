@@ -21,8 +21,16 @@ the hooks for you:
   `codex`, `copilot`, `gemini`, `qwen` or `opencode`.
 
 The installer shows the change and asks before it writes. It keeps the hooks you wrote yourself
-and saves a copy of each file as `<file>.polykybd.bak`. `--dry-run` only shows the change;
-`polyctl agents hooks uninstall <agent>` removes the hooks again.
+and saves a copy of each file as `<file>.polykybd.bak`. `--dry-run` only shows the change, and
+`--yes` writes without asking. `polyctl agents hooks uninstall <agent>` removes the hooks again.
+On a computer with a [forwarder](/using/ai-agents/remote-agents/), the hooks report to the
+keyboard computer that the forwarder reports to. `--host <address>` with
+`--authkey-file <file>` fixes them to one keyboard computer instead.
+
+Antigravity, Cursor and Aider have no installer. Set their hooks by hand with the
+[setup guide](https://github.com/thpoll83/PolyKybdHost/blob/main/docs/agent-keys-agent-setup.md): each hook runs `polyctl agents hook antigravity` (or `cursor`,
+`aider`) with the hook's JSON on stdin. Antigravity and Cursor have no event for a permission
+prompt, so their key shows **waiting** when a tool has started and not finished after 5 seconds.
 
 The hook sends the session id, the event, the state, the working folder and the agent's process
 id. For Claude Code it also sends the session's title (the terminal tab text, which can describe
@@ -89,6 +97,7 @@ All in **Settings → AI agents**:
 | **Dictation shortcut** | `agents_dictation_shortcut` | empty | The shortcut **-** sends in AI mode, for example `<cmd>+h` or `<ctrl>+<alt>+d`. Empty: <kbd>Win</kbd>+<kbd>H</kbd> on Windows, nothing on macOS and Linux. |
 | **Agents from other computers** | `agents_remote_enabled` | off | Shows the agents of computers with a paired forwarder. |
 | **Raise agent windows on this computer** | `agents_raise_here` | off | On a forwarder's computer: a key press on one of its agents also brings the agent's window forward there. |
+| **Download fonts for agent titles** | `agents_download_fonts` | on | Downloads a font the first time an agent title needs one (Chinese, Hindi, Thai, Armenian, Hebrew, Arabic). Off: such a title shows boxes. Needs PolyKybdHost 1.28.9. |
 | **Hide agent titles and folders** | `agents_anonymize` | off | On a forwarder's computer: its agents send no title, folder or window title to the keyboard computer. Needs PolyKybdHost 1.28.30. See [AI agents on another computer](/using/ai-agents/remote-agents/). |
 | **Stale after (minutes)** | `agents_stale_minutes` | 30 | A working agent that reports nothing for this long shows as stale. 0: never. |
 | **Remove idle agents after (minutes)** | `agents_forget_minutes` | 240 | An idle or stale agent that reports nothing for this long is removed. 0: never. |
@@ -106,7 +115,8 @@ All in **Settings → AI agents**:
 | `polyctl agents cloud join [CODE] [--replace]` | Join the channel of another computer |
 | `polyctl agents cloud leave` | Remove the channel from this computer only |
 | `polyctl agents report <agent> <session> <state>` | Report a state by hand: `working`, `waiting`, `done`, `idle`, `stale` or `ended`. |
-| `polyctl agents hooks install\|uninstall <agent>` | Write or remove the hooks, as above. |
+| `polyctl agents hooks install\|uninstall <agent>` | Write or remove the hooks, as above. Options: `--dry-run`, `--yes`, `--host`, `--authkey-file` |
+| `polyctl agents hook <agent>` | The command a hook runs: reads the hook's JSON from stdin and reports it. Options: `--host`, `--authkey-file`, `--event` |
 | `polyctl agents hooks check [agent]` | Check the hooks, the host they report to and the last hook runs |
 | `polyctl attention <row> <col> [--count N] [--period-ms MS]` | Run the ripple on any key, by its matrix position (firmware protocol 32). `--cancel` ends it. |
 

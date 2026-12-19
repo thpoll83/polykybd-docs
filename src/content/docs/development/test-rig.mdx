@@ -26,14 +26,41 @@ A workflow in `qmk_firmware` builds the firmware on cloud runners and passes the
 
 Tests can have gate markers (for example `min_protocol`, `min_fw`, `xfail`). A check that needs firmware that is not yet deployed is **skipped or tolerated** instead of failing the run. It runs again once matching firmware is flashed.
 
+## Optional runs
+
+The default tier runs on every firmware PR. The slower tiers run only when you ask for them.
+There are three ways to start one: add the label to the PR, put the marker in a commit message (push
+events only, for example after a merge), or start *Build and HIL Test* from the Actions tab and choose
+the `tier`.
+
+| Tier | Label / commit marker | What it adds |
+|---|---|---|
+| `extended` | `hil-extended` / `[hil-extended]` | Slow checks: idle fade, long animations, split-link soak, reboot |
+| `perf` | `hil-perf` / `[hil-perf]` | Flashes the profiler build and measures timing |
+| `doom` | `hil-doom` / `[hil-doom]` | Signed DOOM engine pack: accepted, tampered and unsigned |
+| `fwapply` | `hil-fwapply` / `[hil-fwapply]` | Signed firmware install over HID; also runs on every push to `PolyKybd` |
+| `tutorial` | `hil-tutorial` / `[hil-tutorial]` | The first-run tutorial |
+| `debug` | dispatch only | One probe from `keyboards/polykybd/dev/tools/hil_probes/` |
+
+A **probe** is a short Python script that the rig runs against a freshly flashed keyboard.
+The job log shows the probe's output and the firmware console as `[qmk] …` lines. Write the
+probe on the branch of the firmware change, push, then dispatch with `tier: debug` and
+`probe: <name>`. A dispatch with `ref:` set to a branch runs that branch's copy of the
+workflow, so the loop works on unmerged firmware.
+
 ## Forcing master / slave on the rig
 
 On a normal keyboard the half with USB becomes the master, detected on the VBUS pin. On the rig **both** halves are connected to the Pi, so both would read VBUS high and detect as master. The HIL build sets the role at **compile time, per side**:
 
 - `-e POLYKYBD_HIL=left` builds the **master** image (left half).
 - `-e POLYKYBD_HIL=right` builds the **slave** image (right half). It calls `usb_disconnect()` so it does not enumerate as a second keyboard.
+- `-e POLYKYBD_HIL=yes` is the same as `left`.
+- `-e POLYKYBD_HIL=stamp` takes the role from the half's handedness stamp: left is master,
+  right is slave. One image runs on either half, so a firmware install, which copies the
+  master's image to the slave, leaves the slave a slave. The `fwapply` tier uses it, with
+  `-e POLYKYBD_FORCE_HAND=right` on the right image.
 
-The role is **not** read from EE_HANDS. The rig must flash the `*_hil_left` image to the left half and the `*_hil_right` image to the right half. One master image on both sides makes both enumerate as master, and the HIL suite reports it as a failure.
+The role is **not** read from EE_HANDS. With `left` and `right`, the rig must flash the `*_hil_left` image to the left half and the `*_hil_right` image to the right half. One master image on both sides makes both enumerate as master, and the HIL suite reports it as a failure.
 
 <Aside type="note">
 The rig is maintainer infrastructure. You do not need it to build or flash firmware. Normal firmware never defines `POLYKYBD_HIL` and uses VBUS-based master detection. Setup and operation are in the [polykybd-ctnd repository](https://github.com/thpoll83/polykybd-ctnd).

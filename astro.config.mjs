@@ -201,6 +201,7 @@ export default defineConfig({
                 { label: 'RGB Lighting', slug: 'using/rgb-lighting' },
                 { label: 'Idle & Burn-in Protection', slug: 'using/idle' },
                 { label: 'Demo Mode', slug: 'using/demo-mode' },
+                { label: 'Screen Effects', slug: 'using/screen-effects' },
               ],
             },
             {

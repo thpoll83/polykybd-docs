@@ -5,7 +5,7 @@ description: What the PolyKybd Website Reporter browser extension accesses, and 
 
 import { Aside } from '@astrojs/starlight/components';
 
-_Last updated: 2026-11-13 (extension version 1.1.0)_
+_Last updated: 2026-12-19 (extension version 1.1.0)_
 
 This is the privacy policy for the **PolyKybd Website Reporter** browser extension, which
 helps [PolyKybdHost](/software/overview/) show [website-specific keycap overlays](/using/website-detection/).
@@ -14,6 +14,8 @@ helps [PolyKybdHost](/software/overview/) show [website-specific keycap overlays
 
 - The **URL** and **title** of your **currently active browser tab**.
 - Whether the browser window is **focused**.
+- The **name of your browser** (Chrome, Edge, Brave, Opera, Vivaldi or Firefox), read from
+  its user-agent string. Each report has it, so PolyKybdHost can tell two browsers apart.
 - Since version 1.1.0, only when PolyKybdHost asks it to switch to a Claude Code cloud session
   (you pressed that session's agent key): the **URLs of your open tabs**. The extension
   compares them, inside the browser, with the one session address
