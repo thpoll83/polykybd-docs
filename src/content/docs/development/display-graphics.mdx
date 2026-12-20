@@ -78,13 +78,17 @@ status-OLED fonts) stay in the image, so the keyboard works with no pack. The bu
 in `fonts/generated/fontpack_layout.h`: eight font bundles, the keycap icon library and the
 emoji dictionary.
 
-The format is defined in `base/fontpack.h`, **font-pack ABI version 3**:
+The format is defined in `base/fontpack.h`, **font-pack ABI version 4** (firmware 1.23.0,
+bundle layout v6):
 
 - Glyph bitmaps are column-native (the layout above, since ABI 2).
+- A glyph record is 12 bytes, with a 32-bit bitmap offset, so one font can hold more than 64 KB
+  of bitmaps.
 - Each bundle is built for one flash slot. Its font records hold absolute addresses, so the
   firmware uses them in flash with no copy in RAM. A bundle written to another address is
   rejected.
-- The icon library and the emoji dictionary use the same header and ABI number.
+- The icon library uses the same header and ABI number. The emoji dictionary uses the same
+  header, but has no glyph records and stays at ABI 3.
 
 A keyboard **rejects** a pack with the wrong ABI and uses its resident fonts. Firmware, host
 and the flashed bundles change ABI together.

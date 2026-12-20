@@ -5,12 +5,14 @@ Writes src/content/docs/using/languages/language-list.mdx and one PNG per langua
 public/img/lang-keys/. Every value comes from the firmware sources, so re-run this after
 a language is added or changed:
 
-    python3 scripts/gen_language_list.py --qmk ../qmk_firmware --host ../PolyKybdHost
+    python3 scripts/gen_language_list.py --qmk ../qmk_firmware --host ../PolyKybdHost \
+        --firmware 1.23.0
 
 Inputs:
   * keys_com/lang_layer.c     the picker's regions and their language order
   * lang/lang_lut.xlsx or    each language's key cells (an empty cell = the en-US key);
     lang/lut/key_lut/*.yaml   the host's Lang reads whichever the checkout has
+  * lang/lang_sets.json       each language's tag (shown when it differs from the code)
   * fonts/                    the flag glyphs and the label font, drawn by the host's
                               tools/lang_layer_demo.py exactly as the firmware draws them
 Language and country names are the English names from Qt's QLocale (CLDR data).
@@ -18,6 +20,7 @@ Language and country names are the English names from Qt's QLocale (CLDR data).
 Needs the host's venv (PyQt5, Pillow, openpyxl, fontTools).
 """
 import argparse
+import json
 import os
 import sys
 import unicodedata
@@ -28,7 +31,14 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "ty": "Tahitian", "sm": "Samoan", "ky": "Kyrgyz", "nv": "Navajo",
                  "mi": "Māori", "gn": "Guarani",
                  "zg": "Standard Moroccan Tamazight", "nq": "N'Ko", "gd": "Scottish Gaelic",
-                 "ug": "Uyghur", "or": "Odia"}
+                 "ug": "Uyghur", "or": "Odia",
+                 # 2-letter stand-ins for ISO 639-3 codes (the tag has the real one)
+                 "kb": "Kabyle", "tp": "Tok Pisin", "rr": "Cook Islands Māori",
+                 "cg": "Montenegrin", "ds": "Lower Sorbian", "cb": "Kashubian",
+                 "sz": "Silesian", "at": "Asturian", "fu": "Friulian", "sx": "Sicilian",
+                 "ct": "Crimean Tatar",
+                 # ISO 639-1 codes Qt5 has no name for, or names otherwise
+                 "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian"}
 
 # unicodedata name prefix -> script name shown in the notes
 SCRIPTS = [
@@ -48,7 +58,8 @@ SCRIPTS = [
 
 # Qt5 still uses older country names for these.
 COUNTRY_NAME_FIX = {"BA": "Bosnia and Herzegovina", "CD": "DR Congo", "CZ": "Czechia",
-                    "MK": "North Macedonia", "PS": "Palestine", "CI": "Côte d'Ivoire"}
+                    "MK": "North Macedonia", "PS": "Palestine", "CI": "Côte d'Ivoire",
+                    "IM": "Isle of Man"}
 
 KEY_ROWS = range(2, 56)      # KC_A .. KC_NONUS_BACKSLASH in the key_lut sheet
 LETTER_ROWS = range(2, 28)   # KC_A .. KC_Z
@@ -73,6 +84,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--qmk", default="../qmk_firmware")
     ap.add_argument("--host", default="../PolyKybdHost")
+    ap.add_argument("--firmware", required=True,
+                    help="the firmware version the list describes, e.g. 1.23.0")
     ap.add_argument("--docs", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     args = ap.parse_args()
 
@@ -95,6 +108,12 @@ def main():
     nano = ll.load_one_font(os.path.join(font_dir(pk), "nano_font.h"),
                             "NotoSans_Regular_Nano_10px7b")
     flag_glyph = ll.load_flag_glyphs(font_dir(pk), len(L.langs))
+    with open(os.path.join(pk, "lang", "lang_sets.json"), encoding="utf-8") as fh:
+        sets = json.load(fh)["sets"]
+    tag_of = {}
+    for st in sets:
+        for c, t in zip(st["add"], st["tags"]):
+            tag_of[c[:2] + "-" + c[2:]] = t
 
     def col(i, var, rows=KEY_ROWS):
         return tuple(L.cell(i, r, var) for r in rows)
@@ -213,7 +232,7 @@ def main():
                "description: Every keyboard language PolyKybd ships, with the key that selects it "
                "in the language picker.\n---\n\n"
                "Part of [Languages & Unicode Input](/using/languages/).\n\n"
-               f"PolyKybd ships **{off[nreg]} keyboard languages**, listed by their tab in the "
+               f"Firmware {args.firmware} ships **{off[nreg]} keyboard languages**, listed by their tab in the "
                "language picker. The first column shows the key that selects the language, as "
                "the keycap draws it. The notes say what the keycaps show:\n\n"
                "- **US layout**: the keys are the US layout. The language changes what the "
@@ -222,7 +241,11 @@ def main():
                "layout, and the keycaps add the extra characters of the language on <kbd>AltGr</kbd>.\n"
                "- **Same layout as …**: the keycaps are the same as for the named language.\n"
                "- **QWERTZ**, **AZERTY**, **Own layout** or **… script**: the language has its "
-               "own layout.\n")
+               "own layout.\n\n"
+               "A language whose ISO 639 code has three letters uses a two-letter code on the "
+               "keyboard, for example `cg-ME` for Montenegrin. Its row also shows the language "
+               "tag with the real code (`cnr-ME`). A [user language slot](/using/languages/user-languages/) "
+               "that overrides a built-in language uses that tag.\n")
     for r in range(nreg):
         out.append(f"\n## {labels[r]}\n\n| Key | Flag | Code | Language | Country | Notes |\n"
                    "| --- | :---: | --- | --- | --- | --- |\n")
@@ -233,9 +256,11 @@ def main():
             img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(
                 os.path.join(img_dir, f"{code}.png"), optimize=True)
             lname, cname = names(code)
+            tag = tag_of.get(code, code)
+            code_cell = f"`{code}`" if tag == code else f"`{code}`, tag `{tag}`"
             out.append(f'| <img src="/img/lang-keys/{code}.png" width="72" height="40" '
                        f'alt="{code} key in the language picker" class="pk-lang-key" /> '
-                       f"| {flag(code.split('-')[1])} | `{code}` | {lname} | {cname} "
+                       f"| {flag(code.split('-')[1])} | {code_cell} | {lname} | {cname} "
                        f"| {note(i)} |\n")
     path = os.path.join(args.docs, "src", "content", "docs", "using", "languages",
                         "language-list.mdx")
