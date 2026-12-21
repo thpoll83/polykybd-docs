@@ -80,7 +80,8 @@ newer** (the minimum at which it can list languages) and enables each feature se
 |----|------|-------|
 | `6` | GET_ID | id string + per-bundle font-pack version block (after the NUL). The connect handshake. |
 | `7` | GET_LANG | Current language code. |
-| `27` / `0x1B` | GET_LANG_LIST_PACKED | Language list as 2-byte ISO index pairs. |
+| `27` / `0x1B` | GET_LANG_LIST_PACKED | Language list as 2-byte ISO index pairs. The host reads it only below v46. |
+| `53` / `0x35` | LANG_SET | v46+: the language set version, a CRC32 of the codes and the user slots, so the host does not read the list. v47+: the language tags. |
 | `9` | CHANGE_LANG | Select active language. |
 | `22` | GET_DEFAULT_LAYER | Read the persisted default layer. |
 
@@ -142,8 +143,8 @@ The **firmware partition** limits how many languages and fonts you can add.
 linker's `flash1` length, so a build larger than 2 MB fails to **link** instead of
 overwriting the staging area.
 
-Font-pack bundles are **`.plyf`** files with **ABI version 3**: column-native (OLED page)
-glyph bitmaps (see [Column-native glyph bitmap format](/development/display-graphics/#column-native-glyph-bitmap-format)),
+Font-pack bundles are **`.plyf`** files with **ABI version 4** (firmware 1.23.2): 12-byte glyph
+records with 32-bit bitmap offsets, column-native (OLED page) glyph bitmaps (see [Column-native glyph bitmap format](/development/display-graphics/#column-native-glyph-bitmap-format)),
 each built for the address of its slot ([Font packs](/development/display-graphics/#font-packs)).
 A keyboard rejects a bundle whose ABI does not match its firmware and uses its resident
 fonts, so the host, firmware and shipped bundles are versioned together.

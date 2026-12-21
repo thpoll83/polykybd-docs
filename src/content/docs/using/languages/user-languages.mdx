@@ -7,12 +7,12 @@ import { Aside } from '@astrojs/starlight/components';
 
 Part of [Languages & Unicode Input](/using/languages/).
 
-User languages need firmware 1.15.0 and PolyKybdHost 1.30.0 or later. On older firmware the host
+This page describes firmware 1.23.2 and PolyKybdHost 1.39.2. With older firmware, the host
 reports that the firmware has no user language slots.
 
 The keyboard has three **user language slots**. Each holds one keycap language that you define.
 A filled slot works like a [built-in language](/using/languages/language-list/): selecting it
-redraws the keycaps, and the host switches the computer's layout to the one for that code.
+redraws the keycaps, and the host switches the computer's layout to the one for that language.
 
 ## What a slot holds
 
@@ -21,8 +21,9 @@ redraws the keycaps, and the host switches the computer's layout to the one for 
 - **Four legends per key**: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd> and <kbd>AltGr</kbd>.
 - **Up to 3 characters per legend**: a letter and up to two combining marks. Control characters
   (below U+0020) are refused.
-- **A language code** such as `kwGB`: a two-letter ISO 639-1 language, then a two-letter ISO 3166
-  country.
+- **A language tag** such as `la-VA`: the language (ISO 639, two or three letters), an optional
+  script (ISO 15924, four letters), then the country (ISO 3166, two letters). Examples: `la-VA`,
+  `haw-NZ`, `sr-Latn-RS`. The keycap and the status display show the tag without the script.
 
 A legend you leave out shows what a built-in language would show:
 
@@ -39,19 +40,30 @@ characters that have no glyph.
 
 ## A new language or an override
 
-Each slot has one of two kinds of code.
+Each slot holds one of two kinds of language.
 
-- **A new code.** No built-in language has it. The slot is added to the end of the language
+- **A new language.** No built-in language has its tag. The slot is added to the end of the language
   list, but not to a continent tab of the [language layer](/using/languages/#the-language-layer).
   Select it by its code, or press the Globe key again while the language layer is open: each
   press steps to the next language, filled slots included. The slot shows the flag of a built-in
   language from the same country. When there is none, it shows an outline flag with the slot
-  number 1, 2 or 3 and the code beside it. This flag needs no font pack.
-- **An override.** A built-in language has the code. While the slot is filled, it replaces that
-  language: the code and the built-in's language-layer key select the slot, and the slot uses
-  the built-in's flag. Clear the slot to get the built-in language back.
+  number 1, 2 or 3 and the tag beside it. This flag needs no font pack.
+- **An override.** A built-in language has the tag. While the slot is filled, it replaces that
+  language: the built-in's code and its language-layer key select the slot, and the slot uses
+  the built-in's flag. Clear the slot to get the built-in language back. The
+  [language list](/using/languages/language-list/) shows the tag of each built-in language
+  where it differs from the code (Hawaiian: code `hw-US`, tag `haw-US`).
 
-Two slots cannot have the same code.
+Two slots cannot have the same tag.
+
+### The code of a new language
+
+The host lists a new language under a four-letter code made from its tag, as for a built-in
+language: `la-VA` becomes `laVA`. A three-letter language takes the two-letter code that a built-in
+language uses for it: `haw-NZ` becomes `hwNZ`. Use this code to select the language, for example
+with `polyctl lang set laVA`. When the code is already used, or the host cannot make one, the slot
+keeps the keyboard's own code for it: `qaZZ` for slot 0, `qbZZ` for slot 1, `qcZZ` for slot 2.
+These three codes select the slot, whatever language it holds at the time.
 
 ## From an AI assistant
 
@@ -59,8 +71,8 @@ The host's [MCP server](/using/ai-agents/mcp/) (`polyctl mcp`) gives an AI assis
 
 | Tool | What it does |
 |---|---|
-| `list_language_slots` | Shows each slot: filled or empty, its code, and whether it is an override. With `with_keys: true` it also returns the legends. |
-| `define_language` | Stores a language in slot `0`, `1` or `2`. Arguments: `slot`, `code`, `keys` and `override` (true to replace a built-in language). |
+| `list_language_slots` | Shows each slot: filled or empty, its tag and code, and whether it is an override. With `with_keys: true` it also returns the legends. |
+| `define_language` | Stores a language in slot `0`, `1` or `2`. Arguments: `slot`, `tag`, `keys` and `override` (true to replace the built-in language with that tag). |
 | `clear_language_slot` | Empties a slot. |
 
 `keys` maps key names to legends. A string sets the normal legend. An object sets each legend
@@ -78,7 +90,7 @@ The key names are `KC_A`–`KC_Z`, `KC_1`–`KC_0`, `KC_MINUS`, `KC_EQUAL`, `KC_
 `KC_RIGHT_BRACKET`, `KC_BACKSLASH`, `KC_NONUS_HASH`, `KC_SEMICOLON`, `KC_QUOTE`, `KC_GRAVE`,
 `KC_COMMA`, `KC_DOT`, `KC_SLASH` and `KC_NONUS_BACKSLASH`.
 
-The assistant then selects the language with `set_language` and the code. Its `undo` tool
+The assistant then selects the language with `set_language` and its code. Its `undo` tool
 restores what the slot held before the last `define_language` or `clear_language_slot`.
 
 <Aside type="note">
@@ -92,14 +104,14 @@ keycap shows them as 1, 2 and 3.
 # Show the slots (add --json for the legends)
 polyctl lang slots
 
-# Store the legends from a JSON file in slot 0 as a new language
-polyctl lang define 0 kwGB legends.json
+# Store the legends from a JSON file in slot 0 as a new language (Latin, Vatican City)
+polyctl lang define 0 la-VA legends.json
 
 # Replace the built-in German (Germany) language with slot 1
-polyctl lang define 1 deDE my-german.json --override
+polyctl lang define 1 de-DE my-german.json --override
 
-# Switch to it
-polyctl lang set kwGB
+# Switch to the new language
+polyctl lang set laVA
 
 # Empty slot 0
 polyctl lang clear 0
@@ -114,3 +126,11 @@ The half connected to the computer copies a stored slot to the other half within
 While a slot is being written, the keycaps show the built-in language it overrides, or en-US,
 until the write is complete. A write that stops early (for example, the cable is pulled) leaves
 the slot empty.
+
+<Aside type="caution">
+A slot stored by firmware older than 1.23.2 is empty after the update to 1.23.2, and PolyKybd
+Host 1.39.2 cannot read the slots of an older firmware. Before you update PolyKybd Host, save
+the slots with the version you have: `polyctl lang slots --json > slots.json`. Check that the
+file has the `keys` of each filled slot. After the firmware update, store each slot again with
+`polyctl lang define`, using its `keys` as the JSON file.
+</Aside>

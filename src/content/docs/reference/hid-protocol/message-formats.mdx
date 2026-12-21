@@ -21,8 +21,47 @@ little-endian. "—" means no payload.
 | `0x09` CHANGE_LANG | `[2..5]` language code, 4 ASCII | — (`!` if unknown; before v41 an unknown code was answered `.` and the language did not change) |
 | `0x16` GET_DEFAULT_LAYER | — | `[3]` default layer |
 | `0x32` HW_ID | — | **v37+.** `[3]` flags: bit 0 = `[4..11]` is valid, bit 1 = `[12..19]` is valid; `[4..11]` the unique ID of the flash chip of the half the host talks to, 8 bytes in the order the chip sends them; `[12..19]` the ID of the other half. The status is always `.`: a half that is not connected, runs firmware before v37 or has no usable ID has its flag bit clear. Firmware before v37 answers `!`. |
-| `0x33` USER_LANG | **v41+.** `[2]` op, `[3]` slot `0`..`2`. Op `0` info: no more bytes. Op `1` begin: `[4]` flags (bit 0 override), `[5..8]` code, 4 ASCII (`kwGB`), `[9]` ISO 639-1 index, `[10]` ISO 3166-1 index; erases the slot. Op `2` data: `[4..5]` `u16` offset, `[6]` length 1..56, `[7..]` legend bytes, in order. Op `3` commit: `[4..7]` `u32` CRC-32 of all 3456 legend bytes. Op `4` clear. Op `5` read: `[4..5]` `u16` offset, `[6]` length 1..56. | `[3]` [result](#user_lang-results), `[4]` slot. Info: `[5]` slots, `[6]` keys (54), `[7]` legends per key (4), `[8]` 32-bit words per legend (4), `[9]` flags (bit 0 available, bit 1 filled, bit 2 override, bit 3 the other half has the same slot), `[10..13]` code, `[14]` ISO 639-1 index, `[15]` ISO 3166-1 index, `[16]` the overridden built-in language (`0xFF` none), `[17..20]` `u32` legend CRC-32, `[21]` the slot's language number, `[22]` largest data length (56). Read: `[5..6]` offset, `[7]` length, `[8..]` bytes. The DOOM build answers info with flags `0` and refuses the other ops. Firmware before v41 answers `!`. |
-| `0x1B` GET_LANG_LIST_PACKED | — | Several replies, each `[3..63]` up to 61 bytes. Joined: `count`, then `count ×` (ISO 639-1 index, ISO 3166-1 index), indices into the frozen table `iso_lang_country.py`. |
+| `0x33` USER_LANG | **v48 layout.** `[2]` op, `[3]` slot `0`..`2`. Op `0` info: no more bytes. Op `1` begin: `[4]` flags (bit 0 override), `[5..13]` the 9-byte [language tag](#language-tags); erases the slot. Op `2` data: `[4..5]` `u16` offset, `[6]` length 1..56, `[7..]` legend bytes, in order. Op `3` commit: `[4..7]` `u32` CRC-32 of all 3456 legend bytes. Op `4` clear. Op `5` read: `[4..5]` `u16` offset, `[6]` length 1..56. | `[3]` [result](#user_lang-results), `[4]` slot. Info: `[5]` slots, `[6]` keys (54), `[7]` legends per key (4), `[8]` 32-bit words per legend (4), `[9]` flags (bit 0 available, bit 1 filled, bit 2 override, bit 3 the other half has the same slot), `[10..18]` the tag, `[19]` the overridden built-in language (`0xFF` none), `[20..23]` `u32` legend CRC-32, `[24]` the slot's language number (252 + slot), `[25]` largest data length (56). Read: `[5..6]` offset, `[7]` length, `[8..]` bytes. The DOOM build answers info with flags `0` and refuses the other ops. Firmware before v41 answers `!`; firmware v41..v47 has a 4-character code in begin and info, and refuses the v48 begin with result `6`. |
+| `0x1B` GET_LANG_LIST_PACKED | — | Several replies, each `[3..63]` up to 61 bytes. Joined: `count`, then `count ×` (ISO 639-1 index, ISO 3166-1 index), indices into the frozen table `iso_lang_country.py`. Below v46 the host reads the language list here. |
+| `0x35` LANG_SET | **v46+.** `[2]` op. Op `0` and op `3` (v47+): no more bytes. Op `1` and op `2` (v47+): `[3..4]` `u16` first language index. | See [LANG_SET](#lang_set). A first index at or past the language count, or another op, is answered `!`. Firmware before v46 answers `!`. |
+
+#### LANG_SET
+
+The built-in languages are numbered by append-only language sets: set N is the languages of sets
+1 to N, in order. The firmware's `lang/lang_sets.json` lists each set's codes and tags with their
+count and CRC32; the host has a copy. A host that has the keyboard's set version with the same
+CRC32 uses its own list and does not page the codes.
+
+| Op | Reply `[3..]` |
+|---|---|
+| `0` info | `[3..4]` `u16` set version, `[5..8]` `u32` CRC-32 of the built-in codes (4 ASCII each, back to back), `[9..10]` `u16` number of built-in languages, `[11]` number of user slots that hold a new language, then 4 ASCII per slot: its fixed code `qaZZ`, `qbZZ` or `qcZZ` (v48) |
+| `1` codes | `[3..4]` first index, `[5]` count n (at most 14), `[6..]` n codes, 4 ASCII each |
+| `2` tags (v47+) | `[3..4]` first index, `[5]` count n (at most 6), `[6..]` n [tags](#language-tags), 9 bytes each |
+| `3` info with tags (v47+) | As op `0`, but `[5..8]` is the CRC-32 of the built-in tags (9 bytes each, back to back), and each slot has its 9-byte tag instead of its code, in the same order as op `0` |
+
+A user slot that overrides a built-in language is not listed: it has the built-in's code and tag.
+
+#### Language tags
+
+A language tag is 9 ASCII bytes, each part padded with `0` bytes:
+
+| Bytes | Part |
+|---|---|
+| `0..2` | Language, ISO 639, 2 or 3 lower-case letters (`de`, `haw`) |
+| `3..6` | Script, ISO 15924, one capital and three small letters (`Latn`); all `0` when not used |
+| `7..8` | Country, ISO 3166-1 alpha-2 (`DE`, `US`) |
+
+A tag is a subset of BCP 47: `de-DE`, `haw-US`, `sr-Latn-RS`. Where the 4-character code of a
+built-in language uses a two-letter stand-in for a three-letter ISO 639 code, the tag has the real
+code: `hwUS` has the tag `haw-US`, `cgME` the tag `cnr-ME`.
+
+#### Language keycodes
+
+From v47 the keycode that selects a built-in language is `0xA000` + its index in the language
+set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.23.2 uses
+`0xA000` to `0xA0EF` for its 240 languages. The range is above QMK's Unicode Map keycodes, which
+end at `0x9FFF` on PolyKybd. A keyboard updated to v47 or later rewrites the language keycodes in
+its stored keymap, encoder map and combos once, at the first boot.
 
 #### USER_LANG results
 
@@ -36,9 +75,9 @@ The status `[2]` is `.` when the result `[3]` is `0`, else `!`.
 | `3` | A data chunk out of order or past the end, or a read of an empty slot |
 | `4` | The legends do not match the CRC-32 |
 | `5` | A legend is more than 3 code points, or has one below U+0020 |
-| `6` | Not an `xxYY` code, or the ISO indexes do not name it |
-| `7` | Override asked, but no built-in language has this code |
-| `8` | A built-in language or another slot already has this code |
+| `6` | Not a valid language tag (or, before v48, not an `xxYY` code) |
+| `7` | Override asked, but no built-in language has this tag |
+| `8` | A built-in language or another slot already has this tag |
 | `9` | The flash did not read back |
 | `10` | A firmware update or another flash write is running |
 
