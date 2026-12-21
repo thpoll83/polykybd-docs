@@ -655,7 +655,7 @@
    8x to 10x. At the column width they showed far larger than the real display; at 3x per
    display pixel they stay readable. Click-to-enlarge still opens the full image. The PRC
    picture in the image-encodings reference is an annotated pixel diagram, not a preview,
-   and keeps the column width. */
+   so it keeps the site-wide raster width (55%) like the other diagrams. */
 .sl-markdown-content img:is([src*='/legend-anatomy.'], [src*='/legend-altgr-half.']) {
   width: 216px; /* one keycap, 3x */
   max-width: 100%;
