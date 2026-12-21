@@ -5,12 +5,12 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-PolyKybd can switch its keycap layout between 240 languages (firmware 1.23.2), and it can type
+PolyKybd can switch its keycap layout between 241 languages (firmware 1.24.1, PolyKybdHost 1.40.2), and it can type
 Unicode characters (emoji, accented letters) on any OS.
 
 ## The language layer
 
-Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 240 keyboard-language
+Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 241 keyboard-language
 layouts ([full list](/using/languages/language-list/)). Each key shows a country flag and its
 `xx-YY` language code (for example `de-DE`, `fr-FR`, `es-MX`). A frame marks the selected language.
 
@@ -29,6 +29,21 @@ The left half on a Greek layout:
 When you pick a language, PolyKybd also tells the host OS to switch its input language, so what
 you type matches what the keys show. The selection stays after a reboot.
 [split72 and split42](/firmware/variants/) support the same languages.
+
+### Flags on the language keys
+
+![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the left part of the Indian flag and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
+
+When a country has several languages, a key can show the left part of the flag and one letter
+of the language's script, for example ह for Hindi. Chinese (Taiwan) shows ㄅ.
+
+Some regional
+languages show a regional flag, for example Catalan or Welsh. A flag that may not be allowed in
+your country is not shown, and while PolyKybdHost knows no location, every key shows its
+national flag. PolyKybdHost takes the location from the OS region and time zone, and from one
+[online lookup](/software/settings/) per run when that is on. Switch the regional flags off in
+**Settings → Keyboard → Regional flags**. The badges and regional flags need the flags font pack
+that PolyKybdHost 1.40.2 sends after the firmware update.
 
 <Aside type="note">
 To change the style of the legends (Tengwar, runes, Braille) without changing what the keys

@@ -6,7 +6,7 @@ public/img/lang-keys/. Every value comes from the firmware sources, so re-run th
 a language is added or changed:
 
     python3 scripts/gen_language_list.py --qmk ../qmk_firmware --host ../PolyKybdHost \
-        --firmware 1.23.2
+        --firmware 1.24.1
 
 Inputs:
   * keys_com/lang_layer.c     the picker's regions and their language order
@@ -36,7 +36,7 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "kb": "Kabyle", "tp": "Tok Pisin", "rr": "Cook Islands Māori",
                  "cg": "Montenegrin", "ds": "Lower Sorbian", "cb": "Kashubian",
                  "sz": "Silesian", "at": "Asturian", "fu": "Friulian", "sx": "Sicilian",
-                 "ct": "Crimean Tatar",
+                 "ct": "Crimean Tatar", "pz": "Polish",
                  # ISO 639-1 codes Qt5 has no name for, or names otherwise
                  "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian"}
 
@@ -108,6 +108,11 @@ def main():
     nano = ll.load_one_font(os.path.join(font_dir(pk), "nano_font.h"),
                             "NotoSans_Regular_Nano_10px7b")
     flag_glyph = ll.load_flag_glyphs(font_dir(pk), len(L.langs))
+    # The script badges of the flags bundle 9 (firmware 1.24), with no regional flag set.
+    badges = ll.load_badges(font_dir(pk))
+    # A language whose key shows another country's flag (fr-NC shows France).
+    with open(os.path.join(font_dir(pk), "generated", "lang_flags.json"), encoding="utf-8") as fh:
+        defaults = json.load(fh).get("regional", {}).get("defaults", {})
     with open(os.path.join(pk, "lang", "lang_sets.json"), encoding="utf-8") as fh:
         sets = json.load(fh)["sets"]
     tag_of = {}
@@ -252,15 +257,17 @@ def main():
         for k in range(off[r], off[r + 1]):
             i = langs[k]
             code = L.langs[i]
-            img = ll.render_flag_key(g_all, nano, flag_glyph[i], code, False)
+            tag = tag_of.get(code, code)
+            # The key's label is the tag without its script (firmware 1.23.3).
+            label = "-".join(p for p in tag.split("-") if len(p) != 4)
+            img = ll.render_flag_key(g_all, nano, flag_glyph[i], label, False, badges.get(i))
             img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(
                 os.path.join(img_dir, f"{code}.png"), optimize=True)
             lname, cname = names(code)
-            tag = tag_of.get(code, code)
             code_cell = f"`{code}`" if tag == code else f"`{code}`, tag `{tag}`"
             out.append(f'| <img src="/img/lang-keys/{code}.png" width="72" height="40" '
                        f'alt="{code} key in the language picker" class="pk-lang-key" /> '
-                       f"| {flag(code.split('-')[1])} | {code_cell} | {lname} | {cname} "
+                       f"| {flag(defaults.get(code, code.split('-')[1]))} | {code_cell} | {lname} | {cname} "
                        f"| {note(i)} |\n")
     path = os.path.join(args.docs, "src", "content", "docs", "using", "languages",
                         "language-list.mdx")
