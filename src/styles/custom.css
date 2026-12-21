@@ -671,3 +671,34 @@
   max-width: 100%;
   height: auto;
 }
+
+/* Small UI screenshots: a tray menu or a dialog is 340 to 470 px wide. The 55% body-image
+   width enlarged them 1.2x to 1.5x, so the menu text was larger and softer than on screen.
+   They show at their own width (1 image pixel per CSS pixel). */
+.sl-markdown-content
+  img:is(
+    [src*='/tray-menu.'],
+    [src*='/tray-developer-submenu.'],
+    [src*='/tray-menu-forwarder.'],
+    [src*='/tray-menu-ai-agents.'],
+    [src*='/tray-updates-submenu.'],
+    [src*='/overlay-gimp-export.']
+  ) {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Photos of small parts: at the 55% width the portrait photo of loose switches was 1000 px
+   tall, and the encoder (about 10 mm wide) filled 562x548 px. Click-to-enlarge still opens
+   the full photo. */
+.sl-markdown-content img[src*='/switches-loose.'] {
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+}
+.sl-markdown-content img[src*='/evqwgd001.'] {
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+}
