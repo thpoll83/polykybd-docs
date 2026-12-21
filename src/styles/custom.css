@@ -651,16 +651,23 @@
   background: var(--sl-color-gray-6);
 }
 
-/* Single keycap displays (a 72x40 framebuffer, exported at 8x or 10x) would fill the
-   column, about 8x the real display. Show them at 3x, and the PRC grid at 4x so its
-   pixel grid stays readable. Click-to-enlarge still opens the full image. */
+/* Display previews: what the keycap (72x40) or the status OLED (128x64) shows, exported at
+   8x to 10x. At the column width they showed far larger than the real display; at 3x per
+   display pixel they stay readable. Click-to-enlarge still opens the full image. The PRC
+   picture in the image-encodings reference is an annotated pixel diagram, not a preview,
+   so it keeps the site-wide raster width (55%) like the other diagrams. */
 .sl-markdown-content img:is([src*='/legend-anatomy.'], [src*='/legend-altgr-half.']) {
-  width: 216px;
+  width: 216px; /* one keycap, 3x */
   max-width: 100%;
   height: auto;
 }
-.sl-markdown-content img[src*='/prc-quick-open.'] {
-  width: 288px;
+.sl-markdown-content img[src*='/trackpad-oled-pad-view.'] {
+  width: 384px; /* the status OLED, 3x */
+  max-width: 100%;
+  height: auto;
+}
+.sl-markdown-content img[src*='/glyph-script-placement.'] {
+  width: 456px; /* two keycaps side by side, 3x */
   max-width: 100%;
   height: auto;
 }
