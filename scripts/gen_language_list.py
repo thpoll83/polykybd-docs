@@ -6,7 +6,7 @@ public/img/lang-keys/. Every value comes from the firmware sources, so re-run th
 a language is added or changed:
 
     python3 scripts/gen_language_list.py --qmk ../qmk_firmware --host ../PolyKybdHost \
-        --firmware 1.23.0
+        --firmware 1.23.2
 
 Inputs:
   * keys_com/lang_layer.c     the picker's regions and their language order
@@ -85,7 +85,7 @@ def main():
     ap.add_argument("--qmk", default="../qmk_firmware")
     ap.add_argument("--host", default="../PolyKybdHost")
     ap.add_argument("--firmware", required=True,
-                    help="the firmware version the list describes, e.g. 1.23.0")
+                    help="the firmware version the list describes, e.g. 1.23.2")
     ap.add_argument("--docs", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     args = ap.parse_args()
 

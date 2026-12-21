@@ -58,7 +58,7 @@ code: `hwUS` has the tag `haw-US`, `cgME` the tag `cnr-ME`.
 #### Language keycodes
 
 From v47 the keycode that selects a built-in language is `0xA000` + its index in the language
-set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.23.0 uses
+set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.23.2 uses
 `0xA000` to `0xA0EF` for its 240 languages. The range is above QMK's Unicode Map keycodes, which
 end at `0x9FFF` on PolyKybd. A keyboard updated to v47 or later rewrites the language keycodes in
 its stored keymap, encoder map and combos once, at the first boot.

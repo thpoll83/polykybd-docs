@@ -143,7 +143,7 @@ The **firmware partition** limits how many languages and fonts you can add.
 linker's `flash1` length, so a build larger than 2 MB fails to **link** instead of
 overwriting the staging area.
 
-Font-pack bundles are **`.plyf`** files with **ABI version 4** (firmware 1.23.0): 12-byte glyph
+Font-pack bundles are **`.plyf`** files with **ABI version 4** (firmware 1.23.2): 12-byte glyph
 records with 32-bit bitmap offsets, column-native (OLED page) glyph bitmaps (see [Column-native glyph bitmap format](/development/display-graphics/#column-native-glyph-bitmap-format)),
 each built for the address of its slot ([Font packs](/development/display-graphics/#font-packs)).
 A keyboard rejects a bundle whose ABI does not match its firmware and uses its resident
