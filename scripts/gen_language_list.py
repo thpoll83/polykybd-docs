@@ -109,6 +109,9 @@ def main():
                             "NotoSans_Regular_Nano_10px7b")
     flag_glyph = ll.load_flag_glyphs(font_dir(pk), len(L.langs))
     # The script badges of the flags bundle 9 (firmware 1.24), with no regional flag set.
+    if not hasattr(ll, "load_badges"):
+        sys.exit("--host needs tools/lang_layer_demo.py with load_badges() "
+                 "(PolyKybdHost main after #1264); PolyKybdHost 1.40.2 does not have it")
     badges = ll.load_badges(font_dir(pk))
     # A language whose key shows another country's flag (fr-NC shows France).
     with open(os.path.join(font_dir(pk), "generated", "lang_flags.json"), encoding="utf-8") as fh:
