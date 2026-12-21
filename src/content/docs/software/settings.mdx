@@ -51,7 +51,7 @@ does not report its level, so no picture is selected when the dialog opens. See 
 | Dialog | Key | Default | What it changes |
 | --- | --- | --- | --- |
 | **Follow daylight** | `brightness_set_daylight_dependent` | on | [Adaptive brightness](/using/brightness/#adaptive-daylight): the host sets the keycap brightness from the sunlight at your location, every ten minutes. |
-| **Online location lookup** | `brightness_allow_online_location_lookup` | on | Looks up your approximate location from your IP address (`ip-api.com`), once per run. Off, or with no answer, the brightness follows the hour of the day instead. |
+| **Online location lookup** | `brightness_allow_online_location_lookup` | on | Looks up your approximate location from your IP address (`ip-api.com`), once per run, for the brightness and the [regional flags](/using/languages/#flags-on-the-language-keys). Off, or with no answer, the brightness follows the hour of the day instead, and the regional flags use only the OS region and time zone. |
 | **Online sunlight data** | `brightness_allow_online_irradiance_request` | on | Asks `open-meteo.com` for the sunlight at that location this hour, which includes cloud cover. Off, the host computes a cloudless-sky value from the location and time. |
 | **Daylight curve → Sunlight at dimmest** / **Sunlight at brightest** *(Advanced)* | `irradiance_min` / `irradiance_max` | `1.8` / `5.2` | The sunlight values that map to the dimmest and the brightest level. Lower *Sunlight at brightest* to reach full brightness on a cloudy day. |
 | **Daylight curve → Sunlight scale** *(Advanced)* | `irradiance_prescaler` | `0.75` | Multiplies the sunlight value before the two values above apply. |
@@ -85,6 +85,7 @@ The settings of the host:
 
 | Dialog | Key | Default | What it changes |
 | --- | --- | --- | --- |
+| **Language flags → Regional flags** | `regional_flags` | on | Language keys show a [regional flag](/using/languages/#flags-on-the-language-keys) where one exists. A flag that may not be allowed in your country is not shown. Off: national flags only. Needs firmware 1.24 or later. |
 | **Unicode input → Send Unicode input mode** | `unicode_send_composition_mode` | on | Tells the keyboard how this computer takes Unicode input (for example [WinCompose](/setup/wincompose/) or the native method), on connect and whenever it changes. Off, the keyboard keeps the mode it has stored. |
 | **Font packs → Send font packs on connect** | `fontpack_auto_flash` | on | Sends the keyboard the [font packs](/firmware/font-packs/) it is missing or has in an older version, when it connects. Off, you update them yourself from **Updates → Keyboard fonts** or with `polyctl fontpack sync`. |
 | **Font packs → Font pack file** *(Advanced)* | `fontpack_path` | empty | A `.plyf` file to flash instead of the pack that ships with the app. Empty uses the shipped pack. |
