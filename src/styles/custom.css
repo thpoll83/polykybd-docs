@@ -650,3 +650,19 @@
 :root[data-theme='light'] .sl-markdown-content kbd {
   background: var(--sl-color-gray-6);
 }
+
+/* Single keycap displays (a 72x40 framebuffer, exported at 8x or 10x) would fill the
+   column, about 8x the real display. Show them at 4x, and the PRC grid at 6x so its
+   pixel grid stays readable. Click-to-enlarge still opens the full image. */
+.sl-markdown-content img:is([src*='/legend-anatomy.'], [src*='/legend-altgr-half.']) {
+  width: 288px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.sl-markdown-content img[src*='/prc-quick-open.'] {
+  width: 432px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
