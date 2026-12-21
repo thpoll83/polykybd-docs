@@ -63,6 +63,7 @@ language: `la-VA` becomes `laVA`. A three-letter language takes the two-letter c
 language uses for it: `haw-NZ` becomes `hwNZ`. Use this code to select the language, for example
 with `polyctl lang set laVA`. When the code is already used, or the host cannot make one, the slot
 keeps the keyboard's own code for it: `qaZZ` for slot 0, `qbZZ` for slot 1, `qcZZ` for slot 2.
+These three codes select the slot, whatever language it holds at the time.
 
 ## From an AI assistant
 
@@ -127,6 +128,9 @@ until the write is complete. A write that stops early (for example, the cable is
 the slot empty.
 
 <Aside type="caution">
-A slot stored by firmware older than 1.23.2 is empty after the update to 1.23.2. Keep the JSON
-file of each slot, and store it again with `polyctl lang define` after the update.
+A slot stored by firmware older than 1.23.2 is empty after the update to 1.23.2, and PolyKybd
+Host 1.39.2 cannot read the slots of an older firmware. Before you update PolyKybd Host, save
+the slots with the version you have: `polyctl lang slots --json > slots.json`. Check that the
+file has the `keys` of each filled slot. After the firmware update, store each slot again with
+`polyctl lang define`, using its `keys` as the JSON file.
 </Aside>
