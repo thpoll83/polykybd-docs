@@ -39,12 +39,16 @@ PolyKybdHost computes the solar irradiance for your location and time of day, an
 the brightness during the day and lowers it in the evening. It refreshes about every ten minutes.
 It is on by default; turn it off with **Settings → Brightness → Follow daylight**.
 
-It uses two online lookups, each with its own switch under **Settings → Brightness**:
+It uses two online lookups, each with its own switch:
 
 - **Online location lookup** finds your approximate location from your IP address
-  (`ip-api.com`). Without a location, the brightness follows the hour of the day.
+  (`ip-api.com`). Without a location, the brightness follows the hour of the day. Its switch
+  is under **Settings → Privacy and diagnostics** (PolyKybd Host 1.40.3 and later), because
+  the regional flags use the same location; see the
+  [Settings Reference](/software/settings/#privacy-and-diagnostics).
 - **Online sunlight data** asks `open-meteo.com` for this hour's sunlight at that
-  location, clouds included. Without it, the host computes the sunlight of a cloudless sky.
+  location, clouds included. Its switch is under **Settings → Brightness**. Without it, the
+  host computes the sunlight of a cloudless sky.
 
 If the curve does not suit your room, **Gamma** and the **Irradiance** values change it; see
 the [Settings Reference](/software/settings/#brightness).
