@@ -123,8 +123,8 @@ The 8 MB external QSPI flash is divided into fixed partitions. The reference map
 | Range | Size | Contents |
 |-------|------|----------|
 | `0x000000–0x200000` | 2 MB | Running firmware (linker `flash1` XIP window) |
-| `0x200000–0x3F1000` | 1.94 MB | Firmware-update staging: 4 KB header + staged image (at most `FW_UP_MAX_SIZE`, `0x1F0000`) |
-| `0x3F1000–0x3F4000` | 12 KB | User language slots (3 × 4 KB) |
+| `0x200000–0x3E4000` | 1.89 MB | Firmware-update staging: 4 KB header + staged image (at most `FW_UP_MAX_SIZE`, `0x1E3000`) |
+| `0x3E4000–0x3F4000` | 64 KB | User language slots (16 × 4 KB; slots 13 to 15 are the three slots of firmware before 1.25.0) |
 | `0x3F4000–0x3F6000` | 8 KB | Combo store: runtime combos and tap dances (2 copies) |
 | `0x3F6000–0x3F7000` | 4 KB | Handedness stamp |
 | `0x3F7000–0x3F8000` | 4 KB | Crash log |

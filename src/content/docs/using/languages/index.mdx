@@ -5,7 +5,7 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-PolyKybd can switch its keycap layout between 241 languages (firmware 1.24.1, PolyKybdHost 1.40.2), and it can type
+PolyKybd can switch its keycap layout between 241 languages (firmware 1.25.3, PolyKybdHost 1.41.0), and it can type
 Unicode characters (emoji, accented letters) on any OS.
 
 ## The language layer
@@ -32,10 +32,12 @@ you type matches what the keys show. The selection stays after a reboot.
 
 ### Flags on the language keys
 
-![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the left part of the Indian flag and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
+![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the middle of the Indian flag with its wheel and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
 
-When a country has several languages, a key can show the left part of the flag and one letter
-of the language's script, for example ह for Hindi. Chinese (Taiwan) shows ㄅ.
+When a country has several languages, a key can show part of the flag and one letter of the
+language's script, for example ह for Hindi. From firmware 1.24.5 the part is the one that
+identifies the country: the stars of China, the middle of the Indian flag with its wheel, and
+the crescent of Pakistan. Chinese (Taiwan) shows ㄅ.
 
 Some regional
 languages show a regional flag, for example Catalan or Welsh. A flag that may not be allowed in
@@ -43,7 +45,8 @@ your country is not shown, and while PolyKybdHost knows no location, every key s
 national flag. PolyKybdHost takes the location from the OS region and time zone, and from one
 [online lookup](/software/settings/) per run when that is on. Switch the regional flags off in
 **Settings → Keyboard → Regional flags**. The badges and regional flags need the flags font pack
-that PolyKybdHost 1.40.2 sends after the firmware update.
+that PolyKybdHost 1.40.2 sends after the firmware update. From PolyKybdHost 1.40.3 the tray and the
+language menu show the same regional flags as the keys.
 
 <Aside type="note">
 To change the style of the legends (Tengwar, runes, Braille) without changing what the keys
@@ -63,6 +66,9 @@ A keycap shows up to three legends, in fixed places:
 
 The two small legends appear only when the key has something to show. On most layouts a plain
 letter has no <kbd>Shift</kbd> preview, because its capital form is obvious.
+
+A dead key, a key that only types an accent onto the next letter, shows its accent as a large main
+legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` `~` or `°`.
 
 ### Legends that follow the OS
 
@@ -160,7 +166,7 @@ QMK keymap source: see [Keymaps & Layers](/using/keymaps/).
 ## More language pages
 
 - [Supported Languages](/using/languages/language-list/): every language, its key in the picker and what its keycaps show.
-- [User Languages](/using/languages/user-languages/): up to three keycap languages of your own (firmware 1.15.0, host 1.30.0).
+- [User Languages](/using/languages/user-languages/): up to 16 keycap languages of your own (16 from firmware 1.25.0 and host 1.41.0; 3 before).
 - [The Intl Layer: Accented Letters](/using/languages/intl-layer/): accented letters on demand.
 - [Japanese and Korean Input](/using/languages/cjk-input/): ja-JP, ja-US and the IME key.
 - [Emoji Layer](/using/languages/emoji-layer/): the emoji and symbol layer.

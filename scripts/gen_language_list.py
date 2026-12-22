@@ -102,8 +102,16 @@ def main():
     pk = os.path.join(os.path.abspath(args.qmk), "keyboards", "polykybd")
     off, langs, labels, _spp, nreg = ll.parse_lang_layer(
         fw_file(pk, "keys_com/lang_layer.c"), fw_file(pk, "keys_com/lang_layer.h"))
-    L = Lang(os.path.join(pk, "lang"),
-             load_named_glyphs(os.path.join(pk, "lang", "named_glyphs.h")))
+    named = load_named_glyphs(os.path.join(pk, "lang", "named_glyphs.h"))
+    L = Lang(os.path.join(pk, "lang"), named)
+    # A dead key draws a generated private-use glyph (DK_ACUTE ...); the notes list the
+    # accent it shows (lang/shift_preview.py DK_SPACING, firmware 1.24.3 and later).
+    sys.path.insert(0, os.path.join(pk, "lang"))
+    try:
+        from shift_preview import _fold_dead_keys
+    except ImportError:          # firmware before the DK_* glyphs
+        def _fold_dead_keys(cps, _names):
+            return cps
     g_all = load_all_fonts(font_dir(pk))
     nano = ll.load_one_font(os.path.join(font_dir(pk), "nano_font.h"),
                             "NotoSans_Regular_Nano_10px7b")
@@ -168,7 +176,7 @@ def main():
         for r in KEY_ROWS:
             for v in range(4):
                 if val(i, r, v) != L.cell(us, r, v):
-                    for cp in L.resolve(val(i, r, v)) or []:
+                    for cp in _fold_dead_keys(L.resolve(val(i, r, v)) or [], named) or []:
                         ch = chr(cp)
                         if cp > 0x7F and ch not in seen and unicodedata.category(ch)[0] in "LSNP":
                             seen.append(ch)
