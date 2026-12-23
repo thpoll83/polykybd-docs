@@ -16,6 +16,14 @@
   window.__polyLegacyAnchors = true;
 
   var MAP = {
+  "/using/languages/user-languages/#what-a-slot-holds": "/using/languages/custom-language-details/#what-a-slot-holds",
+  "/using/languages/user-languages/#a-new-language-or-an-override": "/using/languages/custom-language-details/#a-new-language-or-an-override",
+  "/using/languages/user-languages/#the-user-language-keys": "/using/languages/custom-language-details/#the-user-language-keys",
+  "/using/languages/user-languages/#the-code-of-a-new-language": "/using/languages/custom-language-details/#the-code-of-a-new-language",
+  "/using/languages/user-languages/#from-an-ai-assistant": "/using/languages/custom-language-details/#from-an-ai-assistant",
+  "/using/languages/user-languages/#from-the-command-line": "/using/languages/custom-language-details/#from-the-command-line",
+  "/using/languages/user-languages/#both-halves": "/using/languages/custom-language-details/#both-halves",
+  "/using/languages/user-languages/#updating-from-three-slots": "/using/languages/custom-language-details/#updating-from-three-slots",
   "/hardware/modification/#exporting-gerbers-for-manufacture": "/hardware/modification/#exporting-for-manufacture",
   "/hardware/modification/#exporting-bom-and-pick-and-place": "/hardware/modification/#exporting-for-manufacture",
   "/assembly/case/#felt-case-alternative": "/assembly/case/",

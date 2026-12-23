@@ -30,6 +30,19 @@ When you pick a language, PolyKybd also tells the host OS to switch its input la
 you type matches what the keys show. The selection stays after a reboot.
 [split72 and split42](/firmware/variants/) support the same languages.
 
+### When the computer has no layout for the language
+
+From firmware 1.26 and PolyKybdHost 1.42, a window opens when you pick a language that no active
+keyboard layout of the computer types:
+
+- **Install Windows layout** (or macOS, Linux): turns on the layout that the system already has.
+- **Install PolyKybd layout**: when the system has none, PolyKybdHost makes one that types what the
+  keycaps show and installs it. On Windows, first turn on **Settings → Developer → Install
+  keyboard layouts on Windows**.
+- **Use Unicode input**: installs nothing. The keyboard types the characters itself with the
+  [Unicode input](#unicode-input) of the computer. Not for Japanese, Korean and Chinese.
+- **Don't ask again**: for this language. Undo it in **Settings → Keyboard → Never offer a layout for**.
+
 ### Flags on the language keys
 
 ![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the middle of the Indian flag with its wheel and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
@@ -166,7 +179,7 @@ QMK keymap source: see [Keymaps & Layers](/using/keymaps/).
 ## More language pages
 
 - [Supported Languages](/using/languages/language-list/): every language, its key in the picker and what its keycaps show.
-- [User Languages](/using/languages/user-languages/): up to 16 keycap languages of your own (16 from firmware 1.25.0 and host 1.41.0; 3 before).
+- [Custom Languages](/using/languages/user-languages/): up to 16 keyboard languages of your own.
 - [The Intl Layer: Accented Letters](/using/languages/intl-layer/): accented letters on demand.
 - [Japanese and Korean Input](/using/languages/cjk-input/): ja-JP, ja-US and the IME key.
 - [Emoji Layer](/using/languages/emoji-layer/): the emoji and symbol layer.
