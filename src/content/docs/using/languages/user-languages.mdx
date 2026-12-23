@@ -1,160 +1,149 @@
 ---
-title: "User Languages"
-description: "Store up to 16 keycap languages of your own on the keyboard, from an AI assistant or from polyctl."
+title: "Custom Languages"
+description: "Make a keyboard language of your own: what each key shows, what it types, its flag, and a keyboard layout for Windows, macOS and Linux."
 ---
-
-import { Aside } from '@astrojs/starlight/components';
 
 Part of [Languages & Unicode Input](/using/languages/).
 
-This page describes firmware 1.25.0 and PolyKybdHost 1.41.0. Firmware 1.23.2 to 1.24.x has three
-slots (0 to 2); with older firmware, the host reports that the firmware has no user language slots.
+![The Custom languages tab with Latin (la-VA): the keyboard with its keycaps, and below it the key A, which shows and types a, A, ā and Ā; the choices for AltGr + A are Computer's layout, What it shows, Other characters, Other key and Dead key](../../../../assets/using/custom-languages-window.png)
 
-The keyboard has 16 **user language slots**, numbered 0 to 15. Each holds one keycap language that you define.
-A filled slot works like a [built-in language](/using/languages/language-list/): selecting it
-redraws the keycaps, and the host switches the computer's layout to the one for that language.
+A custom language is a keyboard language that you define: what each key shows and what it types.
+The keyboard stores up to 16 of them. This page describes firmware 1.28 and PolyKybdHost 1.43.
 
-## What a slot holds
+## Make a language
 
-- **The keys.** The same 54 keys as a built-in language: `A`–`Z`, `1`–`0`, the punctuation keys,
-  and the extra key left of `Z` on ISO boards.
-- **Four legends per key**: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd> and <kbd>AltGr</kbd>.
-- **Up to 3 characters per legend**: a letter and up to two combining marks. Control characters
-  (below U+0020) are refused.
-- **A language tag** such as `la-VA`: the language (ISO 639, two or three letters), an optional
-  script (ISO 15924, four letters), then the country (ISO 3166, two letters). Examples: `la-VA`,
-  `haw-NZ`, `sr-Latn-RS`. The keycap and the status display show the tag without the script.
+1. Open **Custom languages…** in the tray menu.
+2. Choose **New custom language…** in the list at the top. **Language settings** opens.
+3. Type the name of the language under **Language**, for example `Latin`, pick an entry of the
+   list and click **OK**. See [Choose the language](#choose-the-language).
+4. Click a key in the picture and type what it shows. The key also types it. See
+   [What a key types](#what-a-key-types) for other choices.
+5. Click **Save to the keyboard**. The box beside the button shows the state: green is saved,
+   orange is not saved or needs a step from you, red is an error.
+6. Click **Install on this computer…**, so that the keys type the same in every program. See
+   [Install it on the computer](#install-it-on-the-computer).
 
-A legend you leave out shows what a built-in language would show:
+### Import a CLDR keyboard
 
-| Left out | The key shows |
+[CLDR](https://cldr.unicode.org/) is the Unicode project's public collection of language data. Its
+Keyboard 3.0 format describes a keyboard layout in one `.xml` file.
+
+1. Download a file from the
+   [keyboards of the CLDR project](https://github.com/unicode-org/cldr/tree/main/keyboards/3.0),
+   for example `mt.xml` for Maltese or `pcm.xml` for Nigerian Pidgin.
+2. Click **Import a CLDR keyboard…** in **Language settings…** and open the file.
+3. Check the keys in the picture, then click **Save to the keyboard**.
+
+PolyKybdHost reads the legends, the dead keys and the five levels up to
+<kbd>Shift</kbd>+<kbd>AltGr</kbd>. It lists what it could not take over: rules that combine several
+letters into another one, and levels such as <kbd>Shift</kbd> and <kbd>Caps Lock</kbd> together. A
+file that describes only a touch screen keyboard cannot be imported.
+
+### Choose the language
+
+The keyboard and the computer need a language and a country, written as a tag: `la-VA` is Latin
+in Vatican City. The list finds a tag by the name of the language or the country. The line below
+the field says what the tag means, and **OK** asks again when the language is not common in that
+country.
+
+For a language that does not exist, pick **A language of your own**, the last entry of the list.
+Its tag (`qaa-ZZ`, `qab-ZZ` and so on) belongs to no real language. Windows shows it as "Private
+use (qaa-Latn-ZZ)".
+
+To change a language that the keyboard already has, use its tag and select **Replace the
+built-in language with this tag**. The built-in language comes back when you click **Empty this
+custom language…**.
+
+## What a key shows
+
+A key has five levels: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd>, <kbd>AltGr</kbd> and
+<kbd>Shift</kbd>+<kbd>AltGr</kbd>. Each shows one letter with up to two accents.
+
+- A key with an empty normal level shows the US English character.
+- An empty <kbd>Caps Lock</kbd> level makes <kbd>Caps Lock</kbd> act as <kbd>Shift</kbd>.
+- The keycap shows the <kbd>Shift</kbd>+<kbd>AltGr</kbd> level in the place of the <kbd>AltGr</kbd>
+  hint while you hold <kbd>Shift</kbd>.
+- The keys under **Not on the default layer** belong to the language too, but your keymap has them
+  on another layer or not at all.
+
+The window tells you after saving when the keyboard has no picture for a character.
+
+### The flag
+
+**Flag** in **Language settings…** sets what the language key and the status display show:
+
+- **Automatic**: the flag of the country. When the keyboard has none, it shows a white flag with
+  the number of the entry.
+- The flag of any built-in language.
+- **Choose a picture…**: a picture file, drawn in the wave shape of the other flags. The keyboard
+  shows it with 56 × 40 pixels in black and white, so simple shapes work best.
+
+## What a key types
+
+A key types what it shows. To change that, click the level (**Normal**, **Shift**, **Caps Lock**,
+**AltGr** or **Shift + AltGr**) below the picture and choose one of the buttons at the right:
+
+| Choice | The key types |
 |---|---|
-| Normal legend | The en-US legend. The slot's <kbd>Shift</kbd> and Caps legends for that key still apply. |
-| <kbd>Shift</kbd> legend | The normal legend, also with <kbd>Shift</kbd> held. When a key is given as one lower-case letter (`"KC_Q": "q"`), the host sets its upper case as the <kbd>Shift</kbd> legend. |
-| Caps legend | The <kbd>Shift</kbd> legend: <kbd>Caps Lock</kbd> acts as <kbd>Shift</kbd>. |
-| <kbd>AltGr</kbd> legend | No <kbd>AltGr</kbd> legend. |
+| **Computer's layout** | What the keyboard layout of the computer gives for this key |
+| **What it shows** | The character it shows |
+| **Other characters** | Up to three other characters |
+| **Other key** | Another key, for example `Z` on the `Y` key, also with <kbd>Shift</kbd> or <kbd>AltGr</kbd> |
+| **Dead key** | Nothing at first: it adds its accent to the next letter |
 
-The keyboard draws only characters that the built-in fonts or the installed
-[font packs](/firmware/font-packs/) have. When the tools below store a slot, they list the
-characters that have no glyph.
+A level that shows nothing uses **Computer's layout** until you choose something else. An empty
+<kbd>Caps Lock</kbd> level types the same as <kbd>Shift</kbd>.
 
-## A new language or an override
+## Install it on the computer
 
-Each slot holds one of two kinds of language.
+**Install on this computer…** turns the language into a normal keyboard layout of this computer.
+It works in every program, a held key repeats, and the shortcuts work. The computer switches to
+the layout when you select the language on the keyboard.
 
-- **A new language.** No built-in language has its tag. The slot is added to the end of the language
-  list, but not to a continent tab of the [language layer](/using/languages/#the-language-layer).
-  It is on a user language key of the language layer (see below). Select it by its code, or press
-  the Globe key again while the language layer is open: each press steps to the next language,
-  filled slots included. The slot shows the flag of a built-in language from the same country.
-  When there is none, it shows an outline flag with the slot number plus one (1 to 16) and the
-  tag beside it. This flag needs no font pack.
-- **An override.** A built-in language has the tag. While the slot is filled, it replaces that
-  language: the built-in's code and its language-layer key select the slot, and the slot uses
-  the built-in's flag. Clear the slot to get the built-in language back. The
-  [language list](/using/languages/language-list/) shows the tag of each built-in language
-  where it differs from the code (Hawaiian: code `hw-US`, tag `haw-US`).
+The layout must be installed on each computer you use. After you change the language, save it and
+click **Update the layout…**.
 
-Two slots cannot have the same tag.
-
-### The user language keys
-
-The language layer has keys for the slots that hold a new language, in slot order:
-
-- **split72**: six keys, three in the left outer column and three in the right outer column,
-  below the page keys.
-- **split42**: two keys in the left thumb row.
-
-When more slots hold a new language than there are keys, the last key turns into a page key
-(▶ with the page and the page count) and the other keys show the next slots: five per page on
-split72, one on split42. An override is not on these keys; its built-in language's key selects it.
-
-### The code of a new language
-
-The host lists a new language under a four-letter code made from its tag, as for a built-in
-language: `la-VA` becomes `laVA`. A three-letter language takes the two-letter code that a built-in
-language uses for it: `haw-NZ` becomes `hwNZ`. Use this code to select the language, for example
-with `polyctl lang set laVA`. When the code is already used, or the host cannot make one, the slot
-keeps the keyboard's own code for it: `qaZZ` for slot 0, `qbZZ` for slot 1, and so on to `qpZZ`
-for slot 15. These codes select the slot, whatever language it holds at the time.
-
-## From an AI assistant
-
-The host's [MCP server](/using/ai-agents/mcp/) (`polyctl mcp`) gives an AI assistant three tools for the slots:
-
-| Tool | What it does |
+| System | What happens |
 |---|---|
-| `list_language_slots` | Shows each slot: filled or empty, its tag and code, and whether it is an override. With `with_keys: true` it also returns the legends. |
-| `define_language` | Stores a language in slot `0` to `15` (`0` to `2` with firmware before 1.25.0). Arguments: `slot`, `tag`, `keys` and `override` (true to replace the built-in language with that tag). |
-| `clear_language_slot` | Empties a slot. |
+| Windows | Turn on **Settings → Developer → Install keyboard layouts on Windows** first. Windows then asks for an administrator and names the program "PowerShell". |
+| macOS | macOS asks you to confirm the new keyboard layout. |
+| Linux | Needs a Wayland session. A new layout can need one logout. |
 
-`keys` maps key names to legends. A string sets the normal legend. An object sets each legend
-by name:
+**Name in the list of layouts** sets how the layout appears in the list of keyboard layouts on
+Windows and Linux. On Windows it is the smaller second line. The first line is always the name of
+the language.
 
-```json
-{
-  "KC_Q": "q",
-  "KC_2": { "normal": "2", "shift": "\"", "altgr": "@" },
-  "KC_E": { "normal": "e", "shift": "E", "altgr": "€" }
-}
-```
+### Without an installation
 
-The key names are `KC_A`–`KC_Z`, `KC_1`–`KC_0`, `KC_MINUS`, `KC_EQUAL`, `KC_LEFT_BRACKET`,
-`KC_RIGHT_BRACKET`, `KC_BACKSLASH`, `KC_NONUS_HASH`, `KC_SEMICOLON`, `KC_QUOTE`, `KC_GRAVE`,
-`KC_COMMA`, `KC_DOT`, `KC_SLASH` and `KC_NONUS_BACKSLASH`.
+When no layout is installed, the keyboard types the characters itself, with the
+[Unicode input](/using/languages/#unicode-input) of the computer: WinCompose on Windows, IBus on Linux, and
+PolyKybdHost on macOS. This helps on a computer where you may not install anything. Some
+programs do not accept such input, and a held key does not repeat.
 
-The assistant then selects the language with `set_language` and its code. Its `undo` tool
-restores what the slot held before the last `define_language` or `clear_language_slot`.
+**Always use Unicode input** in **Language settings…** keeps it this way when a layout is installed.
 
-<Aside type="note">
-The slot numbers in the tools and in `polyctl` are `0` to `15`. The outline flag on the
-keycap shows them as 1 to 16.
-</Aside>
+### Remove a layout
 
-## From the command line
+Click **Layout on this computer…** and then **Remove the layout**, or use **Maintenance → Remove
+keyboard layouts…** in the tray menu. The second one lists every layout PolyKybdHost has installed,
+and on Windows also the other active layouts of the system.
 
-```bash
-# Show the slots (add --json for the legends)
-polyctl lang slots
+## Select it on the keyboard
 
-# Store the legends from a JSON file in slot 0 as a new language (Latin, Vatican City)
-polyctl lang define 0 la-VA legends.json
+A new language is on a key of its own in the [language layer](/using/languages/#the-language-layer): on the
+split72 in the outer columns below the page keys. With more than six new languages, the last of
+these keys changes the page. The Globe key also steps through them. A language that replaces a
+built-in one is on the key of that language.
 
-# Replace the built-in German (Germany) language with slot 1
-polyctl lang define 1 de-DE my-german.json --override
+## Troubleshooting
 
-# Switch to the new language
-polyctl lang set laVA
+- **Install is grey**: save the language first. At least one key must type something of its own.
+- **The keys show the language but type something else**: no layout is installed, and the computer
+  takes no Unicode input. Start WinCompose or IBus, or install the layout.
+- **A removed layout is still in the Windows taskbar**: open **Maintenance → Remove keyboard
+  layouts…** and remove it under **Removed, but still in the taskbar**.
 
-# Empty slot 0
-polyctl lang clear 0
-```
+## More
 
-The JSON file has the same form as `keys` above.
-
-## Both halves
-
-Each slot is stored in its own 4 KB of flash, so it stays after a restart and a firmware update.
-The half connected to the computer copies a stored slot to the other half within about a minute.
-While a slot is being written, the keycaps show the built-in language it overrides, or en-US,
-until the write is complete. A write that stops early (for example, the cable is pulled) leaves
-the slot empty.
-
-## Updating from three slots
-
-Firmware 1.25.0 keeps the three slots of firmware 1.23.2 to 1.24.x as slots 13, 14 and 15. Their
-content, their keys and a selected user language stay as they are.
-
-<Aside type="caution">
-- Update PolyKybd Host to 1.41.0 before the firmware. An older PolyKybd Host does not list the
-  user languages of firmware 1.25.0.
-- Going back to firmware older than 1.25.0 loses slots 0 to 12. Slots 13 to 15 are kept.
-</Aside>
-
-<Aside type="caution">
-A slot stored by firmware older than 1.23.2 is empty after the update to 1.23.2, and PolyKybd
-Host 1.39.2 cannot read the slots of an older firmware. Before you update PolyKybd Host, save
-the slots with the version you have: `polyctl lang slots --json > slots.json`. Check that the
-file has the `keys` of each filled slot. After the firmware update, store each slot again with
-`polyctl lang define`, using its `keys` as the JSON file.
-</Aside>
+[Custom Languages: Details & Tools](/using/languages/custom-language-details/) has the tools for AI
+assistants, the `polyctl` commands, the JSON format and how the keyboard stores a language.

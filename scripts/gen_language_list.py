@@ -37,6 +37,9 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "cg": "Montenegrin", "ds": "Lower Sorbian", "cb": "Kashubian",
                  "sz": "Silesian", "at": "Asturian", "fu": "Friulian", "sx": "Sicilian",
                  "ct": "Crimean Tatar", "pz": "Polish",
+                 # second layouts of a language that has one already
+                 "rl": "Serbian (Latin)", "tf": "Turkish F",
+                 "bp": "Bulgarian (phonetic)", "gp": "Greek (polytonic)",
                  # ISO 639-1 codes Qt5 has no name for, or names otherwise
                  "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian"}
 
@@ -107,6 +110,10 @@ def main():
     # A dead key draws a generated private-use glyph (DK_ACUTE ...); the notes list the
     # accent it shows (lang/shift_preview.py DK_SPACING, firmware 1.24.3 and later).
     sys.path.insert(0, os.path.join(pk, "lang"))
+    try:
+        from lang_sets import KEY_LABELS as key_labels
+    except ImportError:          # firmware before the second layouts
+        key_labels = {}
     try:
         from shift_preview import _fold_dead_keys
     except ImportError:          # firmware before the DK_* glyphs
@@ -199,7 +206,11 @@ def main():
             return "QWERTZ layout"
         changed = sum(1 for r in KEY_ROWS
                       if any(val(i, r, v) != L.cell(us, r, v) for v in (0, 1)))
-        return "Own layout" if changed > 12 else None
+        if changed <= 12:
+            return None
+        # Q W E R T Y: the row of a key is its keycode minus 2
+        qwerty = [val(i, r, 0) for r in (18, 24, 6, 19, 21, 26)] == list("qwerty")
+        return "QWERTY layout" if qwerty else "Own layout"
 
     def note(i):
         if i == us:
@@ -256,11 +267,11 @@ def main():
                "- **US layout, with its own <kbd>AltGr</kbd> characters**: the letters stay on the US "
                "layout, and the keycaps add the extra characters of the language on <kbd>AltGr</kbd>.\n"
                "- **Same layout as …**: the keycaps are the same as for the named language.\n"
-               "- **QWERTZ**, **AZERTY**, **Own layout** or **… script**: the language has its "
+               "- **QWERTY**, **QWERTZ**, **AZERTY**, **Own layout** or **… script**: the language has its "
                "own layout.\n\n"
                "A language whose ISO 639 code has three letters uses a two-letter code on the "
                "keyboard, for example `cg-ME` for Montenegrin. Its row also shows the language "
-               "tag with the real code (`cnr-ME`). A [user language slot](/using/languages/user-languages/) "
+               "tag with the real code (`cnr-ME`). A [custom language](/using/languages/user-languages/) "
                "that overrides a built-in language uses that tag.\n")
     for r in range(nreg):
         out.append(f"\n## {labels[r]}\n\n| Key | Flag | Code | Language | Country | Notes |\n"
@@ -269,8 +280,10 @@ def main():
             i = langs[k]
             code = L.langs[i]
             tag = tag_of.get(code, code)
-            # The key's label is the tag without its script (firmware 1.23.3).
-            label = "-".join(p for p in tag.split("-") if len(p) != 4)
+            # The key's label is the tag without its script (firmware 1.23.3), or an own one
+            # for the second layout of a language (firmware 1.27.1).
+            label = key_labels.get(code[:2] + code[3:]) or "-".join(
+                p for p in tag.split("-") if len(p) != 4)
             img = ll.render_flag_key(g_all, nano, flag_glyph[i], label, False, badges.get(i))
             img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(
                 os.path.join(img_dir, f"{code}.png"), optimize=True)

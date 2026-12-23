@@ -26,7 +26,9 @@ The pack is a set of independently versioned **bundles**: symbols, Middle-Easter
 syllabic, Asian, flags, emoji, the `fantasy` script bundle, `latinbig` (the bigger faces
 for the [legend size](/using/legend-size/)), and the keycap icon library (`icons.plyi`,
 slot 8), which has the icons that [app overlays](/using/overlays/) share. Slot 9 holds the dictionary for
-[emoji search](/using/emoji-search/), in the language you choose.
+[emoji search](/using/emoji-search/), in the language you choose. Slot 10 (`compose`, firmware 1.28
+or newer) holds the table of accented letters, which the keyboard needs to type dead keys of
+[custom languages](/using/languages/user-languages/).
 
 ![A contact sheet of country-flag glyphs from the flags bundle, each dithered to a 1-bit 72×40 keycap bitmap](../../../assets/firmware/flag-glyphs.png)
 
@@ -38,10 +40,10 @@ host shows the message *"Updating keyboard font pack — please wait, do not unp
 and the tray tooltip shows the percentage. The status OLED shows *Fontpack:* with the
 bundle name and *Upload...*, or *Erasing...* while a slot is erased.
 
-The nine shipped bundles are about 1.25 MB together, and the icon library is a third of
+The ten shipped bundles are about 1.26 MB together, and the icon library is a third of
 that. With firmware 1.9.6 and host 1.17.31 or newer,
 the data goes over the keyboard's [fast link](/beyond-qmk/firmware-update/#the-fast-link) when
-its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all nine
+its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all ten
 take about two minutes. The fast link needs about a quarter of that time. Each bundle's
 slot erase adds time on both paths.
 

@@ -21,7 +21,7 @@ little-endian. "—" means no payload.
 | `0x09` CHANGE_LANG | `[2..5]` language code, 4 ASCII | — (`!` if unknown; before v41 an unknown code was answered `.` and the language did not change) |
 | `0x16` GET_DEFAULT_LAYER | — | `[3]` default layer |
 | `0x32` HW_ID | — | **v37+.** `[3]` flags: bit 0 = `[4..11]` is valid, bit 1 = `[12..19]` is valid; `[4..11]` the unique ID of the flash chip of the half the host talks to, 8 bytes in the order the chip sends them; `[12..19]` the ID of the other half. The status is always `.`: a half that is not connected, runs firmware before v37 or has no usable ID has its flag bit clear. Firmware before v37 answers `!`. |
-| `0x33` USER_LANG | **v48 layout.** `[2]` op, `[3]` slot `0`..`2`. Op `0` info: no more bytes. Op `1` begin: `[4]` flags (bit 0 override), `[5..13]` the 9-byte [language tag](#language-tags); erases the slot. Op `2` data: `[4..5]` `u16` offset, `[6]` length 1..56, `[7..]` legend bytes, in order. Op `3` commit: `[4..7]` `u32` CRC-32 of all 3456 legend bytes. Op `4` clear. Op `5` read: `[4..5]` `u16` offset, `[6]` length 1..56. | `[3]` [result](#user_lang-results), `[4]` slot. Info: `[5]` slots, `[6]` keys (54), `[7]` legends per key (4), `[8]` 32-bit words per legend (4), `[9]` flags (bit 0 available, bit 1 filled, bit 2 override, bit 3 the other half has the same slot), `[10..18]` the tag, `[19]` the overridden built-in language (`0xFF` none), `[20..23]` `u32` legend CRC-32, `[24]` the slot's language number (252 + slot), `[25]` largest data length (56). **v49+:** `[26..27]` `u16` the overridden built-in language (`0xFFFF` none), `[28..29]` `u16` the slot's language number (8189 + slot); `[19]` and `[24]` keep the byte form. **v51+:** `[3]` slot `0`..`15`, `[5]` is 16, `[28..29]` is 8176 + slot, and `[24]` is 252..254 for slots 13..15 and `0xFF` for the others. Read: `[5..6]` offset, `[7]` length, `[8..]` bytes. The DOOM build answers info with flags `0` and refuses the other ops. Firmware before v41 answers `!`; firmware v41..v47 has a 4-character code in begin and info, and refuses the v48 begin with result `6`. |
+| `0x33` USER_LANG | **v48 layout.** `[2]` op, `[3]` slot `0`..`2`. Op `0` info: no more bytes. Op `1` begin: `[4]` flags (bit 0 override), `[5..13]` the 9-byte [language tag](#language-tags); erases the slot. Op `2` data: `[4..5]` `u16` offset, `[6]` length 1..56, `[7..]` legend bytes, in order. Op `3` commit: `[4..7]` `u32` CRC-32 of all 3456 legend bytes. Op `4` clear. Op `5` read: `[4..5]` `u16` offset, `[6]` length 1..56. | `[3]` [result](#user_lang-results), `[4]` slot. Info: `[5]` slots, `[6]` keys (54), `[7]` legends per key (4), `[8]` 32-bit words per legend (4), `[9]` flags (bit 0 available, bit 1 filled, bit 2 override, bit 3 the other half has the same slot), `[10..18]` the tag, `[19]` the overridden built-in language (`0xFF` none), `[20..23]` `u32` legend CRC-32, `[24]` the slot's language number (252 + slot), `[25]` largest data length (56). **v49+:** `[26..27]` `u16` the overridden built-in language (`0xFFFF` none), `[28..29]` `u16` the slot's language number (8189 + slot); `[19]` and `[24]` keep the byte form. **v51+:** `[3]` slot `0`..`15`, `[5]` is 16, `[28..29]` is 8176 + slot, and `[24]` is 252..254 for slots 13..15 and `0xFF` for the others. **v52+:** see [What a user language types](#what-a-user-language-types). **v53+:** `[37..38]` `u16` the language number of the chosen flag (`0xFFFF` none, `0xFFFE` a picture, v54+), `[39..42]` `u32` the CRC-32 of the picture. Read: `[5..6]` offset, `[7]` length, `[8..]` bytes. The DOOM build answers info with flags `0` and refuses the other ops. Firmware before v41 answers `!`; firmware v41..v47 has a 4-character code in begin and info, and refuses the v48 begin with result `6`. |
 | `0x1B` GET_LANG_LIST_PACKED | — | Several replies, each `[3..63]` up to 61 bytes. Joined: `count` (one byte; from v49 a `u16`, little-endian), then `count ×` (ISO 639-1 index, ISO 3166-1 index), indices into the frozen table `iso_lang_country.py`. Below v46 the host reads the language list here. |
 | `0x35` LANG_SET | **v46+.** `[2]` op. Op `0` and op `3` (v47+): no more bytes. Op `1` and op `2` (v47+): `[3..4]` `u16` first language index. Op `4` (v51+): `[3..4]` `u16` first user slot. | See [LANG_SET](#lang_set). A first index at or past the language count, or another op, is answered `!`. Firmware before v46 answers `!`. |
 | `0x36` REGIONAL_FLAGS | **v50+.** `[2]` op: `0` read, `1` set. Set: `[3..10]` the mask, `u64` little-endian. | `[3..10]` the mask in use. Another op is answered `!`. See [REGIONAL_FLAGS](#regional_flags). |
@@ -71,8 +71,8 @@ knows no location, it sends 0.
 #### Language keycodes
 
 From v47 the keycode that selects a built-in language is `0xA000` + its index in the language
-set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.25.3 uses
-`0xA000` to `0xA0F0` for its 241 languages. From v49 the user slots are `0xBFFD` to `0xBFFF`
+set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.28.0 uses
+`0xA000` to `0xA0F4` for its 245 languages. From v49 the user slots are `0xBFFD` to `0xBFFF`
 (language numbers 8189 to 8191); from v51 the 16 slots are `0xBFF0` to `0xBFFF` (8176 to 8191),
 and the three earlier ones are slots 13 to 15. The range is above QMK's Unicode Map keycodes, which
 end at `0x9FFF` on PolyKybd. A keyboard updated to v47 or later rewrites the language keycodes in
@@ -88,13 +88,15 @@ The status `[2]` is `.` when the result `[3]` is `0`, else `!`.
 | `1` | No such slot |
 | `2` | No upload begun for this slot, or another upload is running |
 | `3` | A data chunk out of order or past the end, or a read of an empty slot |
-| `4` | The legends do not match the CRC-32 |
+| `4` | The legends or the flag picture do not match the CRC-32 |
 | `5` | A legend is more than 3 code points, or has one below U+0020 |
 | `6` | Not a valid language tag (or, before v48, not an `xxYY` code) |
 | `7` | Override asked, but no built-in language has this tag |
 | `8` | A built-in language or another slot already has this tag |
 | `9` | The flash did not read back |
 | `10` | A firmware update or another flash write is running |
+| `11` | What the keys type is damaged or not of the format (v52) |
+| `12` | No built-in language has the number of the chosen flag (v53) |
 
 The 3456 legend bytes are one legend after the other: key 0 normal, <kbd>Shift</kbd>, Caps, <kbd>AltGr</kbd>, then
 key 1, and so on. Keys 0..52 are keycodes `0x04` (`KC_A`) to `0x38` (`KC_SLASH`), key 53 is
@@ -102,6 +104,39 @@ key 1, and so on. Keys 0..52 are keycodes `0x04` (`KC_A`) to `0x38` (`KC_SLASH`)
 
 A begin that is refused leaves the slot as it was. A commit that is refused leaves the slot
 empty. Sending the last data chunk or a commit again is answered `0` and changes nothing.
+
+**The flag (v53+).** Bit 1 of the begin flags `[4]` says that `[14..15]`, a `u16`, holds the number of
+the built-in language whose flag the slot shows. From v54, the number `0xFFFE` stands for a picture:
+284 more bytes follow the legends, the 56 × 40 pixels (1 bit each, rows from the top, bit 7 is the
+leftmost pixel, 280 bytes) and their CRC-32. Op `5` reads them at offset 3456.
+
+#### What a user language types
+
+From v52, ops `6` to `10` of USER_LANG store what the keys of a filled slot type and set the typing
+mode. A begin or a clear of the legends removes the stored outputs.
+
+| Op | Request | Reply |
+|---|---|---|
+| `6` begin | `[4..5]` `u16` length of the section, `0` removes the outputs | the result |
+| `7` data | as op `2` | the result |
+| `8` commit | `[4..7]` `u32` CRC-32 of the section | the result |
+| `9` read | as op `5` | as op `5` |
+| `10` typing mode | `[4]` the mode, `0xFF` asks | `[5]` the mode in use |
+
+| Typing mode | The keyboard sends |
+|---|---|
+| `0` | Physical keys (after every start) |
+| `1` | Also the keys a language maps to other keys |
+| `2` | Also Unicode characters and dead keys |
+| `3` | As `2`, and the legends of a language without outputs, on a computer with the US English layout |
+| `4` | As `3`, on a computer with another layout |
+
+Info adds `[30..31]` `u16` the section length (`0` without outputs), `[32..35]` `u32` its CRC-32 and
+`[36]` the typing mode.
+
+From v55 a section can have version 2 (byte `4`), which adds the <kbd>Shift</kbd>+<kbd>AltGr</kbd>
+level: what it types and its 54 legends. The commands stay the same. A keyboard with v52 to v54
+refuses version 2 with result `11`.
 
 ### Settings
 
