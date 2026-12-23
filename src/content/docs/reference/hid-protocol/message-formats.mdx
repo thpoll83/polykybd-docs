@@ -134,6 +134,10 @@ mode. A begin or a clear of the legends removes the stored outputs.
 Info adds `[30..31]` `u16` the section length (`0` without outputs), `[32..35]` `u32` its CRC-32 and
 `[36]` the typing mode.
 
+From v55 a section can have version 2 (byte `4`), which adds the <kbd>Shift</kbd>+<kbd>AltGr</kbd>
+level: what it types and its 54 legends. The commands stay the same. A keyboard with v52 to v54
+refuses version 2 with result `11`.
+
 ### Settings
 
 | ID | Request `[2..]` | Reply `[3..]` |

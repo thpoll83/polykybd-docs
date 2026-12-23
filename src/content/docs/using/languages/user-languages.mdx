@@ -5,7 +5,7 @@ description: "Make a keyboard language of your own: what each key shows, what it
 
 Part of [Languages & Unicode Input](/using/languages/).
 
-![The Custom languages tab with Latin (la-VA): the keyboard with its keycaps, and below it the key A, which shows and types a, A and ā; the choices for AltGr + A are Computer's layout, What it shows, Other characters, Other key and Dead key](../../../../assets/using/custom-languages-window.png)
+![The Custom languages tab with Latin (la-VA): the keyboard with its keycaps, and below it the key A, which shows and types a, A, ā and Ā; the choices for AltGr + A are Computer's layout, What it shows, Other characters, Other key and Dead key](../../../../assets/using/custom-languages-window.png)
 
 A custom language is a keyboard language that you define: what each key shows and what it types.
 The keyboard stores up to 16 of them. This page describes firmware 1.26 and PolyKybdHost 1.42.
@@ -25,7 +25,7 @@ The keyboard stores up to 16 of them. This page describes firmware 1.26 and Poly
 
 **Import a CLDR keyboard…** in **Language settings…** reads the keys from a keyboard file of the
 [Unicode CLDR project](https://cldr.unicode.org/) (`.xml`). PolyKybdHost lists what it could not
-take over, for example <kbd>Shift</kbd>+<kbd>AltGr</kbd> characters.
+take over, for example characters with <kbd>Shift</kbd> and <kbd>Caps Lock</kbd> together.
 
 ### Choose the language
 
@@ -44,11 +44,13 @@ custom language…**.
 
 ## What a key shows
 
-A key has four levels: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd> and <kbd>AltGr</kbd>. Each
-shows one letter with up to two accents.
+A key has five levels: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd>, <kbd>AltGr</kbd> and
+<kbd>Shift</kbd>+<kbd>AltGr</kbd>. Each shows one letter with up to two accents.
 
 - A key with an empty normal level shows the US English character.
 - An empty <kbd>Caps Lock</kbd> level makes <kbd>Caps Lock</kbd> act as <kbd>Shift</kbd>.
+- The keycap shows the <kbd>Shift</kbd>+<kbd>AltGr</kbd> level in the place of the <kbd>AltGr</kbd>
+  hint while you hold <kbd>Shift</kbd>.
 - The keys under **Not on the default layer** belong to the language too, but your keymap has them
   on another layer or not at all.
 
@@ -66,8 +68,8 @@ The window tells you after saving when the keyboard has no picture for a charact
 
 ## What a key types
 
-A key types what it shows. To change that, click **Normal**, **Shift**, **Caps Lock** or **AltGr**
-below the picture and choose one of the buttons at the right:
+A key types what it shows. To change that, click the level (**Normal**, **Shift**, **Caps Lock**,
+**AltGr** or **Shift + AltGr**) below the picture and choose one of the buttons at the right:
 
 | Choice | The key types |
 |---|---|
