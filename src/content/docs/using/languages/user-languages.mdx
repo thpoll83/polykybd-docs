@@ -5,7 +5,7 @@ description: "Make a keyboard language of your own: what each key shows, what it
 
 Part of [Languages & Unicode Input](/using/languages/).
 
-![The Custom languages window with Latin (la-VA): the keyboard with its keycaps, the key A with the legends a, A and ā and what each one types, and the installed keyboard layout with the name Latin with long vowels](../../../../assets/using/custom-languages-window.png)
+![The Custom languages tab with Latin (la-VA): the keyboard with its keycaps, and below it the key A, which shows and types a, A and ā; the choices for AltGr + A are Computer's layout, What it shows, Other characters, Other key and Dead key](../../../../assets/using/custom-languages-window.png)
 
 A custom language is a keyboard language that you define: what each key shows and what it types.
 The keyboard stores up to 16 of them. This page describes firmware 1.26 and PolyKybdHost 1.42.
@@ -13,40 +13,41 @@ The keyboard stores up to 16 of them. This page describes firmware 1.26 and Poly
 ## Make a language
 
 1. Open **Custom languages…** in the tray menu.
-2. Choose an empty entry under **Custom language**.
-3. Type the name of the language under **Language**, for example `Latin`, and pick an entry of the
-   list. See [Choose the language](#choose-the-language).
-4. Click a key in the picture and type its legends. See [What a key shows](#what-a-key-shows).
-5. Choose what each legend types. **Type what the keys show** sets it for all keys at once.
-6. Click **Save to the keyboard**.
-7. Click **Install as keyboard layout**, so that the keys type the same in every program. See
+2. Choose **New custom language…** in the list at the top. **Language settings** opens.
+3. Type the name of the language under **Language**, for example `Latin`, pick an entry of the
+   list and click **OK**. See [Choose the language](#choose-the-language).
+4. Click a key in the picture and type what it shows. The key also types it. See
+   [What a key types](#what-a-key-types) for other choices.
+5. Click **Save to the keyboard**.
+6. Click **Install on this computer…**, so that the keys type the same in every program. See
    [Install it on the computer](#install-it-on-the-computer).
 
-**Import a CLDR keyboard…** fills the window from a keyboard file of the
-[Unicode CLDR project](https://cldr.unicode.org/) (`.xml`). The window lists what it could not
+**Import a CLDR keyboard…** in **Language settings…** reads the keys from a keyboard file of the
+[Unicode CLDR project](https://cldr.unicode.org/) (`.xml`). PolyKybdHost lists what it could not
 take over, for example <kbd>Shift</kbd>+<kbd>AltGr</kbd> characters.
 
 ### Choose the language
 
 The keyboard and the computer need a language and a country, written as a tag: `la-VA` is Latin
 in Vatican City. The list finds a tag by the name of the language or the country. The line below
-the field says what the tag means, and the window asks before it saves a language that is not
-common in that country.
+the field says what the tag means, and **OK** asks again when the language is not common in that
+country.
 
 For a language that does not exist, pick **A language of your own**, the last entry of the list.
 Its tag (`qaa-ZZ`, `qab-ZZ` and so on) belongs to no real language. Windows shows it as "Private
 use (qaa-Latn-ZZ)".
 
 To change a language that the keyboard already has, use its tag and select **Replace the
-built-in language with this tag**. The built-in language comes back when you empty the entry.
+built-in language with this tag**. The built-in language comes back when you click **Empty this
+custom language…**.
 
 ## What a key shows
 
-A key has four legends: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd> and <kbd>AltGr</kbd>. Each
-is one letter with up to two accents.
+A key has four levels: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd> and <kbd>AltGr</kbd>. Each
+shows one letter with up to two accents.
 
-- A key without a normal legend shows the US English one.
-- An empty <kbd>Caps Lock</kbd> legend makes <kbd>Caps Lock</kbd> act as <kbd>Shift</kbd>.
+- A key with an empty normal level shows the US English character.
+- An empty <kbd>Caps Lock</kbd> level makes <kbd>Caps Lock</kbd> act as <kbd>Shift</kbd>.
 - The keys under **Not on the default layer** belong to the language too, but your keymap has them
   on another layer or not at all.
 
@@ -54,7 +55,7 @@ The window tells you after saving when the keyboard has no picture for a charact
 
 ### The flag
 
-**Flag** sets what the language key and the status display show:
+**Flag** in **Language settings…** sets what the language key and the status display show:
 
 - **Automatic**: the flag of the country. When the keyboard has none, it shows a white flag with
   the number of the entry.
@@ -64,22 +65,28 @@ The window tells you after saving when the keyboard has no picture for a charact
 
 ## What a key types
 
+A key types what it shows. To change that, click **Normal**, **Shift**, **Caps Lock** or **AltGr**
+below the picture and choose one of the buttons at the right:
+
 | Choice | The key types |
 |---|---|
 | **Computer's layout** | What the keyboard layout of the computer gives for this key |
-| **Legend** | The character it shows |
-| **Characters** | Up to three other characters |
+| **What it shows** | The character it shows |
+| **Other characters** | Up to three other characters |
 | **Other key** | Another key, for example `Z` on the `Y` key, also with <kbd>Shift</kbd> or <kbd>AltGr</kbd> |
 | **Dead key** | Nothing at first: it adds its accent to the next letter |
 
+A level that shows nothing uses **Computer's layout** until you choose something else. An empty
+<kbd>Caps Lock</kbd> level types the same as <kbd>Shift</kbd>.
+
 ## Install it on the computer
 
-**Install as keyboard layout** turns the language into a normal keyboard layout of this computer.
+**Install on this computer…** turns the language into a normal keyboard layout of this computer.
 It works in every program, a held key repeats, and the shortcuts work. The computer switches to
 the layout when you select the language on the keyboard.
 
 The layout must be installed on each computer you use. After you change the language, save it and
-click **Update the layout**.
+click **Update the layout…**.
 
 | System | What happens |
 |---|---|
@@ -87,8 +94,9 @@ click **Update the layout**.
 | macOS | macOS asks you to confirm the new keyboard layout. |
 | Linux | Needs a Wayland session. A new layout can need one logout. |
 
-**Name** sets how the layout appears in the list of keyboard layouts on Windows and Linux. On
-Windows it is the smaller second line. The first line is always the name of the language.
+**Name in the list of layouts** sets how the layout appears in the list of keyboard layouts on
+Windows and Linux. On Windows it is the smaller second line. The first line is always the name of
+the language.
 
 ### Without an installation
 
@@ -97,13 +105,14 @@ When no layout is installed, the keyboard types the characters itself, with the
 PolyKybdHost on macOS. This helps on a computer where you may not install anything. Some
 programs do not accept such input, and a held key does not repeat.
 
-**Always type this language from the keyboard** uses this way also when a layout is installed.
+**Always type this language from the keyboard** in **Language settings…** uses this way also when a
+layout is installed.
 
 ### Remove a layout
 
-Use **Remove the layout** in the same window, or **Maintenance → Remove keyboard layouts…** in the
-tray menu. The second one lists every layout PolyKybdHost has installed, and on Windows also the other
-active layouts of the system.
+Click **Layout on this computer…** and then **Remove the layout**, or use **Maintenance → Remove
+keyboard layouts…** in the tray menu. The second one lists every layout PolyKybdHost has installed,
+and on Windows also the other active layouts of the system.
 
 ## Select it on the keyboard
 
@@ -114,8 +123,7 @@ built-in one is on the key of that language.
 
 ## Troubleshooting
 
-- **Install as keyboard layout is grey**: save the language first. At least one key must type
-  something of its own.
+- **Install is grey**: save the language first. At least one key must type something of its own.
 - **The keys show the language but type something else**: no layout is installed, and the computer
   takes no Unicode input. Start WinCompose or IBus, or install the layout.
 - **A removed layout is still in the Windows taskbar**: open **Maintenance → Remove keyboard
