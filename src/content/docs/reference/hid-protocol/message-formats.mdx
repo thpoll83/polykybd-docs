@@ -71,8 +71,8 @@ knows no location, it sends 0.
 #### Language keycodes
 
 From v47 the keycode that selects a built-in language is `0xA000` + its index in the language
-set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.25.3 uses
-`0xA000` to `0xA0F0` for its 241 languages. From v49 the user slots are `0xBFFD` to `0xBFFF`
+set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.28.0 uses
+`0xA000` to `0xA0F4` for its 245 languages. From v49 the user slots are `0xBFFD` to `0xBFFF`
 (language numbers 8189 to 8191); from v51 the 16 slots are `0xBFF0` to `0xBFFF` (8176 to 8191),
 and the three earlier ones are slots 13 to 15. The range is above QMK's Unicode Map keycodes, which
 end at `0x9FFF` on PolyKybd. A keyboard updated to v47 or later rewrites the language keycodes in

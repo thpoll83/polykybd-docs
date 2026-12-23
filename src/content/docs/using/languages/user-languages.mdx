@@ -8,7 +8,7 @@ Part of [Languages & Unicode Input](/using/languages/).
 ![The Custom languages tab with Latin (la-VA): the keyboard with its keycaps, and below it the key A, which shows and types a, A, ā and Ā; the choices for AltGr + A are Computer's layout, What it shows, Other characters, Other key and Dead key](../../../../assets/using/custom-languages-window.png)
 
 A custom language is a keyboard language that you define: what each key shows and what it types.
-The keyboard stores up to 16 of them. This page describes firmware 1.26 and PolyKybdHost 1.42.
+The keyboard stores up to 16 of them. This page describes firmware 1.28 and PolyKybdHost 1.43.
 
 ## Make a language
 
@@ -23,9 +23,21 @@ The keyboard stores up to 16 of them. This page describes firmware 1.26 and Poly
 6. Click **Install on this computer…**, so that the keys type the same in every program. See
    [Install it on the computer](#install-it-on-the-computer).
 
-**Import a CLDR keyboard…** in **Language settings…** reads the keys from a keyboard file of the
-[Unicode CLDR project](https://cldr.unicode.org/) (`.xml`). PolyKybdHost lists what it could not
-take over, for example characters with <kbd>Shift</kbd> and <kbd>Caps Lock</kbd> together.
+### Import a CLDR keyboard
+
+[CLDR](https://cldr.unicode.org/) is the Unicode project's public collection of language data. Its
+Keyboard 3.0 format describes a keyboard layout in one `.xml` file.
+
+1. Download a file from the
+   [keyboards of the CLDR project](https://github.com/unicode-org/cldr/tree/main/keyboards/3.0),
+   for example `mt.xml` for Maltese or `pcm.xml` for Nigerian Pidgin.
+2. Click **Import a CLDR keyboard…** in **Language settings…** and open the file.
+3. Check the keys in the picture, then click **Save to the keyboard**.
+
+PolyKybdHost reads the legends, the dead keys and the five levels up to
+<kbd>Shift</kbd>+<kbd>AltGr</kbd>. It lists what it could not take over: rules that combine several
+letters into another one, and levels such as <kbd>Shift</kbd> and <kbd>Caps Lock</kbd> together. A
+file that describes only a touch screen keyboard cannot be imported.
 
 ### Choose the language
 

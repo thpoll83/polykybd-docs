@@ -6,7 +6,7 @@ description: "How the keyboard stores a custom language, its tag and code, and t
 import { Aside } from '@astrojs/starlight/components';
 
 Part of [Custom Languages](/using/languages/user-languages/), which shows how to make one in the tray
-app. This page describes firmware 1.26 and PolyKybdHost 1.42. The tools and the protocol call a custom
+app. This page describes firmware 1.28 and PolyKybdHost 1.43. The tools and the protocol call a custom
 language a *user language slot*, numbered 0 to 15.
 
 ## What a slot holds
@@ -14,12 +14,12 @@ language a *user language slot*, numbered 0 to 15.
 - **The keys.** The same 54 keys as a built-in language: `A`–`Z`, `1`–`0`, the punctuation keys,
   and the extra key left of `Z` on ISO boards.
 - **Five legends per key**: normal, <kbd>Shift</kbd>, <kbd>Caps Lock</kbd>, <kbd>AltGr</kbd> and
-  <kbd>Shift</kbd>+<kbd>AltGr</kbd> (firmware 1.26.0).
+  <kbd>Shift</kbd>+<kbd>AltGr</kbd> (firmware 1.28.0).
 - **Up to 3 characters per legend**: a letter and up to two combining marks. Control characters
   (below U+0020) are refused.
-- **What each legend types** (firmware 1.26.0): the legend, up to three other characters, another
+- **What each legend types** (firmware 1.28.0): the legend, up to three other characters, another
   key, or a dead key.
-- **A flag** (firmware 1.26.0): the one of a built-in language, or a picture of 56 × 40 pixels.
+- **A flag** (firmware 1.28.0): the one of a built-in language, or a picture of 56 × 40 pixels.
 - **A language tag** such as `la-VA`: the language (ISO 639, two or three letters), an optional
   script (ISO 15924, four letters), then the country (ISO 3166, two letters). Examples: `la-VA`,
   `haw-NZ`, `sr-Latn-RS`. The keycap and the status display show the tag without the script.

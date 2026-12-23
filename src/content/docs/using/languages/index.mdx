@@ -5,12 +5,12 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-PolyKybd can switch its keycap layout between 241 languages (firmware 1.25.3, PolyKybdHost 1.41.0), and it can type
+PolyKybd can switch its keycap layout between 245 languages (firmware 1.28.0, PolyKybdHost 1.43.0), and it can type
 Unicode characters (emoji, accented letters) on any OS.
 
 ## The language layer
 
-Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 241 keyboard-language
+Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 245 keyboard-language
 layouts ([full list](/using/languages/language-list/)). Each key shows a country flag and its
 `xx-YY` language code (for example `de-DE`, `fr-FR`, `es-MX`). A frame marks the selected language.
 
@@ -32,7 +32,7 @@ you type matches what the keys show. The selection stays after a reboot.
 
 ### When the computer has no layout for the language
 
-From firmware 1.26 and PolyKybdHost 1.42, a window opens when you pick a language that no active
+From firmware 1.28 and PolyKybdHost 1.43, a window opens when you pick a language that no active
 keyboard layout of the computer types:
 
 - **Install Windows layout** (or macOS, Linux): turns on the layout that the system already has.
@@ -77,7 +77,7 @@ A keycap shows up to three legends, in fixed places:
 - The **<kbd>Shift</kbd> preview**, small in the upper right: what the key types with <kbd>Shift</kbd>.
 - The **<kbd>AltGr</kbd> hint**, small in the lower right: what the key types with <kbd>AltGr</kbd>.
   While you hold <kbd>Shift</kbd>, it shows what the key types with <kbd>Shift</kbd>+<kbd>AltGr</kbd>
-  (firmware 1.26.0).
+  (firmware 1.28.0).
 
 The two small legends appear only when the key has something to show. On most layouts a plain
 letter has no <kbd>Shift</kbd> preview, because its capital form is obvious.
