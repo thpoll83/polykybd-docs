@@ -43,6 +43,12 @@ keyboard layout of the computer types:
   [Unicode input](#unicode-input) of the computer. Not for Japanese, Korean and Chinese.
 - **Don't ask again**: for this language. Undo it in **Settings → Keyboard → Never offer a layout for**.
 
+From PolyKybdHost 1.43.7 the window also opens when the computer uses the layout of a related
+language and that layout lacks letters. The window names the missing letters. Example: for Bashkir,
+macOS uses *Russian – PC*, which has no key for 9 Bashkir letters. This window has the button
+**Keep Russian – PC** in place of **Don't ask again**. The computer then keeps that layout, and
+PolyKybdHost does not ask again for this language. You undo it in the same setting.
+
 ### Flags on the language keys
 
 ![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the middle of the Indian flag with its wheel and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
@@ -87,14 +93,13 @@ legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` 
 
 ### Legends that follow the OS
 
-For a few languages, Windows, macOS and Linux put different characters on the same key. On
-these layouts the keyboard changes the affected legends to match the
-[OS](/using/keymaps/#the-operating-system) the host reports or that you set by hand. Every Linux
-desktop counts as Linux. With no OS known, the keycaps show the layout's standard legends.
+Windows, macOS and Linux put different characters on some keys of the same language. The keycaps
+show what the [OS](/using/keymaps/#the-operating-system) types that the host reports or that you
+set by hand. Example: the 1 key of Hindi shows `1` on Windows and `१` on macOS and Linux
+(firmware 1.28.10). Most of the 245 languages have such keys.
 
-The layouts with such legends are Hausa, Igbo and Yoruba (Nigeria), Assamese, Kannada,
-Malayalam and Odia (India), Sinhala, Yiddish, Uyghur, Khmer, Lao, Burmese, Tibetan, Dzongkha,
-Dhivehi, Scottish Gaelic and Northern Sami (Sweden and Finland). Firmware 1.19.2 or later.
+Every Linux desktop counts as Linux. With no OS known, the keycaps show the layout's standard
+legends.
 
 ### While AltGr is held
 
