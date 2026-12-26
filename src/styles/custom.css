@@ -702,3 +702,33 @@
   max-width: 100%;
   height: auto;
 }
+
+/* The audio player of a narrated page (src/components/ListenToPage.astro). */
+.pk-listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block: 1rem 1.5rem;
+  color: var(--sl-color-white);
+}
+.pk-listen__label {
+  font-weight: 600;
+}
+.pk-listen__note {
+  margin-inline-start: 0.35rem;
+  font-weight: 400;
+  color: var(--sl-color-gray-3);
+}
+.pk-listen audio {
+  flex: 1 1 18rem;
+  max-width: 30rem;
+  height: 2.5rem;
+  color-scheme: light dark;
+}
+:root[data-theme='light'] .pk-listen audio {
+  color-scheme: light;
+}
+:root[data-theme='dark'] .pk-listen audio {
+  color-scheme: dark;
+}

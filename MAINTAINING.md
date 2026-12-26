@@ -169,3 +169,19 @@ full size. Remember `ImageOps.exif_transpose()`, or phone photos come out rotate
   gone. **The review posture here is: ask CodeRabbit by hand** (`@coderabbitai
   review`). `.github/workflows/pr-build.yml` builds every pull request and
   runs `node scripts/check-links.mjs` on `dist/`.
+
+## Narrated pages ("Listen to this page")
+
+`<ListenToPage />` shows an audio player on a page. It needs the spoken text, the MP3 and an
+entry in the manifest. The visitor's browser loads only the MP3 from this site.
+
+1. Write `src/narration/<page>.txt` (`index.txt`, `introduction/architecture.txt`, …). Rewrite
+   the page for listening: leave out tables, paths, code and link texts. `<short pause>` adds
+   a pause.
+2. Run `scripts/gen_narration.py <page>`. It writes `public/audio/<page>.mp3` and
+   `src/narration/manifest.json`. It needs `ffmpeg` and a Gemini API key.
+3. Import the component in the page and put `<ListenToPage />` under the imports.
+4. Listen to the file. Names the voice reads wrongly go in `SAY` in the script.
+
+`scripts/gen_narration.py --check` lists the pages that changed after the recording. When the
+spoken text still fits the page, run it with `--accept <page>`.

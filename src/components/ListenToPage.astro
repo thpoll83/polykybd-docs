@@ -1,0 +1,24 @@
+---
+// The audio player of a narrated page. scripts/gen_narration.py makes the MP3 and the
+// manifest from src/narration/<page>.txt. preload="none": the file loads on play.
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import manifest from '../narration/manifest.json';
+
+const page = Astro.locals.starlightRoute.id || 'index';
+const entry = (manifest as Record<string, { seconds: number }>)[page];
+if (!entry) throw new Error(`<ListenToPage />: "${page}" is not in src/narration/manifest.json`);
+
+const path = `/audio/${page}.mp3`;
+const hash = createHash('sha256')
+  .update(readFileSync(join(process.cwd(), 'public', path)))
+  .digest('hex')
+  .slice(0, 8);
+const length = `${Math.floor(entry.seconds / 60)}:${String(entry.seconds % 60).padStart(2, '0')}`;
+---
+
+<div class="pk-listen not-content">
+  <span class="pk-listen__label">Listen to this page <span class="pk-listen__note">{length} · AI voice</span></span>
+  <audio controls preload="none" src={`${path}?v=${hash}`} aria-label={`Listen to this page, ${length}`}></audio>
+</div>

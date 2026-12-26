@@ -1,0 +1,19 @@
+Welcome to PolyKybd, a split ergonomic keyboard where every key has its own tiny display. <short pause> Switch to another program, and the legends on your keys change with it.
+
+So, what does that do for you?
+
+First, the keys follow your app. Open another program, and the keycaps show its shortcuts as icons. More than three hundred apps, games and websites are covered.
+
+Second, every layout fits on the keys. Pick a keyboard language, and every legend changes to it. Georgian, Greek, Arabic, Japanese <short pause> and yes, even Elvish.
+
+If you work with AI coding agents, each agent gets its own number key. A light on that key tells you whether the agent is working, waiting for you, or done.
+
+Then there is the emoji layer. It turns the keycaps into an emoji picker, with the categories as tabs along the top row.
+
+You need an accent? Hold the Intl key, and each letter shows an accented form. Press it, and that letter is typed. There are no codes to remember.
+
+And there is one you may not expect: the keyboard is also a MIDI controller. On its MIDI layer, every key shows its own note on a staff.
+
+All of this is open. The hardware, the firmware, the app on your computer and this documentation are in eight public repositories, and the next page shows how they fit together.
+
+You can talk to us on Discord, or support the project on Ko-fi. The links are on this page. <short pause> Enjoy the tour!
