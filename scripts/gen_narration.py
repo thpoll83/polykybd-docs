@@ -98,15 +98,19 @@ def record(page):
     text = TEXTS / f"{page}.txt"
     if not text.is_file():
         sys.exit(f"{page}: write the spoken text to {text.relative_to(ROOT)} first")
-    source = page_file(page)
+    # Before the request, so that --check finds an edit made while it runs.
+    checksums = {"page": sha(page_file(page)), "text": sha(text)}
     wav = speak(text.read_text(encoding="utf-8"))
     mp3 = AUDIO / f"{page}.mp3"
     mp3.parent.mkdir(parents=True, exist_ok=True)
+    # A new file first: an interrupted run leaves the old recording as it is.
+    part = mp3.with_suffix(".part")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "-", "-b:a", "64k",
-                    "-map_metadata", "-1", str(mp3)], input=wav, check=True)
+                    "-map_metadata", "-1", "-f", "mp3", str(part)], input=wav, check=True)
+    part.replace(mp3)
     manifest = load()
     manifest[page] = {"seconds": round((len(wav) - WAV_HEADER) / BYTES_PER_SECOND),
-                      "page": sha(source), "text": sha(text), "voice": VOICE}
+                      **checksums, "voice": VOICE}
     save(manifest)
     print(f"{page}: {manifest[page]['seconds']} s, {mp3.stat().st_size // 1024} KB")
 
