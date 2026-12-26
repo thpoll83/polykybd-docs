@@ -181,6 +181,7 @@ small player. The page itself needs no change: the header looks the page up in
    a pause.
 2. Run `scripts/gen_narration.py <page>`. It writes `public/audio/<page>.mp3` and
    `src/narration/manifest.json`. It needs `ffmpeg` and a Gemini API key.
+   The free tier makes 10 recordings a day, 3 a minute.
 3. Listen to the file. Names the voice reads wrongly go in `SAY` in the script.
 
 `scripts/gen_narration.py --check` lists the pages that changed after the recording. When the

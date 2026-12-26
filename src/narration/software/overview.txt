@@ -1,0 +1,13 @@
+PolyKybdHost is the app that runs on your computer and controls the displays in the keys. <short pause> The keyboard also works without it. Then it is a standard keyboard, and the displays show the labels that are built into the firmware. With the app running, the displays change with the program you use.
+
+Here is what it does for you.
+
+It notices when you switch to another program, and changes the pictures on the keys. It takes care of the keyboard language and the brightness. It has an editor for your keymap, so you can move keys around without building new firmware. And when there is new firmware, the app installs that too, over the normal USB cable.
+
+The app has two parts. One part works in the background and holds the connection to the keyboard. The other part is the icon in your system tray. So you can close the tray icon, and the keyboard stays connected.
+
+Now, maybe you use two computers with one keyboard. The app runs on both. On the computer with the keyboard, it does everything I just described. On the second computer, it has one job: it tells the first one which window is active there. That is called forwarder mode, and the page about multiple machines shows you how to set it up.
+
+PolyKybdHost runs on Windows, on macOS and on Linux. <short pause> If you use GNOME with Wayland, you need one small extension, and the app can install it for you. The table on this page lists the Linux desktops one by one.
+
+If you are ready to try it, continue with the installation page.

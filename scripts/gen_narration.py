@@ -42,7 +42,9 @@ SAY = {
     "PolyKybd": "Poly Keyboard",
     "WinCompose": "Win Compose",
     "Ko-fi": "Koh-fee",
-    "Intl key": "International key",
+    "Intl": "International",
+    "AltGr": "Alt Graph",
+    "Fn": "Function",
 }
 BYTES_PER_SECOND = 24000 * 2      # the answer is a WAV file: 24 kHz, mono, 16 bit
 WAV_HEADER = 44

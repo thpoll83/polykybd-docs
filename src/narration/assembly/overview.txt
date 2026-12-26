@@ -1,0 +1,13 @@
+You want to build your own PolyKybd? There are three ways to do it, and they differ in how much you do yourself.
+
+The first way is a kit, and that is the best choice for most people. All the small electronic parts are already soldered, and you put the keyboard together. The kit is planned on Crowd Supply. You can sign up there, and get a message when it is available.
+
+The second way is to order the parts yourself. A circuit board manufacturer makes the boards for you, with all the parts on them. The files you need are in our repository. The case and the key stems come from a 3D printer.
+
+And the third way is to do everything from the start. You order empty boards, buy every component, and solder it all yourself. <short pause> This is for people with experience. Some of the parts are very small, and their contacts are close together. If you are not sure, order boards that are already assembled.
+
+So what goes into a keyboard? For the split seventy-two, you need a left and a right circuit board, two aluminium plates, and two printed cases. Then seventy-two switches, seventy-two printed key stems, seventy-two small displays, and seventy-two transparent keycaps. Add a few screws and nuts, one short USB cable between the halves, and one for your computer. The parts list has the exact details.
+
+There is also a video of the whole build on this page. Plan some time for this: it takes about ninety minutes for each side.
+
+Start with the parts list. Then choose your boards, your case, your displays and your switches. And when everything is on your table, the step-by-step guide takes you through the build.

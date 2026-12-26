@@ -1,0 +1,17 @@
+The firmware is the program that runs inside the keyboard. PolyKybd uses QMK, the most widely used open source keyboard firmware, with a lot of additions of its own. <short pause> That is good news if you know QMK already: its documentation also applies to this keyboard.
+
+Let's look at the hardware it runs on.
+
+At the center of each half is a Raspberry Pi chip, the RP twenty-forty. It has two processor cores. The first one runs the keyboard. The second one unpacks the pictures for the keys. And, <short pause> yes, it also runs DOOM while you play it.
+
+Next to the chip is a flash memory with eight megabytes. That is four times the usual size, and it is divided into four equal parts. The first holds the firmware that is running. The second is a waiting area, where new firmware is stored before it is installed. The third holds the font pack: the letters and symbols for all the languages. And the last part is for additional resources.
+
+Then there are the displays. There is one in every keycap, up to seventy-two of them, and each half has one more that shows the status.
+
+The two halves talk to each other over a cable. Every message on it has a checksum, so a damaged message is found.
+
+There are two sizes of the keyboard, split seventy-two and split forty-two. Both are built from the same code.
+
+And how does the firmware talk to your computer? It has its own protocol over USB. The app asks the keyboard what it supports, and turns on only those features. So a newer app also works with older firmware.
+
+From here, you can read about the two variants, about font packs, or about everything that PolyKybd adds to QMK. If you only want to install new firmware, go to the page called "Flash the Firmware".

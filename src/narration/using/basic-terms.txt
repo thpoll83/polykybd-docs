@@ -1,0 +1,19 @@
+There are ten words that you will meet again and again on this site. Here is what they mean.
+
+Let's start with the keycap. That is the part of the key you press. On PolyKybd, you see a small display through it.
+
+What the display shows is called the legend. A key can have up to three of them. Take the four key of the Latvian layout, which you see in the picture. There is a large four on the left. That is what the key types. In the upper right is a small dollar sign, which you get with Shift. That is the Shift preview. And in the lower right is a euro sign, which you get with AltGr. That is the AltGr hint.
+
+AltGr is the right Alt key on many keyboards. It types a third character. On a Mac, it is the Option key.
+
+A layer is a second set of functions for the same keys. Hold Fn, for example, and the number keys can do something else.
+
+Now two words that sound alike. The keyboard layout is a setting on your computer. It decides which character each key types. The keyboard language is a setting on PolyKybd. It decides what the keycaps show. <short pause> When the two match, every key types what it shows. The app helps you with that: when you pick a language on the keyboard, it also switches the layout on your computer.
+
+A dead key types nothing at first. It waits for the next letter. Press the accent, then E, and you get an E with an accent.
+
+An overlay is the set of pictures that the keys show for the program you are using.
+
+And a custom language is one that you make yourself.
+
+That's all you need to start. For the technical words, there is a glossary.

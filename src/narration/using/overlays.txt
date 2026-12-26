@@ -1,0 +1,15 @@
+This is the main feature of PolyKybd. <short pause> Every key shows a picture for the program you are using right now. Switch from your browser to your editor, and all the keys change to the shortcuts of the editor.
+
+It works like this. PolyKybdHost, the app on your computer, sees which window is in front. When that changes, it sends the pictures for that program to the keyboard, over USB. Such a set of pictures is called an overlay.
+
+It gets better when you hold a modifier key. Hold Control, and the keys show what they do together with Control. Add Shift, and they change again. An overlay can have pictures for all sixteen combinations of the four modifiers. Most overlays use the common ones. When a key has no picture for the combination you hold, it shows its normal letter.
+
+One thing is important: an overlay is only pictures. The keys still type the same as before. Nothing is remapped.
+
+And what about privacy? To pick the right overlay, the app reads the name of the program and the title of its window. With the browser extension, it also reads the address of the tab. This stays on your own computers. The keyboard receives only the pictures, and forgets them when you unplug it. <short pause> There is one case to know about. For a program without an overlay, the app can download the logo of that program, and that request contains its name. The page about apps with no overlay explains this.
+
+Many programs have different shortcuts on a Mac than on Windows or Linux. Where an overlay has a version for each system, the app picks the right one. You don't have to set anything.
+
+Websites work too. With the browser extension, a site such as GitHub or Jira gets its own overlay, and the shortcuts of the browser stay on the keys that the website does not use.
+
+To see if your favourite program is covered, open the list of supported apps. And if it is not there, you can make an overlay yourself. All you need is an image, and one line in a settings file.
