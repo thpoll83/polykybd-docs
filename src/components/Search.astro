@@ -1,0 +1,27 @@
+---
+// The search field, plus the headphones of a narrated page on narrow screens and the
+// player that both headphone buttons control. preload="none": the MP3 loads on play.
+import Default from '@astrojs/starlight/components/Search.astro';
+import ListenButton from './ListenButton.astro';
+import { narration } from '../narration/narration';
+
+const audio = narration(Astro.locals.starlightRoute.id);
+---
+
+<Default />
+{
+  audio && (
+    <>
+      <div class="pk-listen-narrow">
+        <ListenButton />
+      </div>
+      <div class="pk-listen-panel" data-pk-listen-panel hidden>
+        <audio controls preload="none" src={audio.src} aria-label="Listen to this page" />
+        <button type="button" class="pk-listen-close" aria-label="Stop and close the player">
+          ×
+        </button>
+      </div>
+      <script src="../scripts/listen.ts" />
+    </>
+  )
+}

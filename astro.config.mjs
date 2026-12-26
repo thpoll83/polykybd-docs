@@ -128,6 +128,11 @@ export default defineConfig({
       // `data-has-toc` layout marker so no empty right column is reserved; the
       // freed width is handed to the content in src/styles/custom.css.
       routeMiddleware: './src/starlightRouteData.ts',
+      // Both add the headphones of a narrated page (src/narration/) to the default component.
+      components: {
+        Search: './src/components/Search.astro',
+        SocialIcons: './src/components/SocialIcons.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/thpoll83/PolyKybd' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/gW8JescH7M' },

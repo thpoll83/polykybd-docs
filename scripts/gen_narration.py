@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Make the audio of the "Listen to this page" player from the spoken texts.
+"""Make the recordings behind the headphones in the header from the spoken texts.
 
 A page is narrated when src/narration/<page>.txt exists (index, introduction/architecture,
 ...). The text is a rewrite of the page for listening: no tables, paths or code. The page
-itself shows the player with <ListenToPage />.
+itself needs no change.
 
   scripts/gen_narration.py introduction/architecture   record this page
   scripts/gen_narration.py --check                     list pages that changed since then

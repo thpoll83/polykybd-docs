@@ -172,16 +172,16 @@ full size. Remember `ImageOps.exif_transpose()`, or phone photos come out rotate
 
 ## Narrated pages ("Listen to this page")
 
-`<ListenToPage />` shows an audio player on a page. It needs the spoken text, the MP3 and an
-entry in the manifest. The visitor's browser loads only the MP3 from this site.
+A page with a recording shows headphones in the header. A click plays the MP3 and opens a
+small player. The page itself needs no change: the header looks the page up in
+`src/narration/manifest.json`. The visitor's browser loads only the MP3 from this site.
 
 1. Write `src/narration/<page>.txt` (`index.txt`, `introduction/architecture.txt`, …). Rewrite
    the page for listening: leave out tables, paths, code and link texts. `<short pause>` adds
    a pause.
 2. Run `scripts/gen_narration.py <page>`. It writes `public/audio/<page>.mp3` and
    `src/narration/manifest.json`. It needs `ffmpeg` and a Gemini API key.
-3. Import the component in the page and put `<ListenToPage />` under the imports.
-4. Listen to the file. Names the voice reads wrongly go in `SAY` in the script.
+3. Listen to the file. Names the voice reads wrongly go in `SAY` in the script.
 
 `scripts/gen_narration.py --check` lists the pages that changed after the recording. When the
 spoken text still fits the page, run it with `--accept <page>`.
