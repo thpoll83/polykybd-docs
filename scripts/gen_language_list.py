@@ -38,7 +38,7 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "sz": "Silesian", "at": "Asturian", "fu": "Friulian", "sx": "Sicilian",
                  "ct": "Crimean Tatar", "pz": "Polish",
                  # second layouts of a language that has one already
-                 "rl": "Serbian (Latin)", "tf": "Turkish F",
+                 "rl": "Serbian (Latin)", "tf": "Turkish F", "il": "Inuktitut (Latin)",
                  "bp": "Bulgarian (phonetic)", "gp": "Greek (polytonic)",
                  # ISO 639-1 codes Qt5 has no name for, or names otherwise
                  "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian"}

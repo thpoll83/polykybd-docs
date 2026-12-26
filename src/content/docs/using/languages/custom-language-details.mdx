@@ -6,7 +6,7 @@ description: "How the keyboard stores a custom language, its tag and code, and t
 import { Aside } from '@astrojs/starlight/components';
 
 Part of [Custom Languages](/using/languages/user-languages/), which shows how to make one in the tray
-app. This page describes firmware 1.28 and PolyKybdHost 1.43. The tools and the protocol call a custom
+app. This page describes firmware 1.29.6 and PolyKybdHost 1.43.17. The tools and the protocol call a custom
 language a *user language slot*, numbered 0 to 15.
 
 ## What a slot holds
@@ -20,6 +20,8 @@ language a *user language slot*, numbered 0 to 15.
 - **What each legend types** (firmware 1.28.0): the legend, up to three other characters, another
   key, or a dead key.
 - **A flag** (firmware 1.28.0): the one of a built-in language, or a picture of 56 × 40 pixels.
+- **A writing direction**: left to right, right to left, or none. Without one, the letters on the
+  keys `A` to `Z` decide.
 - **A language tag** such as `la-VA`: the language (ISO 639, two or three letters), an optional
   script (ISO 15924, four letters), then the country (ISO 3166, two letters). Examples: `la-VA`,
   `haw-NZ`, `sr-Latn-RS`. The keycap and the status display show the tag without the script.
@@ -85,7 +87,7 @@ The host's [MCP server](/using/ai-agents/mcp/) (`polyctl mcp`) gives an AI assis
 | Tool | What it does |
 |---|---|
 | `list_language_slots` | Shows each slot: filled or empty, its tag and code, and whether it is an override. With `with_keys: true` it also returns the legends. |
-| `define_language` | Stores a language in slot `0` to `15`. Arguments: `slot`, `tag`, `keys` and `override` (true to replace the built-in language with that tag). |
+| `define_language` | Stores a language in slot `0` to `15`. Arguments: `slot`, `tag`, `keys`, `override` (true to replace the built-in language with that tag) and `direction` (`ltr`, `rtl` or `auto`). |
 | `clear_language_slot` | Empties a slot. |
 
 `keys` maps key names to legends. A string sets the normal legend. An object sets each legend
@@ -122,6 +124,9 @@ The levels are `normal`, `shift`, `caps`, `altgr` and `shift_altgr`.
 | `{ "remap": "KC_Z", "mods": ["shift"] }` | Another key, with `shift` and `altgr` if given |
 | `{ "dead": "\u0301" }` | An accent on the next letter, given as a combining mark |
 
+Without `direction` the slot keeps the direction it has. `auto` removes it, so that the letters
+decide again.
+
 No tool installs a keyboard layout. The user does that in the
 [Custom languages tab](/using/languages/user-languages/#install-it-on-the-computer).
 
@@ -148,6 +153,9 @@ polyctl lang define 1 de-DE my-german.json --override
 # Show the flag of a built-in language, or a picture, instead of the country's flag
 polyctl lang define 0 la-VA legends.json --flag itIT
 polyctl lang define 0 la-VA legends.json --picture flag.png
+
+# Set the writing direction: ltr or rtl
+polyctl lang define 2 ha-NG legends.json --direction rtl
 
 # Switch to the new language
 polyctl lang set laVA
