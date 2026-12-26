@@ -702,3 +702,71 @@
   max-width: 100%;
   height: auto;
 }
+
+/* The headphones in the header of a narrated page and the player they open
+   (src/components/ListenButton.astro, Search.astro). */
+.pk-listen-btn {
+  display: flex;
+  padding: 0.5em;
+  margin: -0.5em;
+  border: 0;
+  background: none;
+  color: var(--sl-color-text-accent);
+  cursor: pointer;
+}
+.pk-listen-btn:hover {
+  color: var(--sl-color-white);
+}
+.pk-listen-btn[aria-pressed='false'] .pk-listen-btn__playing,
+.pk-listen-btn[aria-pressed='true'] .pk-listen-btn__idle {
+  display: none;
+}
+.pk-listen-narrow {
+  display: flex;
+  align-items: center;
+}
+/* The menu of a narrow screen repeats the icons of the header. */
+.mobile-preferences .pk-listen-btn {
+  display: none;
+}
+@media (min-width: 50rem) {
+  .pk-listen-narrow {
+    display: none;
+  }
+}
+.pk-listen-panel {
+  position: fixed;
+  top: calc(var(--sl-nav-height) + 0.5rem);
+  right: 1rem;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 2rem;
+  background: var(--sl-color-gray-6);
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.25);
+}
+.pk-listen-panel[hidden] {
+  display: none;
+}
+.pk-listen-panel audio {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  color-scheme: dark;
+}
+:root[data-theme='light'] .pk-listen-panel audio {
+  color-scheme: light;
+}
+.pk-listen-close {
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--sl-color-white);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}

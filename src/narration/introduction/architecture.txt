@@ -1,0 +1,23 @@
+How does a keyboard know which program you are using? <short pause> That takes three parts working together: the keyboard itself, the firmware that runs on it, and PolyKybdHost, an app on your computer.
+
+The app sees which program is in front, and sends that program's shortcut icons to the keyboard. The firmware then draws them on the keys. And without the app? The keyboard still types, and shows its normal letters.
+
+Let's look at the pieces. All of them are open source, and each has its own repository.
+
+The hardware repository holds the circuit boards, the aluminium plates, and the 3D-printable case and key stems.
+
+The firmware is a customised version of QMK, a well-known open source keyboard firmware. It comes in two variants, split seventy-two and split forty-two, which share the same keymap code.
+
+The host software is written in Python. It runs in the background, with an icon in your system tray, and a command line tool if you prefer to type.
+
+And a graphics library draws the legends. It also includes the tool that builds the keycap fonts.
+
+Four more repositories support these. One is a Raspberry Pi test rig that tries new firmware on real hardware. One is WinCompose, which you need for Unicode input on Windows. One helps on Linux, where GNOME on Wayland hides the active window from other programs. And the last one is this documentation.
+
+Now, how do the parts talk to each other? Your computer and the keyboard use USB. The two halves of the keyboard talk over a fast serial link, and every message on it is checked for errors. If you use two computers, a small forwarder tells the first one which window is active on the second. <short pause> The table on this page has the technical details.
+
+Here is a nice detail: both halves run exactly the same firmware. They decide which one is in charge when they start. Normally, that is the half with the USB cable.
+
+So what do you get without the app? A complete keyboard. Every key types, the layers work, and the displays show their built-in labels. The app makes the displays dynamic: icons for your programs, live language switching, brightness that adapts, and an editor for your keymap. It can even update the firmware, and you don't have to press a button on the board.
+
+To go deeper, continue with the firmware overview for the keyboard side, or "What is PolyKybdHost?" for the computer side.

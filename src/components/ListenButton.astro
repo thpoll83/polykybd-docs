@@ -1,0 +1,26 @@
+---
+// The headphones in the header of a narrated page. SocialIcons.astro places it on wide
+// screens, Search.astro on narrow ones. Search.astro also has the player it controls.
+import { narration } from '../narration/narration';
+
+const audio = narration(Astro.locals.starlightRoute.id);
+const label = `Listen to this page (${audio?.length}, AI voice)`;
+---
+
+{
+  audio && (
+    <button type="button" class="pk-listen-btn" data-pk-listen aria-pressed="false" aria-label={label} title={label}>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <g class="pk-listen-btn__idle">
+          <path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3" fill="none" stroke="currentColor" stroke-width="2.2" />
+          <rect x="2.5" y="13.5" width="5.5" height="8" rx="2" fill="currentColor" />
+          <rect x="16" y="13.5" width="5.5" height="8" rx="2" fill="currentColor" />
+        </g>
+        <g class="pk-listen-btn__playing" fill="currentColor">
+          <rect x="5" y="4" width="5" height="16" rx="1.2" />
+          <rect x="14" y="4" width="5" height="16" rx="1.2" />
+        </g>
+      </svg>
+    </button>
+  )
+}
