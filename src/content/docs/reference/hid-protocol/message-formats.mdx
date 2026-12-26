@@ -90,7 +90,7 @@ The status `[2]` is `.` when the result `[3]` is `0`, else `!`.
 | `3` | A data chunk out of order or past the end, or a read of an empty slot |
 | `4` | The legends or the flag picture do not match the CRC-32 |
 | `5` | A legend is more than 3 code points, or has one below U+0020 |
-| `6` | Not a valid language tag (or, before v48, not an `xxYY` code) |
+| `6` | Not a valid language tag (or, before v48, not an `xxYY` code), or both direction bits set (v56) |
 | `7` | Override asked, but no built-in language has this tag |
 | `8` | A built-in language or another slot already has this tag |
 | `9` | The flash did not read back |
