@@ -3,7 +3,8 @@ title: Glossary
 description: Definitions of PolyKybd project terms used throughout the documentation.
 ---
 
-Terms used in the PolyKybd documentation, firmware and host software.
+Terms used in the PolyKybd documentation, firmware and host software. Words for using the keyboard,
+such as legend, layer and dead key, are in [Basic Terms](/using/basic-terms/).
 
 **PolyKybd**
 : The split ergonomic mechanical keyboard with an OLED display in every keycap.

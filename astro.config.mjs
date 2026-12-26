@@ -154,6 +154,7 @@ export default defineConfig({
             {
               label: 'Getting Started',
               items: [
+                { label: 'Basic Terms', slug: 'using/basic-terms' },
                 { label: 'First Start & Tutorial', slug: 'using/first-run' },
                 { label: 'Tutorials', slug: 'using/tutorials' },
               ],
