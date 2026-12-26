@@ -5,12 +5,12 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-PolyKybd can switch its keycap layout between 245 languages (firmware 1.28.0, PolyKybdHost 1.43.0), and it can type
+PolyKybd can switch its keycap layout between 246 languages (firmware 1.29.6, PolyKybdHost 1.43.17), and it can type
 Unicode characters (emoji, accented letters) on any OS.
 
 ## The language layer
 
-Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 245 keyboard-language
+Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 246 keyboard-language
 layouts ([full list](/using/languages/language-list/)). Each key shows a country flag and its
 `xx-YY` language code (for example `de-DE`, `fr-FR`, `es-MX`). A frame marks the selected language.
 
@@ -76,17 +76,25 @@ type, use [Glyph Scripts](/using/glyph-scripts/).
 
 A keycap shows up to three legends, in fixed places:
 
-![A German layout's 7 key: the digit 7 large on the left, a slash in the upper right, and a curly brace in the lower right](../../../../assets/using/legend-anatomy.png)
+![The 4 key of the Latvian layout: the digit 4 large on the left, a dollar sign in the upper right, and a euro sign in the lower right](../../../../assets/using/legend-anatomy.png)
 
 - The **main legend**, large on the left: what the key types on its own. Its size is
   [adjustable](/using/legend-size/); these examples use the default.
 - The **<kbd>Shift</kbd> preview**, small in the upper right: what the key types with <kbd>Shift</kbd>.
 - The **<kbd>AltGr</kbd> hint**, small in the lower right: what the key types with <kbd>AltGr</kbd>.
-  While you hold <kbd>Shift</kbd>, it shows what the key types with <kbd>Shift</kbd>+<kbd>AltGr</kbd>
-  (firmware 1.28.0).
+  While you hold <kbd>Shift</kbd>, it shows what the key types with <kbd>Shift</kbd>+<kbd>AltGr</kbd>.
 
 The two small legends appear only when the key has something to show. On most layouts a plain
 letter has no <kbd>Shift</kbd> preview, because its capital form is obvious.
+
+A **striped** character in the lower right needs <kbd>Shift</kbd>+<kbd>AltGr</kbd>. It appears on
+keys that have no <kbd>AltGr</kbd> hint. In Latvian on Windows, the 4 key above types `€` with
+<kbd>AltGr</kbd>, and the 7 key below types `±` with <kbd>Shift</kbd>+<kbd>AltGr</kbd>:
+
+![The 7 key of the Latvian layout: the digit 7 large on the left, an ampersand in the upper right, and a plus-minus sign in the lower right drawn with every other line dark](../../../../assets/using/legend-shift-altgr-striped.png)
+
+Some layouts, for example Thai, have no `1` to `0` on the main keys. On Windows and Linux,
+<kbd>AltGr</kbd> with a number key then types the digit, and the keycap shows it.
 
 A dead key, a key that only types an accent onto the next letter, shows its accent as a large main
 legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` `~` or `°`.
@@ -95,8 +103,9 @@ legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` 
 
 Windows, macOS and Linux put different characters on some keys of the same language. The keycaps
 show what the [OS](/using/keymaps/#the-operating-system) types that the host reports or that you
-set by hand. Example: the 1 key of Hindi shows `1` on Windows and `१` on macOS and Linux
-(firmware 1.28.10). Most of the 245 languages have such keys.
+set by hand. Example: the 1 key of Hindi shows `1` on Windows and `१` on macOS and Linux.
+Most of the 246 languages have such keys. The legends follow the newest version of each system:
+Windows 11 and macOS 26. On an older version, a few keys can type something else.
 
 Every Linux desktop counts as Linux. With no OS known, the keycaps show the layout's standard
 legends.

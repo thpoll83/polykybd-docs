@@ -8,7 +8,7 @@ Part of [Languages & Unicode Input](/using/languages/).
 ![The Custom languages tab with Latin (la-VA): the keyboard with its keycaps, and below it the key A, which shows and types a, A, ā and Ā; the choices for AltGr + A are Computer's layout, What it shows, Other characters, Other key and Dead key](../../../../assets/using/custom-languages-window.png)
 
 A custom language is a keyboard language that you define: what each key shows and what it types.
-The keyboard stores up to 16 of them. This page describes firmware 1.28 and PolyKybdHost 1.43.
+The keyboard stores up to 16 of them. This page describes firmware 1.29.6 and PolyKybdHost 1.43.17.
 
 ## Make a language
 
@@ -78,6 +78,16 @@ The window tells you after saving when the keyboard has no picture for a charact
 - **Choose a picture…**: a picture file, drawn in the wave shape of the other flags. The keyboard
   shows it with 56 × 40 pixels in black and white, so simple shapes work best.
 
+### The writing direction
+
+The screen mirrors the brackets of a language that is written from right to left, and the keycaps
+do the same: a key that types `(` shows `)`. **Writing direction** in **Language settings…** sets
+the direction:
+
+- **Automatic**: the letters on the keys `A` to `Z` decide. This fits most languages.
+- **Left to right** or **Right to left**: use it when the letters do not tell. Example: a layout
+  with Latin letters on the normal level and Arabic letters on <kbd>Shift</kbd>.
+
 ## What a key types
 
 A key types what it shows. To change that, click the level (**Normal**, **Shift**, **Caps Lock**,
@@ -117,8 +127,9 @@ the language.
 
 When no layout is installed, the keyboard types the characters itself, with the
 [Unicode input](/using/languages/#unicode-input) of the computer: WinCompose on Windows, IBus on Linux, and
-PolyKybdHost on macOS. This helps on a computer where you may not install anything. Some
-programs do not accept such input, and a held key does not repeat.
+PolyKybdHost on macOS. This helps on a computer where you may not install anything, and on
+Windows on ARM, where the layout cannot be installed. Some programs do not accept such input, and
+a held key does not repeat.
 
 **Always use Unicode input** in **Language settings…** keeps it this way when a layout is installed.
 

@@ -656,7 +656,7 @@
    display pixel they stay readable. Click-to-enlarge still opens the full image. The PRC
    picture in the image-encodings reference is an annotated pixel diagram, not a preview,
    so it keeps the site-wide raster width (55%) like the other diagrams. */
-.sl-markdown-content img:is([src*='/legend-anatomy.'], [src*='/legend-altgr-half.']) {
+.sl-markdown-content img:is([src*='/legend-anatomy.'], [src*='/legend-altgr-half.'], [src*='/legend-shift-altgr-striped.']) {
   width: 216px; /* one keycap, 3x */
   max-width: 100%;
   height: auto;
