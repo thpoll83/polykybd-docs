@@ -1,0 +1,13 @@
+Hold the Windows key, and look at the letter L. It shows a padlock. The letter V shows the clipboard history, and D shows the desktop. <short pause> These small icons are the shortcut hints.
+
+Every operating system has dozens of such shortcuts. Most of us know three or four of them, and never learn the rest. Now you only have to hold a modifier key, and look down. The letter stays on the left side of the key, and the icon appears on the right.
+
+The hints are exact. Hold Windows and Control, and you see only the shortcuts that use exactly these two keys. Add Shift, and the icons change.
+
+They also fit your system. On a Mac, you see the hints for Command, Option and Control, for example for Spotlight, Mission Control, and screenshots. On Linux, they follow your desktop, because GNOME and KDE use different shortcuts. Some window managers on Linux let you choose all shortcuts yourself. For several of those, the app reads your own settings, and shows them on the keys.
+
+How does the keyboard know your system? PolyKybdHost tells it. Without the app, the keyboard shows the hints for Windows. On the split seventy-two, you can also choose the system on the settings layer.
+
+One thing can be confusing. The hints are only for the shortcuts of the operating system. Control S, or Control C, belong to the program you are using. Those icons come from the overlay of that program. And when both want the same key, the overlay is shown.
+
+So, the next time you want to move a window, or take a screenshot, don't search the web for the shortcut. <short pause> Hold the key, and look.

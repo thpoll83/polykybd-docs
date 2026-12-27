@@ -1,0 +1,15 @@
+You know the Shift key. You hold it, and every letter becomes a capital. A layer is the same idea, but for the whole keyboard. You press one key, and all the others get a new job.
+
+On a normal keyboard, you have to remember what is on each layer. Here, you just look. <short pause> When the layer changes, every key shows its new function.
+
+A key that opens a layer has a small layer icon. A mark next to it tells you how long the layer stays. No mark means: only while you hold the key. A bolt means: only for the next key you press. And an exclamation mark means: it stays, until you switch back.
+
+The one you will use most is the function layer. Hold Function, and the number row becomes F1 to F12.
+
+The utility layer has the things you need while you work: volume, media keys, brightness, the size of the letters, and your macros.
+
+The settings layer is for things you set once. You choose your layout there, for example Qwerty or Colemak, and the lights. It also has a key called "More". Tap it, and extra keys appear, such as the screensaver and the restart key. They are hidden, so you don't press them by accident. And while they show, the status display tells you the firmware version, and how well the two halves talk to each other.
+
+The keyboard also knows which operating system you use. On a Mac, the Command and Option keys change places, as you know them from a Mac keyboard, and the keycaps show it.
+
+If a key is in the wrong place for you, move it. Open the keymap editor in PolyKybdHost, click the key, and choose what it should do. The keyboard changes at once.

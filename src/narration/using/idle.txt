@@ -1,0 +1,13 @@
+The small screens in the keys are OLED displays. They have deep black, and they are easy to read. But they have one weakness. When the same picture stays on for many hours, it can burn in, and you see a shadow of it later. <short pause> That is why PolyKybd does not let its keys stand still while you are away.
+
+It happens in steps. After two minutes without a key press, the keys slowly become darker. Then a small show begins. And after twenty minutes, the displays turn off. Press any key, and everything is back at once.
+
+You can choose the show. It is called the idle style. "Eden" is a real screensaver: a field of comets flies across all the keys, and the letters move over it as faint shadows. "Pulse" is quieter. Each key gently becomes brighter and darker, and you can still read every letter. And with "Jitter", the letters also jump to a new place each time a key goes dark.
+
+The split seventy-two starts with Eden, and the split forty-two with Pulse.
+
+You set all this in the settings of PolyKybdHost, in the section "Keyboard". There you choose the style, how long the keyboard waits, and when the displays turn off. The style and the waiting time are also on the settings layer of the keyboard, behind the key "More". The keyboard remembers your choice.
+
+One detail surprises many people. The key you press to wake the keyboard also types. If you don't like that, look for the key "Wake", also behind "More". With it, the first key press only wakes the displays, once they are off.
+
+And there is a small secret. If your keyboard has an AI key, hold it for a second while the show is running. <short pause> Then you can play a game of Mines, right on the keys.

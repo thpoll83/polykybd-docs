@@ -1,0 +1,13 @@
+Many of us work on two computers. One is on the desk, and the other one is somewhere else, and you open it in a remote desktop window. For a normal keyboard, that makes no difference. But PolyKybd shows the shortcuts of the program you are using. <short pause> So what does it show when that program runs on the other computer?
+
+Without help, it sees only the remote desktop window. With help, it sees the program inside.
+
+The help is called a forwarder. It is the same app, PolyKybdHost, but it runs on the other computer, where there is no keyboard. It watches which window is in front there, and reports that to the computer with the keyboard. That computer then changes the pictures on the keys.
+
+To set it up, start on the computer with the keyboard. In the settings, turn on "Accept forwarders", and restart the app. Your firewall must allow the connection, and the page tells you which port it uses. Then open the menu of the tray icon, go to "AI Agents", and choose "Pair a Forwarder". You get a code.
+
+Now go to the other computer. Install PolyKybdHost there, and in its menu, under "Maintenance", choose "Switch to Forwarder". It restarts, and asks for the code. That's it. <short pause> Keep this code to yourself. Whoever has it can send reports to your computer.
+
+From now on, connect with NoMachine, or with the Remote Desktop of Windows, and the keys follow you. When you go back to a window on your own computer, they follow you there too. Other remote desktop programs work as well, but they need one more step.
+
+The forwarder has its own icon, with the letter F. When it turns grey, no reports are arriving. And if you do something the other computer should not see, choose "Pause" in its menu. Then nothing is sent until you resume.

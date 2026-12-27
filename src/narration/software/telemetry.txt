@@ -1,0 +1,15 @@
+Once a day, PolyKybdHost sends us a small report. It is on from the start, so you should know exactly what is in it. <short pause> And how to turn it off.
+
+Why do we want it? We are a small project, and we can't see whether an update worked for you. The report tells us which versions people use, and whether updates succeed or fail.
+
+So this is what it contains. The version of the app, and of the firmware. Your operating system, for example Windows 11, and the type of your processor. The model of your keyboard. And a few numbers: how often the app was started, how often the keyboard was connected or lost, and how many updates there were.
+
+There are also two kinds of identification. One is a random number, so that we count your computer only once a day. The other one belongs to your keyboard. It is calculated from the number of a chip in each half, and it stays the same on every computer. It doesn't contain your name. But somebody who knows that this keyboard is yours, and who can read the reports, could connect the two.
+
+Our server adds the time, and the country your connection comes from. After that, it throws your internet address away.
+
+And this is what the report never contains. Nothing you type. No names of programs, and no titles of windows. Not your user name, not your files, and not your keymap.
+
+You don't have to believe us. The page shows a command that prints the report from your own computer, without sending it.
+
+If you don't want to send it, open the settings, go to "Privacy and diagnostics", and turn off "Send usage report". That is all. Everything else keeps working as before.

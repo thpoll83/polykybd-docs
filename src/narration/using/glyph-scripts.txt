@@ -1,0 +1,15 @@
+This page is about a feature that nobody needs. <short pause> And it may be the first one you show to your friends.
+
+Every key on PolyKybd is a small screen. So the letters don't have to look like letters. With a glyph script, you change the writing on the whole keyboard. You can have elvish letters, or ancient runes. There are the signs of a galaxy far away, and there is Braille. And if you grew up with an old home computer, you can have the letters of the Commodore 64, the Amiga, or an old PC.
+
+One of them is special. It copies the real keys of the Commodore 64. Below each letter, you see the two small graphic characters that were printed on the front of those keys.
+
+Only the look changes. The keys still type the same as before, so your computer notices nothing. If you can type without looking, you can work like this all day. <short pause> If you can't, it is a very good way to learn.
+
+To try it, open the settings of PolyKybdHost, go to "Keyboard", and choose a "Keycap Script". Or stay on the keyboard. There is a key for it on the settings layer, behind the key "More". Each tap shows you the next script. After the last one, your normal letters are back.
+
+Some programs do this by themselves. When you start a Commodore 64 emulator, the keys change to the Commodore letters. When you switch to another program, you get your own choice back.
+
+If the icons of a program cover the letters, you can move the letters to the top left corner of the keys. That is the setting "Script placement".
+
+And if a script has no sign for a key, that key simply shows its normal letter. So no key is ever empty.

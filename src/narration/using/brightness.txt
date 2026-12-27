@@ -1,0 +1,15 @@
+A keyboard full of small screens is a wonderful thing at noon. At eleven in the evening, in a dark room, it can be a bit much. <short pause> So let's talk about brightness.
+
+There are three ways to control it: you, the sun, or a sensor.
+
+The first one is simple. The utility layer has keys for the brightness. Press one, and the displays become brighter or darker. You can also choose a level in the settings of PolyKybdHost.
+
+The second one is the nice one. The app knows how much daylight there should be right now where you live, and it changes the brightness slowly, all day long. Bright at noon, and soft in the evening. It is on from the start, so perhaps you have never noticed it.
+
+For that, the app asks two services on the internet. One finds out roughly where you are, from your internet address. The other one knows how much sun there is at that place, clouds included. You can turn off each of them in the settings. Then the app calculates the daylight itself. If it does not know your place, it simply follows the time of day.
+
+When you choose a brightness yourself, this automatic mode turns off, because your choice comes first. To get it back, choose "Automatic" in the settings, in the section "Brightness". It also comes back when the keyboard connects again, for example after a restart.
+
+The third way is a small light sensor inside the keyboard. It is an extra part for the split seventy-two. With it, the keyboard measures the light in your room, about twice a second. And it notices your hand. When you reach for the keyboard, the displays wake up before you touch a key.
+
+If you want the sensor, decide early. It is the first part you solder, and it is very hard to add later.
