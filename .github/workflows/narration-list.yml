@@ -1,0 +1,51 @@
+# Keeps one issue, "Recordings to update", with the pages that changed after their recording.
+# scripts/gen_narration.py --list writes its text. The issue is closed while nothing is to do.
+name: Recordings to update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/docs/**'
+      - 'src/narration/**'
+      - 'public/audio/**'
+      - scripts/gen_narration.py
+      - .github/workflows/narration-list.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: narration-list
+  cancel-in-progress: false
+
+jobs:
+  list:
+    name: Update the issue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Write the list to the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/gen_narration.py --list > list.md
+          todo=open
+          python3 scripts/gen_narration.py --check && todo=closed
+          gh label create recordings --force --color 5319e7 \
+            --description "Voice recordings of docs pages"
+          issue=$(gh issue list --label recordings --state all --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$issue" ]; then
+            [ "$todo" = closed ] && exit 0
+            gh issue create --title "Recordings to update" --label recordings --body-file list.md
+            exit 0
+          fi
+          gh issue edit "$issue" --body-file list.md
+          state=$(gh issue view "$issue" --json state --jq .state)
+          if [ "$todo" = closed ] && [ "$state" = OPEN ]; then gh issue close "$issue"; fi
+          if [ "$todo" = open ] && [ "$state" = CLOSED ]; then gh issue reopen "$issue"; fi

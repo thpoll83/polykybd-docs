@@ -31,3 +31,9 @@ jobs:
       - run: npm run build
       - name: Check internal links and anchors
         run: node scripts/check-links.mjs dist
+      # Never fails the build: the recording can follow in a later pull request.
+      - name: Recordings that no longer fit their page
+        run: |
+          python3 scripts/gen_narration.py --check > stale.txt && exit 0
+          while IFS= read -r line; do echo "::warning title=Recording::$line"; done < stale.txt
+          { echo "## Recordings to update"; sed 's/^/- /' stale.txt; } >> "$GITHUB_STEP_SUMMARY"
