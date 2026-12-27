@@ -10,8 +10,8 @@ While you hold the AI key, a few more keys have a job. The plus key takes you to
 
 To set this up, open the menu of the tray icon, go to "AI Agents", and turn on "Show on the Number Row". Then unplug the keyboard once, and plug it in again. After that, choose "Set Up Hooks" in the same menu, and select the agents you use. A hook is a small command that the agent runs when something happens. That is how the keyboard knows about it.
 
-It works with Claude Code, Codex, Gemini CLI, and several others.
+It works with Codex, Gemini CLI, Claude Code, and several others.
 
 Sometimes a session ends without telling the app, because you closed the terminal, for example. Then its key stays occupied. Use "Remove Agent" in the menu to free it.
 
-Agents in the cloud and on other computers can have a key too. The next pages describe that.
+Agents in the cloud and on other computers can have a key too. You can read about this on a separate page.

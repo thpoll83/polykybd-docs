@@ -42,6 +42,7 @@ SAY = {
     "PolyKybd": "Poly Keyboard",
     "WinCompose": "Win Compose",
     "Ko-fi": "Koh-fee",
+    "Codex": "Koh-decks",
     "Intl": "International",
     "AltGr": "Alt Graph",
     "Fn": "Function",

@@ -29,10 +29,40 @@
     "text": "66f42cd493e08ac1",
     "voice": "Sulafat"
   },
+  "using/ai-agents": {
+    "page": "1c209ce5dade5167",
+    "seconds": 116,
+    "text": "9335d250f5f71a98",
+    "voice": "Sulafat"
+  },
+  "using/basic-terms": {
+    "page": "2748ee7b3440a91b",
+    "seconds": 91,
+    "text": "38dc3cafb7f3d73a",
+    "voice": "Sulafat"
+  },
+  "using/first-run": {
+    "page": "7c9559a4caa48a0f",
+    "seconds": 103,
+    "text": "eeff05223f10c6c8",
+    "voice": "Sulafat"
+  },
   "using/languages": {
     "page": "d67af0818e07ac8c",
     "seconds": 108,
     "text": "fa8d2458fc97cd61",
+    "voice": "Sulafat"
+  },
+  "using/languages/emoji-layer": {
+    "page": "248fb8e4e3d57cee",
+    "seconds": 103,
+    "text": "aa801bd83df445ab",
+    "voice": "Sulafat"
+  },
+  "using/languages/intl-layer": {
+    "page": "591417e71ad746b0",
+    "seconds": 103,
+    "text": "fff3f5900551cd87",
     "voice": "Sulafat"
   },
   "using/overlays": {
