@@ -1,0 +1,17 @@
+If you work with several AI coding agents, you know the problem. One of them has been waiting for your answer for ten minutes, and you didn't notice. <short pause> On PolyKybd, every agent gets its own number key, and the light of that key tells you what the agent is doing.
+
+Amber means it is working. Red and blinking means it is waiting for you, for example because it needs a permission. Green means it is done. A dim green light means that the session is open, but nothing is happening. And a dim white light means that a working agent has reported nothing for half an hour.
+
+On the split seventy-two, you also see a ripple. It runs over the keys, starting at the agent that needs you.
+
+Now, hold the AI key. Each number key shows a small card, with the logo of the agent, the title of its session, and its state. Press the key, and the window of that agent comes to the front. <short pause> The split forty-two and the Neo layout have no AI key at first. There, you add it in the keymap editor.
+
+While you hold the AI key, a few more keys have a job. The plus key takes you to the next agent that is waiting. The minus key starts dictation, so you can speak your answer. And if you have more than ten agents, Escape shows you the next page.
+
+To set this up, open the menu of the tray icon, go to "AI Agents", and turn on "Show on the Number Row". Then unplug the keyboard once, and plug it in again. After that, choose "Set Up Hooks" in the same menu, and select the agents you use. A hook is a small command that the agent runs when something happens. That is how the keyboard knows about it.
+
+It works with Codex, Gemini CLI, Claude Code, and several others.
+
+Sometimes a session ends without telling the app, because you closed the terminal, for example. Then its key stays occupied. Use "Remove Agent" in the menu to free it.
+
+Agents in the cloud and on other computers can have a key too. You can read about this on a separate page.

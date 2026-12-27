@@ -1,0 +1,13 @@
+You write in English, and suddenly you need an accent. A name, perhaps, or a single word in Spanish. You don't have to change the language of the keyboard for that. <short pause> Hold the Intl key.
+
+While you hold it, every letter shows one of its accented forms. Press the letter, and it is typed. There is no code to remember.
+
+Every letter of the alphabet has several accented forms, more than five hundred in all. The letter O alone has thirty-six. A key shows one of them at a time, and you decide which one.
+
+To change it, hold the Intl key, and press the letter you want to change. Then tap Control. Now the number row shows all the forms of that letter. If there are more than fit in the row, the arrows at both ends take you to the next page. Press the one you like. <short pause> From now on, it is on the key, also after a restart. Capital letters are set separately. Hold Shift to choose those.
+
+Now, French needs three different accents on the letter E. For that, you can give a letter more than one key. Hold the Intl key, and tap the key next to Control, the remap key. Then press a key you rarely need, for example Q. And then press E. The Q key now has all the accents of the letter E, and you can pick a different one for it. It does this only on the Intl layer. Normally, it still types Q.
+
+To undo this for one key, assign the key to its own letter again. To undo all of them, press Shift together with the remap key.
+
+One more thing. If a key on this layer types nothing, or the wrong character, the Unicode input of your computer is probably not set up. The page about languages and Unicode input shows you how to do that.

@@ -1,0 +1,15 @@
+On the emoji layer, your keyboard becomes an emoji picker. Every key shows an emoji. <short pause> You see it, you press it, and it is typed.
+
+The categories are tabs. On the split seventy-two, they are along the top row: faces, gestures, people, animals, food, weather, travel, sports, tools, and a few more. The emoji you used last are easy to reach.
+
+Some categories have more emoji than there are keys. Then the page keys take you further, and they show you which page you are on.
+
+On the split seventy-two, you can also search. Type a word, and the keys show the emoji that match. That has its own page, called "Emoji Search".
+
+But there is more here than emoji. The tab "Symbols and Math" has the characters that are hard to find on a normal keyboard. Superscripts and subscripts. Fractions. The degree sign. Currency signs, from the euro to the Bitcoin. Greek letters, mathematical signs, and a lot of arrows.
+
+If you need a fraction that is not there, you can build it. Type a superscript number, then the fraction slash, then a subscript number.
+
+The tab next to it, "Marks and Icons", has check marks, crosses, and even more arrows, in many styles.
+
+Two things need to be in place for this layer. Most of the pictures come from the font pack. The app installs it when you connect the keyboard, unless you turn that off. If a key says "Glyph missing", the font pack is not there yet. <short pause> And the keyboard types every symbol as Unicode, so set the Unicode input mode for your system first. The page about languages and Unicode input explains how.

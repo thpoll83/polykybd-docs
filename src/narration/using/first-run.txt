@@ -1,0 +1,15 @@
+The first time you start your PolyKybd, it introduces itself. <short pause> First you see the Eden intro: comets fly across all the keys, and then the name of the keyboard appears. After about seventeen seconds, the tutorial begins.
+
+You don't have to read a manual for it. The tutorial lights the key you should press, makes it pulse, and draws a ring around it. The two status displays tell you what to do.
+
+It starts simply. You press three letters. Then you hold Shift, and watch every key change. After that, the whole board lights up, so you see every display at once.
+
+Then come the languages. The keys show you Greek, Arabic, Hindi, Japanese and more. And then Elvish, runes and Braille. <short pause> You also learn how to open the language menu and pick a language yourself.
+
+Next is the emoji layer, with its categories along the top row. Then you hold the Fn key and the Num key, and see what each layer puts on the keys. And at the end, you learn to type accented letters.
+
+Two things are good to know. While the tutorial shows the languages, the keyboard really changes its language, and with the app installed, your computer follows. At the end, you get your own language back. And the tutorial takes every key press for itself, so nothing is typed into your open programs.
+
+You don't have time for this now? Hold Escape for one second, at any point, and the tutorial ends. It plays only once, and the keyboard remembers that, even after a firmware update.
+
+To see it again, open the settings layer, tap More, and press the key called Eden. <short pause> And if you want to learn about more features this way, the app has further tutorials, for example for the MIDI layer and for emoji search.
