@@ -6,7 +6,7 @@ It gets better when you hold a modifier key. Hold Control, and the keys show wha
 
 One thing is important: an overlay is only pictures. The keys still type the same as before. Nothing is remapped.
 
-And what about privacy? To pick the right overlay, the app reads the name of the program and the title of its window. With the browser extension, it also reads the address of the tab. This stays on your own computers. The keyboard receives only the pictures, and forgets them when you unplug it. <short pause> There is one case to know about. For a program without an overlay, the app can download the logo of that program, and that request contains its name. The page about apps with no overlay explains this.
+And what about privacy? To pick the right overlay, the app reads the name of the program and the title of its window. With the browser extension, it also reads the address of the tab. This stays on your own computers. The keyboard receives only the pictures, and forgets them when you unplug it. <short pause> There is one thing to know about. The app can download the logo of a program, to show it on the Escape key. The server it asks then sees which program you use. You can turn this off in the settings. The page about apps with no overlay explains it.
 
 Many programs have different shortcuts on a Mac than on Windows or Linux. Where an overlay has a version for each system, the app picks the right one. You don't have to set anything.
 

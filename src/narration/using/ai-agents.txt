@@ -4,7 +4,7 @@ Amber means it is working. Red and blinking means it is waiting for you, for exa
 
 On the split seventy-two, you also see a ripple. It runs over the keys, starting at the agent that needs you.
 
-Now, hold the AI key. Each number key shows a small card, with the logo of the agent, the title of its session, and its state. Press the key, and the window of that agent comes to the front.
+Now, hold the AI key. Each number key shows a small card, with the logo of the agent, the title of its session, and its state. Press the key, and the window of that agent comes to the front. <short pause> The split forty-two and the Neo layout have no AI key at first. There, you add it in the keymap editor.
 
 While you hold the AI key, a few more keys have a job. The plus key takes you to the next agent that is waiting. The minus key starts dictation, so you can speak your answer. And if you have more than ten agents, Escape shows you the next page.
 
