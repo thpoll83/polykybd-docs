@@ -1,8 +1,8 @@
-Every program can crash. The one inside a keyboard, too. The question is what happens then.
+A keyboard should simply work, and nearly all the time you will never think about the program inside it. But no program is perfect. So we prepared for the rare day when something goes wrong.
 
-On a normal QMK keyboard with this chip, the answer is: nothing. The keyboard stops. You unplug it, you plug it in again, and it works. But nothing has recorded what went wrong.
+On a normal QMK keyboard with this chip, a crash means that the keyboard stops. You unplug it, you plug it in again, and it works. But nothing has recorded what went wrong.
 
-PolyKybd does it differently. When something fails, it writes down what happened, and restarts by itself. The next time it starts, it tells the app, and the app shows you a message with the details. A bug that you can describe is a bug that somebody can fix.
+PolyKybd does it differently. If it ever crashes, it writes down what happened, and restarts by itself. The next time it starts, it tells the app, and the app shows you a message with the details. A bug that you can describe is a bug that somebody can fix.
 
 But how does a program write a note when it has just crashed? <short pause> There is a small piece of memory that is not cleared when the chip restarts. The note goes there. Then, early in the next start, the keyboard copies it to its permanent memory. So the note is still there when you unplug the keyboard.
 
@@ -10,6 +10,6 @@ A crash is the easy case. What if the program does not crash, but hangs, and wai
 
 A hang leaves no trace of its own. So the program always writes down what it is doing right now. After a restart, the last entry shows where it stopped.
 
-And if the keyboard crashes again and again? After five crashes in a row, it stops trying, so that it does not restart forever. You can still install a new firmware, and the note is still there.
+There is even a plan for a firmware that cannot start at all, for example one that you are still developing. After five crashes in a row, the keyboard stops trying. You can then install another firmware, and the note is still there.
 
 For developers, there is a special build that crashes on purpose, in seven different ways. Because this is one part of the firmware <short pause> that you want to test before you need it.

@@ -8,7 +8,7 @@ Then there is speed. When you change to another program, new pictures arrive for
 
 The pictures themselves are also very small. We made our own format for them. A typical icon needs about twenty-eight bytes. <short pause> That is as much as the text "Hello, this is your keyboard".
 
-And when something goes wrong, the keyboard does not just stop. It restarts by itself, and tells you what happened.
+And if something ever goes wrong, the keyboard does not just stop. It restarts by itself, and tells you what happened.
 
 The two halves also have more to say to each other than in a normal split keyboard. Pictures, settings and updates all travel through one cable. So every message is checked, and sent again if it was damaged.
 

@@ -8,6 +8,6 @@ You can see the result in the idle animation, Eden. Almost all the work there is
 
 The second core has one more job, and it is not a serious one. <short pause> It runs DOOM. While you play, the game has that core for itself, and the first core brings the pictures to the displays, and your key presses to the game.
 
-What if the second core gets stuck? For the animation, the first core waits a tenth of a second, and then does the work itself. After a game, the second core is started again. If that fails, the compressed pictures for your programs stay off until the next restart. But you can still type.
+What matters most stays on the first core: your keys, and the connection to the computer. The second core only helps with the pictures. And as a precaution, the first core can draw the animation alone, too.
 
 If you write firmware, you can give that core a job of your own. It has to be pure calculation, without USB and without displays. The page explains, step by step, how to add one, and what to be careful about.
