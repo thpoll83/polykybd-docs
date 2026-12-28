@@ -1,4 +1,15 @@
-import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
+import manifest from './narration/manifest.json';
+
+type Entry = StarlightRouteData['sidebar'][number];
+
+// Marks the sidebar links of narrated pages. custom.css shows headphones on them while the
+// listening mode is on (src/scripts/listen.ts).
+function markNarrated(entry: Entry): Entry {
+  if (entry.type === 'group') return { ...entry, entries: entry.entries.map(markNarrated) };
+  if (!(entry.href.replace(/^\/|\/$/g, '') in manifest)) return entry;
+  return { ...entry, attrs: { ...entry.attrs, 'data-pk-narrated': true } };
+}
 
 // Drop the "On this page" table of contents on every route.
 //
@@ -10,5 +21,7 @@ import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 // blank — the old ToC column on the right. The freed width is handed to the
 // content in src/styles/custom.css.
 export const onRequest = defineRouteMiddleware((context) => {
-  context.locals.starlightRoute.toc = undefined;
+  const route = context.locals.starlightRoute;
+  route.toc = undefined;
+  route.sidebar = route.sidebar.map(markNarrated);
 });
