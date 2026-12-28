@@ -4,9 +4,11 @@ But QMK was not made for a keyboard with a display in every key. This part of th
 
 Let's start with updates. With most keyboards, you open a special mode, and copy a file. And with a split keyboard, you do that twice. PolyKybd gets its update over the normal USB connection, while it is running. Both halves receive it, check it, and restart together. <short pause> And before they install it, they check a digital signature. So a changed firmware is not installed just like that. If you build your own, you confirm it with a key press on the keyboard.
 
-Then there is speed. The processor has two cores, and the standard firmware uses only one. PolyKybd gives work to the second one. It unpacks the pictures for the keys, and draws the screensaver. <short pause> And yes, it can run DOOM.
+Then there is speed. When you change to another program, new pictures arrive for your keys. So the processor runs at two hundred megahertz, faster than in standard QMK. That alone makes the change more than a quarter faster. And PolyKybd gives work to a part of the chip that normally does nothing: the second core.
 
-What happens when something goes wrong? Normally, a keyboard that crashes is dead, until you unplug it. This one writes down what happened, restarts by itself, and reports the problem afterwards. That helps us to find mistakes that happen only once in a while.
+The pictures themselves are also very small. We made our own format for them. A typical icon needs about twenty-eight bytes. <short pause> That is as much as the text "Hello, this is your keyboard".
+
+And when something goes wrong, the keyboard does not just stop. It restarts by itself, and tells you what happened.
 
 The two halves also have more to say to each other than in a normal split keyboard. Pictures, settings and updates all travel through one cable. So every message is checked, and sent again if it was damaged.
 
