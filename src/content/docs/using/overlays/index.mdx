@@ -68,8 +68,8 @@ An overlay is **only pictures**. It changes what the keycaps show, not what the 
   Nothing is remapped, and the keyboard types normally when PolyKybdHost is closed.
 - **The host reads the focused window locally.** To pick an overlay, PolyKybdHost reads the
   focused app's name and window title, and with the
-  [browser extension](/using/website-detection/) the tab's address. They stay on your computers: in a
-  [multi-machine setup](/using/multi-machine/) a forwarder sends them to the keyboard computer
+  [browser extension](/using/website-detection/) the tab's address. They stay on your computers: on a
+  [remote machine](/using/multi-machine/), a forwarder sends them to the keyboard computer
   over its authenticated connection, and nowhere else. See
   [Usage Data & Privacy](/software/telemetry/) for what the daily report contains.
 - **The keyboard receives only the images.** They go over USB, and the keyboard keeps them in
@@ -81,7 +81,7 @@ For apps without an overlay, the host can download app logos; that request names
 ## What you need
 
 - **PolyKybdHost running** on the computer you type on, or relayed from another computer (see
-  [Multi-Machine Setup](/using/multi-machine/)).
+  [Remote Machines](/using/multi-machine/)).
 - An overlay set for the app. PolyKybdHost ships overlays for the
   [supported apps](/using/overlays/supported-apps/#which-apps-are-covered). To add one, you need
   an image and a one-line mapping entry; see [Create App Overlays](/howto/app-overlays/).
@@ -94,7 +94,7 @@ artwork on macOS, <kbd>Ctrl</kbd> artwork elsewhere. There is nothing to configu
 
 <Aside type="note">
 This follows the computer the **app** runs on, not the one your keyboard is plugged into. If you
-use the keyboard with a Mac over a [multi-machine setup](/using/multi-machine/), you get the Mac
+work on a Mac as a [remote machine](/using/multi-machine/), you get the Mac
 artwork.
 
 Many web apps share one browser process, so the app name is not enough.

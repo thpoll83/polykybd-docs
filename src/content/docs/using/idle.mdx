@@ -1,6 +1,6 @@
 ---
 title: Idle & Burn-in Protection
-description: How PolyKybd keeps its keycap OLEDs from burning in when you are not using it. The legends fade, an idle style starts (the Eden screensaver by default on the split72), and the displays switch off.
+description: How PolyKybd keeps its keycap OLEDs from burning in when you are not using it. The legends fade, an idle style starts (the Eden screensaver by default), and the displays switch off.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -18,8 +18,8 @@ through a few states while you are not typing and wakes immediately when you pre
 1. **Awake**: normal, full-brightness legends.
 2. **Fade**: after the idle timeout (**2 minutes** unless you change it) the keycaps dim
    over about 10 seconds.
-3. **Idle**: the [idle style](#idle-styles) starts. On a split72 that is the Eden
-   screensaver by default, at a low, steady brightness. On a split42 it is Pulse.
+3. **Idle**: the [idle style](#idle-styles) starts. By default that is the Eden
+   screensaver, at a low, steady brightness.
 4. **Off**: after the [turn-off time](#when-the-displays-switch-off) (**20 minutes** unless
    you change it) without a key press, the keycaps switch off entirely.
 
@@ -82,10 +82,13 @@ keycaps wake too.
 
 ## Idle styles
 
+**We highly recommend Eden.** It protects the displays best: its pixels move all the time, and
+it runs at a low brightness.
+
 | Style | What it does |
 |---|---|
-| **Eden** | A full-screen screensaver: a procedural "comet field" streams across all keycaps, with the key legend drifting over it as a dim overlay. The legend is harder to read, but the moving pixels give the strongest burn-in protection. The default on the split72. |
-| **Pulse** | Each key slowly fades its brightness up and down, out of phase with its neighbours. The lit pixels don't move, and the legend stays easy to read. The default on the split42. |
+| **Eden** | A full-screen screensaver: a procedural "comet field" streams across all keycaps, with the key legend drifting over it as a dim overlay. The legend is harder to read, but the moving pixels give the strongest burn-in protection. **Recommended**, and the default. |
+| **Pulse** | Each key slowly fades its brightness up and down, out of phase with its neighbours. The lit pixels don't move, and the legend stays easy to read. |
 | **Jitter** | Keeps the fading, but each key also moves its legend to a new random position whenever its own pulse dims it to black. No pixel stays lit in one place. |
 | **IDDQD** | An arcade-style demo screensaver that plays across the keycaps at your normal brightness until the displays switch off. A keyboard that cannot play it falls back to Pulse. |
 

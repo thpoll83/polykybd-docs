@@ -25,7 +25,7 @@ such as legend, layer and dead key, are in [Basic Terms](/using/basic-terms/).
 : PolyKybdHost runs its core as a separate headless process, and the tray GUI connects as a client. The default startup mode. The GUI can restart without interrupting the device connection.
 
 **Forwarder mode**
-: PolyKybdHost on a computer without the keyboard. It reports that computer's active window over the network to the computer with the keyboard, so one keyboard can serve several computers.
+: PolyKybdHost on a remote computer without the keyboard. It reports that computer's active window over the network to the computer with the keyboard, so the keycaps follow the app you use there.
 
 **Overlay**
 : The image shown on a key's OLED: 360 bytes per keycap, sent from the host over HID (RLE- or PRC-compressed).
@@ -70,7 +70,7 @@ such as legend, layer and dead key, are in [Basic Terms](/using/basic-terms/).
 : An override that draws the keycap letter and digit legends in another script (Tengwar, runes, Aurebesh, C64, Braille, …) without changing what the keys type. See [Glyph Scripts](/using/glyph-scripts/).
 
 **Idle style**
-: The anti-burn-in animation the keycaps run while idle — **Eden** (a comet-field screensaver, the split72 default), **pulse** (per-key breathing, the split42 default), **jitter** (legends move to new positions) or **IDDQD** (a screensaver that plays a demo). See [Idle & Burn-in Protection](/using/idle/).
+: The anti-burn-in animation the keycaps run while idle — **Eden** (a comet-field screensaver, the default and our recommendation), **pulse** (per-key breathing), **jitter** (legends move to new positions) or **IDDQD** (a screensaver that plays a demo). See [Idle & Burn-in Protection](/using/idle/).
 
 **Protocol version**
 : The `PROTOCOL_VERSION` the firmware reports in its GET_ID string. The versions need not match. The host connects to any keyboard from v2 on and enables each feature separately, so a mismatch disables only the newer features. Firmware and host are still released together. See the [HID Protocol Reference](/reference/hid-protocol/).

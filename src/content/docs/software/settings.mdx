@@ -100,9 +100,9 @@ The settings of the host:
 | **Browser extension → Receive browser reports** | `browser_report_local_enabled` | on | The receiver the browser extension reports to. It listens on `127.0.0.1` only. |
 | **Browser extension → Receiver port** *(Advanced)* | `browser_report_port` | `50164` | The receiver's port. It must match the extension's *Host port*. |
 | **Browser extension → Receiver token** *(Advanced)* | `browser_report_token` | empty | A shared secret. When set, the extension must send the same token. **Generate** fills in a new one and copies it. |
-| **Forwarders → Accept forwarders** | `window_report_network_enabled` | off | Accepts window reports from a forwarder on another computer. Applies after a restart. See [Multi-Machine Setup](/using/multi-machine/). |
-| **Forwarders → Find the keyboard computer from the connection** | `forwarder_detect_host` | off | On a forwarder's computer: finds the keyboard computer from the NoMachine or Remote Desktop connection, for a forwarder that is paired. Needs host 1.28.31. See [Multi-Machine Setup](/using/multi-machine/manual-setup/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop). |
-| **Forwarders → Start as a forwarder** | `start_as_forwarder` | off | A plain launch starts as a forwarder. Set by **Switch to Forwarder…**. Applies after a restart. Needs host 1.28.56. See [Multi-Machine Setup](/using/multi-machine/manual-setup/#switch-an-installed-polykybdhost-to-a-forwarder). |
+| **Forwarders → Accept forwarders** | `window_report_network_enabled` | off | Accepts window reports from a forwarder on another computer. Applies after a restart. See [Remote Machines](/using/multi-machine/). |
+| **Forwarders → Find the keyboard computer from the connection** | `forwarder_detect_host` | off | On a forwarder's computer: finds the keyboard computer from the NoMachine or Remote Desktop connection, for a forwarder that is paired. Needs host 1.28.31. See [Remote Machines](/using/multi-machine/manual-setup/#let-the-forwarder-find-the-keyboard-machines-address-nomachine-and-remote-desktop). |
+| **Forwarders → Start as a forwarder** | `start_as_forwarder` | off | A plain launch starts as a forwarder. Set by **Switch to Forwarder…**. Applies after a restart. Needs host 1.28.56. See [Remote Machines](/using/multi-machine/manual-setup/#switch-an-installed-polykybdhost-to-a-forwarder). |
 
 **USB transport → ID requests before reconnect**, **Messages before a pause** and
 **Pause length (s)** (`hid_reconnect_retries`, `max_hid_message_before_delay`,

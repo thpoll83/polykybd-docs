@@ -14,7 +14,7 @@ And a graphics library draws the legends. It also includes the tool that builds 
 
 Four more repositories support these. One is a Raspberry Pi test rig that tries new firmware on real hardware. One is WinCompose, which you need for Unicode input on Windows. One helps on Linux, where GNOME on Wayland hides the active window from other programs. And the last one is this documentation.
 
-Now, how do the parts talk to each other? Your computer and the keyboard use USB. The two halves of the keyboard talk over a fast serial link, and every message on it is checked for errors. If you use two computers, a small forwarder tells the first one which window is active on the second. <short pause> The table on this page has the technical details.
+Now, how do the parts talk to each other? Your computer and the keyboard use USB. The two halves of the keyboard talk over a fast serial link, and every message on it is checked for errors. If you work on a remote computer, a small forwarder there tells your own computer which window is active. <short pause> The table on this page has the technical details.
 
 Here is a nice detail: both halves run exactly the same firmware. They decide which one is in charge when they start. Normally, that is the half with the USB cable.
 

@@ -14,7 +14,7 @@ Without PolyKybdHost, the keyboard works as a standard QMK keyboard, and the dis
 - Manages language/unicode mode and display brightness
 - Provides a keymap editor for remapping keys without recompiling firmware
 - Flashes new firmware to the keyboard over HID
-- Supports multi-machine setups: one keyboard, several computers
+- Follows the active window on a remote computer that you open with a remote-desktop client
 
 A background daemon owns the keyboard connection. The tray app and the [`polyctl`](/software/cli/) command are clients of it, so you can quit the tray app without losing the connection. See [Daemon & Client Model](/software/architecture/).
 
@@ -22,7 +22,7 @@ A background daemon owns the keyboard connection. The tray app and the [`polyctl
 
 **Normal mode (default):** PolyKybdHost runs on the computer the keyboard is plugged into. It owns the HID device, tracks the active window, and sends overlay, icon and keymap updates to the keyboard.
 
-**Forwarder mode:** PolyKybdHost runs on a second computer with no keyboard attached and sends that computer's active window over TCP to the instance on the keyboard's computer. See [Multi-Machine](/using/multi-machine/).
+**Forwarder mode:** PolyKybdHost runs on a remote computer with no keyboard attached and sends that computer's active window over TCP to the instance on the keyboard's computer. See [Remote Machines](/using/multi-machine/).
 
 ## System requirements
 
