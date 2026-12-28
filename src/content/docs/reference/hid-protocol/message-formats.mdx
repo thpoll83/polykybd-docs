@@ -334,7 +334,7 @@ most significant bit first.
 | `0x50` FONTPACK_BEGIN | `[2..5]` `u32` size; `[6..9]` `u32` CRC-32; `[10]` target: bundle slot `0..9` (`9` is the emoji-search dictionary), `0x7F` DOOM WAD, `0x7E` DOOM engine pack | `[2]` `.` / `~` / `!`, as `0x40` |
 | `0x51` FONTPACK_CHUNK | As `0x41` | As `0x41` |
 | `0x52` FONTPACK_COMMIT | — | `[2]` `.` both halves done, `R` rejected, `L` the other half did not confirm (send again); `[3..4]` `u16` content version (font bundles) |
-| `0x53` FONTPACK_STATUS | — | `[3]` `1` if a pack is present, `[4]` ABI version, `[5..6]` `u16` content version, `[7]` font count |
+| `0x53` FONTPACK_STATUS | — | `[3]` `1` if a pack is present, `[4]` ABI version, `[5..6]` `u16` content version, `[7..8]` `u16` font count (byte 8 is always 0 before firmware 1.29.12) |
 
 ### QMK keymap commands
 
