@@ -1,0 +1,13 @@
+Some of the best things on your PolyKybd are on layers that you open with a key combination. The brightness keys, for example, or the keys for the lighting. You could read where they are. <short pause> Or you let the keyboard show you.
+
+That is what the tutorials do. Open the menu of the tray icon on your computer, and choose "Tutorials". You see a list with a short description of each one. Pick one, and click Start.
+
+Now look at the keyboard. The key you should press has a ring around it. The status displays tell you the step, in one or two short lines. And all the other keys go dark, so only the keys that matter now stay lit.
+
+Say the key is on another layer. Then the ring starts on the layer key, for example Fn. You hold it, and the ring moves on to the next key. You press that one, and the tutorial goes to the next step by itself. For a step that only explains something, click Next. You can also go back, or stop at any time.
+
+And if you leave the layer by accident? Then the tutorial simply goes back to the step that opens it.
+
+There are tutorials for the MIDI layer, for the display brightness and the lighting, for accented letters and for changing the language. One shows you the letter layouts, such as Colemak. One teaches you the emoji search. And one helps you to record your first macro.
+
+At the end, a wave of light runs from the last key across the board, and all your keys are back. <short pause> You can even write a tutorial of your own. The page "Write a Tutorial" explains how.

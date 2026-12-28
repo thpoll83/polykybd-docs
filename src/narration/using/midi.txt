@@ -1,0 +1,13 @@
+Your keyboard is also a musical instrument. <short pause> PolyKybd is a USB MIDI device. That means a music program, such as Ableton Live, GarageBand or Reaper, sees it as an input. You need no driver, and you don't even need our app.
+
+Many music programs let you play notes on a computer keyboard. The hard part is to remember which key is which note. Here, you read it. Every key shows the name of its note, and the note itself on a small staff.
+
+To open the MIDI layer, hold Fn, and press the key above the right Shift key. The home row now plays the white keys of a piano, starting at middle C. The row above has the black keys. And where a piano has no black key, the display stays empty, and the key does nothing.
+
+Around the notes, you find the controls. There are keys for the octave, and keys that move everything up or down by a semitone. When you use them, all the notes on the keys change too, so what you read is always what you play. There is a sustain pedal, pitch bend, and modulation. You choose how loud a note is with the marks from sheet music, from pianissimo to fortissimo. And if a note does not stop, press "All Off".
+
+To go back to typing, press "Base", at the bottom left.
+
+You don't have to remember how to open the layer, either. The first time you open a music program that the app knows, a ripple runs around the Fn key. Hold it, and the ripple moves to the key you need next. This also works for some music websites. You get this guide once for each program.
+
+Now open your favourite synthesizer, and try it.

@@ -1,0 +1,15 @@
+There is a game hidden in your keyboard. <short pause> And I don't mean on your computer. I mean on the keys.
+
+It is called Mines, and you know the rules. Somewhere under the keys, there are mines. Every key is one cell. You tap a key, and it opens. A number tells you how many mines are next to it.
+
+Here is how you find the game. Wait until the keyboard shows its idle animation. Then hold the AI key for one second. On a Qwerty layout, that is the key to the left of the Y. Your letters disappear, and the board is there: fifty-six cells, with nine mines on the first level.
+
+The first tap is always safe. It opens a small area, and if there is empty space, you see the cells open one after the other, away from your finger.
+
+Do you think there is a mine under a key? Hold it for a moment, and a flag appears. And when a number has all its flags, tap the number, and the cells around it open at once. But be careful. If one of your flags is wrong, the game is over.
+
+When you clear the board, the key "New" turns into "Next", and the next level has one mine more.
+
+Now, your phone rings, or somebody walks in. The key at the far left of the thumb row says "Hide". Tap it, and your normal keys are back. The game waits for you, exactly as you left it, until you unplug or restart the keyboard. It also hides by itself after two minutes without a key press.
+
+One thing to remember: while you play, no key reaches the computer. So hide the game before you type again.
