@@ -90,6 +90,14 @@ export default defineConfig({
       // the full-screen view on click. Global so every page's photos behave the
       // same without a per-page wrapper.
       head: [
+        // Keeps the listening mode (src/scripts/listen.ts) on the next page. Inline, so the
+        // headphones in the sidebar are there at the first paint.
+        {
+          tag: 'script',
+          content: `try {
+  if (sessionStorage.getItem('pk-listening')) document.documentElement.dataset.pkListening = '';
+} catch (e) {}`,
+        },
         {
           tag: 'script',
           attrs: { src: versioned('/js/photo-zoom.js'), defer: true },

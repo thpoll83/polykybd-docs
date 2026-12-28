@@ -176,6 +176,10 @@ A page with a recording shows headphones in the header. A click plays the MP3 an
 small player. The page itself needs no change: the header looks the page up in
 `src/narration/manifest.json`. The visitor's browser loads only the MP3 from this site.
 
+That click also turns the listening mode on: the sidebar shows headphones on every page with a
+recording, and the next narrated page opens its player without playing. Closing the player turns
+the mode off. The sidebar marks come from the same manifest, so a new recording needs no edit.
+
 1. Write `src/narration/<page>.txt` (`index.txt`, `introduction/architecture.txt`, …). Rewrite
    the page for listening: leave out tables, paths, code and link texts. `<short pause>` adds
    a pause.

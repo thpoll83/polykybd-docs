@@ -725,6 +725,29 @@
   display: flex;
   align-items: center;
 }
+/* The listening mode: headphones on the sidebar links of narrated pages (marked in
+   src/starlightRouteData.ts), and on a closed group that has such a page. */
+:root[data-pk-listening] a[data-pk-narrated] > span:first-child::after,
+:root[data-pk-listening]
+  .sidebar-content
+  details:not([open]):has(a[data-pk-narrated])
+  > summary
+  .group-label::after {
+  content: '';
+  content: '' / ' (has a recording)';
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  /* Takes no width in the line, so it never wraps away from the last word. */
+  margin-inline: 0.4em -1.35em;
+  vertical-align: -0.1em;
+  background: var(--sl-color-text-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 15v-3a7.5 7.5 0 0 1 15 0v3' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3Crect x='2.5' y='13.5' width='5.5' height='8' rx='2'/%3E%3Crect x='16' y='13.5' width='5.5' height='8' rx='2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+:root[data-pk-listening] a[data-pk-narrated][aria-current='page'] > span:first-child::after {
+  background: currentColor;
+}
 /* The menu of a narrow screen repeats the icons of the header. */
 .mobile-preferences .pk-listen-btn {
   display: none;
