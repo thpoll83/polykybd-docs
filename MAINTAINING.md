@@ -180,6 +180,10 @@ That click also turns the listening mode on: the sidebar shows headphones on eve
 recording, and the next narrated page opens its player without playing. Closing the player turns
 the mode off. The sidebar marks come from the same manifest, so a new recording needs no edit.
 
+**Play all** in the player goes on with the next recording in the order of the sidebar. The page
+stays where it is, the sidebar highlights the entry that is being read, and the player links to it.
+The list is `playlist()` in `src/narration/narration.ts`.
+
 1. Write `src/narration/<page>.txt` (`index.txt`, `introduction/architecture.txt`, …). Rewrite
    the page for listening: leave out tables, paths, code and link texts. `<short pause>` adds
    a pause.
