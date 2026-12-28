@@ -28,17 +28,17 @@
     "voice": "Sulafat"
   },
   "introduction/architecture": {
-    "page": "adec35f50bc3c0fa",
-    "recorded": "2026-12-26",
+    "page": "f6e20ca887cd4f6a",
+    "recorded": "2026-12-28",
     "seconds": 149,
-    "text": "52242abfb8f7c30c",
+    "text": "2691b624dd2d566a",
     "voice": "Sulafat"
   },
   "software/overview": {
-    "page": "30cd7fda68b9e869",
-    "recorded": "2026-12-26",
-    "seconds": 89,
-    "text": "66f42cd493e08ac1",
+    "page": "d2dfdd2eac2051cb",
+    "recorded": "2026-12-28",
+    "seconds": 88,
+    "text": "cdf520739b80d6be",
     "voice": "Sulafat"
   },
   "software/telemetry": {
@@ -77,7 +77,8 @@
     "voice": "Sulafat"
   },
   "using/generic-overlays": {
-    "page": "1433c457721f4b15",
+    "compared": "2026-12-28",
+    "page": "f9f718139228d698",
     "recorded": "2026-12-28",
     "seconds": 101,
     "text": "34f58759d929d79a",
@@ -133,21 +134,24 @@
     "voice": "Sulafat"
   },
   "using/multi-machine": {
-    "page": "81b70cc5dbc20944",
+    "compared": "2026-12-28",
+    "page": "fd7fcf1719a4c887",
     "recorded": "2026-12-28",
     "seconds": 112,
     "text": "a865d7d9371f8324",
     "voice": "Sulafat"
   },
   "using/overlays": {
-    "page": "7434446a25903324",
+    "compared": "2026-12-28",
+    "page": "fc55fc7721736f97",
     "recorded": "2026-12-27",
     "seconds": 125,
     "text": "408c5a7a575746a8",
     "voice": "Sulafat"
   },
   "using/shortcut-hints": {
-    "page": "50402532c7e422b6",
+    "compared": "2026-12-28",
+    "page": "1543c32c8e75a814",
     "recorded": "2026-12-28",
     "seconds": 96,
     "text": "f556afc8996f4ef5",

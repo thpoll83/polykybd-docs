@@ -25,7 +25,7 @@ such as legend, layer and dead key, are in [Basic Terms](/using/basic-terms/).
 : PolyKybdHost runs its core as a separate headless process, and the tray GUI connects as a client. The default startup mode. The GUI can restart without interrupting the device connection.
 
 **Forwarder mode**
-: PolyKybdHost on a computer without the keyboard. It reports that computer's active window over the network to the computer with the keyboard, so one keyboard can serve several computers.
+: PolyKybdHost on a remote computer without the keyboard. It reports that computer's active window over the network to the computer with the keyboard, so the keycaps follow the app you use there.
 
 **Overlay**
 : The image shown on a key's OLED: 360 bytes per keycap, sent from the host over HID (RLE- or PRC-compressed).

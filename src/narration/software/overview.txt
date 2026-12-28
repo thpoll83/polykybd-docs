@@ -6,7 +6,7 @@ It notices when you switch to another program, and changes the pictures on the k
 
 The app has two parts. One part works in the background and holds the connection to the keyboard. The other part is the icon in your system tray. So you can close the tray icon, and the keyboard stays connected.
 
-Now, maybe you use two computers with one keyboard. The app runs on both. On the computer with the keyboard, it does everything I just described. On the second computer, it has one job: it tells the first one which window is active there. That is called forwarder mode, and the page about multiple machines shows you how to set it up.
+Now, maybe you also work on a remote computer, in a remote desktop window. Your keyboard stays connected to your own computer. The app runs on both. On your own computer, it does everything I just described. On the remote one, it has one job: it tells your computer which window is active there. That is called forwarder mode, and the page about remote machines shows you how to set it up.
 
 PolyKybdHost runs on Windows, on macOS and on Linux. <short pause> If you use GNOME with Wayland, you need one small extension, and the app can install it for you. The table on this page lists the Linux desktops one by one.
 
