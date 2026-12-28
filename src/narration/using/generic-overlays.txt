@@ -1,0 +1,13 @@
+PolyKybd comes with pictures for many programs. But nobody can draw them for every program in the world. So what happens with the one that nobody made an overlay for?
+
+The app helps itself. <short pause> Most programs tell the system which shortcuts they have, so that a screen reader can say them aloud. PolyKybdHost reads the same information. It finds "Save, Control S", for example, and puts a floppy disk on the S key. Bold gets a letter B, and Undo gets an arrow. The Escape key shows the logo of the program, so you know who the icons belong to.
+
+You don't have to install or set up anything for that, except on a Mac. There, you first have to allow it. Open the system settings, go to "Privacy and Security", then "Accessibility", and allow PolyKybdHost. After that, restart the app.
+
+It does not work with every program. Some don't say which shortcuts they have, and then the keyboard stays as it is. And when the app is not sure what a shortcut means, it draws no icon. A wrong icon is worse than none.
+
+It also helps programs that do have an overlay. The pictures somebody drew by hand always come first. The automatic icons only fill the keys that are still empty.
+
+Now, a word about privacy. The shortcuts are read on your own computer, and they are not sent to anyone on the internet. But the icons have to come from somewhere. The app can download the logo of a program, and the server then sees which program you use. This happens once for each program. If you don't want that, open the settings, go to "Keycap icons", and turn off "Download icons from the internet".
+
+And if a program is really important to you, you can still make your own overlay for it.

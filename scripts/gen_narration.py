@@ -7,6 +7,7 @@ itself needs no change.
 
   scripts/gen_narration.py introduction/architecture   record this page
   scripts/gen_narration.py --check                     list pages that changed since then
+  scripts/gen_narration.py --list                      the same as Markdown, with all recordings
   scripts/gen_narration.py --accept <page>             the page changed, its audio still fits
 
 Recording needs ffmpeg and a Gemini API key in GEMINI_API_KEY. In a cloud session with the
@@ -15,6 +16,7 @@ the MP3 from this site.
 """
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
@@ -29,6 +31,8 @@ TEXTS = ROOT / "src/narration"
 AUDIO = ROOT / "public/audio"
 PAGES = ROOT / "src/content/docs"
 MANIFEST = TEXTS / "manifest.json"
+REPO = "https://github.com/thpoll83/polykybd-docs"
+SITE = "https://www.polykybd.org"
 
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODEL = "gemini-3.8-flash-tts"
@@ -55,11 +59,19 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
 
-def page_file(page):
+def today():
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+
+def find_page(page):
     for name in (f"{page}.mdx", f"{page}.md", f"{page}/index.mdx", f"{page}/index.md"):
         if (PAGES / name).is_file():
             return PAGES / name
-    sys.exit(f"{page}: no such page in {PAGES}")
+    return None
+
+
+def page_file(page):
+    return find_page(page) or sys.exit(f"{page}: no such page in {PAGES}")
 
 
 def load():
@@ -113,24 +125,64 @@ def record(page):
     part.replace(mp3)
     manifest = load()
     manifest[page] = {"seconds": round((len(wav) - WAV_HEADER) / BYTES_PER_SECOND),
-                      **checksums, "voice": VOICE}
+                      **checksums, "voice": VOICE, "recorded": today()}
     save(manifest)
     print(f"{page}: {manifest[page]['seconds']} s, {mp3.stat().st_size // 1024} KB")
 
 
-def check():
-    manifest, stale = load(), []
-    for text in sorted(TEXTS.rglob("*.txt")):
-        page = text.relative_to(TEXTS).with_suffix("").as_posix()
-        entry = manifest.get(page)
-        if entry is None or not (AUDIO / f"{page}.mp3").is_file():
-            stale.append(f"{page}: not recorded")
+def stale(manifest):
+    """(page, what to do) for every page whose recording is missing or may be out of date."""
+    found = []
+    pages = {text.relative_to(TEXTS).with_suffix("").as_posix() for text in TEXTS.rglob("*.txt")}
+    for page in sorted(pages | manifest.keys()):
+        entry, text = manifest.get(page), TEXTS / f"{page}.txt"
+        if find_page(page) is None:
+            found.append((page, "the page was moved or deleted, move or delete its recording"))
+        elif not text.is_file():
+            found.append((page, "the spoken text is missing"))
+        elif entry is None or not (AUDIO / f"{page}.mp3").is_file():
+            found.append((page, "not recorded"))
         elif entry["text"] != sha(text):
-            stale.append(f"{page}: the spoken text changed, record it again")
-        elif entry["page"] != sha(page_file(page)):
-            stale.append(f"{page}: the page changed, compare it with the spoken text")
-    print("\n".join(stale) or "All narrated pages are current.")
-    return bool(stale)
+            found.append((page, "the spoken text changed, record it again"))
+        elif entry["page"] != sha(find_page(page)):
+            found.append((page, "the page changed, compare it with the spoken text"))
+    return found
+
+
+def check():
+    found = stale(load())
+    print("\n".join(f"{page}: {todo}" for page, todo in found)
+          or "All narrated pages are current.")
+    return bool(found)
+
+
+def markdown():
+    """The body of the issue "Recordings to update" (.github/workflows/narration-list.yml)."""
+    manifest = load()
+    found = stale(manifest)
+    lines = ["Pages whose recording is missing or may no longer fit the page. "
+             "`narration-list.yml` rewrites this list after every merge that changes a page "
+             "or a recording, so do not edit it by hand.", ""]
+    for page, todo in found:
+        line, entry, source = f"- **{page}**: {todo}", manifest.get(page), find_page(page)
+        if entry and source:
+            since = entry.get("compared", entry["recorded"])
+            path = source.relative_to(ROOT).as_posix()
+            line += f" ([changes since {since}]({REPO}/commits/main/{path}?since={since}))"
+        lines.append(line)
+    if not found:
+        lines.append("Every recording fits its page.")
+    lines += ["", "Compare the page with `src/narration/<page>.txt`. When the text still fits, run "
+              "`scripts/gen_narration.py --accept <page>`. Otherwise change the text and run "
+              "`scripts/gen_narration.py <page>`.",
+              "", f"## All {len(manifest)} recordings", "",
+              "| Page | Length | Recorded | State |", "|---|---|---|---|"]
+    todo = dict(found)
+    for page, entry in sorted(manifest.items()):
+        url = f"{SITE}/" if page == "index" else f"{SITE}/{page}/"
+        lines.append(f"| [{page}]({url}) | {entry['seconds'] // 60}:{entry['seconds'] % 60:02} "
+                     f"| {entry['recorded']} | {'to update' if page in todo else 'current'} |")
+    print("\n".join(lines))
 
 
 def main():
@@ -138,10 +190,13 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("pages", nargs="*")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--list", action="store_true")
     parser.add_argument("--accept", action="store_true")
     args = parser.parse_args()
     if args.check:
         sys.exit(check())
+    if args.list:
+        return markdown()
     if not args.pages:
         parser.error("name a page")
     for page in args.pages:
@@ -149,7 +204,7 @@ def main():
             manifest = load()
             if page not in manifest:
                 sys.exit(f"{page}: not recorded")
-            manifest[page]["page"] = sha(page_file(page))
+            manifest[page].update(page=sha(page_file(page)), compared=today())
             save(manifest)
         else:
             record(page)

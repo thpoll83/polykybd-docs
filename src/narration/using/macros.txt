@@ -1,0 +1,15 @@
+How often do you type your email address in a day? Or the same command, or the same friendly sentence at the end of a message? <short pause> A macro does that for you. You store the text once, on the keyboard, and one key types it.
+
+Many keyboards can do this. The problem comes two weeks later: which macro was on which key? On PolyKybd, the key tells you. It shows a label that you choose, such as "work mail" or "sign off", and an icon if you like.
+
+There are sixteen macros, and they already have keys. Hold Function, and tap the key in the top left corner. The top row now shows your macros. Press one, and it runs. And if you started the wrong one, press any key, and it stops.
+
+The easiest way to make a macro is to record it on the keyboard. In the same row, tap the key "REC". Then tap the macro you want to fill, and type. When you are done, go back to that row, and tap the same key again. It is saved.
+
+If you prefer a window for that, choose "Configure Keymap" in the menu of the tray icon, and open the tab "Macros". There you write the text and the label, and you see the keycap as it will look. You can also put a macro on any other key.
+
+A macro can do more than type text. It can press key combinations, hold a key, or wait for a moment. The editor shows it as a list of steps.
+
+Two limits are good to know. A macro sends key presses, so it can only type what your keyboard layout can type. An emoji does not work, for example.
+
+And please, never store a password in a macro. <short pause> Other programs on your computer can read the macros back.

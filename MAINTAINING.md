@@ -184,5 +184,28 @@ small player. The page itself needs no change: the header looks the page up in
    The free tier makes 10 recordings a day, 3 a minute.
 3. Listen to the file. Names the voice reads wrongly go in `SAY` in the script.
 
-`scripts/gen_narration.py --check` lists the pages that changed after the recording. When the
-spoken text still fits the page, run it with `--accept <page>`.
+### When a narrated page changes
+
+The recording keeps the old words until somebody updates it. Three places show that:
+
+- **The pull request**: `pr-build.yml` warns when a page no longer matches its recording. It does
+  not fail the build.
+- **The issue "Recordings to update"** (label `recordings`): after a merge,
+  `.github/workflows/narration-list.yml` writes there which recordings need work, with a link to
+  the changes of the page, and a table of all recordings with their date. It closes the issue when
+  nothing is left and opens it again with the next change. Do not edit the issue by hand.
+- **On your computer**: `scripts/gen_narration.py --check` (short) or `--list` (the text of the
+  issue).
+
+What to do with a page on the list:
+
+| The change | Do this |
+|---|---|
+| does not affect the spoken text (a link, a table, a picture) | `scripts/gen_narration.py --accept <page>` |
+| makes the spoken text wrong or incomplete | change `src/narration/<page>.txt`, then `scripts/gen_narration.py <page>` |
+| moves the page | move the `.txt` and the MP3 to the new path, and rename the entry in `manifest.json` |
+| deletes the page | delete the `.txt`, the MP3 and the entry in `manifest.json` |
+
+`manifest.json` has the state of each recording: `text` is the checksum of the spoken
+text at the time of the recording, and `recorded` is the date. `page` is the checksum of the page
+at the recording or at the last `--accept`, and `compared` is the date of that `--accept`.
