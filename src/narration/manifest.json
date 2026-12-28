@@ -6,6 +6,13 @@
     "text": "0bcd28b79894f087",
     "voice": "Sulafat"
   },
+  "beyond-qmk/overview": {
+    "page": "a7648ec4c24dfe4c",
+    "recorded": "2026-12-28",
+    "seconds": 104,
+    "text": "998b3d94435ab913",
+    "voice": "Sulafat"
+  },
   "firmware/overview": {
     "page": "c0b89f732e388b5d",
     "recorded": "2026-12-26",
@@ -34,6 +41,13 @@
     "text": "66f42cd493e08ac1",
     "voice": "Sulafat"
   },
+  "software/telemetry": {
+    "page": "01fab148660a0b73",
+    "recorded": "2026-12-28",
+    "seconds": 98,
+    "text": "0ed48a36b53ab3d6",
+    "voice": "Sulafat"
+  },
   "using/ai-agents": {
     "page": "1c209ce5dade5167",
     "recorded": "2026-12-27",
@@ -48,11 +62,46 @@
     "text": "38dc3cafb7f3d73a",
     "voice": "Sulafat"
   },
+  "using/brightness": {
+    "page": "7dc2bde63fca0709",
+    "recorded": "2026-12-28",
+    "seconds": 94,
+    "text": "0229dffdb779176d",
+    "voice": "Sulafat"
+  },
   "using/first-run": {
     "page": "7c9559a4caa48a0f",
     "recorded": "2026-12-27",
     "seconds": 103,
     "text": "eeff05223f10c6c8",
+    "voice": "Sulafat"
+  },
+  "using/generic-overlays": {
+    "page": "1433c457721f4b15",
+    "recorded": "2026-12-28",
+    "seconds": 101,
+    "text": "34f58759d929d79a",
+    "voice": "Sulafat"
+  },
+  "using/glyph-scripts": {
+    "page": "ebc23129b59734a1",
+    "recorded": "2026-12-28",
+    "seconds": 95,
+    "text": "7596c139ff7f7e46",
+    "voice": "Sulafat"
+  },
+  "using/idle": {
+    "page": "80e5497aa9f89f25",
+    "recorded": "2026-12-28",
+    "seconds": 105,
+    "text": "b9bc06101cb5852c",
+    "voice": "Sulafat"
+  },
+  "using/keymaps": {
+    "page": "68b81c328e83db6e",
+    "recorded": "2026-12-28",
+    "seconds": 105,
+    "text": "b8b98bf45052df91",
     "voice": "Sulafat"
   },
   "using/languages": {
@@ -83,11 +132,25 @@
     "text": "0c34de4898b78127",
     "voice": "Sulafat"
   },
+  "using/multi-machine": {
+    "page": "81b70cc5dbc20944",
+    "recorded": "2026-12-28",
+    "seconds": 112,
+    "text": "a865d7d9371f8324",
+    "voice": "Sulafat"
+  },
   "using/overlays": {
     "page": "7434446a25903324",
     "recorded": "2026-12-27",
     "seconds": 125,
     "text": "408c5a7a575746a8",
+    "voice": "Sulafat"
+  },
+  "using/shortcut-hints": {
+    "page": "50402532c7e422b6",
+    "recorded": "2026-12-28",
+    "seconds": 96,
+    "text": "f556afc8996f4ef5",
     "voice": "Sulafat"
   }
 }
