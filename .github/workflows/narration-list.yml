@@ -28,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main      # a re-run of an old run must not bring back an old list
           persist-credentials: false
       - name: Write the list to the issue
         env:
@@ -39,7 +40,9 @@ jobs:
           python3 scripts/gen_narration.py --check && todo=closed
           gh label create recordings --force --color 5319e7 \
             --description "Voice recordings of docs pages"
-          issue=$(gh issue list --label recordings --state all --limit 1 --json number --jq '.[0].number // empty')
+          # By label and title: somebody can put the label on another issue.
+          issue=$(gh issue list --label recordings --state all --limit 100 --json number,title \
+            --jq '[.[] | select(.title == "Recordings to update")][0].number // empty')
           if [ -z "$issue" ]; then
             [ "$todo" = closed ] && exit 0
             gh issue create --title "Recordings to update" --label recordings --body-file list.md

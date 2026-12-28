@@ -35,5 +35,6 @@ jobs:
       - name: Recordings that no longer fit their page
         run: |
           python3 scripts/gen_narration.py --check > stale.txt && exit 0
+          [ -s stale.txt ] || echo "The recording check failed, see the log" > stale.txt
           while IFS= read -r line; do echo "::warning title=Recording::$line"; done < stale.txt
           { echo "## Recordings to update"; sed 's/^/- /' stale.txt; } >> "$GITHUB_STEP_SUMMARY"

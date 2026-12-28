@@ -206,6 +206,6 @@ What to do with a page on the list:
 | moves the page | move the `.txt` and the MP3 to the new path, and rename the entry in `manifest.json` |
 | deletes the page | delete the `.txt`, the MP3 and the entry in `manifest.json` |
 
-`manifest.json` has the state of each recording: `page` and `text` are checksums of the two files
-at the time of the recording, `recorded` is its date, and `compared` is the date of the last
-`--accept`.
+`manifest.json` has the state of each recording: `text` is the checksum of the spoken
+text at the time of the recording, and `recorded` is the date. `page` is the checksum of the page
+at the recording or at the last `--accept`, and `compared` is the date of that `--accept`.
