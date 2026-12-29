@@ -1,15 +1,15 @@
 PolyKybd has room for one extra part on each half. It can be a light sensor, a knob to turn or, on the right half, a round trackpad. All of them are optional, so your keyboard may not have a trackpad. This page is for you if it has one, or if you are still deciding.
 
-So why would you want one? <short pause> Because your hand can stay on the keyboard, and you reach for the mouse less often. The pad is right under your thumb.
+So why would you want one? <short pause> Because your hand can stay on the keyboard, and you reach for the mouse less often. The pad is part of the keyboard, so your index finger is there in a moment.
 
-Slide your thumb, and the cursor moves. Tap, and you click. It has to be a real tap, a short and deliberate one. A thumb that only rests on the pad does nothing.
+Slide your index finger over the pad, and the cursor moves. Tap, and you click. It has to be a real tap, a short and deliberate one. A finger that only rests on the pad does nothing.
 
-To drag something, tap, then keep your thumb down and slide. The button stays pressed while you move.
+To drag something, tap, then keep your finger down and slide. The button stays pressed while you move.
 
 The pad has no buttons, but it has zones. For a right click, tap at the top right. Think of a clock: it is between one and two.
 
-And then there is scrolling. <short pause> Put your thumb at the top left, between ten and eleven o'clock, and then move in a circle. The pad is now a dial. Clockwise scrolls down, and the other way scrolls up. You can go round and round as long as you like, so even a very long page is no problem.
+And then there is scrolling. <short pause> Put your finger at the top left, between ten and eleven o'clock, and then move in a circle. The pad is now a dial. Clockwise scrolls down, and the other way scrolls up. You can go round and round as long as you like, so even a very long page is no problem.
 
-You may ask how to find these zones without looking at a manual. Look at the status display on the right half. While your thumb is on the pad, it shows a picture of the pad. A dot is your finger. A solid mark at the top right shows the zone for the right click. A broken mark at the top left shows where scrolling starts. And when you tap, the dot grows for a moment, so you see that the tap was counted.
+You may ask how to find these zones without looking at a manual. Look at the status display on the right half. While your finger is on the pad, it shows a picture of the pad. The dot is your finger. A solid mark at the top right shows the zone for the right click. A broken mark at the top left shows where scrolling starts. And when you tap, the dot grows for a moment, so you see that the tap was counted.
 
-Try it for a few minutes with an eye on that display. After that, you will not need it any more. And a moment after you lift your thumb, the normal status display is back.
+Try it for a few minutes with an eye on that display. After that, you will not need it any more. And a moment after you lift your finger, the normal status display is back.
