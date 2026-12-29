@@ -41,7 +41,13 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "rl": "Serbian (Latin)", "tf": "Turkish F", "il": "Inuktitut (Latin)",
                  "bp": "Bulgarian (phonetic)", "gp": "Greek (polytonic)",
                  # ISO 639-1 codes Qt5 has no name for, or names otherwise
-                 "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian"}
+                 "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian",
+                 # ancient scripts, as the host names them (language_names.json)
+                 "fk": "Runes (Futhark)", "gt": "Gothic", "og": "Old Irish (Ogham)",
+                 "op": "Old Persian", "ut": "Ugaritic"}
+
+# Ancient scripts: the key shows the script on a black flag.
+ANCIENT = {"fk", "gt", "og", "op", "ut"}
 
 # unicodedata name prefix -> script name shown in the notes
 SCRIPTS = [
@@ -57,6 +63,8 @@ SCRIPTS = [
     ("CANADIAN SYLLABICS", "Canadian syllabics"), ("TIFINAGH", "Tifinagh"),
     ("THAANA", "Thaana"), ("SYRIAC", "Syriac"), ("NKO", "N'Ko"), ("OL CHIKI", "Ol Chiki"),
     ("MONGOLIAN", "Mongolian"), ("JAVANESE", "Javanese"), ("BALINESE", "Balinese"),
+    ("RUNIC", "Runic"), ("GOTHIC", "Gothic"), ("OGHAM", "Ogham"), ("UGARITIC", "Ugaritic"),
+    ("OLD PERSIAN", "Old Persian"),
 ]
 
 # Qt5 still uses older country names for these.
@@ -248,7 +256,10 @@ def main():
             lname = QLocale.languageToString(loc.language()) if loc.language() != QLocale.C else lang
         return lname, COUNTRY_NAME_FIX.get(country, countries.get(country, country))
 
-    def flag(country):
+    def flag(code):
+        if code.split("-")[0] in ANCIENT:
+            return "\U0001F3F4"
+        country = defaults.get(code, code.split("-")[1])
         return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in country)
 
     img_dir = os.path.join(args.docs, "public", "img", "lang-keys")
@@ -291,7 +302,7 @@ def main():
             code_cell = f"`{code}`" if tag == code else f"`{code}`, tag `{tag}`"
             out.append(f'| <img src="/img/lang-keys/{code}.png" width="72" height="40" '
                        f'alt="{code} key in the language picker" class="pk-lang-key" /> '
-                       f"| {flag(defaults.get(code, code.split('-')[1]))} | {code_cell} | {lname} | {cname} "
+                       f"| {flag(code)} | {code_cell} | {lname} | {cname} "
                        f"| {note(i)} |\n")
     path = os.path.join(args.docs, "src", "content", "docs", "using", "languages",
                         "language-list.mdx")

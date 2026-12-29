@@ -4,9 +4,9 @@ Without help, it sees only the remote desktop window. With help, it sees the pro
 
 The help is called a forwarder. It is the same app, PolyKybdHost, but it runs on the other computer, where there is no keyboard. It watches which window is in front there, and reports that to the computer with the keyboard. That computer then changes the pictures on the keys.
 
-To set it up, start on the computer with the keyboard. In the settings, turn on "Accept forwarders", and restart the app. Your firewall must allow the connection, and the page tells you which port it uses. Then open the menu of the tray icon, go to "AI Agents", and choose "Pair a Forwarder". You get a code.
+To set it up, start on the computer with the keyboard. In the settings, turn on "Accept forwarders", and restart the app. Your firewall must allow the connection, and the page tells you which port it uses. Then open the menu of the tray icon, go to "Maintenance", and choose "Pair a Forwarder". You get a code.
 
-Now go to the other computer. Install PolyKybdHost there, and in its menu, under "Maintenance", choose "Switch to Forwarder". It restarts, and asks for the code. That's it. <short pause> Keep this code to yourself. Whoever has it can send reports to your computer.
+Now go to the other computer. Install PolyKybdHost there, and in the same menu, choose "Switch to Forwarder". It restarts, and asks for the code. That's it. <short pause> Keep this code to yourself. Whoever has it can send reports to your computer.
 
 From now on, connect with NoMachine, or with the Remote Desktop of Windows, and the keys follow you. When you go back to a window on your own computer, they follow you there too. Other remote desktop programs work as well, but they need one more step.
 
