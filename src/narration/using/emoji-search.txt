@@ -1,0 +1,15 @@
+You want to send a rocket. You know the emoji exists. But where is it? <short pause> You could scroll through a long list. Or you type "rocket", and it appears on a key of your PolyKybd.
+
+This is how it works. Open the emoji layer, with the emoji key at the bottom of the left half. Then tap the key at the Tab position. It switches between the categories and the search.
+
+Now type a word. After every letter, the number row shows the best results. Type s, m, i, l, and you see smiling faces. Press the one you like, and it is typed. The status display shows your word, and how many results there are.
+
+You can also use two words. "Red heart" finds the hearts that are red. And you don't have to spell everything right. If nothing matches, the search also accepts one wrong letter, or two that changed places.
+
+And English is not the only language. There are dictionaries for seventy-nine languages, from German to Hindi, with their own words and their own letters. You choose one in the settings of the app, on the page "Keyboard". The most common English words still work in all of them.
+
+The app writes that dictionary to the keyboard. After that, the search runs on the keyboard alone, even when the app is closed.
+
+One thing has to be right for this: the keyboard must know which operating system you use, because Windows, Mac and Linux each expect emoji in a different way. The page about languages and Unicode input explains that setting.
+
+And if your favourite word does not find your favourite emoji, you can add it. Each dictionary is a simple text file, and the page shows how to edit it.

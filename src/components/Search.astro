@@ -3,9 +3,11 @@
 // player that both headphone buttons control. preload="none": the MP3 loads on play.
 import Default from '@astrojs/starlight/components/Search.astro';
 import ListenButton from './ListenButton.astro';
-import { narration } from '../narration/narration';
+import { narration, playlist } from '../narration/narration';
 
-const audio = narration(Astro.locals.starlightRoute.id);
+const { id, sidebar } = Astro.locals.starlightRoute;
+const audio = narration(id);
+const list = audio ? playlist(sidebar) : [];
 ---
 
 <Default />
@@ -15,11 +17,25 @@ const audio = narration(Astro.locals.starlightRoute.id);
       <div class="pk-listen-narrow">
         <ListenButton />
       </div>
-      <div class="pk-listen-panel" data-pk-listen-panel hidden>
-        <audio controls preload="none" src={audio.src} aria-label="Listen to this page" />
-        <button type="button" class="pk-listen-close" aria-label="Stop and close the player">
-          ×
-        </button>
+      <div class="pk-listen-panel" data-pk-listen-panel data-src={audio.src} data-list={JSON.stringify(list)} hidden>
+        <div class="pk-listen-row">
+          <audio controls preload="none" src={audio.src} aria-label="Recording" />
+          <button type="button" class="pk-listen-close" aria-label="Stop and close the player">
+            ×
+          </button>
+        </div>
+        <div class="pk-listen-row">
+          <a class="pk-listen-title" href="#_top" />
+          <button type="button" class="pk-listen-next" aria-label="Next recording">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M5 4v16l11-8z" />
+              <rect x="17" y="4" width="3" height="16" rx="1" />
+            </svg>
+          </button>
+          <button type="button" class="pk-listen-all" aria-pressed="false" title="Go on with the next recording by itself">
+            Play all
+          </button>
+        </div>
       </div>
       <script src="../scripts/listen.ts" />
     </>

@@ -81,6 +81,25 @@ run as your user, because they can connect to the host the way `polyctl` does.
 An assistant cannot update the firmware, change any other host setting, turn on network features
 or turn the MCP setting on itself.
 
+### An overlay for an app
+
+When an app has [no overlay](/using/generic-overlays/), ask the assistant to make one, for example:
+
+> Make an overlay for Foliate. Put an icon on every key that has a shortcut, and show me a preview.
+
+The assistant takes icons from the icon library or draws them, and puts them on the keys for each
+modifier. They appear when the app is in front. If the app already has an overlay, your icons go
+on top of it. The overlay is only pictures, so a wrong icon does not change what a key does.
+
+Compare the icons with the shortcuts in the app's menus, because the assistant can be wrong about
+a shortcut. The overlay belongs to a program, not to a website in the browser.
+
+### A language that is missing
+
+Ask the assistant to define a [custom language](/using/languages/user-languages/#ask-an-ai-assistant).
+The keyboard stores up to 16. Its fonts must have the letters of the language; see
+[Which letters the keyboard can draw](/using/languages/user-languages/#which-letters-the-keyboard-can-draw).
+
 ### Undo
 
 The host keeps a list of the keys, combos, tap dances, macros and user language

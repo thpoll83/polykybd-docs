@@ -10,4 +10,4 @@ It also helps programs that do have an overlay. The pictures somebody drew by ha
 
 Now, a word about privacy. The shortcuts are read on your own computer, and they are not sent to anyone on the internet. But the icons have to come from somewhere. The app can download the logo of a program, and the server then sees which program you use. This happens once for each program. If you don't want that, open the settings, go to "Keycap icons", and turn off "Download icons from the internet".
 
-And if a program is really important to you, you can still make your own overlay for it.
+And if a program is really important to you, it can have a full overlay, too. You don't have to draw it yourself. Connect an AI assistant to the app, and ask it to make one. It draws the icons, and puts them on the right keys. <short pause> Just compare them with the menus of the program, because an assistant can be wrong. And if you like to draw, you can of course do it by hand.

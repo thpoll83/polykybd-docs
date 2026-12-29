@@ -1,0 +1,13 @@
+Imagine you put your PolyKybd on a table at a meetup, or in a shop window. People stop and look. But you cannot stand next to it all day and press keys. <short pause> For that, there is demo mode. The keyboard shows its features by itself.
+
+It plays a loop of about fifteen minutes. It types short poems, key by key. It writes words in Greek, Arabic, Hindi, Japanese and other languages, and the keys change with each one. It opens the language menu and the emoji. It shows runes, Elvish and the letters of the Commodore 64. And between these parts, your own idle animation runs for about a minute.
+
+It does not even need a computer. A USB charger or a power bank is enough.
+
+To start it, open the settings layer, tap "More", and then "Demo Mode". To stop it, hold Escape for two seconds. Remember that one, because a short tap does nothing. That is on purpose: visitors can press any key, and the demo goes on. The status displays show the hint every twelve seconds.
+
+While the demo runs, nothing you press reaches the computer. So if a colleague tells you that your keyboard is broken, <short pause> you know what to check first.
+
+There is a second version, called "Key Demo". It plays the same loop, but the text really goes to the computer. Open an empty text editor first and click into it, because the demo types into whatever window is in front. It is a good long test that every key press arrives. It never sends Control, Alt or another modifier key, so it cannot close a window or start a shortcut.
+
+And when you stop, everything is as before. Your language, your brightness and your settings do not change.

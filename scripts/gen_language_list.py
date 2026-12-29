@@ -22,6 +22,7 @@ Needs the host's venv (PyQt5, Pillow, openpyxl, fontTools).
 import argparse
 import json
 import os
+import re
 import sys
 import unicodedata
 
@@ -40,6 +41,7 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  # second layouts of a language that has one already
                  "rl": "Serbian (Latin)", "tf": "Turkish F", "il": "Inuktitut (Latin)",
                  "bp": "Bulgarian (phonetic)", "gp": "Greek (polytonic)",
+                 "jw": "Javanese",
                  # ISO 639-1 codes Qt5 has no name for, or names otherwise
                  "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian",
                  # ancient scripts, as the host names them (language_names.json)
@@ -64,7 +66,7 @@ SCRIPTS = [
     ("THAANA", "Thaana"), ("SYRIAC", "Syriac"), ("NKO", "N'Ko"), ("OL CHIKI", "Ol Chiki"),
     ("MONGOLIAN", "Mongolian"), ("JAVANESE", "Javanese"), ("BALINESE", "Balinese"),
     ("RUNIC", "Runic"), ("GOTHIC", "Gothic"), ("OGHAM", "Ogham"), ("UGARITIC", "Ugaritic"),
-    ("OLD PERSIAN", "Old Persian"),
+    ("OLD PERSIAN", "Old Persian"), ("ADLAM", "Adlam"),
 ]
 
 # Qt5 still uses older country names for these.
@@ -265,13 +267,17 @@ def main():
     img_dir = os.path.join(args.docs, "public", "img", "lang-keys")
     os.makedirs(img_dir, exist_ok=True)
 
+    # A second layout of a language is no new language: pz-PL has the tag pol-PL.
+    n_langs = len({{"pol": "pl"}.get(t, t) for t in
+                   (tag_of.get(c, c).split("-")[0] for c in L.langs)})
     out = []
     out.append("---\ntitle: Supported Languages\n"
                "description: Every keyboard language PolyKybd ships, with the key that selects it "
                "in the language picker.\n---\n\n"
                "Part of [Languages & Unicode Input](/using/languages/).\n\n"
-               f"Firmware {args.firmware} ships **{off[nreg]} keyboard languages**, listed by their tab in the "
-               "language picker. The first column shows the key that selects the language, as "
+               f"Firmware {args.firmware} has **{off[nreg]} entries for {n_langs} languages**, listed by "
+               "their tab in the language picker. A language has one entry for each country and for each "
+               "of its layouts. The first column shows the key that selects the language, as "
                "the keycap draws it. The notes say what the keycaps show:\n\n"
                "- **US layout**: the keys are the US layout. The language changes what the "
                "operating system types.\n"
@@ -283,7 +289,10 @@ def main():
                "A language whose ISO 639 code has three letters uses a two-letter code on the "
                "keyboard, for example `cg-ME` for Montenegrin. Its row also shows the language "
                "tag with the real code (`cnr-ME`). A [custom language](/using/languages/user-languages/) "
-               "that overrides a built-in language uses that tag.\n")
+               "that overrides a built-in language uses that tag.\n\n"
+               "If your language is not in the list, [make it as a custom language]"
+               "(/using/languages/user-languages/), or [ask an AI assistant to make it]"
+               "(/using/languages/user-languages/#ask-an-ai-assistant).\n")
     for r in range(nreg):
         out.append(f"\n## {labels[r]}\n\n| Key | Flag | Code | Language | Country | Notes |\n"
                    "| --- | :---: | --- | --- | --- | --- |\n")
@@ -309,6 +318,23 @@ def main():
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("".join(out))
     print(f"wrote {path} and {off[nreg]} images in {img_dir}")
+
+    # The same numbers in the sentence that two other pages have. Latin is in no note.
+    notes = [note(i) for i in langs]
+    n_scripts = 1 + len({s for _, s in SCRIPTS if any(s in n for n in notes)})
+    line = (f"Firmware {args.firmware} has {n_langs} languages in {off[nreg]} country versions, "
+            f"with {n_scripts} writing systems.")
+    for page in ("using/languages/index.mdx", "beyond-qmk/overview.mdx"):
+        path = os.path.join(args.docs, "src", "content", "docs", page)
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        text, n = re.subn(r"Firmware [\d.]+ has \d+ languages in \d+ country versions, "
+                          r"with \d+ writing systems\.", line, text)
+        if n != 1:
+            sys.exit(f"{path}: expected the sentence '{line}' once, found it {n} times")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    print(line)
 
 
 if __name__ == "__main__":

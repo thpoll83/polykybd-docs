@@ -6,6 +6,13 @@
     "text": "0bcd28b79894f087",
     "voice": "Sulafat"
   },
+  "beyond-qmk/core1": {
+    "page": "5df3fef6e554182c",
+    "recorded": "2026-12-28",
+    "seconds": 104,
+    "text": "dbe14e32c9170d19",
+    "voice": "Sulafat"
+  },
   "beyond-qmk/overview": {
     "compared": "2026-12-29",
     "page": "35e934cb6b980bca",
@@ -71,6 +78,13 @@
     "text": "0229dffdb779176d",
     "voice": "Sulafat"
   },
+  "using/emoji-search": {
+    "page": "2569256b34829827",
+    "recorded": "2026-12-28",
+    "seconds": 98,
+    "text": "fefa013e6865efdf",
+    "voice": "Sulafat"
+  },
   "using/first-run": {
     "page": "7c9559a4caa48a0f",
     "recorded": "2026-12-27",
@@ -130,11 +144,25 @@
     "text": "fff3f5900551cd87",
     "voice": "Sulafat"
   },
+  "using/legend-size": {
+    "page": "4b1fedb11c1c53ff",
+    "recorded": "2026-12-28",
+    "seconds": 93,
+    "text": "692544c98368697a",
+    "voice": "Sulafat"
+  },
   "using/macros": {
     "page": "16d8e223f70dbd5e",
     "recorded": "2026-12-27",
     "seconds": 102,
     "text": "0c34de4898b78127",
+    "voice": "Sulafat"
+  },
+  "using/mines": {
+    "page": "bee5db5e0014a539",
+    "recorded": "2026-12-28",
+    "seconds": 95,
+    "text": "a4e2e7e4c5da84da",
     "voice": "Sulafat"
   },
   "using/multi-machine": {
@@ -159,6 +187,13 @@
     "recorded": "2026-12-28",
     "seconds": 96,
     "text": "f556afc8996f4ef5",
+    "voice": "Sulafat"
+  },
+  "using/tutorials": {
+    "page": "1c8010aa87cdd202",
+    "recorded": "2026-12-28",
+    "seconds": 89,
+    "text": "04040519346f4d4b",
     "voice": "Sulafat"
   }
 }

@@ -748,6 +748,15 @@
 :root[data-pk-listening] a[data-pk-narrated][aria-current='page'] > span:first-child::after {
   background: currentColor;
 }
+/* The recording that plays now: a tinted entry, with a play sign in place of the headphones. */
+:root[data-pk-listening] a[data-pk-playing]:not([aria-current='page']) {
+  background: color-mix(in srgb, var(--sl-color-text-accent) 22%, transparent);
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+:root[data-pk-listening] a[data-pk-playing] > span:first-child::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3v18l16-9z'/%3E%3C/svg%3E");
+}
 /* The menu of a narrow screen repeats the icons of the header. */
 .mobile-preferences .pk-listen-btn {
   display: none;
@@ -762,18 +771,60 @@
   top: calc(var(--sl-nav-height) + 0.5rem);
   right: 1rem;
   z-index: 9;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
   width: min(26rem, calc(100vw - 2rem));
-  padding: 0.35rem 0.5rem;
+  padding: 0.35rem 0.5rem 0.5rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 2rem;
+  border-radius: 1.5rem;
   background: var(--sl-color-gray-6);
   box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.25);
 }
 .pk-listen-panel[hidden] {
   display: none;
+}
+.pk-listen-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.pk-listen-title {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: 0.75rem;
+  overflow: hidden;
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pk-listen-title:hover,
+.pk-listen-title:not([href='#_top']) {
+  text-decoration: underline;
+}
+.pk-listen-next,
+.pk-listen-all {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: none;
+  color: var(--sl-color-text-accent);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  line-height: 1.2;
+  cursor: pointer;
+}
+.pk-listen-next {
+  display: flex;
+}
+.pk-listen-next[hidden] {
+  display: none;
+}
+.pk-listen-all {
+  border-color: currentColor;
+}
+.pk-listen-all[aria-pressed='true'] {
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-text-invert);
 }
 .pk-listen-panel audio {
   flex: 1;

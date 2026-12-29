@@ -12,4 +12,4 @@ Many programs have different shortcuts on a Mac than on Windows or Linux. Where 
 
 Websites work too. With the browser extension, a site such as GitHub or Jira gets its own overlay, and the shortcuts of the browser stay on the keys that the website does not use.
 
-To see if your favourite program is covered, open the list of supported apps. And if it is not there, you can make an overlay yourself. All you need is an image, and one line in a settings file.
+To see if your favourite program is covered, open the list of supported apps. And if it is not there, ask an AI assistant. When it is connected to the app, it can make an overlay for you, with icons for its shortcuts. Or you draw one yourself. For that, you need an image, and one line in a settings file.

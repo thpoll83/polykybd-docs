@@ -1,0 +1,13 @@
+How often does your hand leave the keyboard to reach for the mouse? On PolyKybd, it can stay where it is. The right half has a round trackpad, right under your thumb.
+
+Slide your thumb, and the cursor moves. Tap, and you click. It has to be a real tap, a short and deliberate one. A thumb that only rests on the pad does nothing.
+
+To drag something, tap, then keep your thumb down and slide. The button stays pressed while you move.
+
+The pad has no buttons, but it has zones. For a right click, tap at the top right. Think of a clock: it is between one and two.
+
+And then there is scrolling. <short pause> Put your thumb at the top left, between ten and eleven o'clock, and then move in a circle. The pad is now a dial. Clockwise scrolls down, and the other way scrolls up. You can go round and round as long as you like, so even a very long page is no problem.
+
+You may ask how to find these zones without looking at a manual. Look at the status display on the right half. While your thumb is on the pad, it shows a picture of the pad. A dot is your finger. A solid mark at the top right shows the zone for the right click. A broken mark at the top left shows where scrolling starts. And when you tap, the dot grows for a moment, so you see that the tap was counted.
+
+Try it for a few minutes with an eye on that display. After that, you will not need it any more. And a moment after you lift your thumb, the normal status display is back.

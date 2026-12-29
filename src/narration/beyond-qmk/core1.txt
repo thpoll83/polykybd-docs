@@ -1,0 +1,13 @@
+The chip in your keyboard has two processor cores. Standard QMK uses one of them. The other one sleeps, all day long. <short pause> PolyKybd wakes it up.
+
+Why does a keyboard need that? Think about what happens when you change to another program. New pictures for the keys arrive from the computer, and they are compressed. To unpack them takes time. But at the same moment, you are typing, and the keyboard has to look at every key, again and again, to miss nothing.
+
+So the two cores share the work. The first one does everything that talks to the outside: the USB connection, the keys, and the displays. The second one only calculates. It gets a job, it writes the result to memory, and it waits for the next job.
+
+You can see the result in the idle animation, Eden. Almost all the work there is to calculate the pixels. When the second core does it, the first one is busy for forty milliseconds per picture, instead of a hundred and fifteen. And the animation runs more smoothly.
+
+The second core has one more job, and it is not a serious one. <short pause> It runs DOOM. While you play, the game has that core for itself, and the first core brings the pictures to the displays, and your key presses to the game.
+
+What matters most stays on the first core: your keys, and the connection to the computer. The second core only helps with the pictures. And as a precaution, the first core can draw the animation alone, too.
+
+If you write firmware, you can give that core a job of your own. It has to be pure calculation, without USB and without displays. The page explains, step by step, how to add one, and what to be careful about.

@@ -1,0 +1,13 @@
+Gmail, Jira, Figma. For you, these are three different programs. For your computer, they are all the same one: the browser. <short pause> So how does your keyboard know which shortcuts to show?
+
+It looks at the address of the page. The app reads the address of the tab in front, and finds the keys that belong to that website. You go from one tab to the next, and your keys change, just as they do when you go from one program to another.
+
+On a Mac, this works without any setup in most browsers. The first time, the system asks you if the app may control the browser, and you allow it. For Firefox on a Mac, and for the browsers on Windows and Linux, you add a small browser extension. The app helps you with that: open "Integrations" in the menu of the tray icon, and go to "Browser".
+
+You may ask what that extension sees. It reads the address of the tab, its title, and whether the window is in front. It sends that only to the app on your own computer. It never reads the content of a page.
+
+The shortcuts of the browser itself do not disappear. A website often uses only some of the keys. All the others still show what the browser does, such as a new tab, or reload. To keep the two apart, the browser's icons are dimmed, and the icons of the website are bright. So one look tells you what belongs to the page.
+
+And your own favourite website? You can add it to your overlay mapping, with a part of its address. The page shows an example.
+
+If you don't want any of this, there is one switch for it in the settings. Then the keys follow only the title of the browser window.

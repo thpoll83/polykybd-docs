@@ -1,0 +1,13 @@
+Can you read every key from where you sit? If you would like the letters a little bigger, that takes one tap.
+
+PolyKybd has three sizes for the main letter on a key. Small is the normal one. Medium is about a fifth larger. And large is as big as the display allows.
+
+You find the key for it on the utility layer. It shows a symbol for bigger text, and a small number in the corner, from one to three. That is your current size. Tap it, and all the letters grow. After the largest size, it starts again with the small one. If you hold Shift, the same key makes the letters smaller.
+
+You can also choose the size in the settings of the app, under "Keyboard". And the keyboard remembers it, also after a restart.
+
+Only the main letter grows. The small previews, which show what you get with Shift, or with Alt Graph, stay as they are. So do the icons for your programs.
+
+Now, there is one thing to know if you type in more than one alphabet. The bigger letters exist for Latin, Greek and Cyrillic. So English, French, Polish or Ukrainian work completely. Other scripts, such as Korean, Arabic or Thai, keep their normal size. Many of them already fill most of the display. But the digits on such a layout do grow, and then the keys look a little uneven. If you don't like that, stay with the small size.
+
+And if nothing happens when you tap the key? The large letters come from the app. It writes them to the keyboard the first time the two connect. So connect the keyboard to a computer with the app once, and try again.

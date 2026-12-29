@@ -5,14 +5,14 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-PolyKybd can switch its keycap layout between 251 languages (firmware 1.30.0, PolyKybdHost 1.44.0), and it can type
-Unicode characters (emoji, accented letters) on any OS. Words such as legend, keyboard layout and
-dead key are explained in [Basic Terms](/using/basic-terms/).
+Firmware 1.30.1 has 166 languages in 254 country versions, with 40 writing systems.
+PolyKybd can also type Unicode characters (emoji, accented letters) on any OS. Words such as
+legend, keyboard layout and dead key are explained in [Basic Terms](/using/basic-terms/).
 
 ## The language layer
 
-Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 251 keyboard-language
-layouts ([full list](/using/languages/language-list/)). Each key shows a country flag and its
+Press the **Language/Globe** key [ 🌐 ] to open the language picker
+([full list](/using/languages/language-list/)). Each key shows a country flag and its
 `xx-YY` language code (for example `de-DE`, `fr-FR`, `es-MX`). A frame marks the selected language.
 
 The languages are sorted into one tab per continent. When a continent has more languages than
@@ -144,7 +144,7 @@ QMK keymap source: see [Keymaps & Layers](/using/keymaps/).
 Windows, macOS and Linux put different characters on some keys of the same language. The keycaps
 show what the [OS](/using/keymaps/#the-operating-system) types that the host reports or that you
 set by hand. Example: the 1 key of Hindi shows `1` on Windows and `१` on macOS and Linux.
-Most of the 251 languages have such keys. The legends follow the newest version of each system:
+Most languages have such keys. The legends follow the newest version of each system:
 Windows 11 and macOS 26. On an older version, a few keys can type something else.
 
 Every Linux desktop counts as Linux. With no OS known, the keycaps show the layout's standard
@@ -197,6 +197,33 @@ To change the style of the legends (Tengwar, runes, Braille) without changing wh
 type, use [Glyph Scripts](/using/glyph-scripts/).
 </Aside>
 
+## Mongolian, Javanese and Adlam
+
+From firmware 1.30.1 and PolyKybdHost 1.44.1, the keycaps show these three scripts:
+
+![Six keycaps, two for each script: the K and A keys in Mongolian, the K and 1 keys in Javanese, the K and 1 keys in Adlam. The Javanese K key has a small Shift letter, and both 1 keys show the digit 1 for AltGr](../../../../assets/using/lang-new-scripts.png)
+
+| Language | Code | Layout of the computer |
+| --- | --- | --- |
+| Mongolian | `mn-CN` | Windows, Linux |
+| Javanese | `jw-ID` | Windows, Linux |
+| Fulah (Adlam) | `ff-GN` | Windows, macOS |
+
+Mongolian in Cyrillic letters is `mn-MN`, and Javanese in Latin letters is `jv-ID`. The Mongolian
+letters stand upright, as in a column of text.
+
+Some keys type a character that has no shape of its own. The keycap shows it as a dashed box:
+
+![Five keycaps with dashed boxes: 1 and 2, N and a hook, a small ZWJ box on the 8 key, ZWSP, and ZWNJ](../../../../assets/using/lang-invisible-characters.png)
+
+| Box | What the character does |
+| --- | --- |
+| 1, 2, 3 | Selects another form of the Mongolian letter before it |
+| N, hook | Separates a Mongolian suffix or last vowel from the word |
+| ZWSP | Allows a line break without a visible space |
+| ZWNJ | Keeps two letters from joining |
+| ZWJ | Makes a letter take its joined form |
+
 ## Ancient scripts
 
 Five of the languages use an ancient script. Their keys show a letter of the script on a black flag:
@@ -221,4 +248,4 @@ PolyKybd layout** or **Use Unicode input** in the
 - [Emoji Layer](/using/languages/emoji-layer/): the emoji and symbol layer.
 - [The Intl Layer: Accented Letters](/using/languages/intl-layer/): accented letters on demand.
 - [Japanese and Korean Input](/using/languages/cjk-input/): ja-JP, ja-US and the IME key.
-- [Custom Languages](/using/languages/user-languages/): up to 16 keyboard languages of your own.
+- [Custom Languages](/using/languages/user-languages/): up to 16 keyboard languages of your own, made by you or by an AI assistant.
