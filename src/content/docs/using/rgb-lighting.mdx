@@ -55,16 +55,26 @@ controls the lights from the computer:
 | **Find this keyboard → Blink** | Blinks the LEDs three times, so you can see which keyboard the dialog changes |
 
 The dialog reads the current values when it opens and sends the changed ones when you click
-**OK**. With older firmware the rows stay greyed out.
+**OK**. The keyboard stores them, so they stay after a restart. That needs firmware 1.30.2 and
+PolyKybdHost 1.44.2; with an older version the changes last only until the keyboard restarts. With
+firmware older than 1.13.40 the rows stay greyed out.
 
 The command line does the same: `polyctl rgb` shows the state, `polyctl rgb on`, `off` and
 `indicate` switch or blink the lights, and `polyctl rgb set --brightness 128` sets one or more
-values. See [Command Line](/software/cli/).
+values. These changes are temporary: the stored settings come back when the keyboard restarts, and
+lights that you switched off also come back when the displays wake up. Add `--save` to store the
+change, or store the current lights with `polyctl rgb save` (firmware 1.30.2, PolyKybdHost 1.44.2):
+
+```bash
+polyctl rgb set --brightness 128 --save
+```
+
+An [AI assistant](/using/ai-agents/mcp/) can change the lights too. Tell it to save them if you want
+to keep them.
+
+See [Command Line](/software/cli/).
 
 <Aside type="note">
-The keyboard keeps changes made from the host only until it restarts. After a restart it uses
-the settings stored with the keys above.
-
 RGB brightness is separate from the **keycap display** brightness, which is covered in
 [Display Brightness](/using/brightness/).
 </Aside>
