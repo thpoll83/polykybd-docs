@@ -16,7 +16,7 @@ through a few states while you are not typing and wakes immediately when you pre
 ## The idle sequence
 
 1. **Awake**: normal, full-brightness legends.
-2. **Fade**: after the idle timeout (**2 minutes** unless you change it) the keycaps dim
+2. **Fade**: after the idle timeout (**1 minute** unless you change it) the keycaps dim
    over about 10 seconds.
 3. **Idle**: the [idle style](#idle-styles) starts. By default that is the Eden
    screensaver, at a low, steady brightness.
@@ -35,7 +35,8 @@ settings layer. Its switch shows on the keycap, and it is off by default.
 <SupportedSince protocol={18} note="idle timeout" />
 
 The time before the fade starts is a setting on the keyboard, with six fixed choices:
-**15 sec · 30 sec · 45 sec · 1 min · 2 min · 5 min**. The default is **2 minutes**.
+**15 sec · 30 sec · 45 sec · 1 min · 2 min · 5 min**. The default is **1 minute**
+from firmware 1.30.0. A keyboard that already stored 2 minutes keeps them.
 
 Set it in any of three places:
 

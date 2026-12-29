@@ -5,13 +5,13 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-PolyKybd can switch its keycap layout between 246 languages (firmware 1.29.6, PolyKybdHost 1.43.17), and it can type
+PolyKybd can switch its keycap layout between 251 languages (firmware 1.30.0, PolyKybdHost 1.44.0), and it can type
 Unicode characters (emoji, accented letters) on any OS. Words such as legend, keyboard layout and
 dead key are explained in [Basic Terms](/using/basic-terms/).
 
 ## The language layer
 
-Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 246 keyboard-language
+Press the **Language/Globe** key [ 🌐 ] to open the language picker for the 251 keyboard-language
 layouts ([full list](/using/languages/language-list/)). Each key shows a country flag and its
 `xx-YY` language code (for example `de-DE`, `fr-FR`, `es-MX`). A frame marks the selected language.
 
@@ -49,6 +49,24 @@ language and that layout lacks letters. The window names the missing letters. Ex
 macOS uses *Russian – PC*, which has no key for 9 Bashkir letters. This window has the button
 **Keep Russian – PC** in place of **Don't ask again**. The computer then keeps that layout, and
 PolyKybdHost does not ask again for this language. You undo it in the same setting.
+
+### Ancient scripts
+
+Five of the languages use an ancient script. Their keys show a letter of the script on a black flag:
+
+![Five language keys, each with a white sign on a black flag and a three-letter code: Old Irish in Ogham (sga), runes (gem), Gothic (got), Old Persian (peo) and Ugaritic (uga)](../../../../assets/using/lang-ancient.png)
+
+| Language | Code | Layout of the computer |
+| --- | --- | --- |
+| Runes (Futhark) | `fk-SE` | Windows |
+| Gothic | `gt-UA` | Windows, Linux |
+| Old Irish (Ogham) | `og-IE` | Windows, Linux |
+| Ugaritic | `ut-SY` | Linux |
+| Old Persian | `op-IR` | none |
+
+Where the computer has the layout, the keycaps show what it types. Elsewhere, choose **Install
+PolyKybd layout** or **Use Unicode input** in the
+[window that opens](#when-the-computer-has-no-layout-for-the-language).
 
 ### Flags on the language keys
 
@@ -105,7 +123,7 @@ legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` 
 Windows, macOS and Linux put different characters on some keys of the same language. The keycaps
 show what the [OS](/using/keymaps/#the-operating-system) types that the host reports or that you
 set by hand. Example: the 1 key of Hindi shows `1` on Windows and `१` on macOS and Linux.
-Most of the 246 languages have such keys. The legends follow the newest version of each system:
+Most of the 251 languages have such keys. The legends follow the newest version of each system:
 Windows 11 and macOS 26. On an older version, a few keys can type something else.
 
 Every Linux desktop counts as Linux. With no OS known, the keycaps show the layout's standard

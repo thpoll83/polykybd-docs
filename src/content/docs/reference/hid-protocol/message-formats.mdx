@@ -71,8 +71,8 @@ knows no location, it sends 0.
 #### Language keycodes
 
 From v47 the keycode that selects a built-in language is `0xA000` + its index in the language
-set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.29.6 uses
-`0xA000` to `0xA0F5` for its 246 languages. From v49 the user slots are `0xBFFD` to `0xBFFF`
+set: `0xA000` en-US, `0xA001` de-DE, and so on (the order of op `1`). Firmware 1.30.0 uses
+`0xA000` to `0xA0FA` for its 251 languages. From v49 the user slots are `0xBFFD` to `0xBFFF`
 (language numbers 8189 to 8191); from v51 the 16 slots are `0xBFF0` to `0xBFFF` (8176 to 8191),
 and the three earlier ones are slots 13 to 15. The range is above QMK's Unicode Map keycodes, which
 end at `0x9FFF` on PolyKybd. A keyboard updated to v47 or later rewrites the language keycodes in
@@ -334,7 +334,7 @@ most significant bit first.
 | `0x50` FONTPACK_BEGIN | `[2..5]` `u32` size; `[6..9]` `u32` CRC-32; `[10]` target: bundle slot `0..9` (`9` is the emoji-search dictionary), `0x7F` DOOM WAD, `0x7E` DOOM engine pack | `[2]` `.` / `~` / `!`, as `0x40` |
 | `0x51` FONTPACK_CHUNK | As `0x41` | As `0x41` |
 | `0x52` FONTPACK_COMMIT | — | `[2]` `.` both halves done, `R` rejected, `L` the other half did not confirm (send again); `[3..4]` `u16` content version (font bundles) |
-| `0x53` FONTPACK_STATUS | — | `[3]` `1` if a pack is present, `[4]` ABI version, `[5..6]` `u16` content version, `[7..8]` `u16` font count (byte 8 is always 0 before firmware 1.29.12) |
+| `0x53` FONTPACK_STATUS | — | `[3]` `1` if a pack is present, `[4]` ABI version, `[5..6]` `u16` content version, `[7..8]` `u16` font count (byte 8 is always 0 before firmware 1.30.0) |
 
 ### QMK keymap commands
 
