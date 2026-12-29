@@ -40,6 +40,7 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  # second layouts of a language that has one already
                  "rl": "Serbian (Latin)", "tf": "Turkish F", "il": "Inuktitut (Latin)",
                  "bp": "Bulgarian (phonetic)", "gp": "Greek (polytonic)",
+                 "jw": "Javanese",
                  # ISO 639-1 codes Qt5 has no name for, or names otherwise
                  "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian",
                  # ancient scripts, as the host names them (language_names.json)
@@ -64,7 +65,7 @@ SCRIPTS = [
     ("THAANA", "Thaana"), ("SYRIAC", "Syriac"), ("NKO", "N'Ko"), ("OL CHIKI", "Ol Chiki"),
     ("MONGOLIAN", "Mongolian"), ("JAVANESE", "Javanese"), ("BALINESE", "Balinese"),
     ("RUNIC", "Runic"), ("GOTHIC", "Gothic"), ("OGHAM", "Ogham"), ("UGARITIC", "Ugaritic"),
-    ("OLD PERSIAN", "Old Persian"),
+    ("OLD PERSIAN", "Old Persian"), ("ADLAM", "Adlam"),
 ]
 
 # Qt5 still uses older country names for these.
@@ -283,7 +284,10 @@ def main():
                "A language whose ISO 639 code has three letters uses a two-letter code on the "
                "keyboard, for example `cg-ME` for Montenegrin. Its row also shows the language "
                "tag with the real code (`cnr-ME`). A [custom language](/using/languages/user-languages/) "
-               "that overrides a built-in language uses that tag.\n")
+               "that overrides a built-in language uses that tag.\n\n"
+               "If your language is not in the list, [make it as a custom language]"
+               "(/using/languages/user-languages/), or [ask an AI assistant to make it]"
+               "(/using/languages/user-languages/#ask-an-ai-assistant).\n")
     for r in range(nreg):
         out.append(f"\n## {labels[r]}\n\n| Key | Flag | Code | Language | Country | Notes |\n"
                    "| --- | :---: | --- | --- | --- | --- |\n")

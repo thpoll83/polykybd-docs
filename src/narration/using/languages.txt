@@ -12,4 +12,4 @@ Windows, macOS and Linux do not agree on every key, even in the same language. T
 
 PolyKybd can also type emoji and other Unicode characters. Every system handles that differently, so you tell the keyboard once which one you have. On Windows, install WinCompose, because without it, you can't type emoji. The steps for each system are on this page.
 
-And if your language is missing? Then you add it. You can make a custom language in the app, key by key. Or you ask an AI assistant to do it for you. The keyboard knows the letters of about thirty writing systems, from Arabic to Tibetan, and it has room for sixteen languages of your own.
+And if your language is missing? Then you add it. You can make a custom language in the app, key by key. Or you ask an AI assistant to do it for you. The keyboard knows the letters of more than thirty writing systems, from Arabic to Tibetan, and it has room for sixteen languages of your own.
