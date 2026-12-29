@@ -189,7 +189,9 @@ The list is `playlist()` in `src/narration/narration.ts`.
    a pause.
 2. Run `scripts/gen_narration.py <page>`. It writes `public/audio/<page>.mp3` and
    `src/narration/manifest.json`. It needs `ffmpeg` and a Gemini API key.
-   The free tier makes 10 recordings a day, 3 a minute.
+   The free tier makes 10 recordings a day, 3 a minute. The daily count is not exact: on
+   29 December 2026 it refused after 7, and 1 h 36 min later it made 7 more. So after a
+   daily-limit refusal, stop and try once more after about 1.5 hours.
 3. Listen to the file. Names the voice reads wrongly go in `SAY` in the script.
 
 ### When a narrated page changes
