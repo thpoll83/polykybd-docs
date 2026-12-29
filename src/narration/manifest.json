@@ -197,12 +197,33 @@
     "text": "1960747a39fff33d",
     "voice": "Sulafat"
   },
+  "using/rgb-lighting": {
+    "page": "bf4dafc9505bc391",
+    "recorded": "2026-12-29",
+    "seconds": 96,
+    "text": "fc447c033587a2d0",
+    "voice": "Sulafat"
+  },
+  "using/screen-effects": {
+    "page": "4af222dc087326ef",
+    "recorded": "2026-12-29",
+    "seconds": 115,
+    "text": "fad401589e1763f9",
+    "voice": "Sulafat"
+  },
   "using/shortcut-hints": {
     "compared": "2026-12-28",
     "page": "1543c32c8e75a814",
     "recorded": "2026-12-28",
     "seconds": 96,
     "text": "f556afc8996f4ef5",
+    "voice": "Sulafat"
+  },
+  "using/trackpad": {
+    "page": "f51edf0b064e86ff",
+    "recorded": "2026-12-29",
+    "seconds": 99,
+    "text": "f381b049ae307f15",
     "voice": "Sulafat"
   },
   "using/tutorials": {
