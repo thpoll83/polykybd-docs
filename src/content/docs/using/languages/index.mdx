@@ -31,7 +31,28 @@ When you pick a language, PolyKybd also tells the host OS to switch its input la
 you type matches what the keys show. The selection stays after a reboot.
 [split72 and split42](/firmware/variants/) support the same languages.
 
-### When the computer has no layout for the language
+## What a keycap shows
+
+A keycap shows up to three legends, in fixed places:
+
+![The 4 key of the Latvian layout: the digit 4 large on the left, a dollar sign in the upper right, and a euro sign in the lower right](../../../../assets/using/legend-anatomy.png)
+
+- The **main legend**, large on the left: what the key types on its own. Its size is
+  [adjustable](/using/legend-size/); these examples use the default.
+- The **<kbd>Shift</kbd> preview**, small in the upper right: what the key types with <kbd>Shift</kbd>.
+- The **<kbd>AltGr</kbd> hint**, small in the lower right: what the key types with <kbd>AltGr</kbd>.
+  While you hold <kbd>Shift</kbd>, it shows what the key types with <kbd>Shift</kbd>+<kbd>AltGr</kbd>.
+
+The two small legends appear only when the key has something to show. On most layouts a plain
+letter has no <kbd>Shift</kbd> preview, because its capital form is obvious.
+
+### While AltGr is held
+
+Hold <kbd>AltGr</kbd> and each key shows its <kbd>AltGr</kbd> character at full size, in the place of
+the hint. Where the hint shows two characters stacked, the <kbd>AltGr</kbd> and the
+<kbd>Shift</kbd>+<kbd>AltGr</kbd> one, the two stand side by side.
+
+## When the computer has no layout for the language
 
 From firmware 1.28 and PolyKybdHost 1.43, a window opens when you pick a language that no active
 keyboard layout of the computer types:
@@ -49,99 +70,6 @@ language and that layout lacks letters. The window names the missing letters. Ex
 macOS uses *Russian – PC*, which has no key for 9 Bashkir letters. This window has the button
 **Keep Russian – PC** in place of **Don't ask again**. The computer then keeps that layout, and
 PolyKybdHost does not ask again for this language. You undo it in the same setting.
-
-### Ancient scripts
-
-Five of the languages use an ancient script. Their keys show a letter of the script on a black flag:
-
-![Five language keys, each with a white sign on a black flag and a three-letter code: Old Irish in Ogham (sga), runes (gem), Gothic (got), Old Persian (peo) and Ugaritic (uga)](../../../../assets/using/lang-ancient.png)
-
-| Language | Code | Layout of the computer |
-| --- | --- | --- |
-| Runes (Futhark) | `fk-SE` | Windows |
-| Gothic | `gt-UA` | Windows, Linux |
-| Old Irish (Ogham) | `og-IE` | Windows, Linux |
-| Ugaritic | `ut-SY` | Linux |
-| Old Persian | `op-IR` | none |
-
-Where the computer has the layout, the keycaps show what it types. Elsewhere, choose **Install
-PolyKybd layout** or **Use Unicode input** in the
-[window that opens](#when-the-computer-has-no-layout-for-the-language).
-
-### Flags on the language keys
-
-![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the middle of the Indian flag with its wheel and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
-
-When a country has several languages, a key can show part of the flag and one letter of the
-language's script, for example ह for Hindi. From firmware 1.24.5 the part is the one that
-identifies the country: the stars of China, the middle of the Indian flag with its wheel, and
-the crescent of Pakistan. Chinese (Taiwan) shows ㄅ.
-
-Some regional
-languages show a regional flag, for example Catalan or Welsh. A flag that may not be allowed in
-your country is not shown, and while PolyKybdHost knows no location, every key shows its
-national flag. PolyKybdHost takes the location from the OS region and time zone, and from one
-[online lookup](/software/settings/) per run when that is on. Switch the regional flags off in
-**Settings → Keyboard → Regional flags**. The badges and regional flags need the flags font pack
-that PolyKybdHost 1.40.2 sends after the firmware update. From PolyKybdHost 1.40.3 the tray and the
-language menu show the same regional flags as the keys.
-
-<Aside type="note">
-To change the style of the legends (Tengwar, runes, Braille) without changing what the keys
-type, use [Glyph Scripts](/using/glyph-scripts/).
-</Aside>
-
-## What a keycap shows
-
-A keycap shows up to three legends, in fixed places:
-
-![The 4 key of the Latvian layout: the digit 4 large on the left, a dollar sign in the upper right, and a euro sign in the lower right](../../../../assets/using/legend-anatomy.png)
-
-- The **main legend**, large on the left: what the key types on its own. Its size is
-  [adjustable](/using/legend-size/); these examples use the default.
-- The **<kbd>Shift</kbd> preview**, small in the upper right: what the key types with <kbd>Shift</kbd>.
-- The **<kbd>AltGr</kbd> hint**, small in the lower right: what the key types with <kbd>AltGr</kbd>.
-  While you hold <kbd>Shift</kbd>, it shows what the key types with <kbd>Shift</kbd>+<kbd>AltGr</kbd>.
-
-The two small legends appear only when the key has something to show. On most layouts a plain
-letter has no <kbd>Shift</kbd> preview, because its capital form is obvious.
-
-A **striped** character in the lower right needs <kbd>Shift</kbd>+<kbd>AltGr</kbd>. It appears on
-keys that have no <kbd>AltGr</kbd> hint. In Latvian on Windows, the 4 key above types `€` with
-<kbd>AltGr</kbd>, and the 7 key below types `±` with <kbd>Shift</kbd>+<kbd>AltGr</kbd>:
-
-![The 7 key of the Latvian layout: the digit 7 large on the left, an ampersand in the upper right, and a plus-minus sign in the lower right drawn with every other line dark](../../../../assets/using/legend-shift-altgr-striped.png)
-
-Some layouts, for example Thai, have no `1` to `0` on the main keys. On Windows and Linux,
-<kbd>AltGr</kbd> with a number key then types the digit, and the keycap shows it.
-
-A dead key, a key that only types an accent onto the next letter, shows its accent as a large main
-legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` `~` or `°`.
-
-### Legends that follow the OS
-
-Windows, macOS and Linux put different characters on some keys of the same language. The keycaps
-show what the [OS](/using/keymaps/#the-operating-system) types that the host reports or that you
-set by hand. Example: the 1 key of Hindi shows `1` on Windows and `१` on macOS and Linux.
-Most of the 251 languages have such keys. The legends follow the newest version of each system:
-Windows 11 and macOS 26. On an older version, a few keys can type something else.
-
-Every Linux desktop counts as Linux. With no OS known, the keycaps show the layout's standard
-legends.
-
-### While AltGr is held
-
-Hold <kbd>AltGr</kbd> and each key shows its <kbd>AltGr</kbd> character at full size, in the place of
-the hint. Where the hint shows two characters stacked, the <kbd>AltGr</kbd> and the
-<kbd>Shift</kbd>+<kbd>AltGr</kbd> one, the two stand side by side. A few very tall characters, on Tibetan, Dzongkha, Hebrew and Yiddish, are drawn at 3/4 size
-so that they fit (firmware 1.21.4 or later).
-
-<Aside type="tip" title="Wide scripts get a smaller AltGr hint">
-On layouts with wide letters, such as Arabic and several Indic scripts, the <kbd>AltGr</kbd> hint is drawn
-at half size (firmware **0.18.4** and later):
-
-![An Arabic layout's key: the Arabic letter large, a bracket in the upper right, and a noticeably smaller Arabic AltGr hint in the lower right](../../../../assets/using/legend-altgr-half.png)
-</Aside>
 
 ## Unicode input
 
@@ -211,10 +139,86 @@ Once the OS mode is set, a key with a unicode character in the keymap (such as a
 accented character) sends the input sequence for your OS. These characters are assigned in the
 QMK keymap source: see [Keymaps & Layers](/using/keymaps/).
 
+## Legends that follow the OS
+
+Windows, macOS and Linux put different characters on some keys of the same language. The keycaps
+show what the [OS](/using/keymaps/#the-operating-system) types that the host reports or that you
+set by hand. Example: the 1 key of Hindi shows `1` on Windows and `१` on macOS and Linux.
+Most of the 251 languages have such keys. The legends follow the newest version of each system:
+Windows 11 and macOS 26. On an older version, a few keys can type something else.
+
+Every Linux desktop counts as Linux. With no OS known, the keycaps show the layout's standard
+legends.
+
+## Legends in special cases
+
+A dead key, a key that only types an accent onto the next letter, shows its accent as a large main
+legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` `~` or `°`.
+
+A **striped** character in the lower right needs <kbd>Shift</kbd>+<kbd>AltGr</kbd>. It appears on
+keys that have no <kbd>AltGr</kbd> hint. In Latvian on Windows, the 4 key types `€` with
+<kbd>AltGr</kbd>, and the 7 key types `±` with <kbd>Shift</kbd>+<kbd>AltGr</kbd>:
+
+![The 7 key of the Latvian layout: the digit 7 large on the left, an ampersand in the upper right, and a plus-minus sign in the lower right drawn with every other line dark](../../../../assets/using/legend-shift-altgr-striped.png)
+
+Some layouts, for example Thai, have no `1` to `0` on the main keys. On Windows and Linux,
+<kbd>AltGr</kbd> with a number key then types the digit, and the keycap shows it.
+
+While you hold <kbd>AltGr</kbd>, a few very tall characters, on Tibetan, Dzongkha, Hebrew and
+Yiddish, are drawn at 3/4 size so that they fit (firmware 1.21.4 or later).
+
+<Aside type="tip" title="Wide scripts get a smaller AltGr hint">
+On layouts with wide letters, such as Arabic and several Indic scripts, the <kbd>AltGr</kbd> hint is drawn
+at half size (firmware **0.18.4** and later):
+
+![An Arabic layout's key: the Arabic letter large, a bracket in the upper right, and a noticeably smaller Arabic AltGr hint in the lower right](../../../../assets/using/legend-altgr-half.png)
+</Aside>
+
+## Flags on the language keys
+
+![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the middle of the Indian flag with its wheel and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
+
+When a country has several languages, a key can show part of the flag and one letter of the
+language's script, for example ह for Hindi. From firmware 1.24.5 the part is the one that
+identifies the country: the stars of China, the middle of the Indian flag with its wheel, and
+the crescent of Pakistan. Chinese (Taiwan) shows ㄅ.
+
+Some regional
+languages show a regional flag, for example Catalan or Welsh. A flag that may not be allowed in
+your country is not shown, and while PolyKybdHost knows no location, every key shows its
+national flag. PolyKybdHost takes the location from the OS region and time zone, and from one
+[online lookup](/software/settings/) per run when that is on. Switch the regional flags off in
+**Settings → Keyboard → Regional flags**. The badges and regional flags need the flags font pack
+that PolyKybdHost 1.40.2 sends after the firmware update. From PolyKybdHost 1.40.3 the tray and the
+language menu show the same regional flags as the keys.
+
+<Aside type="note">
+To change the style of the legends (Tengwar, runes, Braille) without changing what the keys
+type, use [Glyph Scripts](/using/glyph-scripts/).
+</Aside>
+
+## Ancient scripts
+
+Five of the languages use an ancient script. Their keys show a letter of the script on a black flag:
+
+![Five language keys, each with a white sign on a black flag and a three-letter code: Old Irish in Ogham (sga), runes (gem), Gothic (got), Old Persian (peo) and Ugaritic (uga)](../../../../assets/using/lang-ancient.png)
+
+| Language | Code | Layout of the computer |
+| --- | --- | --- |
+| Runes (Futhark) | `fk-SE` | Windows |
+| Gothic | `gt-UA` | Windows, Linux |
+| Old Irish (Ogham) | `og-IE` | Windows, Linux |
+| Ugaritic | `ut-SY` | Linux |
+| Old Persian | `op-IR` | none |
+
+Where the computer has the layout, the keycaps show what it types. Elsewhere, choose **Install
+PolyKybd layout** or **Use Unicode input** in the
+[window that opens](#when-the-computer-has-no-layout-for-the-language).
+
 ## More language pages
 
 - [Supported Languages](/using/languages/language-list/): every language, its key in the picker and what its keycaps show.
-- [Custom Languages](/using/languages/user-languages/): up to 16 keyboard languages of your own.
+- [Emoji Layer](/using/languages/emoji-layer/): the emoji and symbol layer.
 - [The Intl Layer: Accented Letters](/using/languages/intl-layer/): accented letters on demand.
 - [Japanese and Korean Input](/using/languages/cjk-input/): ja-JP, ja-US and the IME key.
-- [Emoji Layer](/using/languages/emoji-layer/): the emoji and symbol layer.
+- [Custom Languages](/using/languages/user-languages/): up to 16 keyboard languages of your own.
