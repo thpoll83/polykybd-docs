@@ -1,6 +1,6 @@
 ---
 title: Screen Effects
-description: Snow, rain, stars, bubbles, confetti, fireworks or a blizzard over every keycap display for up to five minutes, started with polyctl fx or from an AI assistant.
+description: A particle system for the keycap displays. Draw your own small pictures and choose how they move, let an AI assistant do it, or start one of seven ready effects such as snow.
 ---
 
 import SupportedSince from '../../../components/SupportedSince.astro';
@@ -9,9 +9,13 @@ import SupportedSince from '../../../components/SupportedSince.astro';
 
 ![The left half of the split72 during the blizzard effect: small white flakes are drawn over every keycap display, on top of the legends, and the legends stay readable](../../../assets/using/screen-effects-blizzard.png)
 
-A screen effect draws small moving pictures, such as snowflakes or raindrops, over every
-keycap display for a limited time. The legends stay under them, and every key keeps working
-while the effect runs. Screen effects are on the split72 only.
+A screen effect draws small moving pictures over every keycap display for a limited time. You
+draw the pictures and choose how they move: they can fall, rise, sway or fly apart. Seven effects
+are ready to start, for example snow and fireworks. For anything else, make
+[your own effect](#your-own-effect) or ask an AI assistant for it.
+
+The legends stay under the pictures, and every key keeps working while the effect runs. Screen
+effects are on the split72 only.
 
 ## Start an effect
 
@@ -39,7 +43,8 @@ replaces the running one.
 | `custom` | Your own pictures and movement, from a file (see below) |
 
 An AI assistant that is connected to PolyKybdHost over [MCP](/using/ai-agents/mcp/) can start
-the same effects with the `screen_effect` tool.
+the same effects with the `screen_effect` tool. It can also draw a new one. Example request:
+"Let small ghosts float up over my keyboard for two minutes."
 
 The effect pauses while something else uses the keycap displays: the
 [idle style](/using/idle/), a [tutorial](/using/tutorials/), a firmware prompt or

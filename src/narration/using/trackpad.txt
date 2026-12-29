@@ -1,4 +1,6 @@
-How often does your hand leave the keyboard to reach for the mouse? On PolyKybd, it can stay where it is. The right half has a round trackpad, right under your thumb.
+PolyKybd has room for one extra part on each half. It can be a light sensor, a knob to turn or, on the right half, a round trackpad. All of them are optional, so your keyboard may not have a trackpad. This page is for you if it has one, or if you are still deciding.
+
+So why would you want one? <short pause> Because your hand can stay on the keyboard, and you reach for the mouse less often. The pad is right under your thumb.
 
 Slide your thumb, and the cursor moves. Tap, and you click. It has to be a real tap, a short and deliberate one. A thumb that only rests on the pad does nothing.
 
