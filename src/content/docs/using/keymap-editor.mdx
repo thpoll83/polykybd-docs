@@ -17,7 +17,7 @@ From PolyKybdHost 1.43, the editor is the **Key layout** tab of its window. The
 [language of your own](/using/languages/user-languages/). Right-click a key and choose
 **Edit legend…** to open that key there.
 
-![The PolyKybdHost Layout Editor: both halves of the split72 drawn on their case plates, each with its 0.96 inch status panel lit, layer tabs named Qwerty, Stag!, ColemkDH, Neo, Workman, Fn, Numpad and Utility across the top, and a keycode picker below](../../../assets/using/layout-editor.png)
+![The PolyKybdHost Layout Editor: both halves of the split72 drawn on their case plates, each with its 0.96 inch status panel lit, layer tabs from Qwerty to MIDI across the top, the preview language and OS beside them, and the key list below, where each key shows its keycap](../../../assets/using/layout-editor.png)
 
 ## The board you are editing
 
@@ -47,7 +47,7 @@ The change is written to the keyboard over HID at once. The key label changes in
 
 ## Seeing the keycaps instead of keycodes
 
-Three buttons in the top-right corner of the editor set what a key shows:
+Three buttons to the right of the board set what a key shows:
 
 - **Symbol** (default): every key shows its **keycode**, such as `Q`, `NUBS`, `GRV`.
 - **Preview**: each key as the keyboard draws it, with the same fonts, layout and legends:
@@ -71,7 +71,10 @@ those keep their keycode text. A transparent key (it shows what the layer below 
 two inner keys with no display are not previewed either.
 </Aside>
 
-**Preview language** sets the language of the legends in Preview and Real. It changes the
+Two buttons to the right of the key list do the same for the list: **Names** shows the name of
+each key, and **Preview** shows its keycap with the name below (PolyKybdHost 1.44.0).
+
+**Preview**, above the board, sets the language of the legends in Preview and Real. It changes the
 editor only, not the keyboard. From PolyKybdHost 1.41.3 you can type in the field to search:
 a language, a country or a code, for example `korean`, `switz ger` or `de-CH`. The names are
 shown in the language of the app, and the English name and the language's own name work too.
