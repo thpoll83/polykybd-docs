@@ -266,13 +266,17 @@ def main():
     img_dir = os.path.join(args.docs, "public", "img", "lang-keys")
     os.makedirs(img_dir, exist_ok=True)
 
+    # A second layout of a language is no new language: pz-PL has the tag pol-PL.
+    n_langs = len({{"pol": "pl"}.get(t, t) for t in
+                   (tag_of.get(c, c).split("-")[0] for c in L.langs)})
     out = []
     out.append("---\ntitle: Supported Languages\n"
                "description: Every keyboard language PolyKybd ships, with the key that selects it "
                "in the language picker.\n---\n\n"
                "Part of [Languages & Unicode Input](/using/languages/).\n\n"
-               f"Firmware {args.firmware} ships **{off[nreg]} keyboard languages**, listed by their tab in the "
-               "language picker. The first column shows the key that selects the language, as "
+               f"Firmware {args.firmware} has **{off[nreg]} entries for {n_langs} languages**, listed by "
+               "their tab in the language picker. A language has one entry for each country and for each "
+               "of its layouts. The first column shows the key that selects the language, as "
                "the keycap draws it. The notes say what the keycaps show:\n\n"
                "- **US layout**: the keys are the US layout. The language changes what the "
                "operating system types.\n"

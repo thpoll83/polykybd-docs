@@ -1,4 +1,4 @@
-PolyKybd can show more than two hundred keyboard languages, and changing the language takes only a few key presses.
+PolyKybd can show more than a hundred and sixty languages, and changing the language takes only a few key presses.
 
 Press the language key, the one with the globe. Now every key shows a flag and a short language code. The languages are sorted by continent, with one tab for each. Press the one you want, and every key is drawn again, with all its accents and special characters.
 
