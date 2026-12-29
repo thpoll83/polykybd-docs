@@ -22,6 +22,7 @@ Needs the host's venv (PyQt5, Pillow, openpyxl, fontTools).
 import argparse
 import json
 import os
+import re
 import sys
 import unicodedata
 
@@ -317,6 +318,23 @@ def main():
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("".join(out))
     print(f"wrote {path} and {off[nreg]} images in {img_dir}")
+
+    # The same numbers in the sentence that two other pages have. Latin is in no note.
+    notes = [note(i) for i in langs]
+    n_scripts = 1 + len({s for _, s in SCRIPTS if any(s in n for n in notes)})
+    line = (f"Firmware {args.firmware} has {n_langs} languages in {off[nreg]} country versions, "
+            f"with {n_scripts} writing systems.")
+    for page in ("using/languages/index.mdx", "beyond-qmk/overview.mdx"):
+        path = os.path.join(args.docs, "src", "content", "docs", page)
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        text, n = re.subn(r"Firmware [\d.]+ has \d+ languages in \d+ country versions, "
+                          r"with \d+ writing systems\.", line, text)
+        if n != 1:
+            sys.exit(f"{path}: expected the sentence '{line}' once, found it {n} times")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    print(line)
 
 
 if __name__ == "__main__":
