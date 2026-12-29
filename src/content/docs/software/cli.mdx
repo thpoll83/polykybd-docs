@@ -68,7 +68,7 @@ host, but its tools answer only while one runs. Start the daemon first with `pyt
 | `settings get <key>` / `settings set <key> <value>` | Read or change a setting (e.g. `settings set developer_mode true` — restart the app for the Developer submenu to appear) |  |
 | `update check` / `update install` | Check for and install host updates (streams progress) |  |
 | `telemetry status\|preview\|enable\|disable\|send` | Inspect or turn off the anonymous [usage report](/software/telemetry/) — `preview` prints the exact report that would be sent |  |
-| `rgb [status\|on\|off\|indicate]` / `rgb set [--effect N] [--brightness N] [--speed N] [--hue N] [--sat N]` | Show or change the [key lighting](/using/rgb-lighting/#from-the-host); values are 0–255. `indicate` blinks the LEDs three times. The keyboard keeps changes until it restarts | fw 1.13.40, host 1.28.49 |
+| `rgb [status\|on\|off\|save\|indicate]` / `rgb set [--effect N] [--brightness N] [--speed N] [--hue N] [--sat N]` | Show or change the [key lighting](/using/rgb-lighting/#from-the-host); values are 0–255. `indicate` blinks the LEDs three times. A change lasts until the keyboard restarts; `--save` with `on`, `off` or `set` stores it, and `rgb save` stores the current lights (fw 1.30.2, host 1.44.2) | fw 1.13.40, host 1.28.49 |
 | `uptime` | Show how long the keyboard has run since it started | fw 1.13.40, host 1.28.49 |
 | `matrix` | Show which keys are down, one row per line. The keyboard answers only while debug mode is on (DB_TOGG) | fw 1.13.40, host 1.28.49 |
 | `hwid` | Show the available hardware IDs of the keyboard halves (`(none)` for a half that does not answer) and the hashes the [usage report](/software/telemetry/#the-keyboard-id) sends (firmware protocol v37+) |  |

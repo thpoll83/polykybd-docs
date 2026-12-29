@@ -13,6 +13,13 @@
     "text": "8660a5189f860842",
     "voice": "Sulafat"
   },
+  "beyond-qmk/crash-handler": {
+    "page": "8265f55b981fe022",
+    "recorded": "2026-12-29",
+    "seconds": 107,
+    "text": "b3a85a90b444e6a1",
+    "voice": "Sulafat"
+  },
   "beyond-qmk/overview": {
     "page": "8aebb779d8e46705",
     "recorded": "2026-12-29",
@@ -75,6 +82,13 @@
     "recorded": "2026-12-28",
     "seconds": 94,
     "text": "0229dffdb779176d",
+    "voice": "Sulafat"
+  },
+  "using/demo-mode": {
+    "page": "7a107f5720b800d5",
+    "recorded": "2026-12-29",
+    "seconds": 109,
+    "text": "d3db8e00de0a02bf",
     "voice": "Sulafat"
   },
   "using/emoji-search": {
@@ -155,6 +169,13 @@
     "text": "0c34de4898b78127",
     "voice": "Sulafat"
   },
+  "using/midi": {
+    "page": "b1c9d6708ab42101",
+    "recorded": "2026-12-29",
+    "seconds": 95,
+    "text": "268d150ed5de5f78",
+    "voice": "Sulafat"
+  },
   "using/mines": {
     "page": "bee5db5e0014a539",
     "recorded": "2026-12-28",
@@ -163,11 +184,10 @@
     "voice": "Sulafat"
   },
   "using/multi-machine": {
-    "compared": "2026-12-28",
-    "page": "fd7fcf1719a4c887",
-    "recorded": "2026-12-28",
-    "seconds": 112,
-    "text": "a865d7d9371f8324",
+    "page": "e2dfe32d157f9d2a",
+    "recorded": "2026-12-29",
+    "seconds": 104,
+    "text": "9548446cc798e6ce",
     "voice": "Sulafat"
   },
   "using/overlays": {

@@ -2,7 +2,7 @@ Many keyboards have colourful lights. On PolyKybd, there is one under every key,
 
 You control the lights on the settings layer, on the right half. Every key there shows what it does. You switch the lights on or off, and you change the colour, the brightness and the speed. And you go through the effects. There are forty-three of them. Some are calm, like a single colour, or a slow breathing light. Some react to you: the key you press lights up, or a wave runs out from it. The last one is called Fireplace. <short pause> The thumb keys burn red and orange, and now and then, a spark rises to the keys above.
 
-Your choice is stored on the keyboard, so it is still there after a restart. You can also change the lights in the settings of the app. But those changes last only until the keyboard restarts. If you want to keep them, use the keys.
+Your choice is stored on the keyboard, so it is still there after a restart. You can also change the lights in the settings of the app, and with the current version, the keyboard stores those changes too.
 
 The lights have a second job, and this one is worth remembering. During an update, they tell you if you can go on typing.
 

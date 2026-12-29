@@ -1,13 +1,13 @@
-Imagine you are typing, and it starts to snow. <short pause> On your keyboard.
+What would you like to see on your keys? Falling snow? Hearts? Little ghosts? <short pause> You can draw them, and PolyKybd makes them move.
 
-That is a screen effect. Small snowflakes fall over all the keys, on top of your letters. You can still read every key, and every key still works. It is just for fun, and it ends by itself.
+That is a screen effect. Small pictures move over all the keys, on top of your letters. You choose the pictures, and you choose how they move. They can fall, or rise, or sway from side to side, or fly apart like sparks. You can still read every key, and every key still works. It is just for fun, and it ends by itself.
 
-Snow is only one of them. There is rain, there are stars, and bubbles that rise from the bottom. There is confetti, for the moment when your project is finally done. There are fireworks. And if a little snow is not enough, there is a blizzard.
+You describe your effect in a text file. You draw each picture with hash signs, one for every pixel that is lit. An effect can have up to four of these small pictures. Then you say how many of them you want to see, where they start, and how fast they move. The page has an example with hearts that rise from the bottom of the board. The app checks your file first, and if something is wrong, it tells you what to correct.
+
+You don't want to draw? Then describe your idea to an AI assistant. If it is connected to the app, it draws the pictures, chooses the movement and starts the effect. Ask it for little ghosts that float up. Or ask it for fireworks when all your tests are green.
+
+And if you just want to try it, seven effects are ready. There is snow, rain, stars, bubbles, confetti and fireworks. And if a little snow is not enough, there is a blizzard.
 
 You start an effect with a short command in a terminal. The command is called "polyctl", and it comes with the app. You say which effect you want, and for how long. That can be up to five minutes. If you say nothing, it runs for one minute.
-
-You can also leave it to somebody else. If an AI assistant is connected to the app, it can start the effects too. So you can ask it for fireworks when all your tests are green.
-
-And when you want something of your own, you can draw it. You describe a small picture in a text file, with a hash sign for every pixel that is lit. Then you say where the pictures start, how fast they move, and whether they fall, or rise, or fly apart. The page has an example with hearts that rise from the bottom of the board. The app checks your file first, and if something is wrong, it tells you what to correct.
 
 Sometimes an effect seems to stop. Then something else needs the displays, for example the idle animation or a tutorial. When that ends, the effect goes on, if there is time left.

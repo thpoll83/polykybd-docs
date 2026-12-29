@@ -362,7 +362,11 @@ layout from the VIA protocol. An unknown value id or channel is answered with `[
 RGB matrix value ids: `1` brightness (0–255), `2` effect (`0` = off; any other number
 switches the lights on with that effect; a number past the built effects is set to the
 last one, which a following read returns), `3` speed (0–255), `4` colour (`[3]` hue,
-`[4]` saturation). The changes last until the keyboard restarts and are not stored.
+`[4]` saturation). These changes last until the keyboard restarts.
+
+From v57, value id `5` stores the current lights. It is set only, and `[3]` is `0` (store the lights
+as off), `1` (as on) or `2` (the on/off state was not changed). This id is not part of VIA. The
+keyboard refuses it with `0xFF` for another `[3]` and during an update, a tutorial or a game.
 
 The original QMK keymap commands:
 
