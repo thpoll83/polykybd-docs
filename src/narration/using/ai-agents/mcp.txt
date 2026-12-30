@@ -1,0 +1,11 @@
+"Switch my keyboard to French." <short pause> You can say that to an AI assistant, and the keyboard does it.
+
+This works with Claude, Codex, Gemini, Copilot and some others. They can use tools on your computer, and PolyKybdHost offers them such tools for your keyboard.
+
+What can you ask for? You can say: put Delete on the key next to Backspace. Or: which key types this letter in German? You can ask for a macro, for other colours, or for snow on all the keys. And when a program has no icons yet, you can say: make an overlay for it, and show me a preview. The assistant can be wrong about a shortcut, so compare the icons with the menus of the program. The icons are only pictures. A wrong one does not change what the key does.
+
+To set it up, you do two things. First, you add the keyboard to your assistant, with one command. It is on this page, and you can copy it. Then you allow it in the app. Open the settings, go to "Connections", and tick "Allow AI assistants". This is off until you turn it on. And when you turn it off again, the assistants can no longer change your keyboard.
+
+And if you don't like the result? Say "undo". The app keeps a list of the keys, the macros and the languages that an assistant has changed, and it can go back, one change at a time. Lights, icons and other settings are not on that list. To delete icons that an assistant made, open "Maintenance" in the menu of the tray icon, and then "Made by AI assistants".
+
+Some things are not possible at all. An assistant cannot update the firmware of your keyboard with these tools, and it cannot give itself the permission.

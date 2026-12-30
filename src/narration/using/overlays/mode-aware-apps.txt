@@ -1,0 +1,11 @@
+In Blender, Control and R makes a loop cut. But only while you edit a mesh. In another mode, the same keys do something else, or nothing at all. <short pause> So which icon should the key show?
+
+The answer is: the one that is right at this moment. For that, the app has to know what you are doing inside the program. A window title does not tell it. So there is a small plugin for Blender. It reports the mode, and your keys change with it. When you go from modelling to sculpting, you see the sculpting keys. Blender alone has twenty-six sets of icons.
+
+Other programs have such a plugin, too. In Vim, the keys follow the normal, the insert and the visual mode. In the JetBrains programs, they follow the tool window that you are in. In Visual Studio Code, they change when you start to debug. In DaVinci Resolve, they follow the page, from "Cut" to "Color". The full list is on this page.
+
+To install a plugin, open "Integrations" in the menu of the tray icon, and go to "Editors". Choose your programs, and press "Install". Some programs need one more step, such as a restart. The app shows that step under the name of the program.
+
+What do these plugins send? The one for Blender sends the mode and the name of the editor. It sends no file names, and nothing about your scene. And all of the plugins report only to the app on your own computer.
+
+Do you work in a terminal? Then the app reads the title of the window, to find out which program runs in it. Some programs, such as Claude Code, write their name there themselves. For most others, your shell has to do it, and the app can set that up for you. You find it in the same place, under "Terminals".

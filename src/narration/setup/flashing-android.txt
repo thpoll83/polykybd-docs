@@ -1,0 +1,13 @@
+Can you update a keyboard with a phone? <short pause> With PolyKybd, you can. All you need is an Android phone, a USB cable, and a few minutes.
+
+The app is called PolyKybd Flasher. You don't find it in an app store. You download it from the releases of PolyKybdHost, and this page has the link. When you open the file, Android asks if you want to allow this, because it does not come from a store.
+
+Then connect the phone to the keyboard. Use the half that you normally connect to your computer. That one cable is enough: the first half passes the new firmware on to the second one. Your phone also powers both halves, so its battery needs at least twenty percent.
+
+Android now asks if it should open the app for this device. Choose to always open it. The keyboard disconnects for a moment during the update, and then Android does not have to ask you again.
+
+In the app, tap "Get latest release", and then "Flash". The first time, the app asks if you want to keep it open, or let it run in the background. In the background, you can lock the phone or do something else. At the end, the keyboard restarts, and the app shows the new version.
+
+What if the cable comes loose in the middle? <short pause> Nothing bad happens. The keyboard installs nothing until it has the complete firmware, and has checked it. Connect the cable again, and tap "Flash" once more.
+
+You can also install firmware that you have built yourself. It has no signature, so the keyboard asks you first. All the keys go dark, except two: A to accept, and R to reject. You have one minute to press A.
