@@ -1,0 +1,15 @@
+PolyKybd can get new firmware over the normal USB cable, while you are working. That is practical. <short pause> But then, couldn't any program on your computer send it something, too?
+
+That is a good question, because a keyboard sees everything that you type. So the keyboard does not trust every firmware. It looks for a signature.
+
+It works like this. There are two keys that belong together. One is secret, and only the maintainer of the project has it. With it, every official release gets a signature. The other key is public, and it is inside your keyboard. With that one, the keyboard can check the signature, but it cannot make a new one. If the firmware has been changed after that, even a little, the signature is no longer correct, and the keyboard refuses it.
+
+There are three cases. The signature is correct: then the keyboard installs the firmware, and you don't notice any of this. The signature is wrong: then the keyboard says no, and you cannot change that. Or there is no signature at all. This is what happens when you build your own firmware, and that is allowed. It is your keyboard. So it asks you.
+
+All the keys go dark, except two. One shows A, for accept, and the other one R, for reject. You have one minute. If you do nothing, the keyboard rejects the firmware.
+
+Why does it ask on the keys, and not in a window on the screen? <short pause> Because a program could click on a button in a window. But it cannot press a real key on your desk.
+
+If you often build firmware, you can also make your own pair of keys, and sign it yourself. This page shows you the steps.
+
+And there is always a way back. With the button on the circuit board, you can install any firmware, with or without a signature. For that, somebody has to have the keyboard in their hands.

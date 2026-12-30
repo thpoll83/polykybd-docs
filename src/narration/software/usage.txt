@@ -1,0 +1,15 @@
+When PolyKybdHost is running, you don't see a window. <short pause> You see a small icon. On Windows, it is next to the clock, and on a Mac, it is at the top of the screen. Right-click it, and you get the menu with everything the app can do.
+
+The first line shows if your keyboard is connected. Below it is "Pause". It stops the changes on the keys, for example when you don't want them to change during a presentation. You can still type as usual.
+
+Then come the things that you use most. "Language" changes the language of your keyboard. "Configure Keymap" opens the editor, where you give a key another job. And "Tutorials" shows you a feature step by step, right on your keys.
+
+"Updates" is for new versions: of the app, of the firmware, and of the fonts in the keyboard.
+
+"Integrations" helps the keyboard to work with other programs. Here you install the small plugins, for your editor, your browser, or your terminal.
+
+"Maintenance" is the entry for the day when something looks wrong. It can clear the pictures on the keys, or tell the keyboard which half is the left one. One entry there needs care: "Reset keymap to default" also deletes all your macros, and you cannot undo that. But it asks you first.
+
+And then there is "Settings". There you change the brightness, the style of the letters, and a lot more. The app itself speaks twenty languages. It takes the one of your computer, and you can choose another one in the settings.
+
+At the end of the menu, you can quit. The app has two parts, and this entry stops both of them, so the keyboard no longer follows your programs. If you only want to close the icon, use "Only quit GUI" under "Maintenance". Then the keyboard stays connected.
