@@ -2,7 +2,7 @@ Gmail, Jira, Figma. For you, these are three different programs. For your comput
 
 It looks at the address of the page. The app reads the address of the tab in front, and finds the keys that belong to that website. You go from one tab to the next, and your keys change, just as they do when you go from one program to another.
 
-On a Mac, this works without any setup in most browsers. The first time, the system asks you if the app may control the browser, and you allow it. For Firefox on a Mac, and for the browsers on Windows and Linux, you add a small browser extension. The app helps you with that: open "Integrations" in the menu of the tray icon, and go to "Browser".
+On a Mac, this works without any setup in most browsers. The first time, the system asks you if the app may control the browser, and you allow it. On Windows and Linux, and for Firefox on a Mac, you add a small browser extension. For Chrome, Edge and similar browsers, the app helps you with that: open "Integrations" in the menu of the tray icon, and go to "Browser". Firefox needs a few other steps, and you find them on this page.
 
 You may ask what that extension sees. It reads the address of the tab, its title, and whether the window is in front. It sends that only to the app on your own computer. It never reads the content of a page.
 
