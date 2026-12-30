@@ -27,6 +27,13 @@
     "text": "6dfef48f6f4c07b8",
     "voice": "Sulafat"
   },
+  "firmware/font-packs": {
+    "page": "88310823e2af8f67",
+    "recorded": "2026-12-30",
+    "seconds": 104,
+    "text": "9d60a9b9bd5901fb",
+    "voice": "Sulafat"
+  },
   "firmware/overview": {
     "page": "c0b89f732e388b5d",
     "recorded": "2026-12-29",
@@ -46,6 +53,13 @@
     "recorded": "2026-12-28",
     "seconds": 149,
     "text": "2691b624dd2d566a",
+    "voice": "Sulafat"
+  },
+  "setup/flashing-android": {
+    "page": "ca42ad7fcc51ada1",
+    "recorded": "2026-12-30",
+    "seconds": 94,
+    "text": "e902f232252ee645",
     "voice": "Sulafat"
   },
   "software/overview": {
@@ -68,6 +82,13 @@
     "recorded": "2026-12-27",
     "seconds": 118,
     "text": "96c9128e08875bc9",
+    "voice": "Sulafat"
+  },
+  "using/ai-agents/mcp": {
+    "page": "7e142b61016bb1da",
+    "recorded": "2026-12-30",
+    "seconds": 102,
+    "text": "d2f498cdee9f91a3",
     "voice": "Sulafat"
   },
   "using/basic-terms": {
@@ -127,6 +148,13 @@
     "text": "016b48c68f2e3192",
     "voice": "Sulafat"
   },
+  "using/keymap-editor": {
+    "page": "79f84d84996775f1",
+    "recorded": "2026-12-30",
+    "seconds": 96,
+    "text": "706f9010bd08b6f1",
+    "voice": "Sulafat"
+  },
   "using/keymaps": {
     "page": "68b81c328e83db6e",
     "recorded": "2026-12-28",
@@ -153,6 +181,13 @@
     "recorded": "2026-12-27",
     "seconds": 103,
     "text": "fff3f5900551cd87",
+    "voice": "Sulafat"
+  },
+  "using/languages/user-languages": {
+    "page": "6793e9d126f12df3",
+    "recorded": "2026-12-30",
+    "seconds": 95,
+    "text": "7194a35e61e827eb",
     "voice": "Sulafat"
   },
   "using/legend-size": {
@@ -195,6 +230,13 @@
     "recorded": "2026-12-29",
     "seconds": 129,
     "text": "1960747a39fff33d",
+    "voice": "Sulafat"
+  },
+  "using/overlays/mode-aware-apps": {
+    "page": "be413796ceb11426",
+    "recorded": "2026-12-30",
+    "seconds": 98,
+    "text": "6c81fae30bb58261",
     "voice": "Sulafat"
   },
   "using/rgb-lighting": {
