@@ -220,10 +220,10 @@
     "voice": "Sulafat"
   },
   "using/trackpad": {
-    "page": "f51edf0b064e86ff",
-    "recorded": "2026-12-29",
-    "seconds": 99,
-    "text": "f381b049ae307f15",
+    "page": "084f493ab67851f9",
+    "recorded": "2026-12-30",
+    "seconds": 106,
+    "text": "4f2c09b1fe139c23",
     "voice": "Sulafat"
   },
   "using/tutorials": {
@@ -231,6 +231,13 @@
     "recorded": "2026-12-28",
     "seconds": 89,
     "text": "04040519346f4d4b",
+    "voice": "Sulafat"
+  },
+  "using/website-detection": {
+    "page": "053a2cb2e0b13439",
+    "recorded": "2026-12-30",
+    "seconds": 103,
+    "text": "633a93ec96536243",
     "voice": "Sulafat"
   }
 }
