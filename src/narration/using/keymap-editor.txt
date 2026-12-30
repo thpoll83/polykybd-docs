@@ -1,0 +1,13 @@
+Is there a key on your keyboard that you never press? <short pause> Then give it another job. With the keymap editor you change what a key does, on any layer. You don't write code for that, and you don't install new firmware.
+
+To open it, right-click the tray icon of the app, and choose "Configure Keymap". You see a picture of your keyboard, with one tab for each layer. Click a key in the picture, and then choose its new job in the list. That is all. The keyboard stores the change at once, and the display of that key changes too.
+
+The names in that list are short, and some are hard to guess. So switch the list to "Preview", and you see each key as it will look on your keyboard. The picture of the keyboard has the same button. There you can also choose another language, or another operating system, and look at the keys. That changes only the picture, not your keyboard.
+
+And a key can have two jobs. Tap it, and it types the letter A. Hold it, and it is Shift. The display shows the letter, and a small mark in the corner for the second job.
+
+Two more tabs are worth a look. A combo is a group of two, three or four keys that you press together. J and K together can be Escape, for example. A tap dance is the opposite: one key that does different things when you tap it, hold it, or tap it twice.
+
+Here is one that you can try right now. Press both Shift keys together, and type a word. <short pause> It comes out in capital letters, and at the end of the word, the keyboard goes back to normal. This is called Caps Word.
+
+Your changes stay on the keyboard. They are still there after you unplug it, and after a normal firmware update.

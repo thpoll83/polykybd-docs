@@ -1,0 +1,11 @@
+PolyKybd comes with more than a hundred and sixty languages. And if yours is not one of them? <short pause> Then you can make it yourself.
+
+Open "Custom languages" in the menu of the tray icon, and choose "New custom language". First you tell the app which language it is. Then you see a picture of the keyboard. Click a key, and type the letter that it should show. From then on, the key shows that letter, and it also types it. You can do the same for Shift, for Caps Lock and for AltGr. Then save it to the keyboard. There is room for sixteen languages.
+
+One step is left. Click "Install on this computer". The app turns your language into a normal keyboard layout, so it works in every program. On Windows, you first turn on a setting for that, and this page tells you where it is. And if you may not install anything on a computer? Then the keyboard can type the letters itself, with the help of a small program. Some programs do not accept that, so install the layout if you can.
+
+You don't have to fill in the keys one by one. An AI assistant can do that for you. You could say: make a language for Dagbani in Ghana, keep the US layout, and put the special letters on AltGr. The assistant fills in the keys, and you check them in the app.
+
+Your language can have a flag, too. Take one that the keyboard already has, or choose a picture of your own. It is small, and only black and white, so a simple shape works best.
+
+Two limits are good to know. The keyboard can only show letters that are in its fonts. It has about thirty writing systems, and this page lists them. And a language that needs an input method, such as Chinese, cannot be made this way.
