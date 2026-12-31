@@ -46,7 +46,25 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "ch": "Chamorro", "mh": "Marshallese", "bi": "Bislama", "os": "Ossetian",
                  # ancient scripts, as the host names them (language_names.json)
                  "fk": "Runes (Futhark)", "gt": "Gothic", "og": "Old Irish (Ogham)",
-                 "op": "Old Persian", "ut": "Ugaritic"}
+                 "op": "Old Persian", "ut": "Ugaritic",
+                 # firmware 1.31: another script of a language that has one already
+                 "ff": "Fulah", "uc": "Uzbek (Cyrillic)", "ac": "Azerbaijani (Cyrillic)",
+                 "mj": "Malay (Jawi)", "bc": "Bosnian (Cyrillic)",
+                 "jh": "Santali (Devanagari)", "jk": "Kashmiri (Devanagari)",
+                 "sd-IN": "Sindhi (Devanagari)", "mb": "Manipuri (Bengali)",
+                 "fa-AF": "Dari", "uz-AF": "Uzbek (Arabic)", "az-IR": "Azerbaijani (Arabic)",
+                 # firmware 1.31: new languages
+                 "sy": "Syriac", "ol": "Santali", "yk": "Sakha", "oz": "Osage",
+                 "mm": "Manipuri", "ns": "Sesotho sa Leboa", "lj": "Lule Sami",
+                 "aj": "Southern Sami", "nj": "Inari Sami", "tj": "Skolt Sami",
+                 "pj": "Pite Sami", "uj": "Ume Sami", "dj": "Kildin Sami",
+                 "kq": "Konkani", "bx": "Bodo", "dg": "Dogri", "mq": "Maithili",
+                 "kv": "Komi", "ma": "Mari", "xl": "Kalmyk", "um": "Udmurt",
+                 "ih": "Ingush", "ab": "Abkhaz", "ht": "Haitian Creole",
+                 "cw": "Choctaw", "ci": "Chickasaw", "mu": "Mvskoke",
+                 "ap": "Western Apache", "np": "Nez Perce", "ls": "Lushootseed",
+                 "mc": "Mi'kmaw", "pq": "Wolastoqey", "gz": "Gagauz",
+                 "ry": "Pannonian Rusyn", "zm": "Samogitian", "mw": "Mon", "rh": "Rohingya"}
 
 # Ancient scripts: the key shows the script on a black flag.
 ANCIENT = {"fk", "gt", "og", "op", "ut"}
@@ -66,13 +84,14 @@ SCRIPTS = [
     ("THAANA", "Thaana"), ("SYRIAC", "Syriac"), ("NKO", "N'Ko"), ("OL CHIKI", "Ol Chiki"),
     ("MONGOLIAN", "Mongolian"), ("JAVANESE", "Javanese"), ("BALINESE", "Balinese"),
     ("RUNIC", "Runic"), ("GOTHIC", "Gothic"), ("OGHAM", "Ogham"), ("UGARITIC", "Ugaritic"),
-    ("OLD PERSIAN", "Old Persian"), ("ADLAM", "Adlam"),
+    ("OLD PERSIAN", "Old Persian"), ("ADLAM", "Adlam"), ("OSAGE", "Osage"),
+    ("MEETEI MAYEK", "Meetei Mayek"), ("HANIFI ROHINGYA", "Hanifi Rohingya"),
 ]
 
 # Qt5 still uses older country names for these.
 COUNTRY_NAME_FIX = {"BA": "Bosnia and Herzegovina", "CD": "DR Congo", "CZ": "Czechia",
                     "MK": "North Macedonia", "PS": "Palestine", "CI": "Côte d'Ivoire",
-                    "IM": "Isle of Man"}
+                    "IM": "Isle of Man", "XW": "World"}
 
 KEY_ROWS = range(2, 56)      # KC_A .. KC_NONUS_BACKSLASH in the key_lut sheet
 LETTER_ROWS = range(2, 28)   # KC_A .. KC_Z
@@ -252,7 +271,7 @@ def main():
 
     def names(code):
         lang, country = code.split("-")
-        lname = LANG_NAME_FIX.get(lang)
+        lname = LANG_NAME_FIX.get(code) or LANG_NAME_FIX.get(lang)
         if lname is None:
             loc = QLocale(lang)
             lname = QLocale.languageToString(loc.language()) if loc.language() != QLocale.C else lang
@@ -261,6 +280,8 @@ def main():
     def flag(code):
         if code.split("-")[0] in ANCIENT:
             return "\U0001F3F4"
+        if code == "eo-XW":          # Esperanto has no country
+            return "\U0001F310"
         country = defaults.get(code, code.split("-")[1])
         return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in country)
 
