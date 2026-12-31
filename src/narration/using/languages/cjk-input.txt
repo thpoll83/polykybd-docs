@@ -1,0 +1,13 @@
+Do you write Japanese or Korean? Then you know that one key press is not always one character. <short pause> In Japanese, you type K and A, and a program on your computer makes a kana out of it. That program is called an input method. It does its work on your computer, and PolyKybd shows you the right labels for it.
+
+For Japanese, there are two layouts, and that can be confusing at first. The letters are the same on both. Only some of the other characters are in a different place. One layout is for the Japanese standard, and the other one is for the American one. An example: press Shift and two. On the Japanese one, you get a quotation mark, and on the American one, you get the at sign.
+
+So which one do you need? The one that your computer uses. The keyboard cannot find that out on its own, but there is an easy test. Press Shift and two, and compare the result with the picture on the key. If they are different, choose the other layout. This page also shows where the setting is on each system.
+
+The big character on the key is the Latin letter, because most people type that way. The kana is smaller, at the bottom right, just like on a Japanese keyboard.
+
+And then you need a way to switch between the two kinds of writing. There is a key for that. In Korean, it switches between Hangul and Latin letters, and it has the same label as on a Korean keyboard. In Japanese, it depends on the layout and on your system, and there is a table on this page. <short pause> If you switch with the mouse in between, the key may need a second press, because it cannot see what you have done there.
+
+One more thing, if you have already changed your keymap. Then the keyboard keeps your version, and this new key may be missing. You can add it in the keymap editor.
+
+And if you write English, with an American layout? Then the same key is a second Alt key, on the right side. On a Mac, it is the Option key, for accents and special characters.

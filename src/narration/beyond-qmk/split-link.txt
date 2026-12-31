@@ -1,0 +1,13 @@
+PolyKybd has two halves, but only one of them is connected to your computer. So how does a picture get to a key on the other side? <short pause> Through the cable between the two halves. And there is a lot of traffic on it.
+
+In a normal split keyboard, that cable has an easy job. It reports which keys are pressed, and which layer is active. Here, it also carries the pictures for the displays, the changes to your keymap, the fonts, and even new firmware.
+
+That is a lot of data, and a cable is not perfect. One bit can flip on the way. In a picture, you would see a few wrong pixels. In a new firmware, it would be much worse. So every message has a checksum. The other half calculates it again, and if the two are not the same, it says: that was damaged, please send it again. Most messages get up to ten tries.
+
+But what if the answer is damaged? <short pause> The answer is only one byte, so there is no room for a checksum. Instead, there are only six possible answers, and they are chosen so that they are very different from each other. A single wrong bit can never turn a no into a yes.
+
+The first half also remembers what the other one knows. It compares that with the current state, again and again. If something is different, it sends it. If that fails, the difference is still there, so it simply tries again on the next round. That way, both halves agree again after a short disturbance, and nobody has to do anything.
+
+And if you want to know how good your cable is, the keyboard counts. It counts every message, and every one that was damaged. On our test keyboard, that second number is zero.
+
+If you write firmware, there is one more part on this page: the rules for adding your own data to this link. Read them first. Some mistakes there give you no error message at all.

@@ -1,0 +1,15 @@
+PolyKybd is open source. The circuit boards, the case, the firmware, the app, and also the page you are listening to: you can look at all of it, and you can change all of it. <short pause> So, how can you help?
+
+You don't have to be a programmer. Did you build your keyboard with a switch that is not on our list? Tell us if it works. Was there a step in the building guide that you did not understand? Then the next person will not understand it either, so help us to write it better. A photo and two sentences can already be enough.
+
+Do you speak a language that the app also speaks? The translations were made by a machine. Some of them certainly sound strange to you. Each language is one text file, and every correction is welcome.
+
+And if something does not work, open an issue on GitHub. If it is about the hardware, write which version of the board and the case you have, and at which step it happened.
+
+You would like to write code? Then the table on this page shows you which part of the project is in which place. For a bigger change, write to us before you start, and we talk about the best way. That can save you a lot of work.
+
+When you send in a change for the firmware, a lot happens on its own. It is built and checked, and then it is even installed on a real keyboard that is connected to a small computer. That computer tests if everything still works. If something fails, you see it on your pull request, and you can correct it.
+
+After that, the change goes into the project, and with the next release, it is on the keyboards of other people. <short pause> That is a very nice feeling.
+
+And if you have no time for any of this, but you like the project, you can support it on Ko-fi. The link is at the top of this page.
