@@ -1,0 +1,15 @@
+Do you write programs for the desktop? Then this page is for you. <short pause> Because your program can have its own icons on the keys of a PolyKybd, and you don't have to write one line of code for this keyboard.
+
+How does that work? Every system has an interface for screen readers. They are programs that read the screen aloud, for people who cannot see it. Our app uses the same interface. It asks your program: which shortcuts do you have, and what do they do? Then it draws an icon on each of those keys. So if you do this well, you help two groups of people at once.
+
+There are a few rules. The most important one: put every shortcut in a menu. If a shortcut only exists somewhere in your code, nobody can find it, and our app cannot either.
+
+Then, use the usual words. If your menu says "Save", the key gets the icon for saving. If it says "Store document", the app does not know what you mean, and the key stays as it is. It does not guess. The words can be in twenty languages, so "Speichern" works, too.
+
+One entry should do one thing. "Save and close" are two actions, and there is no single icon for that. And a shortcut has to be a single step. If somebody has to press two combinations, one after the other, one key cannot show that.
+
+Your program also gets its own icon, on the Escape key. The app takes it from your program and makes it very small, in black and white. A simple shape with large areas looks best.
+
+How do you know if it worked? Start your program, go to it once, and open the log file of our app. There you see how many shortcuts it found, how many icons it has drawn, and for the others, the reason why not.
+
+The page shows you what to do for each system, and for the most common toolkits. And if you want it to look exactly the way you like, you can also draw the pictures yourself. The page "Create App Overlays" is about that.

@@ -1,0 +1,15 @@
+What is under the keys? <short pause> Let's open the keyboard, and look at the circuit board. This page has all the drawings, sheet by sheet. If you can't read them, don't worry. The idea behind them is simple.
+
+Each half has one board, and most of it is the same small part, again and again. Thirty-six times. It is everything that one key needs: a socket for the display, a colored light, a socket for the switch, and a few small components. The switch is not soldered. You can pull it out and put in another one.
+
+In the middle sits the chip that controls everything. And now there is a problem. Thirty-six displays on each side, and the chip does not have enough pins to reach each one of them directly.
+
+The solution is a kind of chip that has been around for a long time: the shift register. The main chip sends its signals one after the other, on only three lines. The shift register collects them, and then puts them all out at the same time, side by side. There are five of them in a row, and together, they have forty outputs. So three lines become forty.
+
+The next question is the distance. For electronics, this board is large, and on a long way, a signal gets weaker and less clear. That is why there are fourteen more small chips on each board, called buffers. They take the signal, and pass it on, strong and clean.
+
+Then there is the power. It comes in through the USB connector, with five volts. The chip needs less, so a regulator makes three point three volts out of it. The displays have their own supply, with a limit for the current.
+
+And one detail that surprises many people. The cable between the two halves looks like a USB cable. It is one, but what runs through it is not USB. It is a simple serial connection, made only for these two halves.
+
+Would you like to change something on the board? All the files are open, and there is a page that shows you how to do it.

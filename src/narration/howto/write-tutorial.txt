@@ -1,0 +1,13 @@
+You have probably seen the tutorials of PolyKybd. The keyboard goes dark, one key lights up, and you know what to press. <short pause> You can make one yourself. And you don't have to be a programmer.
+
+What would you use it for? Maybe you have built your own keymap, with a layer for your music program, and next month you no longer know what is where. Or you give your keyboard to somebody in your family. Then a tutorial explains it, right on the keys.
+
+A tutorial is one text file with a list of steps. In each step, you say three things. Which key should light up? What should the text say? And what is the keyboard waiting for, before it goes on? That can be a certain key, a certain layer, or a click on "Next".
+
+There are two texts. The short one is for the status displays on the keyboard, and there, it is one or two short lines. The longer one appears in the window on your computer. You can write it in more than one language.
+
+Here is something that makes your life easier. You don't write where a key is, but what it does. "The key for play and pause", for example. If you move that key later, the tutorial still finds it. And if a layer is hard to reach, you only write its name, and the keyboard shows the way there, key by key.
+
+When your file is ready, open the window with the tutorials, and click on "Open tutorials folder". Put your file there, and open the window again. If there is a mistake in it, the window tells you what is wrong.
+
+This page has a complete example that you can copy. Change a few lines, and you have your first tutorial. <short pause> And if you work with an AI assistant, it can also write one for you. You describe what you want to learn, and it makes the steps.

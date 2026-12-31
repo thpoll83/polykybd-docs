@@ -1,0 +1,17 @@
+A normal keycap is one piece of plastic. On PolyKybd, it has two parts. <short pause> Outside, there is a transparent cap. And inside, there is a small printed part that holds the display, and that sits on the switch. We call it the stem.
+
+You need seventy-two of them, and you can print them yourself. A resin printer is the best choice. The part is small, and it has to be exact. A normal printer, the kind that melts plastic wire, has trouble with that.
+
+Before you print, you can choose something: how should your keyboard feel? There are three shapes. The board and the case are always the same, only the stems are different.
+
+The first one is flat. All the rows are the same. It is also the easiest one to print, because you need only one design for each width.
+
+The second one is stepped. The keys are a little tilted, so the rows are like the steps of a stair. That works best if the keyboard itself also stands at an angle, for example on the tenting legs. You can use the same stem everywhere, or a special one for the front and the back row.
+
+And the third one is curved. Each row has its own stem, and together, they follow the movement of your fingers. If you know good keycaps from other keyboards, this will feel familiar.
+
+Not sure? You can print a few of each, and try them out. And if you change your mind later, you only need new stems, not a new keyboard.
+
+For each shape, this page has a table that shows how many you need of which kind. There are always ten pieces on one plate. And the shape is written on every single piece, so you can still tell them apart when they are all together in one box.
+
+If none of the three is right for you, you can make your own. A shape has only two numbers: the angle, and the height.
