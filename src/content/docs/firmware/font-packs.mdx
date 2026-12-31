@@ -40,7 +40,7 @@ host shows the message *"Updating keyboard font pack — please wait, do not unp
 and the tray tooltip shows the percentage. The status OLED shows *Fontpack:* with the
 bundle name and *Upload...*, or *Erasing...* while a slot is erased.
 
-The ten shipped bundles are about 1.26 MB together, and the icon library is a third of
+The ten shipped bundles are about 1.46 MB together, and the icon library is 0.43 MB of
 that. With firmware 1.9.6 and host 1.17.31 or newer,
 the data goes over the keyboard's [fast link](/beyond-qmk/firmware-update/#the-fast-link) when
 its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all ten
@@ -50,6 +50,10 @@ slot erase adds time on both paths.
 To manage the pack yourself, turn off **Settings → Keyboard → Send font packs on connect**
 (`fontpack_auto_flash`). The host then flashes bundles
 only when you ask.
+
+Firmware older than 1.29.12 has room for 255 fonts, and the bundles of PolyKybdHost 1.45.0 have
+more. The host then sends them only after the firmware update. Until then the keyboard keeps the
+fonts it has.
 
 While a bundle is being written, the keycap legends do not change. <kbd>Shift</kbd>, <kbd>Caps Lock</kbd> and layer
 keys still type correctly but do not repaint the keycaps. The legends update as soon as the
