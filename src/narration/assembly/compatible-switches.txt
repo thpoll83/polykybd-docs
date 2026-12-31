@@ -2,13 +2,11 @@ Which switches do you like? Quiet ones, clicky ones, light ones, heavy ones? Wit
 
 Each keycap has a small display, and each display has a thin, flat cable. That cable has to get down to the circuit board somehow. And there is a way that is already there: the opening in the switch that is made for a light. So the cable goes right through the switch.
 
-For that, the opening has to be at least seven and a half millimeters wide, and nothing may be in the way.
+For that, the opening has to be at least eight millimeters wide, and nothing may be in the way. Most of the switches that fit have about eight and a half.
 
-This page has three lists. The first one has the switches that work just as they are. There are smooth ones, which are called linear, there are tactile ones, where you feel a small bump, and there are clicky ones, which you can hear. The table also shows how much force each one needs.
+This page has lists of the switches that we have tested. The first one has those that work just as they are. There are smooth ones, which are called linear, there are tactile ones, where you feel a small bump, and there are clicky ones, which you can hear. The table also shows how much force each one needs.
 
 The second list has switches with a small plastic bar across the opening. You can cut that bar away with a knife or with small cutters. It takes about ten seconds for each switch. <short pause> But you have seventy-two of them. So put on some good music.
-
-The third list is short: most switches from Cherry do not work. They have a post in the opening, and you cannot remove it without damaging the switch.
 
 One tip before you order. The same switch can come with the bar or without it, and that can change from one batch to the next. So ask the shop first, before you buy a whole bag.
 
