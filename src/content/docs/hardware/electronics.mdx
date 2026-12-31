@@ -21,7 +21,7 @@ Each half is one 4-layer PCB with:
 - **36 identical key units**
 - a shared **RP2040** core
 - a **shift-register** block that expands a few MCU pins into the ~40 control lines the key array needs
-- a chain of **non-inverting buffers** that keep those signals clean across the large board
+- 14 **non-inverting buffers**, because one RP2040 pin cannot drive the inputs of all 36 displays
 - the **power path**: USB-C in, a 3.3 V regulator and a separate display supply
 
 The halves are connected by a USB-C link and communicate over a UART split connection. Only the
@@ -82,12 +82,16 @@ hardware.
 
 ![Shift-register schematic — five daisy-chained 74HC595s expanding MCU pins into 40 control lines](../../../assets/schematics/schematic_shift_registers.png)
 
-## Non-inverting buffers — clean signals across the array
+## Non-inverting buffers — one pin, 36 displays
 
 A pair of Nexperia **74AHC1G125GW** single non-inverting buffers with a 3-state output and an
 active-low output enable, on one supply. The sheet is used 7 times per board
-(NonInvertingBuffer0…6, 14 buffers, U12–U25). It buffers the control/data signals across the large
-key array, so the signal edges stay clean.
+(NonInvertingBuffer0…6, 14 buffers, U12–U25).
+
+The buffers solve a fan-out problem. All 36 displays need the same clock and the same data
+signal, and one RP2040 pin cannot drive that many inputs. So the clock pin drives seven buffers,
+and each buffer drives the clock input of five or six displays. The data signal has seven
+buffers of its own.
 
 ![Non-inverting buffer schematic — a pair of 74AHC1G125GW 3-state buffers (U14, U15 on the first instance)](../../../assets/schematics/schematic_buffer.png)
 

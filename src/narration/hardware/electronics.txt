@@ -6,7 +6,7 @@ In the middle sits the chip that controls everything. And now there is a problem
 
 The solution is a kind of chip that has been around for a long time: the shift register. The main chip sends its signals one after the other, on only three lines. The shift register collects them, and then puts them all out at the same time, side by side. There are five of them in a row, and together, they have forty outputs. So three lines become forty.
 
-The next question is the distance. For electronics, this board is large, and on a long way, a signal gets weaker and less clear. That is why there are fourteen more small chips on each board, called buffers. They take the signal, and pass it on, strong and clean.
+But some signals have to go to all displays, the clock, for example. And one single pin of the main chip is not strong enough to drive thirty-six displays. That is why there are fourteen more small chips on each board, called buffers. The pin only has to drive seven of them, and each buffer passes the signal on to five or six displays. Seven are for the clock, and seven are for the data.
 
 Then there is the power. It comes in through the USB connector, with five volts. The chip needs less, so a regulator makes three point three volts out of it. The displays have their own supply, with a limit for the current.
 
