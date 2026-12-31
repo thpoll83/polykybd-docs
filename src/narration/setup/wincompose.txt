@@ -1,0 +1,11 @@
+This page is only for Windows. If you use a Mac or Linux, you can skip it.
+
+Try to type a heart, or a smiling face, with a normal keyboard. <short pause> There is no key for that. PolyKybd has such keys, and you see the picture on them. But Windows also has to accept the character, and for emoji it needs some help. That help is a small, free program with the name WinCompose.
+
+You get it from the app. As long as WinCompose is not running, there is an entry in the menu of the tray icon: "Install WinCompose". Click it, and the app downloads the program and starts the installer.
+
+That is all you have to do. The app notices that WinCompose is running, and tells the keyboard. From then on, the emoji keys and the keys with special letters work.
+
+WinCompose can also do something on its own, with any keyboard. You press one special key, the compose key, and then two or three normal ones. An apostrophe and an E give you an E with an accent. The sign for "less than", and a three, give you a heart. <short pause> Look at the two from the side, and you see why.
+
+WinCompose was written by Sam Hocevar, and nearly all of it is still his work. The original is no longer developed, and PolyKybd needs it on Windows. So we take care of our own version, and we have repaired a few things in it.

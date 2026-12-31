@@ -1,0 +1,13 @@
+From time to time, there is new firmware for your keyboard. On many keyboards, you now have to find a tiny button, and hold it while you plug in the cable. <short pause> Here, it takes a few clicks.
+
+Open the menu of the tray icon, go to "Updates", and choose "Check for firmware update". The app looks for the newest version, downloads it, and sends it to the keyboard over the normal USB cable. Often, that takes only about ten seconds. If the app has to use the slower way, it is about a minute.
+
+You can go on typing during that time. The pictures on the keys just do not change until the transfer is finished. Then you confirm the update, the keyboard restarts, and that's it. Both halves get the new firmware, also the one that is not connected to the computer.
+
+Official firmware has a signature, and the keyboard checks it before it installs anything. If you have built a firmware yourself, it has no signature. Then the keyboard asks you first. Nearly all the keys go dark, and only two are left: A to accept, and R to reject.
+
+And what if something goes wrong, and the app cannot reach the keyboard any more? <short pause> Then there is a second way, and this is where the button comes in. Hold the button named "Boot" on the circuit board, and connect the cable to that half. The keyboard now looks like a USB stick. Copy the firmware file to it, and wait until the stick disappears. For this way, you take the file with the ending U F 2, and you do it once for each half.
+
+A new keyboard that you have built yourself also starts like this, because there is no firmware on it yet.
+
+After the update, look at the keys. Every display should show something, on both halves. If one stays dark, the cable of that display is the first thing to check.

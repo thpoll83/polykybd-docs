@@ -1,0 +1,13 @@
+Something does not work, and you want to tell us. <short pause> What do we need to know? The version of the app, the version of the firmware, your system, and what the app was doing at that moment. You don't have to collect any of that yourself.
+
+Open the menu of the tray icon, go to "Help and About", and choose "Report a Problem". Write in your own words what happened, and what you expected. Then click "Create Report".
+
+Now the app does two things. It saves a file with its logs in your Downloads folder. And it opens a page on GitHub in your browser, where your report is already filled in. You need an account there. Drag the file into the text field, and press "Submit". Until you do that, nothing is sent.
+
+You can look at everything before. The report itself has no lines from the logs. They are only in the file, and you can open it. The app removes your user name from the names of folders. And because the title of a window can tell something about your work, the app replaces the titles, too. The names of the programs stay, because we often need them.
+
+Sometimes, the app notices a problem before you do. Then it shows you a message, and offers to make a report. Here, too, nothing is sent on its own. And if the firmware of the keyboard ever crashes, the keyboard restarts, and the app shows you what it knows about the crash. One click puts all of that into a report.
+
+You only want the logs, for example to send them to somebody in a chat? Then choose "Collect logs", in the same menu. <short pause> But be careful: here, the titles of your windows stay in the file, unless you tick "Mask window titles".
+
+And if the app does not start at all, there is a command for the terminal that collects the logs. You find it on this page.

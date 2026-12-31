@@ -27,6 +27,13 @@
     "text": "6dfef48f6f4c07b8",
     "voice": "Sulafat"
   },
+  "beyond-qmk/signing": {
+    "page": "e2cf0a04a28bb299",
+    "recorded": "2026-12-30",
+    "seconds": 111,
+    "text": "3f692aab2d480598",
+    "voice": "Sulafat"
+  },
   "firmware/font-packs": {
     "page": "88310823e2af8f67",
     "recorded": "2026-12-30",
@@ -55,6 +62,27 @@
     "text": "2691b624dd2d566a",
     "voice": "Sulafat"
   },
+  "setup/flashing": {
+    "page": "708a9616accce9bd",
+    "recorded": "2026-12-30",
+    "seconds": 99,
+    "text": "b782f3c33eaa097b",
+    "voice": "Sulafat"
+  },
+  "setup/installation": {
+    "page": "4fc440edd6202102",
+    "recorded": "2026-12-30",
+    "seconds": 104,
+    "text": "5868957ec654682d",
+    "voice": "Sulafat"
+  },
+  "setup/wincompose": {
+    "page": "3e2e8705cf15a666",
+    "recorded": "2026-12-31",
+    "seconds": 81,
+    "text": "c5d82f3ff4ef7f7d",
+    "voice": "Sulafat"
+  },
   "software/overview": {
     "page": "d2dfdd2eac2051cb",
     "recorded": "2026-12-28",
@@ -62,11 +90,25 @@
     "text": "cdf520739b80d6be",
     "voice": "Sulafat"
   },
+  "software/reporting-problems": {
+    "page": "f795b1dbefd0714d",
+    "recorded": "2026-12-30",
+    "seconds": 105,
+    "text": "cb75847f4b033bb7",
+    "voice": "Sulafat"
+  },
   "software/telemetry": {
     "page": "01fab148660a0b73",
     "recorded": "2026-12-28",
     "seconds": 98,
     "text": "0ed48a36b53ab3d6",
+    "voice": "Sulafat"
+  },
+  "software/usage": {
+    "page": "4859fe2f272d307d",
+    "recorded": "2026-12-30",
+    "seconds": 104,
+    "text": "9315a9855dd50cb2",
     "voice": "Sulafat"
   },
   "using/ai-agents": {

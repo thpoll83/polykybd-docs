@@ -1,0 +1,15 @@
+Your keyboard works as soon as you plug it in. But the pictures on the keys only follow your programs when the app is running. <short pause> So let's install it. It takes one line of text, and a few minutes.
+
+Choose your system on this page: Windows, or macOS and Linux. Copy the line, open a terminal, paste it, and press Enter. On Windows, the terminal is called PowerShell.
+
+The installer first asks you for a folder. Press Enter, and it takes the usual one. Then it downloads everything that the app needs, and puts it all into that folder. You don't have to install Python, and if you already have it, nothing there changes. At the end, the installer offers to start the app.
+
+On a Mac, there is one thing to prepare. The app needs a small library from Homebrew to talk to the keyboard. If you don't have Homebrew yet, install that first.
+
+On Linux, the installer asks for your password. It needs that for a library, and for a rule that lets the app use the keyboard. Afterwards, unplug the keyboard once, and plug it in again. And if your desktop is GNOME with Wayland, there is also a small extension, so that the keyboard sees which program is in front. You find it in the menu of the tray icon, under "Integrations".
+
+From now on, the app starts together with your computer. If you don't want that, this page shows you how to turn it off. For a new version, open "Updates" in the menu of the tray icon, and choose "Check for host update".
+
+There is a second part on this page, the developer install. You only need it if you want to change the program itself.
+
+And now? Look for the new icon next to the clock, or at the top of the screen on a Mac. A right-click opens the menu, and the page "Using the Tray App" shows you what is in it.
