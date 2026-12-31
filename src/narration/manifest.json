@@ -1,4 +1,18 @@
 {
+  "assembly/compatible-switches": {
+    "page": "9dbbf78ecff29053",
+    "recorded": "2026-12-31",
+    "seconds": 96,
+    "text": "a83c56c8b837fa3b",
+    "voice": "Sulafat"
+  },
+  "assembly/keycap-stems": {
+    "page": "3eba6bb76ba8f007",
+    "recorded": "2026-12-31",
+    "seconds": 106,
+    "text": "7183bad91a4e8133",
+    "voice": "Sulafat"
+  },
   "assembly/overview": {
     "page": "7694ce800cb76c91",
     "recorded": "2026-12-26",
@@ -34,6 +48,20 @@
     "text": "3f692aab2d480598",
     "voice": "Sulafat"
   },
+  "beyond-qmk/split-link": {
+    "page": "5a8335dca061d723",
+    "recorded": "2026-12-31",
+    "seconds": 109,
+    "text": "4f44cb02aeeecf39",
+    "voice": "Sulafat"
+  },
+  "development/contributing": {
+    "page": "0365247e1b2ebdfc",
+    "recorded": "2026-12-31",
+    "seconds": 101,
+    "text": "e5d8a4ac6eb1803f",
+    "voice": "Sulafat"
+  },
   "firmware/font-packs": {
     "page": "88310823e2af8f67",
     "recorded": "2026-12-30",
@@ -46,6 +74,27 @@
     "recorded": "2026-12-29",
     "seconds": 91,
     "text": "b626dfb1419e13ff",
+    "voice": "Sulafat"
+  },
+  "hardware/electronics": {
+    "page": "414d4a70d51f518c",
+    "recorded": "2026-12-31",
+    "seconds": 113,
+    "text": "cea6d3b32c523df6",
+    "voice": "Sulafat"
+  },
+  "howto/app-shortcuts-for-developers": {
+    "page": "5280995358c7df05",
+    "recorded": "2026-12-31",
+    "seconds": 117,
+    "text": "be2b138a4e2050cf",
+    "voice": "Sulafat"
+  },
+  "howto/write-tutorial": {
+    "page": "3eab854955495534",
+    "recorded": "2026-12-31",
+    "seconds": 107,
+    "text": "cdf0d65169885944",
     "voice": "Sulafat"
   },
   "index": {
