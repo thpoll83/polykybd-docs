@@ -5,7 +5,7 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Firmware 1.32.7 has 234 languages in 350 country versions, with 65 writing systems.
+Firmware 1.32.8 has 240 languages in 357 country versions, with 65 writing systems.
 PolyKybd can also type Unicode characters (emoji, accented letters) on any OS. Words such as
 legend, keyboard layout and dead key are explained in [Basic Terms](/using/basic-terms/).
 
@@ -166,6 +166,10 @@ A key that types nothing in the layout shows its US character in stripes (firmwa
 only the E key of Santali types a letter:
 
 ![The Q, W, E, R and T keys of the Santali layout in Ol Chiki script: E shows an Ol Chiki letter, and q, w, r and t are drawn with every other line dark](../../../../assets/using/legend-unused-key.png)
+
+Two layouts of Cameroon have a key without a main legend: the `;` key of `ag-CM` and the `/` key of
+`mx-CM`. On Linux, it gives the next key its <kbd>AltGr</kbd> character. In `ag-CM`, press the `;` key
+and then the A key to type `ɛ`. On Windows and macOS, hold <kbd>AltGr</kbd> instead.
 
 Some layouts, for example Thai, have no `1` to `0` on the main keys. On Windows and Linux,
 <kbd>AltGr</kbd> with a number key then types the digit, and the keycap shows it.

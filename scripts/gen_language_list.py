@@ -73,6 +73,9 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "ax": "Atsina (Gros Ventre)", "oh": "Chochenyo", "wx": "Wixárika (Huichol)",
                  "ld": "Ladin", "ov": "Elfdalian", "fx": "Indigenous languages of Taiwan",
                  "xs": "Saisiyat", "ct-RO": "Crimean Tatar (Dobruja)",
+                 # firmware 1.32.8: languages of Africa
+                 "tz": "Central Atlas Tamazight", "gh": "Ga", "vn": "Avatime",
+                 "rf": "Tarifit", "mx": "Mmuock", "ag": "All languages of Cameroon",
                  # firmware 1.32: another script or layout of a language that has one already
                  "fb": "Filipino (Baybayin)", "oy": "Somali (Osmanya)",
                  "me": "Montenegrin (Cyrillic)", "nt": "Inuktitut (Nattilik)",
@@ -124,8 +127,9 @@ KEY_ROWS = range(2, 56)      # KC_A .. KC_NONUS_BACKSLASH in the key_lut sheet
 LETTER_ROWS = range(2, 28)   # KC_A .. KC_Z
 
 
-def script_of(cps):
-    """Most common non-Latin script among the code points, or 'Latin'."""
+def script_of(cps, at_least=1):
+    """Most common non-Latin script among the code points, or 'Latin' when none of them
+    has `at_least` characters."""
     count = {}
     for cp in cps:
         try:
@@ -136,7 +140,8 @@ def script_of(cps):
             if name.startswith(prefix):
                 count[script] = count.get(script, 0) + 1
                 break
-    return max(count, key=count.get) if count else "Latin"
+    best = max(count, key=count.get, default=None)
+    return best if best and count[best] >= at_least else "Latin"
 
 
 def main():
@@ -252,8 +257,9 @@ def main():
         base_script = script_of(letters)
         if base_script != "Latin":
             return base_script if base_script.endswith("radicals") else f"{base_script} script"
+        # Mmuock has only φ π ω on AltGr: that is no second script.
         other = script_of([cp for r in LETTER_ROWS for v in (2, 3)
-                           for cp in (L.resolve(val(i, r, v)) or [])])
+                           for cp in (L.resolve(val(i, r, v)) or [])], at_least=6)
         if other != "Latin":
             return f"Latin letters with {other}"
         if val(i, 18, 0) == "a" or val(i, 2, 0) == "q":       # KC_Q shows a: AZERTY
