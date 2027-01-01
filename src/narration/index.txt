@@ -4,7 +4,7 @@ So, what does that do for you?
 
 First, the keys follow your app. Open another program, and the keycaps show its shortcuts as icons. More than three hundred apps, games and websites are covered.
 
-Second, your language is on the keys. Pick one of more than a hundred and sixty languages, and every legend changes to it. Georgian, Greek, Arabic, Japanese <short pause> and yes, even Elvish.
+Second, your language is on the keys. Pick one of more than two hundred and thirty languages, and every legend changes to it. Georgian, Greek, Arabic, Japanese <short pause> and yes, even Elvish.
 
 If you work with AI coding agents, each agent gets its own number key. A light on that key tells you whether the agent is working, waiting for you, or done.
 
