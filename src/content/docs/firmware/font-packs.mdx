@@ -49,8 +49,8 @@ host shows the message *"Updating keyboard font pack — please wait, do not unp
 and the tray tooltip shows the percentage. The status OLED shows *Fontpack:* with the
 bundle name and *Upload...*, or *Erasing...* while a slot is erased.
 
-The eleven shipped bundles are about 1.58 MB together, and the icon library is 0.43 MB of
-that. With firmware 1.9.6 and host 1.17.31 or newer,
+The host ships eleven of the twelve bundles and builds `emojidict` itself, in your language. The
+eleven are about 1.58 MB together, and the icon library is 0.43 MB of that. With firmware 1.9.6 and host 1.17.31 or newer,
 the data goes over the keyboard's [fast link](/beyond-qmk/firmware-update/#the-fast-link) when
 its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all eleven
 take about two and a half minutes. The fast link needs about a quarter of that time. Each bundle's
