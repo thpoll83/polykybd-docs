@@ -43,7 +43,8 @@
     "voice": "Sulafat"
   },
   "firmware/overview": {
-    "page": "c0b89f732e388b5d",
+    "compared": "2027-01-01",
+    "page": "0766b4412fb164a5",
     "recorded": "2026-12-29",
     "seconds": 91,
     "text": "b626dfb1419e13ff",
@@ -64,7 +65,8 @@
     "voice": "Sulafat"
   },
   "setup/flashing": {
-    "page": "708a9616accce9bd",
+    "compared": "2027-01-01",
+    "page": "5508e252ffd5430f",
     "recorded": "2026-12-30",
     "seconds": 99,
     "text": "b782f3c33eaa097b",
@@ -135,7 +137,8 @@
     "voice": "Sulafat"
   },
   "using/brightness": {
-    "page": "7dc2bde63fca0709",
+    "compared": "2027-01-01",
+    "page": "bc4ef51c82bf2f0f",
     "recorded": "2026-12-28",
     "seconds": 94,
     "text": "0229dffdb779176d",
@@ -177,15 +180,16 @@
     "voice": "Sulafat"
   },
   "using/idle": {
-    "compared": "2026-12-29",
-    "page": "91aa0edd39920ef3",
+    "compared": "2027-01-01",
+    "page": "13dae0638696482d",
     "recorded": "2026-12-28",
     "seconds": 114,
     "text": "016b48c68f2e3192",
     "voice": "Sulafat"
   },
   "using/keymap-editor": {
-    "page": "79f84d84996775f1",
+    "compared": "2027-01-01",
+    "page": "4ecb121beaddce57",
     "recorded": "2026-12-30",
     "seconds": 96,
     "text": "706f9010bd08b6f1",
@@ -200,7 +204,7 @@
   },
   "using/languages": {
     "compared": "2027-01-01",
-    "page": "b970ad1d4ced8dda",
+    "page": "8c303e63f7b0cb12",
     "recorded": "2027-01-01",
     "seconds": 125,
     "text": "f53d0425e59681af",
@@ -236,7 +240,8 @@
     "voice": "Sulafat"
   },
   "using/macros": {
-    "page": "16d8e223f70dbd5e",
+    "compared": "2027-01-01",
+    "page": "f52e1b0f3c5afcfa",
     "recorded": "2026-12-27",
     "seconds": 102,
     "text": "0c34de4898b78127",
@@ -315,7 +320,8 @@
     "voice": "Sulafat"
   },
   "using/website-detection": {
-    "page": "053a2cb2e0b13439",
+    "compared": "2027-01-01",
+    "page": "b8ef3f95681045ec",
     "recorded": "2026-12-30",
     "seconds": 103,
     "text": "633a93ec96536243",
