@@ -22,13 +22,22 @@ firmware image, so it is split in two.
   region) and holds everything else. It is flashed separately from the firmware and survives a
   firmware update.
 
-The pack is a set of independently versioned **bundles**: symbols, Middle-Eastern,
-syllabic, Asian, flags, emoji, the `fantasy` script bundle, `latinbig` (the bigger faces
-for the [legend size](/using/legend-size/)), and the keycap icon library (`icons.plyi`,
-slot 8), which has the icons that [app overlays](/using/overlays/) share. Slot 9 holds the dictionary for
-[emoji search](/using/emoji-search/), in the language you choose. Slot 10 (`compose`, firmware 1.28
-or newer) holds the table of accented letters, which the keyboard needs to type dead keys of
-[custom languages](/using/languages/user-languages/).
+The pack is a set of independently versioned **bundles**. Each script is in the bundle of its region:
+
+| Slot | Bundle | What it has |
+|---|---|---|
+| 0 | `symbol` | Symbols and the signs of characters without a shape |
+| 1 | `mideast` | Scripts of the Middle East and Africa, for example Arabic, Hebrew and Ethiopic |
+| 2 | `syllabic` | Scripts of the Americas, for example Cherokee and Canadian syllabics |
+| 3 | `asia` | Scripts of Asia, for example Hangul, Devanagari, Thai and Mongolian |
+| 4 | `flags` | Flags of the language keys |
+| 5 | `emoji` | Emoji |
+| 6 | `fantasy` | The [glyph scripts](/using/glyph-scripts/) |
+| 7 | `latinbig` | The bigger faces for the [legend size](/using/legend-size/), and joined Latin, Greek and Cyrillic letters |
+| 8 | `icons` | The keycap icon library, which the [app overlays](/using/overlays/) share |
+| 9 | `emojidict` | The dictionary for [emoji search](/using/emoji-search/), in the language you choose |
+| 10 | `compose` | The table of accented letters, for the dead keys of [custom languages](/using/languages/user-languages/) |
+| 11 | `ancient` | [Historical scripts](/using/languages/writing-systems/#historical-scripts), for example runes and cuneiform |
 
 ![A contact sheet of country-flag glyphs from the flags bundle, each dithered to a 1-bit 72×40 keycap bitmap](../../../assets/firmware/flag-glyphs.png)
 
@@ -40,20 +49,22 @@ host shows the message *"Updating keyboard font pack — please wait, do not unp
 and the tray tooltip shows the percentage. The status OLED shows *Fontpack:* with the
 bundle name and *Upload...*, or *Erasing...* while a slot is erased.
 
-The ten shipped bundles are about 1.46 MB together, and the icon library is 0.43 MB of
+The eleven shipped bundles are about 1.58 MB together, and the icon library is 0.43 MB of
 that. With firmware 1.9.6 and host 1.17.31 or newer,
 the data goes over the keyboard's [fast link](/beyond-qmk/firmware-update/#the-fast-link) when
-its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all ten
-take about two minutes. The fast link needs about a quarter of that time. Each bundle's
+its serial port can be opened, and over HID when it cannot. HID moves about 11 KB/s, so all eleven
+take about two and a half minutes. The fast link needs about a quarter of that time. Each bundle's
 slot erase adds time on both paths.
 
 To manage the pack yourself, turn off **Settings → Keyboard → Send font packs on connect**
 (`fontpack_auto_flash`). The host then flashes bundles
 only when you ask.
 
-Firmware older than 1.29.12 has room for 255 fonts, and the bundles of PolyKybdHost 1.45.0 have
-more. The host then sends them only after the firmware update. Until then the keyboard keeps the
-fonts it has.
+The bundles of PolyKybdHost 1.46.7 have other places in the flash and need firmware 1.32.7. Older
+firmware keeps the fonts it has. After the firmware update, the host sends the new bundles once.
+
+If you go back to firmware 1.31.0 or older, the flags and many scripts are missing until you update
+the firmware again.
 
 While a bundle is being written, the keycap legends do not change. <kbd>Shift</kbd>, <kbd>Caps Lock</kbd> and layer
 keys still type correctly but do not repaint the keycaps. The legends update as soon as the
