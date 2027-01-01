@@ -18,8 +18,8 @@ format of the lists.
 - OpenCC tables (opencc-python-reimplemented 0.1.7): Apache-2.0. https://github.com/BYVoid/OpenCC
 
 - Noto Sans TC Regular 2.004 (npm package @expo-google-fonts/noto-sans-tc 0.4.4), Copyright 2014-2021
-  Adobe: SIL Open Font License 1.1, in the zip as `OFL.txt`. Changed: only 16,279 characters are left,
-  without the tables for text layout. https://github.com/notofonts/noto-cjk
+  Adobe: SIL Open Font License 1.1, in the zip as `OFL.txt`. Changed: only the characters of
+  the list are left, without the tables for text layout. https://github.com/notofonts/noto-cjk
 
 The lists are changed from these sources: converted, merged, cut to the most frequent words and
 compressed. They have the license LGPL-3.0. The license texts are beside this file:
