@@ -1,10 +1,10 @@
-PolyKybd can show more than a hundred and sixty languages, and changing the language takes only a few key presses.
+PolyKybd can show more than two hundred and thirty languages, and changing the language takes only a few key presses.
 
 Press the language key, the one with the globe. Now every key shows a flag and a short language code. The languages are sorted by continent, with one tab for each. Press the one you want, and every key is drawn again, with all its accents and special characters.
 
 With the app running, your computer changes its input language too, so what you type matches what you see. And the keyboard remembers your choice after a restart.
 
-Sometimes your computer has no layout for the language you picked. Then a window opens, with a few choices. You can turn on the layout that comes with your system. If there is none, the app can make one for you and install it. Or you can use Unicode input. Then nothing is installed, and the keyboard types the characters itself. <short pause> That last option does not work for Japanese, Korean and Chinese.
+Sometimes your computer has no layout for the language you picked. Then a window opens, with a few choices. You can turn on the layout that comes with your system. If there is none, the app can make one for you and install it. Or you can use Unicode input. Then nothing is installed, and the keyboard types the characters itself. <short pause> That last option does not work for Chinese. For Korean it does, and for Japanese too, but you get hiragana, no kanji.
 
 Now, let's look at a single key. It can show up to three characters. The large one on the left is what the key types. The small one in the upper right is what you get with Shift. And the small one in the lower right is what you get with AltGr. Hold AltGr, and that character is shown in full size. When the character in the lower right has stripes, you need Shift and AltGr together.
 
@@ -12,4 +12,4 @@ Windows, macOS and Linux do not agree on every key, even in the same language. T
 
 PolyKybd can also type emoji and other Unicode characters. Every system handles that differently, so you tell the keyboard once which one you have. On Windows, install WinCompose, because without it, you can't type emoji. The steps for each system are on this page.
 
-And if your language is missing? Then you add it. You can make a custom language in the app, key by key. Or you ask an AI assistant to do it for you. The keyboard knows the letters of more than thirty writing systems, from Arabic to Tibetan, and it has room for sixteen languages of your own.
+And if your language is missing? Then you add it. You can make a custom language in the app, key by key. Or you ask an AI assistant to do it for you. The keyboard knows the letters of more than sixty writing systems, from Arabic to Tibetan, and it has room for sixteen languages of your own.

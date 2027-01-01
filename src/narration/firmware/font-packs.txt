@@ -2,9 +2,9 @@ You connect your keyboard, and the app says: "Updating keyboard font pack". <sho
 
 Your keyboard can show a lot: letters from many languages, emoji, flags, symbols, and even fantasy scripts. All these pictures together are too big for the firmware. So the firmware contains only the basics, such as the English letters and the most important symbols. Everything else is in the font pack, in a separate part of the memory.
 
-The font pack has ten parts. One is for emoji, one is for flags, one is for Asian languages, and so on. Each part has its own version. When you connect the keyboard, the app compares the versions, and sends only the parts that are missing or old. Most of the time, there is nothing to do.
+The font pack has eleven parts. One is for emoji, one is for flags, one is for Asian languages, and so on. Each part has its own version. When you connect the keyboard, the app compares the versions, and sends only the parts that are missing or old. Most of the time, there is nothing to do.
 
-If all ten parts are new, it takes about two minutes, and often much less. You can go on typing. The pictures on the keys just do not change until a part is finished, not even when you press Shift. Only one thing is important: do not unplug the keyboard during that time.
+If all eleven parts are new, it takes two to three minutes, and often much less. You can go on typing. The pictures on the keys just do not change until a part is finished, not even when you press Shift. Only one thing is important: do not unplug the keyboard during that time.
 
 A new firmware does not delete the font pack. And if you ever see the words "Glyph missing" on a key of the emoji layer, then the keyboard does not have that picture yet, and an update of the fonts is the first thing to try.
 

@@ -1,11 +1,14 @@
 ---
 title: "Japanese and Korean Input"
-description: "The Japanese layouts ja-JP and ja-US and the IME key for Korean, Japanese and US English."
+description: "The Japanese layouts ja-JP and ja-US, the IME key for Korean, Japanese and US English, and typing Korean and hiragana without an input method."
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 Part of [Languages & Unicode Input](/using/languages/).
+
+On a computer without a Korean or Japanese input method, the keyboard can
+[make the text itself](#type-without-an-input-method).
 
 ## Japanese: ja-JP and ja-US
 
@@ -77,3 +80,58 @@ priority over new firmware. To get the IME key, set its position in the
 [keymap editor](/using/keymap-editor/), or write keycode `0x7FA8` with
 `polyctl keymap set <layer> <row> <col> 0x7FA8`.
 </Aside>
+
+## Type without an input method
+
+With firmware 1.32.7 and PolyKybdHost 1.46.7, the keyboard makes Korean syllables and Japanese
+hiragana itself and sends them as [Unicode input](/using/languages/#unicode-input). The computer needs
+no Korean or Japanese input method. It is tested on Windows 11 so far.
+
+1. In PolyKybdHost, open **Settings → Keyboard → Keyboard layouts**.
+2. Add `ko-KR`, `ja-JP` or `ja-US` to **Always use Unicode input for**. Separate several languages with a comma.
+3. Select the language on the keyboard.
+
+When the computer has no input for the language, the window that opens also offers **Use Unicode
+input**. It does the same.
+
+The last letters wait in the keyboard until the syllable or the text is complete. The status
+display shows them.
+
+### Korean
+
+Type the jamo as on a Korean keyboard. Example for 한글 and a space:
+
+| Press | Typed so far | Waits in the keyboard |
+|---|---|---|
+| `ㅎ` `ㅏ` `ㄴ` | | 한 |
+| `ㄱ` | 한 | ㄱ |
+| `ㅡ` `ㄹ` | 한 | 글 |
+| <kbd>Space</kbd> | 한글 and the space | |
+
+- <kbd>Backspace</kbd> takes back one jamo of the syllable that waits.
+- **한/영** switches between Korean and Latin letters, and the keycaps follow. After a restart the
+  keyboard types Korean.
+
+### Japanese
+
+Type the reading in Latin letters. The keyboard makes hiragana, **no kanji and no katakana**:
+
+| Press | Typed so far | Waits in the keyboard |
+|---|---|---|
+| `k` `a` | | か |
+| `n` `j` `i` | | かんじ |
+| <kbd>Enter</kbd> | かんじ | |
+
+- <kbd>Enter</kbd> and <kbd>Space</kbd> only send the text that waits. Press again for a new line or a space.
+- <kbd>Backspace</kbd> takes back one character, and <kbd>Esc</kbd> drops the text.
+- `nn` types ん, and a double consonant types the small っ: `kitte` is きって.
+- <kbd>AltGr</kbd> with a key types the kana of its keycap.
+- **英数/かな** switches between kana and Latin letters.
+
+### Limits
+
+- After <kbd>Enter</kbd>, a long text needs up to a few seconds to arrive. It goes to the window that has the
+  focus, so do not change the window while it arrives.
+- When you select another language, the letters that wait are lost.
+- The keyboard does not see a mouse click. When you click another place while a Korean syllable waits,
+  the next key types it at the new place.

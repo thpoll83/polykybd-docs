@@ -64,10 +64,30 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "cw": "Choctaw", "ci": "Chickasaw", "mu": "Mvskoke",
                  "ap": "Western Apache", "np": "Nez Perce", "ls": "Lushootseed",
                  "mc": "Mi'kmaw", "pq": "Wolastoqey", "gz": "Gagauz",
-                 "ry": "Pannonian Rusyn", "zm": "Samogitian", "mw": "Mon", "rh": "Rohingya"}
+                 "ry": "Pannonian Rusyn", "zm": "Samogitian", "mw": "Mon", "rh": "Rohingya",
+                 # firmware 1.32: new languages
+                 "hn": "Shan", "lz": "Lisu", "td": "Tai Nüa", "tu": "Tai Lü", "sb": "Sora",
+                 "hm": "Hmong", "wn": "Wancho", "bu": "Buginese", "rj": "Rejang",
+                 "md": "Mandaic", "mz": "Manchu", "xb": "Xibe", "oi": "Oirat",
+                 "kt": "Kutenai", "sp": "Secwepemctsín (Shuswap)", "cd": "Coeur d'Alene",
+                 "ax": "Atsina (Gros Ventre)", "oh": "Chochenyo", "wx": "Wixárika (Huichol)",
+                 "ld": "Ladin", "ov": "Elfdalian", "fx": "Indigenous languages of Taiwan",
+                 "xs": "Saisiyat", "ct-RO": "Crimean Tatar (Dobruja)",
+                 # firmware 1.32: another script or layout of a language that has one already
+                 "fb": "Filipino (Baybayin)", "oy": "Somali (Osmanya)",
+                 "me": "Montenegrin (Cyrillic)", "nt": "Inuktitut (Nattilik)",
+                 "nk": "Inuktitut (Nunavik)", "cx": "Chuvash (Latin)", "bl": "Belarusian (Latin)",
+                 "pe": "Indonesian (Arabic)", "gc": "Irish (Gaelic type)",
+                 # firmware 1.32: historical scripts
+                 "cu": "Church Slavonic", "cl": "Church Slavonic (Glagolitic)", "cp": "Coptic",
+                 "ot": "Ottoman Turkish", "ae": "Avestan", "ok": "Old Turkic",
+                 "rv": "Hungarian (Old Hungarian)", "ec": "Old Italic (Etruscan)",
+                 "gk": "Georgian (old letters)", "pg": "Phags-pa", "mv": "Marathi (Modi)",
+                 "vq": "Albanian (Vithkuqi)"}
 
 # Ancient scripts: the key shows the script on a black flag.
-ANCIENT = {"fk", "gt", "og", "op", "ut"}
+ANCIENT = {"fk", "gt", "og", "op", "ut", "cu", "cl", "cp", "ot", "ae", "ok", "rv", "ec", "gk",
+           "pg", "mv", "vq"}
 
 # unicodedata name prefix -> script name shown in the notes
 SCRIPTS = [
@@ -86,6 +106,13 @@ SCRIPTS = [
     ("RUNIC", "Runic"), ("GOTHIC", "Gothic"), ("OGHAM", "Ogham"), ("UGARITIC", "Ugaritic"),
     ("OLD PERSIAN", "Old Persian"), ("ADLAM", "Adlam"), ("OSAGE", "Osage"),
     ("MEETEI MAYEK", "Meetei Mayek"), ("HANIFI ROHINGYA", "Hanifi Rohingya"),
+    ("LISU", "Lisu"), ("TAI LE", "Tai Le"), ("NEW TAI LUE", "New Tai Lue"),
+    ("SORA SOMPENG", "Sora Sompeng"), ("PAHAWH HMONG", "Pahawh Hmong"), ("WANCHO", "Wancho"),
+    ("BUGINESE", "Lontara"), ("REJANG", "Rejang"), ("TAGALOG", "Baybayin"),
+    ("MANDAIC", "Mandaic"), ("OSMANYA", "Osmanya"), ("COPTIC", "Coptic"),
+    ("GLAGOLITIC", "Glagolitic"), ("AVESTAN", "Avestan"), ("OLD TURKIC", "Old Turkic"),
+    ("OLD HUNGARIAN", "Old Hungarian"), ("OLD ITALIC", "Old Italic"), ("PHAGS-PA", "Phags-pa"),
+    ("MODI LETTER", "Modi"), ("VITHKUQI", "Vithkuqi"),
 ]
 
 # Qt5 still uses older country names for these.
@@ -288,8 +315,9 @@ def main():
     img_dir = os.path.join(args.docs, "public", "img", "lang-keys")
     os.makedirs(img_dir, exist_ok=True)
 
-    # A second layout of a language is no new language: pz-PL has the tag pol-PL.
-    n_langs = len({{"pol": "pl"}.get(t, t) for t in
+    # A second layout of a language is no new language: pz-PL has the tag pol-PL,
+    # and fb-PH (fil) is Filipino, as tl-PH.
+    n_langs = len({{"pol": "pl", "fil": "tl"}.get(t, t) for t in
                    (tag_of.get(c, c).split("-")[0] for c in L.langs)})
     out = []
     out.append("---\ntitle: Supported Languages\n"
