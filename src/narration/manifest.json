@@ -36,11 +36,10 @@
     "voice": "Sulafat"
   },
   "firmware/font-packs": {
-    "compared": "2026-12-31",
-    "page": "b9e5d8aa4ba89e60",
-    "recorded": "2026-12-30",
-    "seconds": 104,
-    "text": "9d60a9b9bd5901fb",
+    "page": "b32fb2693fdf82b5",
+    "recorded": "2027-01-01",
+    "seconds": 100,
+    "text": "5c08d3ebb87022da",
     "voice": "Sulafat"
   },
   "firmware/overview": {
@@ -201,11 +200,10 @@
     "voice": "Sulafat"
   },
   "using/languages": {
-    "compared": "2026-12-31",
-    "page": "ef3047b4cb7ee15a",
-    "recorded": "2026-12-29",
+    "page": "7335b1a179a78b78",
+    "recorded": "2027-01-01",
     "seconds": 125,
-    "text": "94eedc7c92a6ddf9",
+    "text": "f53d0425e59681af",
     "voice": "Sulafat"
   },
   "using/languages/emoji-layer": {
