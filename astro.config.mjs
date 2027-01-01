@@ -194,6 +194,7 @@ export default defineConfig({
                 { label: 'Emoji Search', slug: 'using/emoji-search' },
                 { label: 'The Intl Layer', slug: 'using/languages/intl-layer' },
                 { label: 'Japanese & Korean Input', slug: 'using/languages/cjk-input' },
+                { label: 'More Writing Systems', slug: 'using/languages/writing-systems' },
                 { label: 'Glyph Scripts', slug: 'using/glyph-scripts' },
                 { label: 'Custom Languages', slug: 'using/languages/user-languages' },
                 { label: 'Custom Languages: Details', slug: 'using/languages/custom-language-details' },
