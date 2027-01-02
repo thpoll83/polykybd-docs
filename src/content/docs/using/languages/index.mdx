@@ -5,7 +5,7 @@ description: Switch keyboard-language layouts from the language layer, and confi
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Firmware 1.31.0 has 205 languages in 304 country versions, with 45 writing systems.
+Firmware 1.32.8 has 240 languages in 357 country versions, with 65 writing systems.
 PolyKybd can also type Unicode characters (emoji, accented letters) on any OS. Words such as
 legend, keyboard layout and dead key are explained in [Basic Terms](/using/basic-terms/).
 
@@ -62,10 +62,11 @@ keyboard layout of the computer types:
   keycaps show and installs it. On Windows, first turn on **Settings → Developer → Install
   keyboard layouts on Windows**.
 - **Use Unicode input**: installs nothing. The keyboard types the characters itself with the
-  [Unicode input](#unicode-input) of the computer. Not for Japanese, Korean and Chinese.
+  [Unicode input](#unicode-input) of the computer. Not for Chinese. For Korean and Japanese, see
+  [Type without an input method](/using/languages/cjk-input/#type-without-an-input-method).
 - **Don't ask again**: for this language. Undo it in **Settings → Keyboard → Never offer a layout for**.
 
-From PolyKybdHost 1.43.7 the window also opens when the computer uses the layout of a related
+From PolyKybdHost 1.43.13 the window also opens when the computer uses the layout of a related
 language and that layout lacks letters. The window names the missing letters. Example: for Bashkir,
 macOS uses *Russian – PC*, which has no key for 9 Bashkir letters. This window has the button
 **Keep Russian – PC** in place of **Don't ask again**. The computer then keeps that layout, and
@@ -153,7 +154,7 @@ legends.
 ## Legends in special cases
 
 A dead key, a key that only types an accent onto the next letter, shows its accent as a large main
-legend (firmware 1.24.3 and later): the spacing form, for example `´` `¨` `^` `~` or `°`.
+legend (firmware 1.25.3 and later): the spacing form, for example `´` `¨` `^` `~` or `°`.
 
 A **striped** character in the lower right needs <kbd>Shift</kbd>+<kbd>AltGr</kbd>. It appears on
 keys that have no <kbd>AltGr</kbd> hint. In Latvian on Windows, the 4 key types `€` with
@@ -165,6 +166,10 @@ A key that types nothing in the layout shows its US character in stripes (firmwa
 only the E key of Santali types a letter:
 
 ![The Q, W, E, R and T keys of the Santali layout in Ol Chiki script: E shows an Ol Chiki letter, and q, w, r and t are drawn with every other line dark](../../../../assets/using/legend-unused-key.png)
+
+Two layouts of Cameroon have a key without a main legend: the `;` key of `ag-CM` and the `/` key of
+`mx-CM`. On Linux, it gives the next key its <kbd>AltGr</kbd> character. In `ag-CM`, press the `;` key
+and then the A key to type `ɛ`. On Windows and macOS, hold <kbd>AltGr</kbd> instead.
 
 Some layouts, for example Thai, have no `1` to `0` on the main keys. On Windows and Linux,
 <kbd>AltGr</kbd> with a number key then types the digit, and the keycap shows it.
@@ -178,8 +183,8 @@ at half size (firmware **0.18.4** and later):
 
 ![An Arabic layout's key: the Arabic letter large, a bracket in the upper right, and a noticeably smaller Arabic AltGr hint in the lower right](../../../../assets/using/legend-altgr-half.png)
 
-From firmware 1.31.0, layouts in Devanagari or Bengali script, the Sami layouts and Burmese also
-have smaller second letters. A letter is large again while you hold its <kbd>Shift</kbd> or
+From firmware 1.32.7, layouts in Devanagari or Bengali script, the Sami layouts, Burmese, Mon, Shan,
+Tai Lü, Hmong, Wancho and Inuktitut also have smaller second letters. A letter is large again while you hold its <kbd>Shift</kbd> or
 <kbd>AltGr</kbd> key.
 </Aside>
 
@@ -188,7 +193,7 @@ have smaller second letters. A letter is large again while you hold its <kbd>Shi
 ![Five language keys: Hindi, Gujarati, Tamil and Indian English each show the middle of the Indian flag with its wheel and one letter of the language, and Chinese (Taiwan) shows the letter ㄅ](../../../../assets/using/lang-badges.png)
 
 When a country has several languages, a key can show part of the flag and one letter of the
-language's script, for example ह for Hindi. From firmware 1.24.5 the part is the one that
+language's script, for example ह for Hindi. From firmware 1.25.3 the part is the one that
 identifies the country: the stars of China, the middle of the Indian flag with its wheel, and
 the crescent of Pakistan. Chinese (Taiwan) shows ㄅ.
 
@@ -198,7 +203,7 @@ your country is not shown, and while PolyKybdHost knows no location, every key s
 national flag. PolyKybdHost takes the location from the OS region and time zone, and from one
 [online lookup](/software/settings/) per run when that is on. Switch the regional flags off in
 **Settings → Keyboard → Regional flags**. The badges and regional flags need the flags font pack
-that PolyKybdHost 1.40.2 sends after the firmware update. From PolyKybdHost 1.40.3 the tray and the
+that PolyKybdHost 1.40.2 sends after the firmware update. From PolyKybdHost 1.41.0 the tray and the
 language menu show the same regional flags as the keys.
 
 <Aside type="note">
@@ -206,64 +211,11 @@ To change the style of the legends (Tengwar, runes, Braille) without changing wh
 type, use [Glyph Scripts](/using/glyph-scripts/).
 </Aside>
 
-## Languages with their own script
-
-From firmware 1.31.0 and PolyKybdHost 1.45.0, the keycaps also show these eight scripts:
-
-![Sixteen keycaps, two for each script. Top row: Mongolian, Javanese, Adlam and Syriac. Bottom row: Osage, Ol Chiki, Meetei Mayek and Hanifi Rohingya. The digit keys show 1 for AltGr](../../../../assets/using/lang-new-scripts.png)
-
-| Script | Language | Code | Layout of the computer |
-| --- | --- | --- | --- |
-| Mongolian | Mongolian | `mn-CN` | Windows, Linux |
-| Javanese | Javanese | `jw-ID` | Windows, Linux |
-| Adlam | Fulah | `ff-GN` | Windows, macOS |
-| Syriac | Syriac | `sy-SY` | Windows, macOS, Linux |
-| Osage | Osage | `oz-US` | Windows, macOS |
-| Ol Chiki | Santali | `ol-IN` | Windows, macOS, Linux |
-| Meetei Mayek | Manipuri | `mm-IN` | macOS, Linux |
-| Hanifi Rohingya | Rohingya | `rh-MM` | macOS |
-
-Five of these languages have a second entry in another script: Mongolian in Cyrillic (`mn-MN`),
-Javanese in Latin (`jv-ID`), Fulah in Latin (`ff-GH`), Santali in Devanagari (`jh-IN`) and Manipuri in Bengali (`mb-IN`).
-The Mongolian letters stand upright, as in a column of text.
-
-### Characters without a shape
-
-Some keys type a character that you cannot see in the text. The keycap shows a sign in a dotted box:
-
-![Five keycaps with signs in dotted boxes: 1 and 2, a narrow space and a hook, a joiner sign next to the digit 8, two arrows that point at a line, and a line with a bar on top](../../../../assets/using/lang-invisible-characters.png)
-
-| Sign | Character | What it does |
-| --- | --- | --- |
-| 1, 2, 3 | FVS1 to FVS3 | Selects another form of the Mongolian letter before it |
-| Hook | MVS | Separates the last vowel of a Mongolian word |
-| Two arrows and a space | NNBSP | A narrow space without a line break |
-| Two arrows and a line | ZWSP | Allows a line break without a visible space |
-| Line with a bar on top | ZWNJ | Keeps two letters from joining |
-| Line with a fork at both ends | ZWJ | Makes a letter take its joined form |
-
-## Ancient scripts
-
-Five of the languages use an ancient script. Their keys show a letter of the script on a black flag:
-
-![Five language keys, each with a white sign on a black flag and a three-letter code: Old Irish in Ogham (sga), runes (gem), Gothic (got), Old Persian (peo) and Ugaritic (uga)](../../../../assets/using/lang-ancient.png)
-
-| Language | Code | Layout of the computer |
-| --- | --- | --- |
-| Runes (Futhark) | `fk-SE` | Windows |
-| Gothic | `gt-UA` | Windows, Linux |
-| Old Irish (Ogham) | `og-IE` | Windows, Linux |
-| Ugaritic | `ut-SY` | Linux |
-| Old Persian | `op-IR` | none |
-
-Where the computer has the layout, the keycaps show what it types. Elsewhere, choose **Install
-PolyKybd layout** or **Use Unicode input** in the
-[window that opens](#when-the-computer-has-no-layout-for-the-language).
-
 ## More language pages
 
 - [Supported Languages](/using/languages/language-list/): every language, its key in the picker and what its keycaps show.
 - [Emoji Layer](/using/languages/emoji-layer/): the emoji and symbol layer.
 - [The Intl Layer: Accented Letters](/using/languages/intl-layer/): accented letters on demand.
-- [Japanese and Korean Input](/using/languages/cjk-input/): ja-JP, ja-US and the IME key.
+- [Japanese and Korean Input](/using/languages/cjk-input/): ja-JP, ja-US, the IME key, and typing without an input method.
+- [More Writing Systems](/using/languages/writing-systems/): scripts such as Mongolian, Adlam and Lisu, historical scripts, and the signs for characters without a shape.
 - [Custom Languages](/using/languages/user-languages/): up to 16 keyboard languages of your own, made by you or by an AI assistant.

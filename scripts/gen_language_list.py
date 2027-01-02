@@ -64,10 +64,33 @@ LANG_NAME_FIX = {"hw": "Hawaiian", "nh": "Nahuatl", "ck": "Cherokee", "nn": "Nor
                  "cw": "Choctaw", "ci": "Chickasaw", "mu": "Mvskoke",
                  "ap": "Western Apache", "np": "Nez Perce", "ls": "Lushootseed",
                  "mc": "Mi'kmaw", "pq": "Wolastoqey", "gz": "Gagauz",
-                 "ry": "Pannonian Rusyn", "zm": "Samogitian", "mw": "Mon", "rh": "Rohingya"}
+                 "ry": "Pannonian Rusyn", "zm": "Samogitian", "mw": "Mon", "rh": "Rohingya",
+                 # firmware 1.32: new languages
+                 "hn": "Shan", "lz": "Lisu", "td": "Tai Nüa", "tu": "Tai Lü", "sb": "Sora",
+                 "hm": "Hmong", "wn": "Wancho", "bu": "Buginese", "rj": "Rejang",
+                 "md": "Mandaic", "mz": "Manchu", "xb": "Xibe", "oi": "Oirat",
+                 "kt": "Kutenai", "sp": "Secwepemctsín (Shuswap)", "cd": "Coeur d'Alene",
+                 "ax": "Atsina (Gros Ventre)", "oh": "Chochenyo", "wx": "Wixárika (Huichol)",
+                 "ld": "Ladin", "ov": "Elfdalian", "fx": "Indigenous languages of Taiwan",
+                 "xs": "Saisiyat", "ct-RO": "Crimean Tatar (Dobruja)",
+                 # firmware 1.32.8: languages of Africa
+                 "tz": "Central Atlas Tamazight", "gh": "Ga", "vn": "Avatime",
+                 "rf": "Tarifit", "mx": "Mmuock", "ag": "All languages of Cameroon",
+                 # firmware 1.32: another script or layout of a language that has one already
+                 "fb": "Filipino (Baybayin)", "oy": "Somali (Osmanya)",
+                 "me": "Montenegrin (Cyrillic)", "nt": "Inuktitut (Nattilik)",
+                 "nk": "Inuktitut (Nunavik)", "cx": "Chuvash (Latin)", "bl": "Belarusian (Latin)",
+                 "pe": "Indonesian (Arabic)", "gc": "Irish (Gaelic type)",
+                 # firmware 1.32: historical scripts
+                 "cu": "Church Slavonic", "cl": "Church Slavonic (Glagolitic)", "cp": "Coptic",
+                 "ot": "Ottoman Turkish", "ae": "Avestan", "ok": "Old Turkic",
+                 "rv": "Hungarian (Old Hungarian)", "ec": "Old Italic (Etruscan)",
+                 "gk": "Georgian (old letters)", "pg": "Phags-pa", "mv": "Marathi (Modi)",
+                 "vq": "Albanian (Vithkuqi)"}
 
 # Ancient scripts: the key shows the script on a black flag.
-ANCIENT = {"fk", "gt", "og", "op", "ut"}
+ANCIENT = {"fk", "gt", "og", "op", "ut", "cu", "cl", "cp", "ot", "ae", "ok", "rv", "ec", "gk",
+           "pg", "mv", "vq"}
 
 # unicodedata name prefix -> script name shown in the notes
 SCRIPTS = [
@@ -86,6 +109,13 @@ SCRIPTS = [
     ("RUNIC", "Runic"), ("GOTHIC", "Gothic"), ("OGHAM", "Ogham"), ("UGARITIC", "Ugaritic"),
     ("OLD PERSIAN", "Old Persian"), ("ADLAM", "Adlam"), ("OSAGE", "Osage"),
     ("MEETEI MAYEK", "Meetei Mayek"), ("HANIFI ROHINGYA", "Hanifi Rohingya"),
+    ("LISU", "Lisu"), ("TAI LE", "Tai Le"), ("NEW TAI LUE", "New Tai Lue"),
+    ("SORA SOMPENG", "Sora Sompeng"), ("PAHAWH HMONG", "Pahawh Hmong"), ("WANCHO", "Wancho"),
+    ("BUGINESE", "Lontara"), ("REJANG", "Rejang"), ("TAGALOG", "Baybayin"),
+    ("MANDAIC", "Mandaic"), ("OSMANYA", "Osmanya"), ("COPTIC", "Coptic"),
+    ("GLAGOLITIC", "Glagolitic"), ("AVESTAN", "Avestan"), ("OLD TURKIC", "Old Turkic"),
+    ("OLD HUNGARIAN", "Old Hungarian"), ("OLD ITALIC", "Old Italic"), ("PHAGS-PA", "Phags-pa"),
+    ("MODI LETTER", "Modi"), ("VITHKUQI", "Vithkuqi"),
 ]
 
 # Qt5 still uses older country names for these.
@@ -97,8 +127,9 @@ KEY_ROWS = range(2, 56)      # KC_A .. KC_NONUS_BACKSLASH in the key_lut sheet
 LETTER_ROWS = range(2, 28)   # KC_A .. KC_Z
 
 
-def script_of(cps):
-    """Most common non-Latin script among the code points, or 'Latin'."""
+def script_of(cps, at_least=1):
+    """Most common non-Latin script among the code points, or 'Latin' when none of them
+    has `at_least` characters."""
     count = {}
     for cp in cps:
         try:
@@ -109,7 +140,8 @@ def script_of(cps):
             if name.startswith(prefix):
                 count[script] = count.get(script, 0) + 1
                 break
-    return max(count, key=count.get) if count else "Latin"
+    best = max(count, key=count.get, default=None)
+    return best if best and count[best] >= at_least else "Latin"
 
 
 def main():
@@ -225,8 +257,9 @@ def main():
         base_script = script_of(letters)
         if base_script != "Latin":
             return base_script if base_script.endswith("radicals") else f"{base_script} script"
+        # Mmuock has only φ π ω on AltGr: that is no second script.
         other = script_of([cp for r in LETTER_ROWS for v in (2, 3)
-                           for cp in (L.resolve(val(i, r, v)) or [])])
+                           for cp in (L.resolve(val(i, r, v)) or [])], at_least=6)
         if other != "Latin":
             return f"Latin letters with {other}"
         if val(i, 18, 0) == "a" or val(i, 2, 0) == "q":       # KC_Q shows a: AZERTY
@@ -288,8 +321,9 @@ def main():
     img_dir = os.path.join(args.docs, "public", "img", "lang-keys")
     os.makedirs(img_dir, exist_ok=True)
 
-    # A second layout of a language is no new language: pz-PL has the tag pol-PL.
-    n_langs = len({{"pol": "pl"}.get(t, t) for t in
+    # A second layout of a language is no new language: pz-PL has the tag pol-PL,
+    # and fb-PH (fil) is Filipino, as tl-PH.
+    n_langs = len({{"pol": "pl", "fil": "tl"}.get(t, t) for t in
                    (tag_of.get(c, c).split("-")[0] for c in L.langs)})
     out = []
     out.append("---\ntitle: Supported Languages\n"

@@ -75,11 +75,11 @@ Most glyph data (emoji, symbols, CJK, Indic, Arabic, …) is not in the firmware
 in **font-pack bundles** in the external flash, which the host updates over HID. The fonts of
 `RESIDENT_FONTS[]` (IconsFont, the `latin` category with Latin, Cyrillic and Greek, the
 status-OLED fonts) stay in the image, so the keyboard works with no pack. The bundle slots are
-in `fonts/generated/fontpack_layout.h`: eight font bundles, the keycap icon library and the
-emoji dictionary.
+in `fonts/generated/fontpack_layout.h`: nine font bundles, the keycap icon library, the emoji
+dictionary and the table of accented letters.
 
-The format is defined in `base/fontpack.h`, **font-pack ABI version 4** (firmware 1.23.2,
-bundle layout v6):
+The format is defined in `base/fontpack.h`, **font-pack ABI version 4** (firmware 1.32.7
+has bundle layout v8):
 
 - Glyph bitmaps are column-native (the layout above, since ABI 2).
 - A glyph record is 12 bytes, with a 32-bit bitmap offset, so one font can hold more than 64 KB
